@@ -1,0 +1,130 @@
+[
+  {
+    "identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic_descendant_test.py"
+      ],
+      "birth": [
+        1798660178,
+        952989
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 32567,
+      "ppid": 32543
+    },
+    "pgid": 32519,
+    "sid": 1
+  },
+  {
+    "identity": {
+      "argv": [
+        "/bin/bash",
+        "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpac2330dp"
+      ],
+      "birth": [
+        1798660177,
+        896555
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/bin/bash",
+      "pid": 32543,
+      "ppid": 32541
+    },
+    "pgid": 32519,
+    "sid": 1
+  },
+  {
+    "identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+        "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "run",
+        "--no-capture-output",
+        "-n",
+        "space-nav",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "pytest",
+        "-q",
+        "-s",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic_descendant_test.py"
+      ],
+      "birth": [
+        1798660177,
+        237159
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+      "pid": 32541,
+      "ppid": 32540
+    },
+    "pgid": 32519,
+    "sid": 1
+  },
+  {
+    "identity": {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+        "-f",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic.Makefile",
+        "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "ENV=space-nav",
+        "diagnostic"
+      ],
+      "birth": [
+        1798660177,
+        221525
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+      "pid": 32540,
+      "ppid": 32522
+    },
+    "pgid": 32519,
+    "sid": 1
+  },
+  {
+    "identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run",
+        "--grandchild"
+      ],
+      "birth": [
+        1798660179,
+        94264
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 32569,
+      "ppid": 32567
+    },
+    "pgid": 32519,
+    "sid": 1
+  }
+]

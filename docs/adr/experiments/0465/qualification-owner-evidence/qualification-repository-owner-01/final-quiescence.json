@@ -1,0 +1,2153 @@
+{
+  "all_checks_true": true,
+  "checks": {
+    "all_exact_jobs_absent": true,
+    "all_known_births_gone": true,
+    "all_known_power_assertions_released": true
+  },
+  "jobs": [
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-0.process.json",
+        "sha256": "9804d1ddcdd2b4939f5c5dfe15955ed3bc5615d5da0d621dc5ff017fafa42275"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-1.process.json",
+        "sha256": "edb9700d0c3553de463b17091d959b5476335082c9587c73c242503d11dbf119"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-2.process.json",
+        "sha256": "83ff59dace024209a9dcb3cf88277ddb459a4cbdcf02f6dc6ce77e8e592c4748"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-3.process.json",
+        "sha256": "b91b3bdb72c51cdb87c837c4607f04e2d002bef454d1cc42057f72e38e88e5a9"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-4.process.json",
+        "sha256": "942af94dd4ebf4fb0c5dd54b74d6d0f415a60828c92d739d3e4eefe0bda8bb84"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-5.process.json",
+        "sha256": "6e78128518225e2101448ac3ef7480cb81592a47e5cd85fadfb7d8c82bc48091"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-6.process.json",
+        "sha256": "deff4a04cdc0fc9e755d5e83bcaa376a12621be9b5292709d6e777192d9f7687"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary01.control"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-7.process.json",
+        "sha256": "f7820e2cbd4d69fe29abd4546536a97f8ef476a057bb5390ef5a652dfb022556"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary01.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-8.process.json",
+        "sha256": "97ab038d1fd6bc67cc9caafa0ec11a80540d529f4f809be09256cdf268cceedb"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary01.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-9.process.json",
+        "sha256": "4f6a810504f5907ef959a96343bd1bd3f4171907c7408d983ef5f0ceb9be4a54"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary02.control"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-10.process.json",
+        "sha256": "e4f8272233c0ec666c73c83a547b55f1f94c16073db438dcc7d3c053c44096cb"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary02.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-11.process.json",
+        "sha256": "e1bf9322365caafa39f585ee4db93555b707c087f839ec651149380b079e31e0"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary02.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-12.process.json",
+        "sha256": "647a3a128ddeb8a69a7d6ac2017c484533337749c9dd1d2e295660c2700cf6dc"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel01.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-13.process.json",
+        "sha256": "a32616d8b4c68b6bed859e01ff815cbd96fc4891bb69a18a0d8df18f4064b39c"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel01.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-14.process.json",
+        "sha256": "538f1eb32bded174fc5f7929d020bd00ac5e16e94089a6d0596ec96e0be4e222"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel02.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-15.process.json",
+        "sha256": "5760dad429fd66e73dcd2f958cd837b50428fcc7fe1d718d5039f9c795b303cb"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel02.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-16.process.json",
+        "sha256": "6f5b0c5269b0a96a1c2a2166a9e6b78de805a6e7984960bc278ed074db6e523f"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel03.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-17.process.json",
+        "sha256": "ae17222f73c5c591f2f68c86a538a129b5a6df5aeccee8ba901a991f437b761b"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel03.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-18.process.json",
+        "sha256": "1746c8161ed59dfa53000af8a0aa69b5e3e9fed0f32722d8eb11b559de54d032"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.explicitcancel01.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-19.process.json",
+        "sha256": "abba8f4f518ac7a313915b405e25b32b873b0adc13ff7f61429719ca1dc00953"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.explicitcancel01.work"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-20.process.json",
+        "sha256": "fd5d0cc7095ce3f0af3a0eaa86df4829b4f27e1678a53b7b1be24d4deca53807"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.explicitcancel02.power"
+    },
+    {
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/final-quiescence-01/job-21.process.json",
+        "sha256": "c55bb2d3983971a7ce28e15c0d72d2c01b5935239a4b265a41951a60d87a78a6"
+      },
+      "returncode": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.explicitcancel02.work"
+    }
+  ],
+  "power_pids": [
+    31106,
+    31414,
+    31471,
+    31901,
+    32442,
+    32525,
+    32825
+  ],
+  "processes": [
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/requester"
+        ],
+        "birth": [
+          1798659878,
+          773456
+        ],
+        "coalitions": [
+          71723,
+          71724
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 31078,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+          "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+        ],
+        "birth": [
+          1798659879,
+          197619
+        ],
+        "coalitions": [
+          71725,
+          71726
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 31088,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+          "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+        ],
+        "birth": [
+          1798659879,
+          770819
+        ],
+        "coalitions": [
+          71725,
+          71726
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31097,
+        "ppid": 31088
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798659879,
+          860310
+        ],
+        "coalitions": [
+          71727,
+          71728
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31101,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+          "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+        ],
+        "birth": [
+          1798659879,
+          942665
+        ],
+        "coalitions": [
+          71727,
+          71728
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31103,
+        "ppid": 31101
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "31101"
+        ],
+        "birth": [
+          1798659879,
+          975657
+        ],
+        "coalitions": [
+          71729,
+          71730
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 31106,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run"
+        ],
+        "birth": [
+          1798659888,
+          575412
+        ],
+        "coalitions": [
+          71727,
+          71728
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31201,
+        "ppid": 31103
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/control/plan.json"
+        ],
+        "birth": [
+          1798659888,
+          935280
+        ],
+        "coalitions": [
+          71745,
+          71746
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31204,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/control",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/control-synthetic-registry",
+          "synthetic-only"
+        ],
+        "birth": [
+          1798659889,
+          21880
+        ],
+        "coalitions": [
+          71745,
+          71746
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31206,
+        "ppid": 31204
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/requester"
+        ],
+        "birth": [
+          1798659943,
+          668711
+        ],
+        "coalitions": [
+          71765,
+          71766
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 31393,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+          "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+        ],
+        "birth": [
+          1798659944,
+          84039
+        ],
+        "coalitions": [
+          71767,
+          71768
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 31404,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+          "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+        ],
+        "birth": [
+          1798659944,
+          156510
+        ],
+        "coalitions": [
+          71767,
+          71768
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31405,
+        "ppid": 31404
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798659944,
+          246170
+        ],
+        "coalitions": [
+          71769,
+          71770
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31409,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+          "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+        ],
+        "birth": [
+          1798659944,
+          335458
+        ],
+        "coalitions": [
+          71769,
+          71770
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31411,
+        "ppid": 31409
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "31409"
+        ],
+        "birth": [
+          1798659944,
+          365492
+        ],
+        "coalitions": [
+          71771,
+          71772
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 31414,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run"
+        ],
+        "birth": [
+          1798659950,
+          50059
+        ],
+        "coalitions": [
+          71769,
+          71770
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31434,
+        "ppid": 31411
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/requester"
+        ],
+        "birth": [
+          1798659956,
+          622580
+        ],
+        "coalitions": [
+          71773,
+          71774
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 31450,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/intent.json",
+          "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d"
+        ],
+        "birth": [
+          1798659957,
+          48712
+        ],
+        "coalitions": [
+          71775,
+          71776
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 31461,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/intent.json",
+          "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d"
+        ],
+        "birth": [
+          1798659957,
+          153143
+        ],
+        "coalitions": [
+          71775,
+          71776
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31462,
+        "ppid": 31461
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798659957,
+          241087
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31466,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/intent.json",
+          "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d"
+        ],
+        "birth": [
+          1798659957,
+          344480
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31468,
+        "ppid": 31466
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "31466"
+        ],
+        "birth": [
+          1798659957,
+          354852
+        ],
+        "coalitions": [
+          71779,
+          71780
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 31471,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "-f",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/diagnostic.Makefile",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "diagnostic"
+        ],
+        "birth": [
+          1798659963,
+          118594
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 31508,
+        "ppid": 31468
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798659963,
+          133783
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 31509,
+        "ppid": 31508
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpjpeudpux"
+        ],
+        "birth": [
+          1798659964,
+          905605
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/bin/bash",
+        "pid": 31510,
+        "ppid": 31509
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798659965,
+          738854
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31529,
+        "ppid": 31510
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run",
+          "--grandchild"
+        ],
+        "birth": [
+          1798659965,
+          882654
+        ],
+        "coalitions": [
+          71777,
+          71778
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31530,
+        "ppid": 31529
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/requester"
+        ],
+        "birth": [
+          1798660091,
+          577134
+        ],
+        "coalitions": [
+          71823,
+          71824
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 31877,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/intent.json",
+          "568e7adcae96d03cc941c2afe226ebc5ed90e302f02e3e564e5bf5baeae0ae3e"
+        ],
+        "birth": [
+          1798660091,
+          942107
+        ],
+        "coalitions": [
+          71825,
+          71826
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 31889,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/intent.json",
+          "568e7adcae96d03cc941c2afe226ebc5ed90e302f02e3e564e5bf5baeae0ae3e"
+        ],
+        "birth": [
+          1798660092,
+          12397
+        ],
+        "coalitions": [
+          71825,
+          71826
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31890,
+        "ppid": 31889
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798660092,
+          102185
+        ],
+        "coalitions": [
+          71827,
+          71828
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31895,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/intent.json",
+          "568e7adcae96d03cc941c2afe226ebc5ed90e302f02e3e564e5bf5baeae0ae3e"
+        ],
+        "birth": [
+          1798660092,
+          189564
+        ],
+        "coalitions": [
+          71827,
+          71828
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 31897,
+        "ppid": 31895
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "31895"
+        ],
+        "birth": [
+          1798660092,
+          222157
+        ],
+        "coalitions": [
+          71829,
+          71830
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 31901,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run"
+        ],
+        "birth": [
+          1798660100,
+          900289
+        ],
+        "coalitions": [
+          71827,
+          71828
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32060,
+        "ppid": 31897
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/control/plan.json"
+        ],
+        "birth": [
+          1798660101,
+          261073
+        ],
+        "coalitions": [
+          71837,
+          71838
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32065,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/control",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/control-synthetic-registry",
+          "synthetic-only"
+        ],
+        "birth": [
+          1798660101,
+          342865
+        ],
+        "coalitions": [
+          71837,
+          71838
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32067,
+        "ppid": 32065
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/requester"
+        ],
+        "birth": [
+          1798660156,
+          334433
+        ],
+        "coalitions": [
+          71859,
+          71860
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 32422,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "db17bb54dd56ea6a537e9105484aae00c17bb949aa9fb162365c785b0c7a7d2d"
+        ],
+        "birth": [
+          1798660156,
+          744429
+        ],
+        "coalitions": [
+          71861,
+          71862
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 32432,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "db17bb54dd56ea6a537e9105484aae00c17bb949aa9fb162365c785b0c7a7d2d"
+        ],
+        "birth": [
+          1798660156,
+          837575
+        ],
+        "coalitions": [
+          71861,
+          71862
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32433,
+        "ppid": 32432
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798660156,
+          925709
+        ],
+        "coalitions": [
+          71863,
+          71864
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32437,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "db17bb54dd56ea6a537e9105484aae00c17bb949aa9fb162365c785b0c7a7d2d"
+        ],
+        "birth": [
+          1798660157,
+          18387
+        ],
+        "coalitions": [
+          71863,
+          71864
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32439,
+        "ppid": 32437
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "32437"
+        ],
+        "birth": [
+          1798660157,
+          42343
+        ],
+        "coalitions": [
+          71865,
+          71866
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 32442,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run"
+        ],
+        "birth": [
+          1798660163,
+          125474
+        ],
+        "coalitions": [
+          71863,
+          71864
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32469,
+        "ppid": 32439
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/requester"
+        ],
+        "birth": [
+          1798660170,
+          54034
+        ],
+        "coalitions": [
+          71877,
+          71878
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 32504,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+          "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+        ],
+        "birth": [
+          1798660170,
+          413521
+        ],
+        "coalitions": [
+          71879,
+          71880
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 32514,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+          "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+        ],
+        "birth": [
+          1798660170,
+          488121
+        ],
+        "coalitions": [
+          71879,
+          71880
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32515,
+        "ppid": 32514
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798660170,
+          574024
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32519,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+          "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+        ],
+        "birth": [
+          1798660170,
+          666043
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32522,
+        "ppid": 32519
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "32519"
+        ],
+        "birth": [
+          1798660170,
+          689228
+        ],
+        "coalitions": [
+          71883,
+          71884
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 32525,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "-f",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic.Makefile",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "diagnostic"
+        ],
+        "birth": [
+          1798660177,
+          221525
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 32540,
+        "ppid": 32522
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660177,
+          237159
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 32541,
+        "ppid": 32540
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpac2330dp"
+        ],
+        "birth": [
+          1798660177,
+          896555
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/bin/bash",
+        "pid": 32543,
+        "ppid": 32541
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660178,
+          952989
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32567,
+        "ppid": 32543
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run",
+          "--grandchild"
+        ],
+        "birth": [
+          1798660179,
+          94264
+        ],
+        "coalitions": [
+          71881,
+          71882
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32569,
+        "ppid": 32567
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/intent.json",
+          "a6492775fdf8b4c17d104967b54470490c6c0e3c6a13f572cab9f935b752d22a"
+        ],
+        "birth": [
+          1798660219,
+          579091
+        ],
+        "coalitions": [
+          71885,
+          71886
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 32642,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-controller.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/intent.json",
+          "a6492775fdf8b4c17d104967b54470490c6c0e3c6a13f572cab9f935b752d22a"
+        ],
+        "birth": [
+          1798660219,
+          682899
+        ],
+        "coalitions": [
+          71885,
+          71886
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32643,
+        "ppid": 32642
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch",
+          "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+        ],
+        "birth": [
+          1798660219,
+          765366
+        ],
+        "coalitions": [
+          71887,
+          71888
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+        "pid": 32647,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/plan.json"
+        ],
+        "birth": [
+          1798660219,
+          849258
+        ],
+        "coalitions": [
+          71889,
+          71890
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32649,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/shared-synthetic-registry",
+          "authority-A"
+        ],
+        "birth": [
+          1798660219,
+          933929
+        ],
+        "coalitions": [
+          71889,
+          71890
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32651,
+        "ppid": 32649
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch",
+          "-"
+        ],
+        "birth": [
+          1798660220,
+          444359
+        ],
+        "coalitions": [
+          71891,
+          71892
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app/Contents/MacOS/ArtificialClient",
+        "pid": 32653,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/plan.json"
+        ],
+        "birth": [
+          1798660221,
+          81669
+        ],
+        "coalitions": [
+          71893,
+          71894
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32657,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/plan.json"
+        ],
+        "birth": [
+          1798660221,
+          430673
+        ],
+        "coalitions": [
+          71895,
+          71896
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32663,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/plan.json"
+        ],
+        "birth": [
+          1798660221,
+          673727
+        ],
+        "coalitions": [
+          71897,
+          71898
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32669,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel-synthetic-registry",
+          "authority-explicit-cancel"
+        ],
+        "birth": [
+          1798660221,
+          760501
+        ],
+        "coalitions": [
+          71897,
+          71898
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32671,
+        "ppid": 32669
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/plan.json"
+        ],
+        "birth": [
+          1798660222,
+          148134
+        ],
+        "coalitions": [
+          71899,
+          71900
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32680,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death-synthetic-registry",
+          "authority-worker-death"
+        ],
+        "birth": [
+          1798660222,
+          259092
+        ],
+        "coalitions": [
+          71899,
+          71900
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32693,
+        "ppid": 32680
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/plan.json"
+        ],
+        "birth": [
+          1798660222,
+          681682
+        ],
+        "coalitions": [
+          71901,
+          71902
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32765,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death-synthetic-registry",
+          "authority-observer-death"
+        ],
+        "birth": [
+          1798660222,
+          804148
+        ],
+        "coalitions": [
+          71901,
+          71902
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32767,
+        "ppid": 32765
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/requester"
+        ],
+        "birth": [
+          1798660231,
+          426242
+        ],
+        "coalitions": [
+          71903,
+          71904
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 32802,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/intent.json",
+          "a1f5926ee16b09afb6737c7bde2427f282430bf9656237986a56eb6642cd573c"
+        ],
+        "birth": [
+          1798660231,
+          835721
+        ],
+        "coalitions": [
+          71905,
+          71906
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 32813,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/intent.json",
+          "a1f5926ee16b09afb6737c7bde2427f282430bf9656237986a56eb6642cd573c"
+        ],
+        "birth": [
+          1798660231,
+          909053
+        ],
+        "coalitions": [
+          71905,
+          71906
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32814,
+        "ppid": 32813
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798660231,
+          995721
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32818,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/intent.json",
+          "a1f5926ee16b09afb6737c7bde2427f282430bf9656237986a56eb6642cd573c"
+        ],
+        "birth": [
+          1798660232,
+          81269
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32822,
+        "ppid": 32818
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "32818"
+        ],
+        "birth": [
+          1798660232,
+          118648
+        ],
+        "coalitions": [
+          71913,
+          71914
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 32825,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "-f",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic.Makefile",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "diagnostic"
+        ],
+        "birth": [
+          1798660240,
+          835371
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 32856,
+        "ppid": 32822
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660240,
+          854596
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 32857,
+        "ppid": 32856
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmp4kw7irxl"
+        ],
+        "birth": [
+          1798660241,
+          452920
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/bin/bash",
+        "pid": 32866,
+        "ppid": 32857
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660242,
+          349237
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32889,
+        "ppid": 32866
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    {
+      "error": "ValueError: E37: E47 BSD process identity unavailable",
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run",
+          "--grandchild"
+        ],
+        "birth": [
+          1798660242,
+          485136
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32890,
+        "ppid": 32889
+      },
+      "observed": null,
+      "same_birth_alive": false
+    }
+  ],
+  "schema": "ariadna-final-repository-owner-quiescence-v1",
+  "scope": "exact final-path proof/failed-attempt identities and job labels only; no global process scan and no signals",
+  "time_ns": 1798660374855308000
+}

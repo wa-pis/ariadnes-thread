@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review_saved.py", line 118, in <module>
+    check('noise SI conversion and five noise', c['model_scope']['noise_SI'] == [seed['model']['noise'][i] * [10.0, 1e-4][i] for i in range(2)] and c['model_scope']['five_noise_SI'] == [5 * v for v in c['model_scope']['noise_SI']])
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review_saved.py", line 19, in check
+    raise AssertionError(name)
+AssertionError: noise SI conversion and five noise

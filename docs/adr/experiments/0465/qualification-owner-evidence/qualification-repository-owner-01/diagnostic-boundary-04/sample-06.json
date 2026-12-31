@@ -1,0 +1,90 @@
+{
+  "heartbeats": 119,
+  "identities": {
+    "native_owner": {
+      "argv": [
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+        "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+      ],
+      "birth": [
+        1798660580,
+        726552
+      ],
+      "coalitions": [
+        72055,
+        72056
+      ],
+      "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "pid": 33718,
+      "ppid": 1
+    },
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798660580,
+        870706
+      ],
+      "coalitions": [
+        72057,
+        72058
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 33736,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "33736"
+      ],
+      "birth": [
+        1798660580,
+        989242
+      ],
+      "coalitions": [
+        72059,
+        72060
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 33751,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+        "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+      ],
+      "birth": [
+        1798660580,
+        944857
+      ],
+      "coalitions": [
+        72057,
+        72058
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 33744,
+      "ppid": 33736
+    }
+  },
+  "monotonic_ns": 112225911903958,
+  "same_identities": {
+    "native_owner": true,
+    "observer": true,
+    "power": true,
+    "worker": true
+  },
+  "time_ns": 1798660617992892000
+}

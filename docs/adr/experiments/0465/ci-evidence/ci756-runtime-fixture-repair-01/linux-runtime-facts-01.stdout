@@ -1,0 +1,50 @@
+{
+  "exact_lock_url_set": true,
+  "installed_packages": 389,
+  "lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+  "machine": "x86_64",
+  "packages": {
+    "numpy": {
+      "build": "py312heda63a1_0",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/numpy-1.26.4-py312heda63a1_0.conda",
+      "version": "1.26.4"
+    },
+    "pytest": {
+      "build": "pyhcf101f3_1",
+      "url": "https://conda.anaconda.org/conda-forge/noarch/pytest-8.4.2-pyhcf101f3_1.conda",
+      "version": "8.4.2"
+    },
+    "python": {
+      "build": "h5f976f7_3_cpython",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/python-3.12.14-h5f976f7_3_cpython.conda",
+      "version": "3.12.14"
+    },
+    "scipy": {
+      "build": "py312h54fa4ab_1",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/scipy-1.17.1-py312h54fa4ab_1.conda",
+      "version": "1.17.1"
+    },
+    "spiceypy": {
+      "build": "py312h0ec8046_1",
+      "url": "https://conda.anaconda.org/conda-forge/linux-64/spiceypy-8.2.0-py312h0ec8046_1.conda",
+      "version": "8.2.0"
+    },
+    "tudat-resources": {
+      "build": "h68c723b_5",
+      "url": "https://conda.anaconda.org/tudat-team/linux-64/tudat-resources-2.4-h68c723b_5.conda",
+      "version": "2.4"
+    },
+    "tudatpy": {
+      "build": "py312h3558349_3",
+      "url": "https://conda.anaconda.org/tudat-team/linux-64/tudatpy-1.0.0-py312h3558349_3.conda",
+      "version": "1.0.0"
+    }
+  },
+  "platform": "Linux-6.8.0-64-generic-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+  "python_executable": "/out/conda-env/bin/python3.12",
+  "python_executable_sha256": "820cdd8cf64fb447b182f0a24649a61ede624660e01c74492af528d94faa99ab",
+  "schema": "ariadna-e47-ci756-actual-linux-conda-facts-v1",
+  "scientific_imports": [],
+  "scope": "actual installed package metadata; no native propagation or replay"
+}

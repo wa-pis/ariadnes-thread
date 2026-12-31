@@ -1,0 +1,13 @@
+{
+  "attempt_01": "Failed assertion retained. All exact objective/lower/gap arithmetic matched; eight comparisons of displayed tolerance differed because the first checker used decimal Fraction(1,10000000) rather than the implementation binary64 literal Fraction(1e-7). Saved failed receipt and original driver preserved.",
+  "attempt_02": "Passed every recomputation with exact rational binary64 1e-7. 20 proposals, 85 stages, 122 candidate proofs. Admitted implies all stage certificates passing. Failed production endpoint/minimum-offset certificates preserved and accurately labelled.",
+  "files": {
+    "audit_new_conic-attempt-01.py": "474fcf34d13b090344edec8ecb860a1f56bb0bfce0748e3d1b7866e3b115ce84",
+    "audit_new_conic.py": "a6c21f36ce79c380a5f764483911158fa3c6af3c9699ce701c61b701b6669500",
+    "new-conic-independent-fraction-audit-01.json": "38c0650c7dfaf5dcd35ea0b3b646ef7c129a46186d37f8cd216b68f1da52f219",
+    "new-conic-independent-fraction-audit-02.json": "20308f052d4ac6b9302ea818b9165e1cdd6f67632398ac18e1068f2b9deba3c2"
+  },
+  "latest_snapshot_03": "Current scoped proposal: five stages, all pass, maximum gap 8.311301408537753e-11. Historical E46 full-seven-control cases: all stage receipt arithmetic exact; new selector correctly refuses at radii8/4/2; admits at1.5/1/.5/.03125/.0009765625/.00048828125. These source and radius results are not qualification of native dispatch.",
+  "proof": "For q>=0, the objective tangent is globally below f. Add lambda*(A.x-b) and mu*(u.(base+M.x)-cap-slope.x), lambda/mu>=0, ||u||<=1. These terms are nonpositive at every primal feasible x. Minimize the resulting affine function over the exact rational box to get the saved lower bound. Independently test nonnegative caps and squared residual norms. All arithmetic except display conversions is Fraction arithmetic.",
+  "scope": "Algebraic validity of the supplied serialized conic programs and all saved candidate proofs. Does not independently bind program construction to measured matrices, source dispatch, physics, or nonlinear accuracy. Parent is independently auditing those bindings."
+}

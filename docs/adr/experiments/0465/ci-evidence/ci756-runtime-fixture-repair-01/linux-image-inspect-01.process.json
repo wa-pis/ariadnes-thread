@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "image",
+    "inspect",
+    "python:3.12.13-slim"
+  ],
+  "cpu_s_host_recorder": 0.40380799999999994,
+  "elapsed_s": 0.8711700839921832,
+  "maxrss_bytes_host_recorder": 57114624,
+  "pid": 32701,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "8160ac41d8da86e2cc91dec9f06b21a2603ec52bb3a9257dc1fc11cb351eded1",
+  "stdout_sha256": "1d774b1e37bbe1e7f1014407eed5cd1a4807a8f307d702a994c46482dc6452f4"
+}

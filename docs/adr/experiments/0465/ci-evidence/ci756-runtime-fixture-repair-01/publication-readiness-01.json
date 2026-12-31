@@ -1,0 +1,225 @@
+{
+  "Linux_GREEN": {
+    "status": "running",
+    "unsealed_streams_excluded": true,
+    "version": "v2"
+  },
+  "Linux_V3_small": {
+    "result": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 12
+      },
+      "cpu_s_host_recorder": 0.200152,
+      "elapsed_s": 19.498491958991508,
+      "junit": {
+        "bytes": 2118,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-v3-small-01/junit.xml",
+        "sha256": "cef78762050b13cb9b9b5142da6f62bdd90b9687e03455b91c0a100076625290"
+      },
+      "maxrss_bytes_host_recorder": 57065472,
+      "process": {
+        "bytes": 1394,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-v3-small-01.process.json",
+        "sha256": "fea85f7864b147b8baf0cb860cacb2ea450abbc19a9dca3eb6220d57f18b865b"
+      },
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0
+    },
+    "scope": "11 tiny template-sharing/tamper tests + supplied-runtime deep-copy; no real builder/native_fixture requested; not full18/cold route",
+    "status": "passed"
+  },
+  "Linux_runtime_comparison": {
+    "bytes": 2376,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-runtime-comparison.json",
+    "sha256": "b268db312376a3f2a0c574ac9eb9de9143c170f61417e501cb65832dd9f8ec93"
+  },
+  "actual_hosted_failure": {
+    "bytes": 10784,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-portable-failure-01/report-v2.json",
+    "sha256": "79c2c22fc082a5a4c2cb03bf638f9d20212d5f8e1887dcf415e0b8e60c5a6c39"
+  },
+  "actual_one_parent_two_modules": {
+    "bytes": 3329,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-verification.json",
+    "sha256": "279e8c72fbcfc2bc7a2e9309bd165a2fc77fc79fe5410d8594cbbd64e618e8ff"
+  },
+  "authorship": {
+    "fix_and_execution": "/root/custody_ci",
+    "independent_source_review": [
+      "/root/ci_oracle_review",
+      "/root/successor_prep"
+    ],
+    "peer_scope": "Source/AST/bytes only; not independent test execution."
+  },
+  "cause": "Manufactured E47 parent retained archived Mac runtime while persisted fixture demanded actual Linux qualification inputs. All183 production source items agree.",
+  "completed_Linux_RED": {
+    "counts": {
+      "errors": 4,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "cpu_s_host_recorder": 0.457555,
+    "elapsed_s": 3763.251884833997,
+    "junit": {
+      "bytes": 16887,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/junit.xml",
+      "sha256": "f996ac14215b0c33527f0581a975dee07865d536607e9ea2724fa89bf5334be3"
+    },
+    "maxrss_bytes_host_recorder": 57065472,
+    "process": {
+      "bytes": 1464,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-red-02.process.json",
+      "sha256": "37bd800fe2ec4461d6b48c6600d77100a200be3eadc37d019a96e2cd2ddd6c7e"
+    },
+    "raw_wait_status": 256,
+    "resource_scope": "direct host child; excludes virtual-machine process resources",
+    "returncode": 1
+  },
+  "completed_Mac": {
+    "mac-green-01": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 7
+      },
+      "cpu_s_host_recorder": 2911.517113,
+      "elapsed_s": 3054.9650313750026,
+      "junit": {
+        "bytes": 1392,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/junit.xml",
+        "sha256": "22aef02a83f5453d33d4b40a2add89772c4f1dffaf93f37ddba0afcd435c1b89"
+      },
+      "maxrss_bytes_host_recorder": 603799552,
+      "process": {
+        "bytes": 1422,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-green-01.process.json",
+        "sha256": "05b3c8e1116bf2e6f69b0bf0a83176e33994724cf716789ded4c9bd87762e86f"
+      },
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0
+    },
+    "mac-legacy-neighbors-01": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 2
+      },
+      "cpu_s_host_recorder": 865.689958,
+      "elapsed_s": 923.3798182500032,
+      "junit": {
+        "bytes": 548,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/junit.xml",
+        "sha256": "f8931ad0f77cef6ca1fb2c7abae5172e8ef917de329204152b0550bb273b238a"
+      },
+      "maxrss_bytes_host_recorder": 369999872,
+      "process": {
+        "bytes": 1001,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-legacy-neighbors-01.process.json",
+        "sha256": "9dcb14c9ac045ac83261a8a183f0980dab44d5606cfd0bfbe9fae153e2e5da67"
+      },
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0
+    },
+    "mac-v3-multimodule-01": {
+      "counts": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 18
+      },
+      "cpu_s_host_recorder": 579.5177520000001,
+      "elapsed_s": 620.3879111670103,
+      "junit": {
+        "bytes": 3043,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/junit.xml",
+        "sha256": "0fc588562ee082b492cb9732b87b12b443c6b2f2523453b3dc55664440018071"
+      },
+      "maxrss_bytes_host_recorder": 579829760,
+      "process": {
+        "bytes": 1578,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.process.json",
+        "sha256": "fd8c78b484b06dc2d435b4559501112898ec161126d48227b69f184488416621"
+      },
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0
+    }
+  },
+  "created_utc": "2026-12-30T13:42:49.490179+00:00",
+  "exact_assertion_scope": "Unchanged nested TEST helper _persisted_case.sources(), tests/test_e47_validation_entry.py:128; not a production-module assertion.",
+  "fix": "Deep-copy supplied actual runtime before resource/reference/Q hashes; dedicated lazy immutable current-runtime session parent and independent module copies; legacy None/default fixture unchanged.",
+  "independent_source_reviews": [
+    {
+      "bytes": 2561,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/runtime-fixture-review-10.md",
+      "sha256": "27aca06a25adc838b5cb0ff801f361eb25f21a2fc10af138b1cfb1805338949b"
+    },
+    {
+      "bytes": 2848,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/runtime-session-fixture-review-12.md",
+      "sha256": "9ff03c77cd9cd4f15ac8fe5cc1e1c553941c2c28e84ee17059e9652f881555b0"
+    },
+    {
+      "bytes": 3833,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-v3-independent-source-review-01/review.json",
+      "sha256": "2e9d012cac27beba7cc376b65efb1dbb71a7a5eb0722c01e046561d0e101baad"
+    }
+  ],
+  "limitations": [
+    "Local QEMU x86_64 on aarch64 Colima differs from hosted Ubuntu kernel/glibc/Python binary hash;389 package URL/build lock matches.",
+    "Manufactured logical fixtures use real common entry/auditors with synthetic evaluator/OS/Git/process evidence. No Linux native replay or actual science authority.",
+    "Linux wrapper wait4 covers direct host child, not VM CPU/peakRSS; guest current-process samples are separate.",
+    "Preserve earlier Linux01 editable-install harness failures and V1 lint failure; neither is runtime RED. V2 cold routes and V3 sharing checks are distinct generations."
+  ],
+  "operations": {
+    "Linux_runtime_cleanup": "pending active checks; restore verified original stopped profile/config/context after our containers exit",
+    "actual_native_propagations": 0,
+    "canonical_writes": 0,
+    "genuine_campaign_claims": 0,
+    "production_changes": 0,
+    "workflow_mutations": 0
+  },
+  "readiness": {
+    "Q_inheritance": "Parent independently accepted unchanged183 production and3 collectors inheritance after actual full/Q retention; this report does not reconstruct or relabel that Q.",
+    "final_hosted_gate_passed": false,
+    "final_same_published_HEAD_hosted_all_four_complete_required": true,
+    "local_QEMU_GREEN_is_mandatory_prepublication_gate": false,
+    "new_test_tree_full_Make_claim": false,
+    "six_test_files_ready_for_parent_integration_review": true
+  },
+  "schema": "ariadna-ci756-test-fixture-publication-readiness-v1",
+  "source": {
+    "changed_files": {
+      "bytes": 1390,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/changed-files-v3.json",
+      "sha256": "70a69765abefd6be54abd493d9482666a95e3f00fb4af5950e4e09e03927bbb7"
+    },
+    "guard_record": {
+      "bytes": 21992,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/production-and-guard-before.json",
+      "sha256": "3ef2f5b87804f0e660b3d6f85522485e711602ec681e7fcf75f80afbbf9c8001"
+    },
+    "moon_to_mars_sha256": "4f0bb03da0eef3a7b91f63bb2b1e5906554379b2f767797fa2f32a5289b7fedf",
+    "patch": {
+      "bytes": 9856,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/changes-v3.patch",
+      "sha256": "e0c16fc642cf781dcfdc6e326a13d1849247048efd997a5293cc831bcfc27450"
+    },
+    "production183_equal_baseline_v2_v3_actual_canonical": true,
+    "production_digest": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e",
+    "static_contract": {
+      "bytes": 1287,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/v3-static-contract.json",
+      "sha256": "dd74ef46c015db2c957676fbfd5da35683223b67024b0a2b028d9229c0fe42df"
+    }
+  }
+}

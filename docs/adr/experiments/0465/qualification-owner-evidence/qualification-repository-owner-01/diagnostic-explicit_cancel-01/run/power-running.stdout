@@ -1,0 +1,77 @@
+gui/501/org.ariadna.e47.repositoryproof.explicitcancel01.power = {
+	active count = 1
+	path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/power/job.plist
+	type = LaunchAgent
+	state = running
+
+	program = /usr/bin/caffeinate
+	arguments = {
+		/usr/bin/caffeinate
+		-i
+		-w
+		31409
+	}
+
+	working directory = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/power
+
+	stdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/power/stdout
+	stderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/power/stderr
+	inherited environment = {
+		SSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		XPC_SERVICE_NAME => org.ariadna.e47.repositoryproof.explicitcancel01.power
+	}
+
+	domain = gui/501 [100020]
+	asid = 100020
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 1
+	pid = 31414
+	immediate reason = non-ipc demand
+	forks = 0
+	execs = 1
+	initialized = 1
+	trampolined = 1
+	started suspended = 0
+	proxy started suspended = 0
+	checked allocations = 0 (queried = 1)
+	checked allocations reason = no host
+	checked allocations flags = 0x0
+	last exit code = (never exited)
+
+	resource coalition = {
+		ID = 71771
+		type = resource
+		state = active
+		active count = 1
+		name = org.ariadna.e47.repositoryproof.explicitcancel01.power
+	}
+
+	jetsam coalition = {
+		ID = 71772
+		type = jetsam
+		state = active
+		active count = 1
+		name = org.ariadna.e47.repositoryproof.explicitcancel01.power
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	job state = running
+	sanitizer flags = 0x0
+
+	properties = launch only once | inferred program
+}

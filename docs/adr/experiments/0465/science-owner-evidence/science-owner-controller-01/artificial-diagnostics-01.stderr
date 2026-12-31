@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnose-science.py", line 123, in <module>
+    boundary=case('boundary',suffix)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnose-science.py", line 45, in case
+    ready=wait(lambda:L.read(client/'origin-ready.json') if (client/'origin-ready.json').exists() else None,'requester ready')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnose-science.py", line 25, in wait
+    def wait(predicate,message,seconds=20):return L.helpers().wait(predicate,message,seconds)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py", line 293, in wait
+    result = predicate()
+             ^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnose-science.py", line 45, in <lambda>
+    ready=wait(lambda:L.read(client/'origin-ready.json') if (client/'origin-ready.json').exists() else None,'requester ready')
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py", line 69, in read
+    value = owner.read(Path(path))
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 40, in read
+    require(isinstance(result, dict) and encode(result) == raw, f"noncanonical receipt {path.name}")
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: noncanonical receipt origin-ready.json

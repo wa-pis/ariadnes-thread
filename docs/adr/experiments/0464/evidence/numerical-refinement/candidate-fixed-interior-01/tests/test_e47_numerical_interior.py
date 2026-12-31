@@ -1,0 +1,106 @@
+"""Saved actual arithmetic and independent scalar oracles; no native dispatch."""
+from copy import deepcopy
+from decimal import Decimal, localcontext
+import builtins
+import hashlib
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from space_nav.research_e41 import numerics as n
+from space_nav.research_e47 import optimization as o
+from test_e47_optimization import domain, model, row
+
+
+def saved_operands() -> tuple[dict[str, Any], dict[str, Any], n.Domain, dict[str, Any]]:
+    path = Path(__file__).parent / "fixtures/scoped01-numeric-input.json"
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == "b151376e9e0088024fbd2276eab5fac9c2ce01cf644dbad8b4f041473e2bab5b"
+    value = json.loads(raw)
+    data = value["domain"]
+    dom = n.Domain(n.decode(data["center_hex"], 7), n.decode(data["epochs_tdb_s_hex"], 5),
+                   data["initial_mass_kg"], data["dry_mass_kg"], data["mass_rate_kg_s"])
+    assert value["provenance"]["native_integrations_for_projection"] == 0
+    return value["model"], value["baseline"], dom, value["actual_proposal"]
+
+
+def test_saved_scoped_high_multiplier_floor_and_exact_unchanged_problem(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    value, baseline, dom, actual = saved_operands()
+    frozen = deepcopy(o._problem(value, baseline, dom, 1.5))
+    with monkeypatch.context() as context:
+        context.setattr(o, "SOLVER_INTERIOR", 1e-10)
+        old = o.solve(value, baseline, dom, 1.5)
+    assert old["offset_hex"] == actual["offset_hex"]
+    assert old["certificate"] == actual["certificate"]
+    assert old["classification"] == "numerical-error"
+    assert old["certificate"]["feasible"] and not old["certificate"]["passed"]
+    assert old["certificate"]["complementarity_inf"] > old["certificate"]["tolerance"]
+    ledger: list[dict[str, Any]] = []
+    new = o.solve(value, baseline, dom, 1.5, record_return=ledger.append)
+    assert new["solver_returns"] == ledger and ledger
+    assert new["admitted"], new
+    assert new["certificate"]["feasible"] and new["certificate"]["passed"]
+    assert new["certificate"]["tolerance"] == old["certificate"]["tolerance"] == 1e-7
+    assert new["certificate"]["gap"] < 1e-8
+    assert o._problem(value, baseline, dom, 1.5) == frozen
+    assert new["constraint_operands"] == old["constraint_operands"]
+    assert new["block_predictions_pass"] == [True, True]
+    assert new["domain_margins"]["feasible"] and new["radius"] == 1.5
+    assert all(word == 0.0.hex() for i, word in enumerate(new["offset_hex"]) if i not in (3, 4, 6))
+    assert max(abs(float.fromhex(new["offset_hex"][i])) for i in (3, 4, 6)) <= 0.125
+    assert all(gain > 5.0 * noise for gain, noise in zip(new["fine_reductions"], value["noise"], strict=True))
+    original = builtins.__import__
+
+    def guarded(name: str, *args: Any, **kwargs: Any) -> Any:
+        if name.split(".")[0] in ("numpy", "scipy", "tudatpy", "spiceypy"):
+            raise AssertionError("cold imported " + name)
+        return original(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", guarded)
+    assert o.audit_prediction(value, baseline, new, dom) == new
+
+
+def test_high_multiplier_has_independent_scalar_quadratic_root() -> None:
+    # Position norm /20 is sqrt((1-e*x)^2+(b*x)^2); speed/20 is 1-5*x.
+    # Its upper position cap root binds before the objective stationary point.
+    epsilon, beta = 0.001, math.sqrt(0.1)
+    matrix = [[0.0] * 7 for _ in range(6)]
+    matrix[0][3], matrix[1][3], matrix[3][3] = -20.0 * epsilon, 20.0 * beta, -100.0
+    value, baseline, dom = model(matrix), row((20.0, 0, 0, 20.0, 0, 0)), domain()
+    problem = o._problem(value, baseline, dom, 1.0)
+    with localcontext() as context:
+        context.prec = 80
+        # Independently solve the scalar original cap using exact binary64 inputs.
+        e = -Decimal(problem["constraints"][0]["matrix"][0][3])
+        b = Decimal(problem["constraints"][0]["matrix"][1][3])
+        cap = Decimal(problem["constraints"][0]["cap"])
+        quadratic = e * e + b * b
+        upper = (e + (e * e - quadratic * (1 - cap * cap)).sqrt()) / quadratic
+        derivative = -e + quadratic * upper - 5 * (1 - 5 * upper)
+        assert derivative < 0  # Unique scalar constrained minimum is the upper root.
+    proposal = o.solve(value, baseline, dom, 1.0)
+    assert proposal["admitted"], proposal
+    assert proposal["certificate"]["passed"]
+    assert proposal["certificate"]["gap"] < 1e-8
+    assert float.fromhex(proposal["offset_hex"][3]) == pytest.approx(float(upper), abs=2e-9)
+
+
+def test_closed_coarse_cap_and_inactive_offsets_remain_independently_enforced() -> None:
+    matrix = [[0.0] * 7 for _ in range(6)]
+    matrix[0][0], matrix[3][0] = -1.0, 0.1
+    value = model(matrix, noise=(0.0, 0.001))
+    value["coarse"][3][0] = 2.0
+    baseline, dom = row((10.0, 0, 0, 0.1, 0, 0)), domain()
+    proposal = o.solve(value, baseline, dom, 2.0)
+    assert o.CLOSED_SOLVER_INTERIOR == 1e-8
+    assert proposal["admitted"] and proposal["certificate"]["feasible"]
+    assert proposal["certificate"]["passed"]
+    assert proposal["fine_norms"][1] <= 0.995 and proposal["coarse_norms"][1] <= 0.995
+    offsets = n.decode(proposal["offset_hex"], 7)
+    assert offsets[1:] == (0.0,) * 6
+    assert offsets[0] == pytest.approx((0.995 - 0.1) / 2.0, abs=1e-6)

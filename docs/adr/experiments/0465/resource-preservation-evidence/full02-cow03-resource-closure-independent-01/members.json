@@ -1,0 +1,41 @@
+{
+  "exclusions": [
+    "members.json (self)",
+    "delivery.json (final descriptor)"
+  ],
+  "member_count": 6,
+  "members": [
+    {
+      "bytes": 26250,
+      "path": "report.json",
+      "sha256": "72a8008cf8d0e25a94740a11dee806011edd8449d69f6ae8c66ba1d85d27f676"
+    },
+    {
+      "bytes": 1616,
+      "path": "report.md",
+      "sha256": "600cb6230f7ca922eeffdbc3ea73e18abb5b763956ba3f6a3781d3d1ecf6ed75"
+    },
+    {
+      "bytes": 661,
+      "path": "review-01.process.json",
+      "sha256": "a8e04ddd0870e1e12f94184fefbb8c1276070327f95bbfff545cc5471b937b6a"
+    },
+    {
+      "bytes": 0,
+      "path": "review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 345,
+      "path": "review-01.stdout",
+      "sha256": "b2dd6cf1b5378a9a79f153c87a4e99df861f3d76786b0d510b865c8637b6cc78"
+    },
+    {
+      "bytes": 9108,
+      "path": "review.py",
+      "sha256": "7587e05ab9558c6eefaba9d617e941939ff916c987c8785bb3e6a2c052991223"
+    }
+  ],
+  "schema": "ariadna-independent-resource-closure-members-v1",
+  "total_bytes": 37980
+}

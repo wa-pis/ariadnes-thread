@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "freeze",
+    "--mode",
+    "artificial",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run",
+    "--label",
+    "org.ariadna.e47.scienceproof.explicitcancel02",
+    "--requester-pid",
+    "37210"
+  ],
+  "cpu_s": 0.07536899999999999,
+  "maxrss_bytes": 38633472,
+  "pid": 37211,
+  "raw_wait_status": 0,
+  "registration": null,
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798662118442050000
+}

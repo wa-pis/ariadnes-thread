@@ -1,0 +1,30 @@
+{
+  "actual_757": {
+    "first_to_last_start_seconds": 17942.968903,
+    "last_started": "tests/test_research_orbit_span.py::test_full239_by717_and_all_confirmation_reserves_preserve_source_and_seed",
+    "matched_old_start_interval_s": 13581.132225,
+    "new_node_count": 227,
+    "new_node_start_interval_s": 4361.836678,
+    "sha256": "5c2c075251fb87797807e11959665853370d6cf2254b09e84280680a4d7d283a",
+    "started_nodes": 8442
+  },
+  "calculation": {
+    "actual_prefix_plus_historical_tail_min": 319.2624071515005,
+    "method": "Reference sum only; not a duration bound or future forecast."
+  },
+  "historical_52577678747": {
+    "events_sha256": "f9e72795f8e8f87fa3f498bd3f98bb806e830a6145ff9c8573df141886dd4cf1",
+    "full_pytest_elapsed_s": 14128.590739163,
+    "head": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+    "matched_phase_s": 12568.995923959967,
+    "selected_nodes": 12562,
+    "tail_node_count": 4315,
+    "tail_phase_s": 1155.7444290900294
+  },
+  "limits": [
+    "Different revisions, runner and measurement scopes. No causal inference or extrapolated completion guarantee.",
+    "Four fixture setup errors will now execute and may add time.",
+    "All unchanged full-lane completion, JUnit, collection and source-identity gates remain required."
+  ],
+  "schema": "ariadna-ci757-complete-start-pattern-comparison-v1"
+}

@@ -1,0 +1,185 @@
+{
+  "cancelled": false,
+  "cleanup": [
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary01.work"
+    },
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.boundary01.power"
+    }
+  ],
+  "completed_time_ns": 1798659942034496000,
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+      "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+    ],
+    "birth": [
+      1798659879,
+      770819
+    ],
+    "coalitions": [
+      71725,
+      71726
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 31097,
+    "ppid": 31088
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798659879,
+        860310
+      ],
+      "coalitions": [
+        71727,
+        71728
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 31101,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "31101"
+      ],
+      "birth": [
+        1798659879,
+        975657
+      ],
+      "coalitions": [
+        71729,
+        71730
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 31106,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+        "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+      ],
+      "birth": [
+        1798659879,
+        942665
+      ],
+      "coalitions": [
+        71727,
+        71728
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 31103,
+      "ppid": 31101
+    }
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/intent.json",
+      "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c"
+    ],
+    "birth": [
+      1798659879,
+      197619
+    ],
+    "coalitions": [
+      71725,
+      71726
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 31088,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "receipt": {
+    "max_rss_bytes": 621428736,
+    "monotonic_ns": 111549802891791,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798659879,
+        860310
+      ],
+      "coalitions": [
+        71727,
+        71728
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 31101,
+      "ppid": 1
+    },
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "system_cpu_s": 4.18282,
+    "time_ns": 1798659941886077000,
+    "user_cpu_s": 8.449715,
+    "worker_pid": 31103,
+    "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "ariadna-finite-owner-completion-v1",
+  "success": true,
+  "worker_result": {
+    "cancelled_signals": [],
+    "command": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run"
+    ],
+    "cpu_system_s": 0.109037,
+    "cpu_user_s": 0.07661,
+    "diagnostic_lifecycle_frozen": true,
+    "elapsed_s": 53.23790358300903,
+    "exit_code": 0,
+    "frozen_checkout": true,
+    "intent_sha256": "56bda9ceec2d9588b9545582f8d00fa44c42e0c03e0b96204c8a57df5642de0c",
+    "log_sha256": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "maxrss_bytes": 14893056,
+    "mode": "diagnostic",
+    "raw_wait_status": 0,
+    "schema": "ariadna-full-qualification-work-result-v1",
+    "source_count": 184,
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "success": true
+  }
+}

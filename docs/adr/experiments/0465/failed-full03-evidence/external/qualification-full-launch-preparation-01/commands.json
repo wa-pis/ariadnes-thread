@@ -1,0 +1,84 @@
+{
+  "expanded_canonical_freeze": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "freeze",
+    "--mode",
+    "full",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03",
+    "--label",
+    "org.ariadna.e47.paretoqualification03",
+    "--requester-pid",
+    "83075",
+    "--source-count",
+    "184",
+    "--source-sha256",
+    "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "--evidence",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+    "--component-proof",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json"
+  ],
+  "full_output_created_by_this_agent": false,
+  "intent_sha256": "computed from immutable actual intent by helper, returned in freeze stdout",
+  "retainer_sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24",
+  "steps": {
+    "audit": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "audit"
+    ],
+    "cold": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "cold"
+    ],
+    "freeze": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "freeze"
+    ],
+    "launch": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "launch"
+    ],
+    "monitor": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "monitor",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/monitor-0001.json"
+    ],
+    "prepare": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/full-launch.py",
+      "prepare"
+    ],
+    "retain_after_root_config_review": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/retain-e47.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/retention-config.final.json"
+    ],
+    "retention_config_after_root_verdict": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/prepare-retention-config.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/retention-spec.pending.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/retention-config.final.json",
+      "--final",
+      "--root-frozen-verdict-confirmed"
+    ]
+  }
+}

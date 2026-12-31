@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/intent.json",
+    "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/intent.json",
+      "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d"
+    ],
+    "birth": [
+      1798659957,
+      48712
+    ],
+    "coalitions": [
+      71775,
+      71776
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 31461,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.repositoryproof.descendantcancel01.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/supervisor",
+  "proposal_sha256": "b16e4b98de7a9a5248d1e2088a79651c601817c5d6a7d5f3fe39400366b5ccb7",
+  "qualification_sha256": "c387ab31736de84fc4b66f95f554f4139055c3edc649baab6777897cc636909c",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

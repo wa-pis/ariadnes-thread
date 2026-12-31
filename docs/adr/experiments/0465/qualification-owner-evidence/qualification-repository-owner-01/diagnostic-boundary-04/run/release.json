@@ -1,0 +1,78 @@
+{
+  "admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/live-admission.json",
+    "sha256": "74f8d992868a80f7a204800f2811a0d1c5341059a4f202f066e22702d46cd1ca"
+  },
+  "identities": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798660580,
+        870706
+      ],
+      "coalitions": [
+        72057,
+        72058
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 33736,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "33736"
+      ],
+      "birth": [
+        1798660580,
+        989242
+      ],
+      "coalitions": [
+        72059,
+        72060
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 33751,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+        "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+      ],
+      "birth": [
+        1798660580,
+        944857
+      ],
+      "coalitions": [
+        72057,
+        72058
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 33744,
+      "ppid": 33736
+    }
+  },
+  "intent_sha256": "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825",
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json",
+    "sha256": "e7a58da6c9ffe271708345e13dce84c7d1b804b5054d08e310ebdd17963e8e11"
+  },
+  "power_assertions": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-start.stdout",
+    "sha256": "f8ceff732a5011dcd6d70c8959fd3a534379626bc056a345a50ee3d3c7693ef4"
+  },
+  "schema": "ariadna-finite-owner-work-release-v1",
+  "time_ns": 1798660581075541000
+}

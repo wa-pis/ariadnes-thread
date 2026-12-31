@@ -1,0 +1,634 @@
+{
+  "all_checks_true": true,
+  "artifacts": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/attribution-cleanup.process.json",
+      "sha256": "87b19d89b5aee9b42fe145ce24c3b6e69215bf4d405b1a3e8837ecaf5ce6ee25"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/attribution-cleanup.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/attribution-cleanup.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/bounded-os.process.json",
+      "sha256": "8442ea846fe9b1d5815dc9996e5b497f8aadc4c853a62c3acd05d0854885c947"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/bounded-os.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/bounded-os.stdout",
+      "sha256": "a6a0ff183e1e3607dc7de16cc190dd71674b090a6a98673ae65b0964e31a0b72"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold-completion-audit.process.json",
+      "sha256": "44ed2a0c7d9bf913469f26ca309f4a0338bc4b76bc41061c8ddf50cea4650031"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold-completion-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold-completion-audit.stdout",
+      "sha256": "4ec3911476f7636f2614921c258d848e23f17be5b250deee970723d9598db181"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold.process.json",
+      "sha256": "a67a9877476ad0d20deb755e8852b598a81ad763bce2cb58596b7d45a667997b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold.stdout",
+      "sha256": "0ec1401c04f95acb5972955f24bd9402bd0233345b42caf5f95283c5a8f3d5bb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/cancel-request.json",
+      "sha256": "0bdc9d330eee04e2145dc81139e8b61a87efa1482c5ae737882a341efa6d9cec"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/job.plist",
+      "sha256": "256819a066812c2ce0517c97e92ad80a005458b249a27530dc0d8be12dc256bd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/observer-exit.json",
+      "sha256": "bc0d6bdbbc0071dcdc92be4999dc38b7196a0d31165547b425e7c737b01be2b7"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/observer-start.json",
+      "sha256": "e0b4dc04031db248b110690cb659ae33c4bdb695eb7cbb5f5c11aa38c307cc98"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/observer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/observer.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/plan.json",
+      "sha256": "e6a6e021fd5ea42f7b95b3c474ddea759fb78fc3f389364eeeb6158e7b9f09c4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/worker-ready.json",
+      "sha256": "6331f5fdb4259aecf41134a146b27844fa7d5bbc7eb177f65e97445c2fc3febd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/worker-spawn.json",
+      "sha256": "4bb97686125372cf2ad6b89d76c7680382297271e5bebe377f1cef73e6f97ab3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control-final-print.process.json",
+      "sha256": "46ca5f8d31bcf779f3bb5dc1ba7f392dffc4623fe70313b1d73cb9a0b9a2cda1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control-final-print.stderr",
+      "sha256": "2bc9d795265fada7b2fa2ba52492101ef5d1d5233747dc0da9ee4ebc0eed29e6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control-final-print.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control-synthetic-registry/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control-synthetic-registry/synthetic-only.claim",
+      "sha256": "6503d664918cbc9ea456390f01d4fdada3df1609ddc4d2fd24b8cb2837f93425"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/freeze.process.json",
+      "sha256": "e15e1dde112d3c37c20b4755b960925d819da77ba708a6fc378d3fe1ae5b50e2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/freeze.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/freeze.stdout",
+      "sha256": "48fe40e4121ef7998e3bc182012d1e74fce5a74078f276720d2f7b3667c1e2e1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/launch.process.json",
+      "sha256": "648c600b1010946e6a9815d3adae79a1d84c3d095ae56a7cd2c8416b091af40c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/launch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/open-requester.process.json",
+      "sha256": "321eceff2e3887336bcd8b2df892af2f47a5ee6c2bbd70fa3d2887c8fed7b49c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/open-requester.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/open-requester.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/commands.json",
+      "sha256": "9c58db7692523a3f97060b8718955e48e8c5c9e13e00779e51bbdf19bd91e2a3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/control-bootstrap.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/control-kickstart.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/origin-ready.json",
+      "sha256": "068e4754bdc27859631e042b163bad605e97005dea8c2ccb1150a2b017fcc389"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/origin-registered.json",
+      "sha256": "fdefddb11580f1d5f35284e801e73bc795ede7a8371bbb67f66d12d2cac88287"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/origin-terminating.json",
+      "sha256": "c69df0b2d2ed36bc0dc9da3807bf2257b7fde0a1cbd1720b062c1aadef409eae"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/quit",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/register",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-asn.process.json",
+      "sha256": "363968ff63a0fa7cbacdb5cefba4fae9f275fc42d58b3b18736cb0c396e366be"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-asn.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-asn.stdout",
+      "sha256": "693de4f729bb592e373c0826c671b867683e4ddcbf4dd2c3d5db7299ecd2c8f4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-retained-info.process.json",
+      "sha256": "1ac251c618c03c634ecc99d568cd967edbde11045dc9c4023465ac4a8414f789"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-retained-info.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester-retained-info.stdout",
+      "sha256": "2b5649d3e14c1c9fe99e444adfc04143ff2bd49a65962921f3e9851ebb5b0aaf"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/after.json",
+      "sha256": "b107e235a1be8b5de410301c99c0e92d9f401ee90003c6bbaad0fb71fac8e6a8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/before.json",
+      "sha256": "b107e235a1be8b5de410301c99c0e92d9f401ee90003c6bbaad0fb71fac8e6a8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-0.process.json",
+      "sha256": "51c8d1cd4ea712d68ed3f64f3005fbc0552f7d4b21c1b838bfac9a6f63bfae05"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-0.stderr",
+      "sha256": "49b1f563d1a65f6d41fa97c0d603c90ee1424c77affcf86799cef34bc5dc5283"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-0.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-1.process.json",
+      "sha256": "05dac521d0cb9caf934de376c1e051378a9aa1b13a7da081cefb8f6827ed15c2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-1.stderr",
+      "sha256": "2c406cf1805c3e0ef837c5e67143801142368680d8c87d2209ca2940cabef41d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-after-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-0.process.json",
+      "sha256": "d0f3b6519d328b276d103686f935410aaf698fc70376f56692ab5738df13d0c1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-0.stderr",
+      "sha256": "49b1f563d1a65f6d41fa97c0d603c90ee1424c77affcf86799cef34bc5dc5283"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-0.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-1.process.json",
+      "sha256": "0029b08002a3ffe1d73cf6edf5a1f7b013381714f3821ff03bcee371d183ef68"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-1.stderr",
+      "sha256": "2c406cf1805c3e0ef837c5e67143801142368680d8c87d2209ca2940cabef41d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cleanup-before-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/cold-admission.json",
+      "sha256": "0b2d8a84f47606fa011303dac1a1e3b81ede4b6015a55bae28220a66eaaee597"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/controller.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+      "sha256": "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/live-admission.json",
+      "sha256": "74f8d992868a80f7a204800f2811a0d1c5341059a4f202f066e22702d46cd1ca"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/make.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/make.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/native-owner-ready.json",
+      "sha256": "5b97ba26f9a75149bc84542f6ad55d062f5491fb5847b74eb1458c6140dd5a74"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/native-owner-terminal.json",
+      "sha256": "e4bea9d3ad1308fc320e6034862a4400a9382787c7177240e66fe4299ba3f5f4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/owner-completion.json",
+      "sha256": "b06acfefecc945027bac779316d3c7ea12e3377dff2a8067f437304afd8978f6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power/job.plist",
+      "sha256": "650e422836355ebad70189971084fa1ae42044a31a24cfd86e2a97ce9d1a3c3a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-final.process.json",
+      "sha256": "8f505961f9b1bd7480a85e64aa5db799d0dc1b3af5848d841b3dffde8fa8cce8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-final.stdout",
+      "sha256": "5673e250a2ab82b126e5ad64de9b6ca0e878de90be1661421a7d68525e7b4e25"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-start.process.json",
+      "sha256": "1d3eef5cc82c75edf3067b718c17cd89f362ea13fec4059008b011534d1fe661"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-assertions-start.stdout",
+      "sha256": "f8ceff732a5011dcd6d70c8959fd3a534379626bc056a345a50ee3d3c7693ef4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-bootstrap.process.json",
+      "sha256": "9ceaae172790e98b9970a91cb8d841c124142705c5cd8bf7fe1b06f73f4c7525"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-bootstrap.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-bootstrap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-kickstart.process.json",
+      "sha256": "cc373da1e637c6c85af0b551252dcd2c15feb583d81ce6b1e54de33831b5867d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-kickstart.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-kickstart.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-running.process.json",
+      "sha256": "5701da7058edac7081771376e6a4923c3a4555838cef5ef1f3e99e6dd2e59956"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-running.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/power-running.stdout",
+      "sha256": "9a28c5e91c9003ec718af3dd5d997ec460bb79b11f43e4d232de9cc7f2404931"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/release.json",
+      "sha256": "5d0156f4339af7f461d462e79eeca4257fc030da6f1b7738983f23fb1d1d6cbd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/result.json",
+      "sha256": "ff7c58372438bfb6b41c1566bc1d7b8aa1603b1d721f4b36fba5f8af15aca074"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/job.plist",
+      "sha256": "81472942746c45b1ea13215f760dc046162c7ddfce9b0f6a9ee0616604970b50"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer-exit.json",
+      "sha256": "b3eb9946af73b5f3e3bb57af58bdf67af8a7ce60d1825d40142b7816797baeef"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer-start.json",
+      "sha256": "d4ebc7fa49d6afa0654b1851ca88bd5113b797139adb2819e723fb5fc572640d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json",
+      "sha256": "e7a58da6c9ffe271708345e13dce84c7d1b804b5054d08e310ebdd17963e8e11"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/worker-spawn.json",
+      "sha256": "757e01b3b06888ed3db310f55f16e0f03c92e1b70789b830a14389bdf950f398"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-bootstrap.process.json",
+      "sha256": "1356e74a47b65ed540e8e506977993bb17f3cbe17a3bc1b30981fa99b1e748ce"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-bootstrap.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-bootstrap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-kickstart.process.json",
+      "sha256": "0c7cea46c77c839e63f5d712bce8a347e10409b95e36a6c87ec32f31f798ff2f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-kickstart.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-kickstart.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-loaded-idle.process.json",
+      "sha256": "f451794bfcae2a8ef4fb4652c76cc9a6bc07dad0f39fc290cf8c07089ecde839"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-loaded-idle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/work-loaded-idle.stdout",
+      "sha256": "fe9a69ecbdce74fe8268d2ead8d38b3ff8b2c73b972f06ce2c984ad047794e35"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/worker-admission.json",
+      "sha256": "e4f090d4cb3b8d5d397b548d582ded444951adbd80e1013b695186f63d74802a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/workload-exit.json",
+      "sha256": "ed9b437ee63c205c38c9e9498ebdcf21c494599c533ee99cb1582322de9612c0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/workload-start.json",
+      "sha256": "543404aabdf22b8697876eaff6b4da99b88362f7607f4b280cb9021878325c0a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-00.json",
+      "sha256": "d3edc31099de14e169eff766eaab6ff315a59ff2ac802ff19fa0dbe137710d26"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-01.json",
+      "sha256": "163858b922dc2ac7ed794507db16a5986c3d167688f3c8c5999a0f9592a5abf2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-02.json",
+      "sha256": "fe348baee092a65c6057dcd5ae2bf99f35505dcea52f975c45db39279bad9e36"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-03.json",
+      "sha256": "8c9619ad62eda26e168fbc9ab0077c36f1c3152f1933014eb44caf4251dc2195"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-04.json",
+      "sha256": "98600344e3352e4a84fc7f86a66d727a3b0f7dedbd1c8182c1c9f4204b7c4005"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-05.json",
+      "sha256": "018ee47b5942f275882cae815b7a1d42bfb81dd59b15f8beaba81d5540b6797e"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-06.json",
+      "sha256": "7ad79b077882d3acf0fcc960b65515f343cdfa6d0ee14ac50f8352b1b4538a0a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-07.json",
+      "sha256": "6d2b07849eaf32b56d0a47e9d943dfcc47ba7abb86bec76562d9db1f790ca1ff"
+    }
+  ],
+  "case": "boundary",
+  "checks": {
+    "actual_control_removal": true,
+    "actual_control_sigterm": true,
+    "boundary_normal_raw": true,
+    "cleanup": true,
+    "cold_context": true,
+    "complete_actual_cleanup_selection": true,
+    "control_raw": true,
+    "exact_birth_survival": true,
+    "final_owner_gone": true,
+    "interval_progress": true,
+    "native_terminal": true,
+    "owner_self_responsible": true,
+    "power-bootstrap": true,
+    "power-kickstart": true,
+    "sustained_30s": true,
+    "work-bootstrap": true,
+    "work-kickstart": true
+  },
+  "cleanup_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/attribution-cleanup.process.json",
+    "sha256": "87b19d89b5aee9b42fe145ce24c3b6e69215bf4d405b1a3e8837ecaf5ce6ee25"
+  },
+  "control": {
+    "exit_receipt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/observer-exit.json",
+      "sha256": "bc0d6bdbbc0071dcdc92be4999dc38b7196a0d31165547b425e7c737b01be2b7"
+    },
+    "label": "org.ariadna.e47.repositoryproof.boundary04.control",
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/plan.json"
+      ],
+      "birth": [
+        1798660587,
+        644051
+      ],
+      "coalitions": [
+        72061,
+        72062
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 33986,
+      "ppid": 1
+    },
+    "target": "gui/501/org.ariadna.e47.repositoryproof.boundary04.control"
+  },
+  "final_owner_same_identity_alive": false,
+  "implementation": {
+    "controller": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    "helper": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "identity_module": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "native_binary": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    "native_info": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/Info.plist",
+      "sha256": "efea1652d804ac56527860d2b2171755d9047cdd84b4168b26da0befdb6bd479"
+    },
+    "native_signature": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    "native_source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.m",
+      "sha256": "45b056e53725644e31946bc782ce17b473246dca7f514d3dd001c3989bb7c4c9"
+    },
+    "python": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "synthetic": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+      "sha256": "7620b3c8befde144cc31066d0c7bea995718923f346a4a825cd2c61170284480"
+    }
+  },
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+    "sha256": "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+  },
+  "os_log": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/bounded-os.stdout",
+    "sha256": "a6a0ff183e1e3607dc7de16cc190dd71674b090a6a98673ae65b0964e31a0b72"
+  },
+  "samples": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-00.json",
+      "sha256": "d3edc31099de14e169eff766eaab6ff315a59ff2ac802ff19fa0dbe137710d26"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-01.json",
+      "sha256": "163858b922dc2ac7ed794507db16a5986c3d167688f3c8c5999a0f9592a5abf2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-02.json",
+      "sha256": "fe348baee092a65c6057dcd5ae2bf99f35505dcea52f975c45db39279bad9e36"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-03.json",
+      "sha256": "8c9619ad62eda26e168fbc9ab0077c36f1c3152f1933014eb44caf4251dc2195"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-04.json",
+      "sha256": "98600344e3352e4a84fc7f86a66d727a3b0f7dedbd1c8182c1c9f4204b7c4005"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-05.json",
+      "sha256": "018ee47b5942f275882cae815b7a1d42bfb81dd59b15f8beaba81d5540b6797e"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-06.json",
+      "sha256": "7ad79b077882d3acf0fcc960b65515f343cdfa6d0ee14ac50f8352b1b4538a0a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/sample-07.json",
+      "sha256": "6d2b07849eaf32b56d0a47e9d943dfcc47ba7abb86bec76562d9db1f790ca1ff"
+    }
+  ],
+  "scope": "finite artificial reusable-wrapper diagnostic only"
+}

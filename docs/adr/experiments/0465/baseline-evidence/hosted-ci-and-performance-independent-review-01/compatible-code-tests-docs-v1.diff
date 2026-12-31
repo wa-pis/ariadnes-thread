@@ -1,0 +1,1276 @@
+diff --git a/.github/workflows/ci-portable-performance.yml b/.github/workflows/ci-portable-performance.yml
+new file mode 100644
+--- /dev/null
++++ b/.github/workflows/ci-portable-performance.yml
+@@ -0,0 +1,115 @@
++name: Portable cost diagnostic
++
++on:
++  push:
++    branches: [fix/ci-performance]
++    paths: [.github/workflows/ci-portable-performance.yml]
++  workflow_dispatch:
++    inputs:
++      subject_ref:
++        description: Exact unchanged source revision to observe
++        required: true
++        default: 141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2
++        type: string
++
++permissions:
++  contents: read
++
++concurrency:
++  group: portable-cost-${{ github.run_id }}
++  cancel-in-progress: false
++
++jobs:
++  observe:
++    name: Unchanged portable cost, runner ${{ matrix.observation }}
++    runs-on: ubuntu-24.04
++    timeout-minutes: 90
++    strategy:
++      fail-fast: false
++      matrix:
++        observation: [1, 2]
++    env:
++      SUBJECT_REF: ${{ inputs.subject_ref || '141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2' }}
++      PYTHONDONTWRITEBYTECODE: '1'
++      GIT_OPTIONAL_LOCKS: '0'
++    defaults:
++      run:
++        shell: bash -el {0}
++        working-directory: source
++    steps:
++      - name: Validate exact subject and initialize external evidence
++        working-directory: ${{ github.workspace }}
++        run: |
++          python3 - <<'PY'
++          import os, re
++          assert re.fullmatch('[0-9a-f]{40}', os.environ['SUBJECT_REF'])
++          PY
++          echo "CI_RESULTS=$RUNNER_TEMP/portable-cost-${{ matrix.observation }}" >> "$GITHUB_ENV"
++      - name: Check out observation tools without another archive tree
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          path: tooling
++          sparse-checkout: scripts
++          persist-credentials: false
++      - name: Check out unchanged subject with full history
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          path: source
++          ref: ${{ env.SUBJECT_REF }}
++          fetch-depth: 0
++          persist-credentials: false
++      - name: Authenticate exact source and stage recorded environment
++        id: ci_environment
++        run: |
++          test "$(git rev-parse HEAD)" = "$SUBJECT_REF"
++          test "$(git rev-parse --is-shallow-repository)" = false
++          python3 "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" stage \
++            --source-environment environment.yml \
++            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
++            --report "$CI_RESULTS/environment-stage.json" \
++            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
++      - name: Create recorded scientific environment
++        uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
++        env:
++          CONDA_ENVIRONMENT_SPECIFIER: explicit
++        with:
++          miniconda-version: latest
++          conda-version: '26.11.0'
++          auto-update-conda: false
++          use-mamba: false
++          channels: conda-forge
++          conda-remove-defaults: true
++          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
++          activate-environment: space-nav-portable-cost
++          auto-activate-base: false
++          channel-priority: strict
++      - name: Require exact package inventory before observations
++        run: |
++          conda list --explicit > "$CI_RESULTS/conda-explicit.txt"
++          python "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" verify \
++            --source-environment environment.yml --actual "$CI_RESULTS/conda-explicit.txt" \
++            --report "$CI_RESULTS/environment-verified.json"
++          uv pip install --no-deps --no-build-isolation --editable .
++          python "$GITHUB_WORKSPACE/tooling/scripts/ci_runner.py" prepare --output "$CI_RESULTS/environment"
++          cmp "$CI_RESULTS/conda-explicit.txt" "$CI_RESULTS/environment/conda-explicit.txt"
++      - name: Two ordinary passes and separate child-only hash observation
++        timeout-minutes: 60
++        run: |
++          # Child instrumentation preserves original SIGTERM/SIGINT behavior.
++          python "$GITHUB_WORKSPACE/tooling/scripts/ci_portable_cost.py" \
++            --source "$PWD" --output "$CI_RESULTS/measurements"
++      - name: Sanitize available observations including failures
++        if: always()
++        working-directory: ${{ github.workspace }}
++        shell: bash --noprofile --norc -e -o pipefail {0}
++        run: |
++          find "$CI_RESULTS" -name manufactured.bin -type f -delete
++          python3 tooling/scripts/ci_runner.py sanitize --output "$CI_RESULTS"
++      - name: Retain successful, failed and partial observations
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: portable-cost-${{ matrix.observation }}-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-cost-${{ matrix.observation }}/
++          if-no-files-found: error
++          retention-days: 14
+diff --git a/docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md b/docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md
+--- a/docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md
++++ b/docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md
+@@ -12,6 +12,8 @@ Supersedes / Superseded by: none; ADR0454–0457 and all historical evidence rem
+ 
+ ## Current verification snapshot
+ 
++Subsequent exact141a29 normal runs [52477183163](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and [52477303733](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733) passed all mandatory jobs with authenticated external terminal receipts. Portable149.673/233.799min remains variable. The [follow-up measurement plan](experiments/0458-ci-performance/portable-variance-plan.md) preserves all19 remaining real freezes and measures their actual wall/CPU/bytes separately from global runner throughput. New observer code is pending fresh Linux/full-suite verification; historical receipts do not qualify it.
++
+ The [reproducible Linux report](experiments/0458-ci-performance/reproducible-linux-report.md)
+ and [authenticated package](experiments/0458-ci-performance/reproducible-linux-diagnostic-01.json)
+ record the current measured implementation. Diagnostic52471563542 successfully
+diff --git a/docs/adr/experiments/0458-ci-performance/portable-variance-plan.md b/docs/adr/experiments/0458-ci-performance/portable-variance-plan.md
+new file mode 100644
+--- /dev/null
++++ b/docs/adr/experiments/0458-ci-performance/portable-variance-plan.md
+@@ -0,0 +1,70 @@
++# Portable variance and remaining full-checkout hashes
++
++2026-12-29; continuation of CI ADR0458. Baseline: qualified
++`141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2`, scientific source9e74 unchanged.
++The two exact-head normal runs52477183163/52477303733 both passed portable,
++live, Ruff and strict OpenSpec. Their independent terminal capsule stays outside
++Git under `ci-performance-20261228/reproducible-environment-01/terminal-publication`.
++This new instrumentation revision has not inherited that execution qualification.
++
++Question: does portable's149.673/233.799-minute spread arise mainly in remaining
++continuous CLI checkout hashing, or in broadly distributed compute/storage work?
++Completion requires observed Linux hash wall/CPU/logical-byte attribution,
++ordinary versus instrumented separation, runner/capacity evidence and full
++portable/live plus Ruff/strict validation of the maintained passive observers.
++
++Authenticated original events show74/75 modules taking at least5s are slower;
++501 call phases at least1s have median repeat/first ratio1.5451. Continuous CLI
++increases122.799s, only2.433% of the5047.553s total spread. All19 `_frozen` calls
++lie within that module's399.233/441.306s call totals. Those totals bound their
++inclusive cost, not their actual share or the sign of individual hash deltas.
++Git metadata predicts19 ×9,010,357,784 =171,196,797,896 logical bytes if every
++tracked-only pass completes. Untracked inventory and actual observed bytes must
++still be checked. No historical CPU/RSS/model/pressure measurements exist to
++identify the cause of the earlier runner difference.
++
++The new diagnostic observes unchanged141a29 on two independent Linux runners.
++Each runs the original13 continuous tests twice without profiling, then once
++with child-only observation of real `_frozen`/`_pin` frames. The producer,
++supervisor/worker routing, source maps, all19 freezes and every original assertion
++remain intact. C-level read/hash spans are subsets of inclusive freeze time and
++must not be added to it. Separate fixed-work Python/hash-memory/generated-file
++controls record throughput before/after; generated files may be cached, and no
++OS cache is cleared. Observer overhead is measured separately, never subtracted
++as though its wall cost were an exact ordinary-run allocation.
++
++Normal CI additionally records per-phase SELF/reaped-CHILDREN CPU and OS counters,
++guest CPU/cgroup capacity, pressure, thread settings and cumulative RSS maxima.
++Missing counters remain explicitly unavailable; lifetime maxima are not phase
++peaks. OS/VM counters may include other runner work. No scheduling, thread count,
++CPU affinity, cache, timeout or acceptance criterion is changed.
++
++One-process compact routing is rejected for this diagnostic: the actual worker
++uses `sys.executable -I -B -m`, which would reload the installed full checkout.
++No `__file__`, hash scope or source-identity gate is spoofed. A separate genuine
++Conda prefix would require additional identity qualification and is deferred
++until measured benefit justifies it. The19 checks remain enabled.
++
++Observer self-check correction: the inherited diagnostic driver installed a
++SIGTERM-to-KeyboardInterrupt handler even in its instrumented child. A tiny
++stdlib subprocess demonstrates original exit-15 versus observed-2; this would
++invalidate the real continuous worker termination assertion. The handler now
++applies only to driver operations. The child keeps Python's original signal
++semantics and its real supervisor's forwarding handlers. Separate SIGTERM/SIGINT
++regression checks pass without scientific imports. Initial2dd0c11 runs remain
++retained as earlier tooling observations; corrected measurements and full
++qualification remain separately required.
++
++Initial normal runs also expose a new diagnostic test's process-global
++`Path.open` monkeypatch leaking into the active outer CI reporter before fixture
++teardown. Scope optional-counter and unavailable-resource substitutions to
++their observations, then restore the real APIs before the CALL report. Verify
++the small infrastructure suite with the actual reporting plugin enabled;
++preserve both failed initial runs as incomplete observations, not full controls.
++
++All observations live outside the measured source. Heavy execution is confined
++to independent GitHub runners. The protected recovery checkout, metadata,
++environment, processes, claims, results and resources are excluded; no push or
++merge into dev. Raw failures/partial observations are retained. Normal timeout
++values stay exactly those of141a29/ac81ce5. Results cannot certify a fixed future
++portable duration or physical recovery outcome.
+diff --git a/scripts/ci_performance.py b/scripts/ci_performance.py
+--- a/scripts/ci_performance.py
++++ b/scripts/ci_performance.py
+@@ -13,6 +13,7 @@
+ import json
+ import os
+ from pathlib import Path
++import resource
+ import runpy
+ import signal
+ import subprocess
+@@ -27,6 +28,24 @@
+ from ci_runner import validate_collections
+ 
+ MODULE = "space_nav.research_precision_campaign"
++CONTINUOUS_MODULE = "space_nav.research_continuous_cli"
++# This is the maintained artificial launcher, not an arbitrary substring match.
++# Keep its isolation flags, original argv and real supervisor/worker intact.
++CONTINUOUS_LAUNCHER = """
++import json
++from pathlib import Path
++import sys
++from space_nav import research_continuous_cli as entry
++from space_nav import research_orbit_campaign as campaign
++lock_root = Path(sys.argv[1])
++request, output = sys.argv[2:]
++wrapper = json.loads(Path(request).read_bytes())
++admission = json.loads(Path(wrapper['admission_request']['path']).read_bytes())
++assert admission['data_profile'] == 'synthetic-qualification'
++original_path = Path
++campaign.Path = lambda value: lock_root if str(value) == '/tmp' else original_path(value)
++raise SystemExit(entry.main([request, output]))
++"""
+ NODES = (
+     "tests/test_research_precision_campaign.py::test_actual_cold_entry_scientific_stops[success-point-consistency-6]",
+     "tests/test_research_step_refinement_campaign.py::test_step_cold_only_two_fresh_rows[success-point-consistency]",
+@@ -66,16 +85,23 @@ def __init__(self, path: Path, mode: str) -> None:
+         self.active: dict[int, tuple[str, float, float]] = {}
+         self.read_calls = self.read_bytes = self.pin_updates = self.pin_bytes = 0
+         self.pin_paths: set[str] = set()
++        self.completed_continuous_pins = 0
++        self.frozen_calls: list[dict[str, Any]] = []
++        self.active_freezes: dict[int, tuple[dict[str, Any], resource.struct_rusage,
++                                            resource.struct_rusage]] = {}
++        self.c_operations: dict[tuple[int, str], tuple[float, float, dict[str, Any] | None]] = {}
+         self.finished = Event()
+         self.profiler = cProfile.Profile() if mode == "cprofile" else None
+         self.thread = Thread(target=self.periodic, daemon=True)
+ 
+     def trace(self, frame: FrameType, event: str, argument: Any) -> None:
+         """Count returned Path bytes and the original _pin's hashed chunks."""
+         code = frame.f_code
+-        target = (code.co_name in {"_freeze", "_pin", "_runtime_sources"}
+-                  and code.co_filename.endswith(("research_precision_campaign.py",
+-                                                 "research_precision_audit.py")))
++        continuous = code.co_filename.endswith("/research_continuous_cli.py")
++        target = ((code.co_name in {"_freeze", "_pin", "_runtime_sources"}
++                   and code.co_filename.endswith(("research_precision_campaign.py",
++                                                  "research_precision_audit.py")))
++                  or continuous and code.co_name in {"_frozen", "_pin"})
+         if target and event == "call":
+             key = code.co_filename + ":" + code.co_name
+             data = self.functions.setdefault(key, {"calls": 0, "completed": 0,
+@@ -84,11 +110,60 @@ def trace(self, frame: FrameType, event: str, argument: Any) -> None:
+             self.active[id(frame)] = (key, time.monotonic(), time.process_time())
+             if code.co_name == "_pin":
+                 self.pin_paths.add(str(frame.f_locals.get("path")))
++            elif continuous and code.co_name == "_frozen":
++                row: dict[str, Any] = {
++                    "sequence": len(self.frozen_calls) + 1, "complete": False,
++                    "returned": False, "pid": os.getpid(),
++                    "module_file": code.co_filename,
++                    "repository": str(Path(code.co_filename).resolve().parents[2]),
++                    "pytest_current_test": os.environ.get("PYTEST_CURRENT_TEST"),
++                    "started_monotonic_s": time.monotonic(),
++                    "started_process_cpu_s": time.process_time(),
++                    "pin_updates_at_start": self.pin_updates,
++                    "pin_bytes_at_start": self.pin_bytes,
++                    "completed_pins_at_start": self.completed_continuous_pins,
++                    "hash_update_calls": 0, "hash_update_wall_s": 0., "hash_update_cpu_s": 0.,
++                    "buffered_read_calls": 0, "buffered_read_wall_s": 0., "buffered_read_cpu_s": 0.,
++                }
++                self.frozen_calls.append(row)
++                self.active_freezes[id(frame)] = (
++                    row, resource.getrusage(resource.RUSAGE_SELF),
++                    resource.getrusage(resource.RUSAGE_CHILDREN))
+         elif target and event == "return":
+             key, wall, cpu = self.active.pop(id(frame))
+-            self.functions[key]["completed"] += 1
++            valid_return = not continuous or (
++                isinstance(argument, str) and len(argument) == 64 if code.co_name == "_pin"
++                else isinstance(argument, dict) and set(argument) == {"head", "status", "files"}
++                and isinstance(argument["files"], dict))
++            if valid_return:
++                self.functions[key]["completed"] += 1
+             self.functions[key]["inclusive_wall_s"] += time.monotonic() - wall
+             self.functions[key]["inclusive_cpu_s"] += time.process_time() - cpu
++            if continuous and code.co_name == "_pin" and isinstance(argument, str) and len(argument) == 64:
++                self.completed_continuous_pins += 1
++            elif continuous and code.co_name == "_frozen":
++                row, usage, children = self.active_freezes.pop(id(frame))
++                current = resource.getrusage(resource.RUSAGE_SELF)
++                current_children = resource.getrusage(resource.RUSAGE_CHILDREN)
++                row.update(
++                    returned=True, complete=valid_return,
++                    inclusive_wall_s=time.monotonic() - row["started_monotonic_s"],
++                    inclusive_process_cpu_s=time.process_time() - cpu,
++                    self_user_cpu_s=current.ru_utime - usage.ru_utime,
++                    self_system_cpu_s=current.ru_stime - usage.ru_stime,
++                    children_user_cpu_s=current_children.ru_utime - children.ru_utime,
++                    children_system_cpu_s=current_children.ru_stime - children.ru_stime,
++                    self_inblock=current.ru_inblock - usage.ru_inblock,
++                    self_oublock=current.ru_oublock - usage.ru_oublock,
++                    process_lifetime_maxrss_before_bytes=int(usage.ru_maxrss) * (1 if sys.platform == "darwin" else 1024),
++                    process_lifetime_maxrss_after_bytes=int(current.ru_maxrss) * (1 if sys.platform == "darwin" else 1024),
++                    pin_sha256_update_calls=self.pin_updates - row["pin_updates_at_start"],
++                    pin_sha256_update_logical_input_bytes=self.pin_bytes - row["pin_bytes_at_start"],
++                    completed_pin_calls=self.completed_continuous_pins - row["completed_pins_at_start"],
++                )
++                if row["complete"]:
++                    row.update(head=argument["head"], status=argument["status"],
++                               frozen_file_count=len(argument["files"]))
+         elif (event == "return" and code.co_name == "read_bytes"
+               and isinstance(frame.f_locals.get("self"), Path)
+               and isinstance(argument, bytes)):
+@@ -100,6 +175,27 @@ def trace(self, frame: FrameType, event: str, argument: Any) -> None:
+             if isinstance(block, bytes):
+                 self.pin_updates += 1
+                 self.pin_bytes += len(block)
++        # A chunk read occurs in _pin's tiny iterator lambda, while hash.update
++        # runs in _pin itself. Observe both original C operations, without
++        # replacing a file read, a hash object or the return value.
++        pin_frame = frame if continuous and code.co_name == "_pin" else frame.f_back
++        if (event in {"c_call", "c_return", "c_exception"} and pin_frame is not None
++                and pin_frame.f_code.co_name == "_pin"
++                and pin_frame.f_code.co_filename.endswith("/research_continuous_cli.py")
++                and (frame is pin_frame or code.co_name == "<lambda>")):
++            operation = {"update": "hash_update", "read": "buffered_read"}.get(
++                getattr(argument, "__name__", ""))
++            if operation is not None:
++                identifier = (id(frame), operation)
++                if event == "c_call":
++                    row = next((value[0] for value in reversed(list(self.active_freezes.values()))), None)
++                    self.c_operations[identifier] = (time.monotonic(), time.process_time(), row)
++                elif identifier in self.c_operations:
++                    wall, cpu, row = self.c_operations.pop(identifier)
++                    if row is not None:
++                        row[operation + "_calls"] += 1
++                        row[operation + "_wall_s"] += time.monotonic() - wall
++                        row[operation + "_cpu_s"] += time.process_time() - cpu
+ 
+     def snapshot(self, complete: bool) -> None:
+         """Save a bounded partial profile even if the child is later killed."""
+@@ -112,6 +208,14 @@ def snapshot(self, complete: bool) -> None:
+                              "calls": entry.callcount, "recursive_calls": entry.reccallcount,
+                              "self_s": entry.inlinetime, "inclusive_s": entry.totaltime})
+             rows.sort(key=lambda row: row["inclusive_s"], reverse=True)
++        frozen_calls = [row.copy() for row in self.frozen_calls.copy()]
++        for row in frozen_calls:
++            if not row["returned"]:
++                row.update(inclusive_wall_s=time.monotonic() - row["started_monotonic_s"],
++                           inclusive_process_cpu_s=time.process_time() - row["started_process_cpu_s"],
++                           pin_sha256_update_calls=self.pin_updates - row["pin_updates_at_start"],
++                           pin_sha256_update_logical_input_bytes=self.pin_bytes - row["pin_bytes_at_start"],
++                           completed_pin_calls=self.completed_continuous_pins - row["completed_pins_at_start"])
+         write_json(self.path, {
+             "mode": self.mode, "instrumented": True, "complete": complete,
+             "pid": os.getpid(), "elapsed_s": time.monotonic() - self.started,
+@@ -123,7 +227,10 @@ def snapshot(self, complete: bool) -> None:
+             "pin_sha256_update_logical_input_bytes": self.pin_bytes,
+             "pin_distinct_path_strings": len(self.pin_paths),
+             "pin_counter_scope": ["research_precision_campaign.py:_pin chunk updates",
+-                                  "research_precision_audit.py:_pin block updates"],
++                                  "research_precision_audit.py:_pin block updates",
++                                  "research_continuous_cli.py:_pin chunk updates"],
++            "continuous_frozen_calls": frozen_calls,
++            "continuous_frozen_observation_available": self.mode == "counters",
+             "cprofile_timer": "default wall-clock; inclusive rows overlap",
+             "cprofile_top_200": rows[:200],
+             "cprofile_import_hash_rows": [r for r in rows if any(
+@@ -133,6 +240,13 @@ def snapshot(self, complete: bool) -> None:
+                        "_pin counters omit sha256(raw) constructor/member hashing and other modules' hash bytes.",
+                        "Logical input bytes are not unique physical reads or APFS extents.",
+                        "Periodic partial cProfile excludes unfinished active-frame time."],
++            "continuous_frozen_limits": [
++                "Counter-mode observations only; cProfile and ordinary are separate passes.",
++                "Freeze time includes nested hashes and Git; C operation spans are subsets, not additive.",
++                "Profile callbacks add overhead; these spans are not uninstrumented ordinary timings.",
++                "RSS fields are process-lifetime maxima before/after, not an isolated freeze peak.",
++                "Logical hashed bytes can repeat and do not identify physical storage reads.",
++                "An exception-return or killed active freeze is incomplete, not a completed freeze."],
+         })
+ 
+     def periodic(self) -> None:
+@@ -161,15 +275,24 @@ def stop(self) -> None:
+ 
+ 
+ def instrument_command(command: list[str], output: Path, mode: str) -> list[str]:
+-    """Wrap only isolated precision entries; preserve the real launcher verbatim."""
+-    if not all(isinstance(part, str) for part in command) or "-I" not in command or "-B" not in command:
++    """Wrap explicit isolated scientific test entries, preserving their launchers."""
++    if (not command or not all(isinstance(part, str) for part in command)
++            or command[0] != sys.executable):
+         return command
+     index = next((i for i, part in enumerate(command) if part in {"-m", "-c"}), -1)
+     if index < 0 or index + 1 >= len(command):
+         return command
++    flags = command[1:index]
++    if (not any(part in {"-I", "-IB", "-BI"} for part in flags)
++            or not any(part in {"-B", "-IB", "-BI"} for part in flags)):
++        return command
+     entry = command[index + 1]
+-    if not (command[index] == "-m" and entry == MODULE or
+-            command[index] == "-c" and MODULE in entry and "run_module" in entry):
++    precision = (command[index] == "-m" and entry == MODULE or
++                 command[index] == "-c" and MODULE in entry and "run_module" in entry)
++    continuous = (command[index] == "-m" and entry == CONTINUOUS_MODULE
++                  and command[index + 2:index + 3] == ["--worker"] or
++                  command[index] == "-c" and entry.strip() == CONTINUOUS_LAUNCHER.strip())
++    if not (precision or continuous):
+         return command
+     script = str(Path(__file__).resolve())
+     bootstrap = ("import runpy,sys; from pathlib import Path; p=sys.argv.pop(1); "
+@@ -227,9 +350,10 @@ def pytest_configure(config: Any) -> None:
+     """Optional diagnostic plugin, never loaded in the ordinary timing pass."""
+     output = Path(os.environ["ARIADNA_PERFORMANCE_DIR"])
+     mode = os.environ["ARIADNA_PERFORMANCE_MODE"]
+-    probe = Probe(output / "pytest.profile.json", mode)
+-    probe.start()
+-    atexit.register(probe.stop)
++    if os.environ.get("ARIADNA_PERFORMANCE_CHILD_ONLY") != "1":
++        probe = Probe(output / "pytest.profile.json", mode)
++        probe.start()
++        atexit.register(probe.stop)
+     install_child_observer(output, mode)
+ 
+ 
+@@ -446,6 +570,7 @@ def benchmark(args: argparse.Namespace) -> int:
+     os.chdir(source)
+     env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parent),
+                PYTHONDONTWRITEBYTECODE="1", PYTHONUNBUFFERED="1", GIT_OPTIONAL_LOCKS="0")
++    child_only = getattr(args, "child_only", False)
+     before = checkout_identity(env)
+     write_json(output / "checkout.before.json", before)
+     write_json(output / "recipe.json", {
+@@ -455,6 +580,7 @@ def benchmark(args: argparse.Namespace) -> int:
+         "python": sys.version, "prefix": sys.prefix, "source": str(source),
+         "repetitions": args.repetitions, "cache_policy": "No cache clearing; record first/repeat only.",
+         "instrumentation_overhead": args.mode != "ordinary",
++        "instrument_children_only": child_only,
+     })
+     expected = args.node or list(NODES)
+     codes = []
+@@ -481,7 +607,8 @@ def benchmark(args: argparse.Namespace) -> int:
+         directory.mkdir()
+         child_env = dict(env, ARIADNA_CI_REPORT_DIR=str(directory / "pytest"),
+                          ARIADNA_PERFORMANCE_DIR=str(directory / "profiles"),
+-                         ARIADNA_PERFORMANCE_MODE=args.mode)
++                         ARIADNA_PERFORMANCE_MODE=args.mode,
++                         ARIADNA_PERFORMANCE_CHILD_ONLY="1" if child_only else "0")
+         command = [sys.executable, "-B", "-m", "pytest", "-p", "ci_report", "--offline",
+                    "-vv", "--tb=short", "-rA", "--junitxml=" + str(directory / "junit.xml")]
+         if args.mode in {"counters", "cprofile"}:
+@@ -542,6 +669,8 @@ def main() -> int:
+     run.add_argument("--repetitions", type=int, choices=range(1, 4), default=2)
+     run.add_argument("--timeout-s", type=float, default=900.)
+     run.add_argument("--node", action="append")
++    run.add_argument("--child-only", action="store_true",
++                     help="Instrument only approved cold children, leaving pytest fixtures unprofiled")
+     run.set_defaults(focused=False)
+     focus = sub.add_parser("focused")
+     focus.add_argument("--source", type=Path, required=True)
+@@ -567,5 +696,8 @@ def main() -> int:
+     def interrupt(signum: int, frame: FrameType | None) -> None:
+         raise KeyboardInterrupt
+ 
+-    signal.signal(signal.SIGTERM, interrupt)
++    # Keep the original child semantics: the real supervisor installs its
++    # forwarding handlers, while a worker must terminate by the actual signal.
++    if sys.argv[1:2] != ["child"]:
++        signal.signal(signal.SIGTERM, interrupt)
+     raise SystemExit(main())
+diff --git a/scripts/ci_portable_cost.py b/scripts/ci_portable_cost.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/ci_portable_cost.py
+@@ -0,0 +1,110 @@
++"""Measure portable cost without replacing any producer or content hash check."""
++from __future__ import annotations
++
++import argparse
++from hashlib import sha256
++import os
++from pathlib import Path
++import sys
++import time
++from typing import Any
++
++from ci_performance import benchmark, write_json
++from ci_resources import capture_usage, host_interval, host_snapshot, usage_interval
++
++SUBJECT = "tests/test_research_continuous_cli.py"
++
++
++def calibration(output: Path) -> None:
++    """Fixed-work controls; never claim cleared caches or scientific results."""
++    output.mkdir(parents=True, exist_ok=False)
++    rows: list[dict[str, Any]] = []
++    block = bytes(range(256)) * 4096
++    payload = output / "manufactured.bin"
++    with payload.open("xb") as stream:
++        for _ in range(256):
++            stream.write(block)
++        stream.flush()
++        os.fsync(stream.fileno())
++    for operation in ("python_integer", "sha256_memory", "sha256_file"):
++        for repeat in range(3):
++            host = host_snapshot()
++            before = capture_usage()
++            started = time.monotonic()
++            if operation == "python_integer":
++                value = 0
++                for index in range(3_000_000):
++                    value = ((value << 1) ^ index) & 0xFFFFFFFF
++                answer = str(value)
++            else:
++                digest = sha256()
++                if operation == "sha256_memory":
++                    for _ in range(256):
++                        digest.update(block)
++                else:
++                    with payload.open("rb") as stream:
++                        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
++                            digest.update(chunk)
++                answer = digest.hexdigest()
++            elapsed = time.monotonic() - started
++            after = capture_usage()
++            rows.append({"operation": operation, "repeat": repeat + 1,
++                         "elapsed_s": elapsed, "answer": answer,
++                         "work": {"iterations": 3_000_000} if operation == "python_integer"
++                         else {"logical_bytes": 256 * len(block)},
++                         "resources": usage_interval(before, after),
++                         "host": host_interval(host, host_snapshot())})
++    answers = {name: {row["answer"] for row in rows if row["operation"] == name}
++               for name in ("python_integer", "sha256_memory", "sha256_file")}
++    checks = {"three_repeats_per_control": all(
++        sum(row["operation"] == name for row in rows) == 3 for name in answers),
++        "identical_integer_results": len(answers["python_integer"]) == 1,
++        "identical_fixed_byte_hashes": len(answers["sha256_memory"] | answers["sha256_file"]) == 1}
++    write_json(output / "calibration.json", {
++        "rows": rows, "checks": checks, "success": all(checks.values()),
++        "data_generation_outside_timing": True,
++        "cache_policy": "No cache clearing; execution order only, generated file may be cached.",
++        "scope": "Fixed-work throughput controls, not science or physical-I/O attestation."})
++    payload.unlink()
++    if not all(checks.values()):
++        raise ValueError("Fixed-work calibration results disagree; original observations retained")
++
++
++def run(source: Path, output: Path) -> int:
++    """Observe two unchanged ordinary passes and a distinct child-only probe."""
++    source, output = source.resolve(strict=True), output.resolve()
++    if output.is_relative_to(source) or source.is_relative_to(output):
++        raise ValueError("measured source and external observations must be disjoint")
++    output.mkdir(parents=True, exist_ok=False)
++    write_json(output / "hardware.initial.json", host_snapshot())
++    calibration(output / "calibration-before")
++    codes = []
++    for mode, repetitions, child_only in (("ordinary", 2, False), ("counters", 1, True)):
++        codes.append(benchmark(argparse.Namespace(
++            source=source, output=output / mode, mode=mode, repetitions=repetitions,
++            timeout_s=900., node=[SUBJECT], focused=True, child_only=child_only)))
++        calibration(output / ("calibration-after-" + mode))
++    write_json(output / "hardware.final.json", host_snapshot())
++    write_json(output / "result.json", {
++        "diagnostic_only": True, "full_lane_qualified": False,
++        "subject": SUBJECT, "returncodes": codes, "success": all(code == 0 for code in codes),
++        "limits": ["All original test cases and content checks execute unchanged.",
++                   "Instrumented time is distinct from ordinary runtime attribution.",
++                   "Independent runners are observations, not provider-causal experiments.",
++                   "Failed/timed-out passes remain failed; no automatic retry."]})
++    return next((code for code in codes if code), 0)
++
++
++def main() -> int:
++    """Run this requested diagnostic only on an independent Linux runner."""
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--source", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    if sys.platform != "linux":
++        parser.error("Linux runner required; never run on the research host")
++    return run(args.source, args.output)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/scripts/ci_report.py b/scripts/ci_report.py
+--- a/scripts/ci_report.py
++++ b/scripts/ci_report.py
+@@ -2,6 +2,7 @@
+ 
+ from __future__ import annotations
+ 
++from collections.abc import Iterator
+ import json
+ import os
+ from pathlib import Path
+@@ -11,11 +12,13 @@
+ import pytest
+ 
+ from ci_common import redact, redact_value
++from ci_resources import capture_usage, usage_interval
+ 
+ _output: Path | None = None
+ _selected: list[str] = []
+ _reports: dict[str, dict[str, str]] = {}
+ _collection_errors: list[str] = []
++_phase_resources: dict[tuple[str, str], dict[str, Any]] = {}
+ 
+ 
+ def emit(event: dict[str, Any]) -> None:
+@@ -35,10 +38,11 @@ def emit(event: dict[str, Any]) -> None:
+ 
+ def pytest_configure(config: pytest.Config) -> None:
+     """Create only external diagnostic state, leaving pytest options unchanged."""
+-    global _output, _selected, _reports, _collection_errors
++    global _output, _selected, _reports, _collection_errors, _phase_resources
+     _output = Path(os.environ["ARIADNA_CI_REPORT_DIR"])
+     _output.mkdir(parents=True, exist_ok=True)
+     _selected, _reports, _collection_errors = [], {}, []
++    _phase_resources = {}
+     (_output / "events.jsonl").write_text("", encoding="utf-8")
+ 
+ 
+@@ -56,12 +60,43 @@ def pytest_runtest_logstart(nodeid: str, location: tuple[str, int | None, str])
+     emit({"event": "start", "nodeid": nodeid})
+ 
+ 
++@pytest.hookimpl(hookwrapper=True, tryfirst=True)
++def pytest_runtest_setup(item: pytest.Item) -> Iterator[None]:
++    """Observe setup CPU including completed fixture children without tuning it."""
++    before = capture_usage()
++    try:
++        yield
++    finally:
++        _phase_resources[item.nodeid, "setup"] = usage_interval(before, capture_usage())
++
++
++@pytest.hookimpl(hookwrapper=True, tryfirst=True)
++def pytest_runtest_call(item: pytest.Item) -> Iterator[None]:
++    """Observe actual call CPU, including failures and handled interruptions."""
++    before = capture_usage()
++    try:
++        yield
++    finally:
++        _phase_resources[item.nodeid, "call"] = usage_interval(before, capture_usage())
++
++
++@pytest.hookimpl(hookwrapper=True, tryfirst=True)
++def pytest_runtest_teardown(item: pytest.Item) -> Iterator[None]:
++    """Keep teardown CPU separate from setup and call."""
++    before = capture_usage()
++    try:
++        yield
++    finally:
++        _phase_resources[item.nodeid, "teardown"] = usage_interval(before, capture_usage())
++
++
+ def pytest_runtest_logreport(report: pytest.TestReport) -> None:
+     """Retain setup, call and teardown independently as soon as reported."""
+     _reports.setdefault(report.nodeid, {})[report.when] = report.outcome
+     event: dict[str, Any] = {
+         "event": "report", "nodeid": report.nodeid, "phase": report.when,
+         "outcome": report.outcome, "duration_s": report.duration,
++        "resources": _phase_resources.pop((report.nodeid, report.when), None),
+     }
+     if report.failed:
+         event["traceback"] = str(report.longrepr)
+diff --git a/scripts/ci_resources.py b/scripts/ci_resources.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/ci_resources.py
+@@ -0,0 +1,150 @@
++"""Passive resource observations without changing execution or scientific gates."""
++from __future__ import annotations
++
++from datetime import datetime, timezone
++import os
++from pathlib import Path
++import platform
++import time
++from typing import Any
++
++try:
++    import resource
++except ImportError:
++    resource = None  # type: ignore[assignment]
++
++_USAGE_COUNTERS = {
++    "user_cpu_s": "ru_utime", "system_cpu_s": "ru_stime",
++    "minor_faults": "ru_minflt", "major_faults": "ru_majflt",
++    "input_blocks": "ru_inblock", "output_blocks": "ru_oublock",
++    "voluntary_context_switches": "ru_nvcsw", "involuntary_context_switches": "ru_nivcsw",
++}
++_HOST_FILES = (
++    "/proc/stat", "/proc/loadavg", "/proc/meminfo", "/proc/diskstats",
++    "/proc/pressure/cpu", "/proc/pressure/io", "/proc/pressure/memory",
++    "/proc/self/cgroup",
++)
++_CGROUP_FILES = (
++    "cpu.max", "cpu.stat", "cpuset.cpus.effective", "cpu.pressure",
++    "memory.current", "memory.peak", "memory.events", "memory.pressure",
++    "io.stat", "io.pressure",
++)
++_THREAD_SETTINGS = (
++    "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
++    "BLIS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS",
++)
++
++
++def capture_usage() -> dict[str, Any]:
++    """Read this process and reaped children; include cumulative RSS explicitly."""
++    if resource is None:
++        return {"available": False, "reason": "POSIX getrusage unavailable"}
++    records: dict[str, Any] = {}
++    try:
++        for name, who in (("self", resource.RUSAGE_SELF), ("reaped_children", resource.RUSAGE_CHILDREN)):
++            current = resource.getrusage(who)
++            records[name] = {key: getattr(current, attribute) for key, attribute in _USAGE_COUNTERS.items()}
++            records[name]["lifetime_maxrss_bytes"] = current.ru_maxrss * (
++                1 if platform.system() == "Darwin" else 1024)
++    except OSError as error:
++        return {"available": False, "reason": type(error).__name__ + ": " + str(error.errno)}
++    return {"available": True, **records}
++
++
++def usage_interval(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
++    """Subtract additive counters, never subtract or sum lifetime RSS maxima."""
++    if not before["available"] or not after["available"]:
++        return {"available": False, "before": before, "after": after}
++    delta = {who: {key: after[who][key] - before[who][key] for key in _USAGE_COUNTERS}
++             for who in ("self", "reaped_children")}
++    return {
++        "available": True, "interval": delta,
++        "counter_regression_observed": any(value < 0 for row in delta.values() for value in row.values()),
++        "lifetime_maxrss_bytes": {
++            who: {"before": before[who]["lifetime_maxrss_bytes"],
++                  "after": after[who]["lifetime_maxrss_bytes"]}
++            for who in ("self", "reaped_children")},
++        "limits": ["SELF counters include this process's reporting work.",
++                   "CHILDREN includes children/descendants reaped during the interval; running children are omitted.",
++                   "RSS values are process-lifetime high-water observations, not interval peaks, deltas or sums.",
++                   "Block counts are OS accounting, not unique physical bytes or device latency."],
++    }
++
++
++def _read_observation(name: str, files: dict[str, str], unavailable: dict[str, str]) -> None:
++    """Bound optional virtual-file reads and preserve unavailable observations."""
++    try:
++        with Path(name).open() as stream:
++            value = stream.read(131073)
++        if len(value) > 131072:
++            unavailable[name] = "counter file exceeds 128 KiB observation limit"
++            return
++        if name == "/proc/cpuinfo":
++            value = "\n".join(line for line in value.splitlines() if line.partition(":")[0].strip()
++                              in {"processor", "vendor_id", "model name", "cpu MHz", "cpu cores", "siblings"})
++        files[name] = value
++    except OSError as error:
++        unavailable[name] = type(error).__name__ + ": " + str(error.errno)
++
++
++def host_snapshot() -> dict[str, Any]:
++    """Observe guest hardware, actual cgroup and VM counters without tuning them."""
++    files: dict[str, str] = {}
++    unavailable: dict[str, str] = {}
++    for name in (*_HOST_FILES, "/proc/cpuinfo"):
++        _read_observation(name, files, unavailable)
++    cgroup = Path("/sys/fs/cgroup")
++    for line in files.get("/proc/self/cgroup", "").splitlines():
++        if line.startswith("0::/"):
++            relative = line[4:]
++            if Path(relative).is_absolute() or ".." in Path(relative).parts:
++                unavailable["self_cgroup"] = "noncanonical cgroup path"
++            else:
++                cgroup = cgroup / relative
++    for name in _CGROUP_FILES:
++        _read_observation(str(cgroup / name), files, unavailable)
++    affinity: list[int] | None = None
++    if hasattr(os, "sched_getaffinity"):
++        try:
++            affinity = sorted(os.sched_getaffinity(0))
++        except OSError as error:
++            unavailable["affinity"] = type(error).__name__ + ": " + str(error.errno)
++    return {
++        "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "monotonic_s": time.monotonic(),
++        "platform": platform.platform(), "logical_cpus": os.cpu_count(), "affinity_cpus": affinity,
++        "clock_ticks_per_second": os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else None,
++        "cgroup_path": str(cgroup),
++        "thread_environment": {name: os.environ.get(name) for name in _THREAD_SETTINGS},
++        "files": files, "unavailable": unavailable,
++        "limits": ["Guest-reported hardware is not physical-provider attestation.",
++                   "VM/cgroup counters can include other runner work; ancestors may impose additional constraints.",
++                   "No cache clearing, affinity changes, thread tuning or quota modification is performed."],
++    }
++
++
++def _integer_fields(value: str) -> dict[str, int]:
++    """Parse optional integer counter rows without treating other fields as zero."""
++    result = {}
++    for line in value.splitlines():
++        parts = line.split()
++        if len(parts) == 2:
++            try:
++                result[parts[0]] = int(parts[1])
++            except ValueError:
++                pass
++    return result
++
++
++def host_interval(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
++    """Retain raw VM observations and comparable cumulative cgroup CPU deltas."""
++    path = before["cgroup_path"] + "/cpu.stat"
++    first = _integer_fields(before["files"].get(path, ""))
++    last = _integer_fields(after["files"].get(path, ""))
++    comparable = before["cgroup_path"] == after["cgroup_path"] and bool(first) and first.keys() == last.keys()
++    return {
++        "before": before, "after": after,
++        "elapsed_s": after["monotonic_s"] - before["monotonic_s"],
++        "cgroup_cpu_stat_delta": {name: last[name] - first[name] for name in first} if comparable else None,
++        "limits": ["Whole-VM and cgroup counters are not exclusive process/test costs.",
++                   "Raw snapshots remain authoritative; missing counters are unavailable, never zero."],
++    }
+diff --git a/scripts/ci_runner.py b/scripts/ci_runner.py
+--- a/scripts/ci_runner.py
++++ b/scripts/ci_runner.py
+@@ -18,6 +18,7 @@
+ import xml.etree.ElementTree as ET
+ 
+ from ci_common import redact, redact_value
++from ci_resources import capture_usage, host_interval, host_snapshot, usage_interval
+ 
+ LANES = {"portable": ["--offline"], "live": ["-m", "live"],
+          "archive": ["--run-archive", "-m", "archive"]}
+@@ -90,6 +91,8 @@ def run(command: list[str], output: Path, label: str,
+     """Stream both pipes without losing a failure status or waiting for pytest exit."""
+     output.mkdir(parents=True, exist_ok=True)
+     start = time.monotonic()
++    usage_before = capture_usage()
++    host_before = host_snapshot()
+     lock = Lock()
+     process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, errors="replace", env=env, start_new_session=True)
+@@ -129,9 +132,13 @@ def copy(pipe: Any, suffix: str) -> None:
+         finally:
+             for reader in readers:
+                 reader.join()
++            usage_after = capture_usage()
++            host_after = host_snapshot()
+             write_json(output / f"{label}.result.json", {
+                 "command": command, "returncode": code,
+                 "elapsed_s": time.monotonic() - start,
++                "resources": {"process": usage_interval(usage_before, usage_after),
++                              "host": host_interval(host_before, host_after)},
+             })
+     return code
+ 
+@@ -182,6 +189,7 @@ def prepare(output: Path) -> None:
+         "head": git("rev-parse", "HEAD").decode().strip(), "platform": platform.platform(),
+         "architecture": platform.machine(), "python": sys.version, "prefix": sys.prefix,
+         "executable": sys.executable,
++        "host": host_snapshot(),
+     })
+     if run(["conda", "list", "--explicit"], output, "conda-explicit"):
+         raise RuntimeError("Cannot record resolved Conda builds")
+diff --git a/tests/test_ci_observability.py b/tests/test_ci_observability.py
+--- a/tests/test_ci_observability.py
++++ b/tests/test_ci_observability.py
+@@ -4,6 +4,7 @@
+ 
+ from collections.abc import Iterator, Mapping
+ import importlib
++import io
+ import json
+ import os
+ from pathlib import Path
+@@ -628,6 +629,123 @@ def test_stream_runner_preserves_exit_code_and_separate_pipes(
+     assert json.loads((tmp_path / "probe.result.json").read_text())["returncode"] == 7
+ 
+ 
++def test_resource_accounting_measures_reaped_child_and_grandchild_cpu(
++        tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    runner = importlib.import_module("ci_runner")
++    child = "import time\nstart=time.process_time()\nwhile time.process_time()-start<.03: pass\n"
++    code = ("import json,resource,subprocess,sys,time\n"
++            "start=time.process_time()\nwhile time.process_time()-start<.04: pass\n"
++            f"subprocess.run([sys.executable,'-c',{child!r}],check=True)\n"
++            "own=resource.getrusage(resource.RUSAGE_SELF)\n"
++            "children=resource.getrusage(resource.RUSAGE_CHILDREN)\n"
++            "print(json.dumps({'cpu_s':own.ru_utime+own.ru_stime+children.ru_utime+children.ru_stime}))\n"
++            "raise SystemExit(7)\n")
++    assert runner.run([sys.executable, "-c", code], tmp_path, "resource-probe") == 7
++    measured = json.loads((tmp_path / "resource-probe.result.json").read_text())
++    child_cpu = json.loads((tmp_path / "resource-probe.stdout").read_text())["cpu_s"]
++    usage = measured["resources"]["process"]
++    assert usage["available"] is True and not usage["counter_regression_observed"]
++    actual = usage["interval"]["reaped_children"]
++    assert actual["user_cpu_s"] + actual["system_cpu_s"] >= child_cpu - .005
++    assert child_cpu >= .07
++    assert "RSS values are process-lifetime" in " ".join(usage["limits"])
++    assert set(usage["lifetime_maxrss_bytes"]["reaped_children"]) == {"before", "after"}
++    assert measured["resources"]["host"]["before"]["monotonic_s"] <= measured["resources"]["host"]["after"]["monotonic_s"]
++
++
++def test_phase_resources_preserve_failure_skip_and_actual_child_cpu(tmp_path: Path) -> None:
++    root, output = tmp_path / "project", tmp_path / "report"
++    project(root, """import pytest, subprocess, sys
++def child():
++    subprocess.run([sys.executable, '-c',
++                    'import time; start=time.process_time()\\nwhile time.process_time()-start<.02: pass'], check=True)
++@pytest.fixture
++def prepared():
++    child()
++    yield
++    child()
++def test_failure(prepared):
++    child()
++    assert False, 'original artificial failure'
++@pytest.mark.skip(reason='original artificial platform skip')
++def test_skip(): pass
++""")
++    result = invoke(root, output)
++    assert result.returncode == 1
++    summary = json.loads((output / "summary.json").read_text())
++    assert summary["complete"] is True and summary["exitstatus"] == 1
++    failed = "test_example.py::test_failure"
++    skipped = "test_example.py::test_skip"
++    assert summary["reports"][failed] == {"setup": "passed", "call": "failed", "teardown": "passed"}
++    assert summary["reports"][skipped] == {"setup": "skipped", "teardown": "passed"}
++    events = [json.loads(line) for line in (output / "events.jsonl").read_text().splitlines()]
++    reports = [event for event in events if event["event"] == "report"]
++    assert len(reports) == 5
++    for event in reports:
++        assert event["resources"]["available"] is True
++        assert not event["resources"]["counter_regression_observed"]
++        if event["nodeid"] == failed:
++            cpu = event["resources"]["interval"]["reaped_children"]
++            assert cpu["user_cpu_s"] + cpu["system_cpu_s"] >= .02
++        if event["outcome"] == "failed":
++            assert "original artificial failure" in event["traceback"]
++        if event["outcome"] == "skipped":
++            assert "original artificial platform skip" in event["skip_reason"]
++
++
++def test_resource_unavailability_and_lifetime_rss_are_explicit(
++        monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    resources = importlib.import_module("ci_resources")
++    before = resources.capture_usage()
++    after = resources.capture_usage()
++    before["reaped_children"]["lifetime_maxrss_bytes"] = 2**30
++    after["reaped_children"]["lifetime_maxrss_bytes"] = 2**30
++    observed = resources.usage_interval(before, after)
++    assert observed["lifetime_maxrss_bytes"]["reaped_children"] == {"before": 2**30, "after": 2**30}
++    assert "lifetime_maxrss_bytes" not in observed["interval"]["reaped_children"]
++    with monkeypatch.context() as unavailable_resource:
++        unavailable_resource.setattr(resources, "resource", None)
++        unavailable = resources.capture_usage()
++    assert unavailable == {"available": False, "reason": "POSIX getrusage unavailable"}
++    assert resources.usage_interval(unavailable, unavailable)["available"] is False
++
++
++def test_host_observations_keep_missing_counters_unknown_and_do_not_dump_environment(
++        monkeypatch: pytest.MonkeyPatch) -> None:
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    resources = importlib.import_module("ci_resources")
++    monkeypatch.setenv("UNRELATED_SECRET_TOKEN", "must-not-be-recorded")
++    monkeypatch.setenv("OMP_NUM_THREADS", "3")
++    observed_paths = []
++    samples = {"/proc/self/cgroup": "0::/fixture\n",
++               "/proc/cpuinfo": "model name : Artificial CPU\nserial : must-not-be-recorded\n",
++               "/sys/fs/cgroup/fixture/cpu.stat": "usage_usec 100\nnr_throttled 2\n"}
++
++    def optional_file(path: Path, *args: Any, **kwargs: Any) -> io.StringIO:
++        observed_paths.append(str(path))
++        if str(path) not in samples:
++            raise FileNotFoundError(2, "artificial missing counter")
++        return io.StringIO(samples[str(path)])
++
++    # Restore the shared Path class before the outer CI reporter observes CALL.
++    with monkeypatch.context() as counter_files:
++        counter_files.setattr(resources.Path, "open", optional_file)
++        before = resources.host_snapshot()
++        samples["/sys/fs/cgroup/fixture/cpu.stat"] = "usage_usec 140\nnr_throttled 5\n"
++        after = resources.host_snapshot()
++        samples.pop("/sys/fs/cgroup/fixture/cpu.stat")
++        missing = resources.host_snapshot()
++    measured = resources.host_interval(before, after)
++    assert measured["cgroup_cpu_stat_delta"] == {"usage_usec": 40, "nr_throttled": 3}
++    assert "/sys/fs/cgroup/fixture/cpu.max" in before["unavailable"]
++    assert "/sys/fs/cgroup/cpu.stat" not in observed_paths
++    assert "must-not-be-recorded" not in json.dumps(measured)
++    assert before["thread_environment"]["OMP_NUM_THREADS"] == "3"
++    assert resources.host_interval(after, missing)["cgroup_cpu_stat_delta"] is None
++
++
+ @pytest.mark.parametrize("mode", ["pass", "failure", "mutation"])
+ def test_developer_macro_runs_real_make_and_detects_failure_or_mutation(
+         tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mode: str) -> None:
+diff --git a/tests/test_ci_performance.py b/tests/test_ci_performance.py
+--- a/tests/test_ci_performance.py
++++ b/tests/test_ci_performance.py
+@@ -2,8 +2,12 @@
+ from __future__ import annotations
+ 
+ import importlib
++import argparse
++import ast
++import hashlib
+ import json
+ import os
++import signal
+ from pathlib import Path
+ import subprocess
+ import sys
+@@ -14,6 +18,61 @@
+ SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
+ 
+ 
++@pytest.mark.parametrize("signum", [signal.SIGTERM, signal.SIGINT])
++def test_diagnostic_child_preserves_original_signal_exit(
++    tmp_path: Path, performance: Any, signum: int,
++) -> None:
++    source = ("# space_nav.research_precision_campaign run_module\n"
++              f"import os,signal; os.kill(os.getpid(), {signum})")
++    original = [sys.executable, "-I", "-B", "-c", source]
++    before = subprocess.run(original, capture_output=True)
++    observed = performance.instrument_command(original, tmp_path / "signal-profile.json", "counters")
++    after = subprocess.run(observed, capture_output=True)
++    assert before.returncode == after.returncode == -signum
++
++
++def test_portable_cost_keeps_ordinary_and_child_only_failures_separate(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    import ci_portable_cost as cost
++
++    source = tmp_path / "source"
++    source.mkdir()
++    seen = []
++    calibrations = []
++
++    def observed(args: argparse.Namespace) -> int:
++        seen.append(args)
++        return 0 if args.mode == "ordinary" else 7
++
++    monkeypatch.setattr(cost, "benchmark", observed)
++    monkeypatch.setattr(cost, "calibration", lambda path: calibrations.append(path.name))
++    monkeypatch.setattr(cost, "host_snapshot", lambda: {"artificial_observation": True})
++    output = tmp_path / "observations"
++    assert cost.run(source, output) == 7
++    assert [(args.mode, args.repetitions, args.child_only) for args in seen] == [
++        ("ordinary", 2, False), ("counters", 1, True)]
++    assert all(args.timeout_s == 900. and args.focused
++               and args.node == ["tests/test_research_continuous_cli.py"] for args in seen)
++    assert calibrations == ["calibration-before", "calibration-after-ordinary", "calibration-after-counters"]
++    result = json.loads((output / "result.json").read_text())
++    assert result["returncodes"] == [0, 7] and result["success"] is False
++    assert result["diagnostic_only"] is True and result["full_lane_qualified"] is False
++
++
++def test_portable_cost_rejects_observations_inside_measured_source(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    import ci_portable_cost as cost
++
++    source = tmp_path / "source"
++    source.mkdir()
++    with pytest.raises(ValueError, match="disjoint"):
++        cost.run(source, source / "observations")
++    assert not (source / "observations").exists()
++
+ @pytest.fixture
+ def performance(monkeypatch: pytest.MonkeyPatch) -> Any:
+     monkeypatch.syspath_prepend(str(SCRIPTS))
+@@ -52,6 +111,179 @@ def test_only_actual_isolated_precision_entries_are_wrapped(tmp_path: Path, perf
+         assert performance.instrument_command(other, tmp_path / "report", "counters") == other
+ 
+ 
++def test_actual_continuous_launchers_preserve_combined_flags_and_exact_argv(
++    tmp_path: Path, performance: Any,
++) -> None:
++    from portable_artificial_inputs import continuous_command
++
++    owner = continuous_command(tmp_path / "locks", tmp_path / "request", tmp_path / "output")
++    assert owner[1:3] == ["-IB", "-c"]
++    assert owner[3].strip() == performance.CONTINUOUS_LAUNCHER.strip()
++    worker = [sys.executable, "-I", "-B", "-m", performance.CONTINUOUS_MODULE,
++              "--worker", "request", "output"]
++    for original in (owner, worker):
++        changed = performance.instrument_command(original, tmp_path / "profile.json", "counters")
++        index = original.index("-c" if original is owner else "-m")
++        assert changed[:index] == original[:index]
++        assert changed[-len(original[index:]):] == original[index:]
++        assert changed != original
++
++
++@pytest.mark.parametrize("damage", ["comment", "lookalike", "no-worker", "no-isolation", "no-bytecode", "fake-flags", "foreign-binary"])
++def test_continuous_observer_refuses_unapproved_launcher_or_flags(
++    tmp_path: Path, performance: Any, damage: str,
++) -> None:
++    original = [sys.executable, "-IB", "-c", performance.CONTINUOUS_LAUNCHER,
++                "locks", "request", "output"]
++    if damage == "comment":
++        original[3] += "\n# an unreviewed launcher change\n"
++    elif damage == "lookalike":
++        original[3] = "# " + performance.CONTINUOUS_MODULE + "\nraise SystemExit(0)"
++    elif damage == "no-worker":
++        original = [sys.executable, "-IB", "-m", performance.CONTINUOUS_MODULE, "request", "output"]
++    elif damage == "no-isolation":
++        original[1] = "-B"
++    elif damage == "no-bytecode":
++        original[1] = "-I"
++    elif damage == "fake-flags":
++        original[1] = "--INVALID-B"
++    else:
++        original[0] = "/untrusted/interpreter"
++    assert performance.instrument_command(original, tmp_path / "profile.json", "counters") == original
++
++
++def test_combined_interpreter_flags_keep_real_exit_and_argument_order(
++    tmp_path: Path, performance: Any,
++) -> None:
++    original = [sys.executable, "-IB", "-c", """
++import json, sys
++# space_nav.research_precision_campaign run_module: harmless launcher marker
++assert sys.flags.isolated and sys.flags.dont_write_bytecode
++assert not any(name.split('.')[0] in ('numpy', 'scipy', 'tudatpy', 'spiceypy') for name in sys.modules)
++print(json.dumps(sys.argv))
++raise SystemExit(9)
++""", "locks", "request", "output"]
++    actual = subprocess.run(performance.instrument_command(original, tmp_path / "profile.json", "counters"),
++                            capture_output=True, text=True, check=False)
++    assert actual.returncode == 9 and actual.stderr == ""
++    assert json.loads(actual.stdout) == ["-c", "locks", "request", "output"]
++
++
++@pytest.mark.parametrize("child_only", [False, True])
++def test_child_only_profiles_cold_child_without_profiling_parent_fixtures(
++    tmp_path: Path, performance: Any, child_only: bool,
++) -> None:
++    source = tmp_path / "test_observed_child.py"
++    source.write_text('''
++import json, subprocess, sys
++def test_observe():
++    command = [sys.executable, '-IB', '-c', ''' + repr('''
++import json, sys
++# space_nav.research_precision_campaign run_module: artificial marker
++assert sys.flags.isolated and sys.flags.dont_write_bytecode
++print(json.dumps(sys.argv))
++''') + ''', 'kept-argument']
++    result = subprocess.run(command, capture_output=True, text=True)
++    assert result.returncode == 0
++    assert json.loads(result.stdout) == ['-c', 'kept-argument']
++''')
++    profiles = tmp_path / "profiles"
++    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(SCRIPTS),
++               ARIADNA_PERFORMANCE_DIR=str(profiles), ARIADNA_PERFORMANCE_MODE="counters",
++               ARIADNA_PERFORMANCE_CHILD_ONLY="1" if child_only else "0")
++    actual = subprocess.run([sys.executable, "-B", "-m", "pytest", "-p", "ci_performance",
++                             "-p", "no:cacheprovider", "-q", str(source)],
++                            capture_output=True, text=True, cwd=tmp_path, env=env)
++    assert actual.returncode == 0, actual.stdout + actual.stderr
++    assert (profiles / "pytest.profile.json").exists() is not child_only
++    children = list(profiles.glob("subprocess-*.profile.json"))
++    assert len(children) == 1
++    child = json.loads(children[0].read_text())
++    assert child["instrumented"] is True and child["complete"] is True
++    assert child["mode"] == "counters"
++
++
++def _real_continuous_freeze(root: Path) -> Any:
++    """Compile only unchanged stdlib freeze functions into a tiny genuine Git tree."""
++    source = (SCRIPTS.parent / "src/space_nav/research_continuous_cli.py").read_bytes()
++    module_file = root / "src/space_nav/research_continuous_cli.py"
++    module_file.parent.mkdir(parents=True)
++    module_file.write_bytes(source)
++    (root / "a-input.bin").write_bytes(b"abcde")
++    (root / "b-input.bin").write_bytes(b"12345")
++    subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
++    subprocess.run(["git", "-C", str(root), "add", "."], check=True, capture_output=True)
++    subprocess.run(["git", "-C", str(root), "-c", "core.hooksPath=/dev/null",
++                    "-c", "commit.gpgsign=false", "-c", "user.name=Diagnostic fixture",
++                    "-c", "user.email=diagnostic@example.invalid", "commit", "-qm", "artificial freeze"],
++                   check=True, capture_output=True)
++    tree = ast.parse(source)
++    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in {"_pin", "_frozen"}]
++    assert len(functions) == 2
++    namespace: dict[str, Any] = {"__file__": str(module_file), "sha256": hashlib.sha256,
++                                 "Path": Path, "os": os, "subprocess": subprocess, "Any": Any}
++    exec(compile(ast.Module(body=functions, type_ignores=[]), str(module_file), "exec"), namespace)
++    return namespace["_frozen"]
++
++
++def test_continuous_freeze_observer_counts_real_git_content_and_same_size_mutation(
++    tmp_path: Path, performance: Any,
++) -> None:
++    root = tmp_path / "checkout"
++    freeze = _real_continuous_freeze(root)
++    probe = performance.Probe(tmp_path / "profile.json", "counters")
++    probe.start()
++    try:
++        before = freeze()
++        path = root / "a-input.bin"
++        metadata = path.stat()
++        path.write_bytes(b"VWXYZ")
++        os.utime(path, ns=(metadata.st_atime_ns, metadata.st_mtime_ns))
++        after = freeze()
++    finally:
++        probe.stop()
++    assert before["status"] == "" and before["files"] != after["files"]
++    assert before["files"]["a-input.bin"] == hashlib.sha256(b"abcde").hexdigest()
++    assert after["files"]["a-input.bin"] == hashlib.sha256(b"VWXYZ").hexdigest()
++    report = json.loads((tmp_path / "profile.json").read_text())
++    expected_bytes = sum((root / name).stat().st_size for name in before["files"])
++    rows = report["continuous_frozen_calls"]
++    assert len(rows) == 2
++    for row in rows:
++        assert row["complete"] and row["returned"]
++        assert row["repository"] == str(root.resolve()) and row["head"] == before["head"]
++        assert row["frozen_file_count"] == row["completed_pin_calls"] == 3
++        assert row["pin_sha256_update_logical_input_bytes"] == expected_bytes
++        assert row["hash_update_calls"] == row["pin_sha256_update_calls"] == 3
++        assert row["buffered_read_calls"] == 6
++        assert row["inclusive_wall_s"] >= row["hash_update_wall_s"] >= 0
++        assert row["inclusive_wall_s"] >= row["buffered_read_wall_s"] >= 0
++        assert row["inclusive_process_cpu_s"] >= 0 and row["self_user_cpu_s"] >= 0
++        assert row["process_lifetime_maxrss_after_bytes"] >= row["process_lifetime_maxrss_before_bytes"]
++    assert rows[0]["status"] == "" and rows[1]["status"] != ""
++
++
++def test_continuous_failed_freeze_keeps_observed_partial_work_and_original_error(
++    tmp_path: Path, performance: Any,
++) -> None:
++    root = tmp_path / "checkout"
++    freeze = _real_continuous_freeze(root)
++    (root / "b-input.bin").unlink()
++    probe = performance.Probe(tmp_path / "profile.json", "counters")
++    probe.start()
++    try:
++        with pytest.raises(FileNotFoundError):
++            freeze()
++    finally:
++        probe.stop()
++    report = json.loads((tmp_path / "profile.json").read_text())
++    row, = report["continuous_frozen_calls"]
++    assert report["complete"] and row["returned"] and not row["complete"]
++    assert row["pin_sha256_update_logical_input_bytes"] == 5 and row["completed_pin_calls"] == 1
++    assert row["hash_update_calls"] == 1 and row["buffered_read_calls"] == 2
++    assert report["functions"][str(root / "src/space_nav/research_continuous_cli.py") + ":_frozen"]["completed"] == 0
++
++
+ def test_original_pin_stream_and_path_reads_have_distinct_logical_counts(
+     tmp_path: Path, performance: Any,
+ ) -> None:

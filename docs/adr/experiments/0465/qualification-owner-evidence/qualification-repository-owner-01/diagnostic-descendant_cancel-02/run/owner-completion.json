@@ -1,0 +1,189 @@
+{
+  "cancelled": true,
+  "cleanup": [
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel02.work"
+    },
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.repositoryproof.descendantcancel02.power"
+    }
+  ],
+  "completed_time_ns": 1798660185959419000,
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+      "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+    ],
+    "birth": [
+      1798660170,
+      488121
+    ],
+    "coalitions": [
+      71879,
+      71880
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 32515,
+    "ppid": 32514
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798660170,
+        574024
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 32519,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "32519"
+      ],
+      "birth": [
+        1798660170,
+        689228
+      ],
+      "coalitions": [
+        71883,
+        71884
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 32525,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+        "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+      ],
+      "birth": [
+        1798660170,
+        666043
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 32522,
+      "ppid": 32519
+    }
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/intent.json",
+      "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a"
+    ],
+    "birth": [
+      1798660170,
+      413521
+    ],
+    "coalitions": [
+      71879,
+      71880
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 32514,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "receipt": {
+    "max_rss_bytes": 637779968,
+    "monotonic_ns": 111793754311500,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798660170,
+        574024
+      ],
+      "coalitions": [
+        71881,
+        71882
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 32519,
+      "ppid": 1
+    },
+    "raw_wait_status": 15,
+    "returncode": -15,
+    "system_cpu_s": 3.822478,
+    "time_ns": 1798660185834732000,
+    "user_cpu_s": 9.023822,
+    "worker_pid": 32522,
+    "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "ariadna-finite-owner-completion-v1",
+  "success": false,
+  "worker_result": {
+    "cancelled_signals": [
+      15
+    ],
+    "command": [
+      "make",
+      "-f",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-02/run/diagnostic.Makefile",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "ENV=space-nav",
+      "diagnostic"
+    ],
+    "cpu_system_s": 0.132472,
+    "cpu_user_s": 0.276063,
+    "diagnostic_lifecycle_frozen": true,
+    "elapsed_s": 8.607562707999023,
+    "exit_code": -15,
+    "frozen_checkout": true,
+    "intent_sha256": "fdf41d476395dce2e231f5515e65544eaa29e5ba43d1ebbd8b9441f17e55095a",
+    "log_sha256": {
+      "stderr": "3396ebb5442fac29d97a1a1339055c0208782a96237bf1e9c75ec7015c530fa6",
+      "stdout": "8e33128821efef1edeb03e5bef5787b02e213332948e72d8335b86a341c65c2a"
+    },
+    "maxrss_bytes": 109690880,
+    "mode": "diagnostic",
+    "raw_wait_status": 15,
+    "schema": "ariadna-full-qualification-work-result-v1",
+    "source_count": 184,
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "success": false
+  }
+}

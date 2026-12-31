@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 217, in <module>
+    check(actual == {n for n in stable if n.startswith(prefix)}, 'current-stable-path-set:' + prefix)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 47, in check
+    raise AssertionError(label)
+AssertionError: current-stable-path-set:src/

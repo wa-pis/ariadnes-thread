@@ -1,0 +1,51 @@
+{
+  "after_exists": false,
+  "full_result_exists": false,
+  "global_process_enumeration": false,
+  "known_processes": [
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798631850.532718,
+      "pid": 7349
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798631850.665293,
+      "pid": 7354
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798631858.251452,
+      "pid": 7384
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798646840.626502,
+      "pid": 68686
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798646841.202238,
+      "pid": 68689
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798646842.054286,
+      "pid": 68708
+    },
+    {
+      "alive": false,
+      "expected_birth_unix_s": 1798631872.137852,
+      "pid": 7460
+    }
+  ],
+  "last_monitor_frame": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/monitoring/105266179274083.json",
+  "last_monitor_sha256": "b3c3ec2d943b960ca8aac24a77a3c0159f6a81726c484c298d1aab1e6619b36f",
+  "make_stderr": "make: *** [test-live] Terminated: 15\n",
+  "monotonic_s": 105553.766966166,
+  "observer_exit_sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a",
+  "original_processes_still_observed": [],
+  "schema": "ariadna-interrupted-qualification-known-process-observation-v1",
+  "signals_or_restarts": false,
+  "unix_s": 1798647940.0946372
+}

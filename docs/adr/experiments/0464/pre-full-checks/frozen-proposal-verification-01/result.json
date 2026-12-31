@@ -1,0 +1,59 @@
+{
+  "actual_native_boundary_store": true,
+  "actual_open_seed_review_reconstruction": true,
+  "actual_prepare_initial_action": true,
+  "canonical_writes": 0,
+  "claims": 0,
+  "cpu_s": 352.976127,
+  "elapsed_s": 353.04643341699557,
+  "forbidden_import_attempts": [],
+  "global_radius_hex": "0x1.8000000000000p+0",
+  "initial_action": "frozen-proposal",
+  "initial_model_admitted": true,
+  "initial_model_kind": "coordinate-observed",
+  "initial_state_unchanged": true,
+  "lineage": {
+    "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/checked-prefix.json",
+      "sha256": "7dad4b64e64b6cdb484b8f1ae9b325bf2be1607226763af2c62e95120a6dbcf2"
+    },
+    "seed": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/seed-review.json",
+      "sha256": "7e3aafd093282017c587bed882f52b757d0cc1cc4213bb3440df3e33ef828239"
+    }
+  },
+  "local_cap": 0.125,
+  "maximum_resident_set_size_bytes": 1592377344,
+  "native_dispatches": 0,
+  "optimizer_calls": 0,
+  "passed": true,
+  "physical_validation": false,
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal/proposal.json",
+    "sha256": "66253816f3eb3db23e23ef9ae2d26ed759b15ed62c685490ff45e76fdd395fcb"
+  },
+  "proposal_admitted": true,
+  "qualification_authority": false,
+  "qualified": false,
+  "retained_execution_authorized": false,
+  "runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "schema": "ariadna-e47-scoped-frozen-proposal-assembly-v1",
+  "scientific_imports": [],
+  "selected_axes": [
+    3,
+    4,
+    6
+  ],
+  "source_count": 183,
+  "source_runtime_unchanged": true,
+  "source_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e",
+  "static_seed_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/result.json",
+    "sha256": "1bbdc8e6401d9a7dd4cea59466be1e5c950043f2b0ebcee286b03affc0027961"
+  }
+}

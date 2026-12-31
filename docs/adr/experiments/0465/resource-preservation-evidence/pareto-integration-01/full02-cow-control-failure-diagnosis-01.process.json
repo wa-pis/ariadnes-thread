@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "import importlib.util,json\nfrom pathlib import Path\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\")/'full02-temp-archive-assessment-01'\ns=importlib.util.spec_from_file_location('cow_failed_metadata',w/'clone-controls.py');m=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nr=json.loads((w/'control-01/operation-01-before.json').read_bytes());b=r['before'];c=m.pin(Path(r['temporary']));original=m.pin(Path(b['path']))\nprint(json.dumps({'original_still_identical':m.same_identity(b,original),'temporary':r['temporary'],'original_payload_sha256':b['sha256'],'clone_payload_sha256':c['sha256'],'metadata_difference':{k:{'original':b['preserved'][k],'clone':c['preserved'][k]} for k in b['preserved'] if b['preserved'][k]!=c['preserved'][k]},'device_equal':b['dev']==c['dev'],'inodes_distinct':b['ino']!=c['ino']},sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.40402099999999996,
+  "elapsed_s": 0.40985083299165126,
+  "maxrss_bytes_host_recorder": 35684352,
+  "pid": 95789,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c2aff102ea474a03bb192cf89a4e527e7dcbe4c8c466dcc0dcd7b19540610c51"
+}

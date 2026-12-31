@@ -1,0 +1,30 @@
+2026-12-30 23:56:21 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   InternalPreventDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 403(WindowServer): [0x0001a77400099c54] 00:01:43 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d2c service:AppleHIDKeyboardEventDriverV2 product:Apple Internal Keyboard / Trackpad eventType:3"  
+	Timeout will fire in 497 secs Action=TimeoutActionRelease
+   pid 346(powerd): [0x0001a94700019eb9] 00:55:16 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 346(powerd): [0x0001aec00010826b] 00:01:50 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+	Timeout will fire in 190 secs Action=TimeoutActionTurnOff
+   pid 374(apsd): [0x0001b632000ba238] 00:00:10 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 9 secs Action=<unknown action>
+   pid 374(apsd): [0x0001b632000ba23b] 00:00:10 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 9 secs Action=<unknown action>
+   pid 374(apsd): [0x0001b632000ba23d] 00:00:10 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 10 secs Action=<unknown action>
+   pid 33751(caffeinate): [0x0001b63c0001a242] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of Process ID 33736
+	Created for PID: 33736. 
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+No kernel assertions.

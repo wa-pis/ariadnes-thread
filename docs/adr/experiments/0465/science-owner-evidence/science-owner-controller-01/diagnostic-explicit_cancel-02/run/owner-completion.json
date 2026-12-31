@@ -1,0 +1,156 @@
+{
+  "cancelled": true,
+  "cleanup": {
+    "bootout_returncode": null,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.scienceproof.explicitcancel02.work"
+  },
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+      "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+    ],
+    "birth": [
+      1798662118,
+      605398
+    ],
+    "coalitions": [
+      72353,
+      72354
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 37215,
+    "ppid": 37214
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798662118,
+        788556
+      ],
+      "coalitions": [
+        72357,
+        72358
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 37228,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "37214"
+      ],
+      "birth": [
+        1798662118,
+        695702
+      ],
+      "coalitions": [
+        72355,
+        72356
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 37220,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+        "artificial-worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+        "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+      ],
+      "birth": [
+        1798662118,
+        877565
+      ],
+      "coalitions": [
+        72357,
+        72358
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 37230,
+      "ppid": 37228
+    }
+  },
+  "mode": "artificial",
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+      "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+    ],
+    "birth": [
+      1798662118,
+      524565
+    ],
+    "coalitions": [
+      72353,
+      72354
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 37214,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "power_cleanup": {
+    "bootout_returncode": 0,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.scienceproof.explicitcancel02.power"
+  },
+  "receipt": {
+    "max_rss_bytes": 39895040,
+    "monotonic_ns": 113501957952291,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798662118,
+        788556
+      ],
+      "coalitions": [
+        72357,
+        72358
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 37228,
+      "ppid": 1
+    },
+    "raw_wait_status": 15,
+    "returncode": -15,
+    "system_cpu_s": 0.016869,
+    "time_ns": 1798662119438449000,
+    "user_cpu_s": 0.068509,
+    "worker_pid": 37230,
+    "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scientific_authority": false,
+  "success": false,
+  "success_scope": "owned-process-completion-only",
+  "worker_started": true
+}

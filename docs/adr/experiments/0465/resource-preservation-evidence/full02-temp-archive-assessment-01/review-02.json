@@ -1,0 +1,91 @@
+{
+  "actual_original_failed_clone_difference": {
+    "xattrs_hex": {
+      "clone": {
+        "com.apple.provenance": "010200c87b6363f63494d7"
+      },
+      "original": {
+        "com.apple.provenance": "01020003f9423336be75e4"
+      }
+    }
+  },
+  "checks": "Ruff raw0; AST parse; --help raw0/empty stderr; pure metadata closure cases using preserved actual inspect01 pins and observed clone provenance; no clone/inspect/control/bulk02 run",
+  "fresh02_outputs_absent": true,
+  "helper_sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d",
+  "no_fixture_or_provenance_mutation_by_preparer": true,
+  "old_helper_pin_unchanged": true,
+  "old_plan_pin_unchanged": true,
+  "plan_sha256": "4c7e9392c3c88035ac083bd51ba4fda3623cae986254887bc5abf0889df4b14c",
+  "schema": "ariadna-full02-cow02-preparation-review-v1",
+  "test_count": 17,
+  "tests": [
+    {
+      "name": "all29 unchanged inspect closure",
+      "passed": true
+    },
+    {
+      "name": "actual observed provenance-only new-inode difference",
+      "passed": true
+    },
+    {
+      "name": "same_identity retains exact provenance and inode comparison",
+      "passed": true
+    },
+    {
+      "name": "changed mode",
+      "passed": true
+    },
+    {
+      "name": "changed uid",
+      "passed": true
+    },
+    {
+      "name": "changed gid",
+      "passed": true
+    },
+    {
+      "name": "changed mtime_ns",
+      "passed": true
+    },
+    {
+      "name": "changed flags",
+      "passed": true
+    },
+    {
+      "name": "changed acl_lines",
+      "passed": true
+    },
+    {
+      "name": "other xattr changed",
+      "passed": true
+    },
+    {
+      "name": "provenance removed",
+      "passed": true
+    },
+    {
+      "name": "unreplaced provenance changed",
+      "passed": true
+    },
+    {
+      "name": "anchor provenance changed",
+      "passed": true
+    },
+    {
+      "name": "anchor inode changed",
+      "passed": true
+    },
+    {
+      "name": "replacement retained original inode",
+      "passed": true
+    },
+    {
+      "name": "payload changed",
+      "passed": true
+    },
+    {
+      "name": "mixed provenance on priorclone does not loosen unchanged identity",
+      "passed": true
+    }
+  ]
+}

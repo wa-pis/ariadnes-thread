@@ -1,0 +1,132 @@
+{
+  "actual_full_traceback": "PENDING. Identification is ordinal inference; no remedy may be selected from that inference alone.",
+  "candidate_function": {
+    "bytes": 1935,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate_test.py",
+    "sha256": "10687c9288acc1e2995b2e95261a8dd5a85c25f5631cba786f186b4a329c68c8"
+  },
+  "candidate_negative_controls": {
+    "bytes": 1945,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-negative-controls.json",
+    "sha256": "895bbde560e28b3cfe8131dc643179d410aed1e7a4b1dffdcb96a821f5dabd88"
+  },
+  "candidate_oracle": [
+    "Keep ordinary maintained default total cap; no short20ms scheduling race and no increased arbitrary elapsed tolerance.",
+    "At first patched _request, require positive one-shot timer within declared total cap, callable temporary handler distinct from previous handler and unblocked SIGALRM.",
+    "Raise SIGALRM synchronously only in this private test process; require actual production TimeoutError handler, exactly one request entry and no output.",
+    "Observe exact timer/handler/mask restoration before explicit test-finally safety cleanup.",
+    "Leave all production sources/caps/deadline rounding/scientific tolerances unchanged."
+  ],
+  "candidate_patch": {
+    "bytes": 2391,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-test-only.patch",
+    "sha256": "502261d4dc0d0f88f6b4926c4e86a937a4d0ce5af006868965d1f403199623ea"
+  },
+  "candidate_positive": "One equivalent external candidate pytest run passed with actual repository offline guard, no cache and fresh external basetemp.",
+  "candidate_scope_limit": "This test proves arming order and actual signal-handler delivery/cleanup. It does not measure OS real-timer expiration latency; existing expiration tests cover that separately.",
+  "canonical_writes": 0,
+  "decision_gate": "Await actual full traceback and natural terminal/freeze release. Candidate unapplied; root decides remedy and qualification. Preserve all full/failed results; no failed full may be relabelled pass.",
+  "existing_coverage_reviewed_not_rerun": {
+    "tests/test_research_sensitivity_derived.py:296": "Smaller-only phase caps and actual watchdog preventing audit.",
+    "tests/test_research_sensitivity_derived.py:410": "Real20ms expiration in blocking preclaim read and restoration/no output.",
+    "tests/test_research_sensitivity_derived.py:436": "Actual claimed-source timeout with retained veto and no later audit.",
+    "tests/test_research_sensitivity_derived.py:531": "Bounded phase/readback interruption and no later audit."
+  },
+  "finite_negative_control_count": 5,
+  "full_failure_cause_confirmed": false,
+  "independent_candidate_review": "Held v01 bytes sent to independent author/reviewer; feedback pending. Candidate captures existing handler/mask, without deliberately blocked sentinel entry.",
+  "inference": {
+    "bytes": 1460,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-failure-node-inference-01.json",
+    "sha256": "b16b26c81f7676bc0bf61310e12446198435e8878646c5d72e4f467d664b4d3d"
+  },
+  "investigation_completed": true,
+  "logical_oracle_problem": "Outer elapsed includes import/setup before the deadline start, plus scheduling/cleanup. Neither duration is bounded by the armed-before-request contract; correct alarm expiry does not imply a150ms host-latency guarantee. This source argument does not attribute the still-unseen full traceback.",
+  "negative_controls_refused": [
+    "unarmed-before-request",
+    "nonraising-handler",
+    "blocked-before-request",
+    "timer-leak",
+    "handler-not-restored"
+  ],
+  "original_isolated": "One unchanged-node -IB/offline/no-cache run passed (pytest1 passed in0.11s, raw0/return0). No retries. A local pass cannot establish full success or explain its failure.",
+  "other_process_signals": 0,
+  "physical_or_native_science_operations": 0,
+  "processes": {
+    "candidate-isolated-01": {
+      "elapsed_s": 0.15615812499891035,
+      "receipt": {
+        "bytes": 1037,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-isolated-01.process.json",
+        "sha256": "78f3df914770c9856be5683172fe98ed9728cbcf53e35ba27b38f1737cb61984"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-isolated-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-isolated-01.stdout",
+        "sha256": "5b19689a97d618d5cdfce632de67285a8efa3c57100a80350a5bb7ca9e05ae34"
+      }
+    },
+    "candidate-negative-controls-01": {
+      "elapsed_s": 0.08855720899009611,
+      "receipt": {
+        "bytes": 670,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-negative-controls-01.process.json",
+        "sha256": "2f3b4af865f0f28086b003376ed6ddd1409aaf99c7b3d0177c85216715e331ce"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-negative-controls-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 85,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/candidate-negative-controls-01.stdout",
+        "sha256": "c66bf56c121e42c1b07854ecaa82c69078fa91dd33f57d8fc222e29870602349"
+      }
+    },
+    "original-isolated-01": {
+      "elapsed_s": 0.231640875004814,
+      "receipt": {
+        "bytes": 859,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/original-isolated-01.process.json",
+        "sha256": "b33bf2d297295228925920ceed1a6ae08d49180990d61d7796b715af357bddda"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/original-isolated-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/original-isolated-01.stdout",
+        "sha256": "c91dad03511eb111dba9f317cdb7962c64ec389c7d259de488e167c78aac1b31"
+      }
+    }
+  },
+  "retry_until_green": false,
+  "schema": "ariadna-full03-watchdog-independent-investigation-v1",
+  "signal_scope": "Only SIGALRM/timers within each isolated diagnostic process; no signal or OS control directed at full03 or any other process.",
+  "source_after": {
+    "bytes": 473,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/after-source-pins.json",
+    "sha256": "ee3d5d436b695f7222ddd139b77d6cb510ec21bc0ed495bf43863001f6942aa5"
+  },
+  "source_before": {
+    "bytes": 473,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/before-source-pins.json",
+    "sha256": "ee3d5d436b695f7222ddd139b77d6cb510ec21bc0ed495bf43863001f6942aa5"
+  },
+  "source_facts": [
+    "central_trial_cli.run_episode lines278-290 lazily imports watchdog before internal monotonic start, then enters watchdog before _run_episode.",
+    "_run_episode lines298-303 calls _request before claim/output creation, then request deadline can only shorten the maintained episode deadline.",
+    "sensitivity_derived._episode_watchdog lines303-324 installs actual SIGALRM handler, unblocks SIGALRM and arms one-shot ITIMER_REAL before yield; finally disarms and restores handler/mask.",
+    "central_response_cli._deadline uses inward rounding protecting exact and floating cap subtraction; candidate changes none of it.",
+    "Old test lines200-211 measures outside the lazy import and asserts outer elapsed<0.15 after a0.02 runtime cap."
+  ],
+  "source_unchanged": true
+}

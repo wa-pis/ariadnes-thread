@@ -1,0 +1,156 @@
+{
+  "cancelled": false,
+  "cleanup": {
+    "bootout_returncode": null,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.scienceproof.boundary02.work"
+  },
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+      "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+    ],
+    "birth": [
+      1798662071,
+      794972
+    ],
+    "coalitions": [
+      72317,
+      72318
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 36658,
+    "ppid": 36657
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798662071,
+        980805
+      ],
+      "coalitions": [
+        72327,
+        72328
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36674,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "36657"
+      ],
+      "birth": [
+        1798662071,
+        885839
+      ],
+      "coalitions": [
+        72321,
+        72322
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 36664,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+        "artificial-worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+        "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+      ],
+      "birth": [
+        1798662072,
+        60005
+      ],
+      "coalitions": [
+        72327,
+        72328
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36676,
+      "ppid": 36674
+    }
+  },
+  "mode": "artificial",
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+      "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+    ],
+    "birth": [
+      1798662071,
+      714037
+    ],
+    "coalitions": [
+      72317,
+      72318
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 36657,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "power_cleanup": {
+    "bootout_returncode": 0,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.scienceproof.boundary02.power"
+  },
+  "receipt": {
+    "max_rss_bytes": 46727168,
+    "monotonic_ns": 113499750400625,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798662071,
+        980805
+      ],
+      "coalitions": [
+        72327,
+        72328
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36674,
+      "ppid": 1
+    },
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "system_cpu_s": 0.110079,
+    "time_ns": 1798662117230892000,
+    "user_cpu_s": 0.12933999999999998,
+    "worker_pid": 36676,
+    "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scientific_authority": false,
+  "success": true,
+  "success_scope": "owned-process-completion-only",
+  "worker_started": true
+}

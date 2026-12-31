@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/extend_new_default.py", line 111, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/extend_new_default.py", line 55, in main
+    frontier_point=s.solve_point(problem,beta,starts=[z,problem.anchor])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/study.py", line 261, in solve_point
+    z,exact,discovery=problem.numerically_solve(beta,starts=starts)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/study.py", line 171, in numerically_solve
+    if mix>.1:raise RuntimeError('No exact-feasible interior witness after numerical discovery')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: No exact-feasible interior witness after numerical discovery

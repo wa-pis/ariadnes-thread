@@ -1,0 +1,66 @@
+{
+  "component_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+    "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+  },
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "f41bd0c621d271685d0aade66adbbfa0d9573e11b9bf281673c8d9ba7fd22615"
+  },
+  "diagnostic_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-03.json",
+    "sha256": "06b36c8da594bc7a4b8631498bcc797e8dfe097c19f6f2d2fff747ca74aaf7c1"
+  },
+  "freeze_argv_template": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "freeze",
+    "--mode",
+    "full",
+    "--output",
+    "ROOT_SELECTED_FRESH_QUALIFICATION_DIRECTORY",
+    "--label",
+    "ROOT_SELECTED_NEW_LABEL",
+    "--requester-pid",
+    "ROOT_OBSERVED_REQUESTER_PID",
+    "--source-count",
+    "ROOT_FROZEN_FINAL_SOURCE_COUNT",
+    "--source-sha256",
+    "ROOT_FROZEN_FINAL_SOURCE_DIGEST",
+    "--evidence",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-03.json",
+    "--component-proof",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json"
+  ],
+  "full_workload_argv": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "gates": [
+    "root independent source and raw-evidence review",
+    "freeze final checkout and root-selected final source pins; no mutations throughout full Make",
+    "actual final requester birth before cold/launch; native owner birth/responsibility/registration admitted dynamically before worker release"
+  ],
+  "installation": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+  "interrupted_previous_full_not_reused": true,
+  "no_arbitrary_full_timeout": true,
+  "python": {
+    "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "restart": false,
+  "schedule": false,
+  "schema": "ariadna-repository-full-owner-pending-plan-v1",
+  "science_authority": false,
+  "status": "not frozen; no full launch",
+  "subsequent_commands": [
+    "cold INTENT_PATH INTENT_SHA256",
+    "launch INTENT_PATH INTENT_SHA256",
+    "audit INTENT_PATH INTENT_SHA256"
+  ]
+}

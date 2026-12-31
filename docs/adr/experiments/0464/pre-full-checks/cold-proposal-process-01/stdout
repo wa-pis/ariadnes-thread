@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "sources_unchanged": true,
+  "records": [
+    {
+      "mode": "static",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/guard.py",
+        "static",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/static.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 0.3093680419988232,
+      "cpu_s": 0.306486,
+      "maximum_rss_bytes": 193904640
+    },
+    {
+      "mode": "propose",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/guard.py",
+        "propose",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 0.5029494169866666,
+      "cpu_s": 0.493921,
+      "maximum_rss_bytes": 209960960
+    },
+    {
+      "mode": "check",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/guard.py",
+        "check",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 0.3290349159942707,
+      "cpu_s": 0.326499,
+      "maximum_rss_bytes": 194854912
+    }
+  ]
+}

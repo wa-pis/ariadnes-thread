@@ -1,0 +1,208 @@
+{
+  "identities": {
+    "controller": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          238326
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40297,
+        "ppid": 40296
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    "make": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798662521,
+          969215
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/usr/bin/git",
+        "pid": 40373,
+        "ppid": 40304
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    "native_owner": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          138451
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 40296,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    "observer": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662513,
+          403970
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40302,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    "power": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "40302"
+        ],
+        "birth": [
+          1798662513,
+          522619
+        ],
+        "coalitions": [
+          72473,
+          72474
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 40307,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_birth_alive": false
+    },
+    "worker": {
+      "error": {
+        "text": "E37: E47 BSD process identity unavailable",
+        "type": "ValueError"
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          508815
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40304,
+        "ppid": 40302
+      },
+      "observed": null,
+      "same_birth_alive": false
+    }
+  },
+  "jobs": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.paretoqualification03.work"
+      ],
+      "returncode": 113,
+      "stderr": {
+        "bytes": 109,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-terminal-independent-review-01/work.print.stderr",
+        "sha256": "13f7ecb404ab7de81d37ed0a17fee0bf5fec7c01b11f17e06e27e7826c55c119"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-terminal-independent-review-01/work.print.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.paretoqualification03.power"
+      ],
+      "returncode": 113,
+      "stderr": {
+        "bytes": 110,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-terminal-independent-review-01/power.print.stderr",
+        "sha256": "066337f07be30ae66807c6fe26f6f3459a1ee1534e7696c325139c1920240768"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-terminal-independent-review-01/power.print.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "time_ns": 1798677001278258000
+}

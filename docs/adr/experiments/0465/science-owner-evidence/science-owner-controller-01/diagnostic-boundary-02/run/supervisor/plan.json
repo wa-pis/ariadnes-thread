@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "artificial-worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+    "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+      "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+    ],
+    "birth": [
+      1798662071,
+      714037
+    ],
+    "coalitions": [
+      72317,
+      72318
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 36657,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.scienceproof.boundary02.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor",
+  "proposal_sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334",
+  "qualification_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

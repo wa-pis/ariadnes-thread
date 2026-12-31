@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/amd64",
+    "--network",
+    "none",
+    "python:3.12.13-slim",
+    "/bin/sh",
+    "-c",
+    "uname -a; ldd --version | head -1; grep -m1 \"model name\" /proc/cpuinfo"
+  ],
+  "cpu_s": 0.149477,
+  "elapsed_s": 0.4522754170029657,
+  "maxrss_bytes": 57475072,
+  "raw_wait_status": 256,
+  "returncode": 1
+}

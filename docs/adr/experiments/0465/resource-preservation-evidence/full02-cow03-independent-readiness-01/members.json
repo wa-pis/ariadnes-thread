@@ -1,0 +1,41 @@
+{
+  "exclusions": [
+    "members.json (self)",
+    "delivery.json (final descriptor)"
+  ],
+  "member_count": 6,
+  "members": [
+    {
+      "bytes": 48906,
+      "path": "report.json",
+      "sha256": "04f3ec486ba9b00916cbde2533e50f93a1946efc92a4acf6ca4809bd7d620a86"
+    },
+    {
+      "bytes": 2679,
+      "path": "report.md",
+      "sha256": "639e39bebea15a510c1770357b649664ceb4609769d3acf336ed97672416ebf3"
+    },
+    {
+      "bytes": 643,
+      "path": "review-01.process.json",
+      "sha256": "d3b2706b93221fd38660b3c4bde53046bb9ed309c1aef12e7f1fdbbdd362ec2f"
+    },
+    {
+      "bytes": 0,
+      "path": "review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 358,
+      "path": "review-01.stdout",
+      "sha256": "1a6ebc7b1599290949e39bf314334259a14c42a037cf2d1720bf558f49024778"
+    },
+    {
+      "bytes": 12169,
+      "path": "review.py",
+      "sha256": "8b9d0b93a7a356e674f746b6194a3672909861b060d8cd1c094b0c29a61a9127"
+    }
+  ],
+  "schema": "ariadna-external-readiness-review-members-v1",
+  "total_bytes": 64755
+}

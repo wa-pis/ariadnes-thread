@@ -1,0 +1,149 @@
+{
+  "new_selector": {
+    "z": [
+      0.1249999999999998,
+      -0.022270902283681556,
+      -0.0829755619514225
+    ],
+    "z_hex": [
+      "0x1.ffffffffffff2p-4",
+      "-0x1.6ce2ef3d7e23fp-6",
+      "-0x1.53de2ecf2d63ep-4"
+    ],
+    "fine_coarse_gains_SI": {
+      "fine": [
+        12635.838790739428,
+        0.3268318878550364
+      ],
+      "coarse": [
+        12635.777150447493,
+        0.32680439254448396
+      ]
+    },
+    "worst_position_gain_m": 12635.777150447493,
+    "worst_speed_gain_m_s": 0.32680439254448396,
+    "original_gate_caps_pass": true,
+    "attainable_range_metrics": {
+      "position_utility": 0.8001517349194567,
+      "speed_utility": 0.800540326701599,
+      "minmax_regret": 0.19984826508054332,
+      "ideal_distance": 0.28235348471022625,
+      "knee_chord_distance": 0.424753430177176
+    },
+    "uncertainty": {
+      "column_envelope_gate_units": [
+        0.9805106114280835,
+        3.618250546262823
+      ],
+      "column_envelope_SI": [
+        9.805106114280836,
+        0.0003618250546262823
+      ],
+      "closed_block_screen_passed": true,
+      "closed_block_screen_has_active_rows": false,
+      "formal_physical_or_curvature_bound": false
+    },
+    "diagonal_even_proxy": {
+      "coarse": {
+        "diagonal_even_response_correction_SI": [
+          -2.3904181342315383,
+          75.12400984306353,
+          31.335563238674265,
+          -0.018932186754653343,
+          -0.04242743914197733,
+          -0.016637534803729353
+        ],
+        "norms_SI": [
+          81.4324780246931,
+          0.04934899038282918
+        ],
+        "unmeasured_cross_terms": true,
+        "rigorous_error_bound": false
+      },
+      "fine": {
+        "diagonal_even_response_correction_SI": [
+          -2.3901118383707107,
+          75.12470809856194,
+          31.33587963513111,
+          -0.018932527028874782,
+          -0.04242779645031866,
+          -0.01663768954953717
+        ],
+        "norms_SI": [
+          81.43323494741863,
+          0.04934948028982195
+        ],
+        "unmeasured_cross_terms": true,
+        "rigorous_error_bound": false
+      }
+    }
+  },
+  "fixed_box_policy": {
+    "exact_gate_unit_envelope": [
+      [
+        "14344078115855781",
+        "9007199254740992"
+      ],
+      [
+        "25623380969890393",
+        "4503599627370496"
+      ]
+    ],
+    "SI_envelope": [
+      15.92512579124492,
+      0.0005689533504302878
+    ],
+    "selector_penalized_worst_gains_SI": [
+      12619.852024656248,
+      0.3262354391940537
+    ],
+    "conservative_endpoint_gain_scales_SI": [
+      15767.648411081618,
+      0.4076090349209122
+    ],
+    "selector_robust_ideal_gain_utilities": [
+      0.8003636113414936,
+      0.80036361131532
+    ],
+    "physical_or_nonlinear_bound": false,
+    "same_as_pointwise_penalty_oracle": false,
+    "normalization": "Worst fine/coarse gain minus a fixed measured-box empirical column envelope, divided by independently certified attainable endpoint gain under those stronger affine caps."
+  },
+  "frontier_efficiency": {
+    "beta_m_s": 0.3268043925444839,
+    "frontier_position_minus_selector_m": -1.2577747838804498e-06,
+    "dominance_improvement_upper_m": 2.3681881542079164e-08,
+    "interpretation": "Independent nominal epsilon-frontier at selector worst speed. A positive gap can reflect the stricter empirical-box policy and finite certificate/tie tolerances; it is not a physical defect."
+  },
+  "diagnostics": {
+    "0.99": {
+      "beta_m_s": 0.4041464603739908,
+      "worst_position_gain_m": 1298.3187378443727,
+      "worst_speed_gain_lower_m_s": 0.4041464603741451,
+      "position_dual_gap_m_up": "0.000004249822"
+    },
+    "0.98": {
+      "beta_m_s": 0.4000641728954657,
+      "worst_position_gain_m": 2578.9990771274915,
+      "worst_speed_gain_lower_m_s": 0.4000641729015408,
+      "position_dual_gap_m_up": "0.007297591813"
+    },
+    "0.95": {
+      "beta_m_s": 0.3878173104598902,
+      "worst_position_gain_m": 6421.036296476994,
+      "worst_speed_gain_lower_m_s": 0.3878173104604838,
+      "position_dual_gap_m_up": "0.000000295197"
+    },
+    "0.9": {
+      "beta_m_s": 0.3674058730672644,
+      "worst_position_gain_m": 11537.264420549454,
+      "worst_speed_gain_lower_m_s": 0.36740587562686783,
+      "position_dual_gap_m_up": "0.001053427496"
+    }
+  },
+  "resources": {
+    "wall_s": 0.22693283300031908,
+    "cpu_s": 0.18813999999999997,
+    "maximum_rss_bytes": 267026432
+  }
+}

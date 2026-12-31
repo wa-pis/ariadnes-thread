@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/job.plist"
+  ],
+  "cpu_s": 0.0020659999999999997,
+  "maxrss_bytes": 1802240,
+  "pid": 36671,
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/job.plist"
+      ],
+      "birth": [
+        1798662071,
+        971043
+      ],
+      "coalitions": [
+        72317,
+        72318
+      ],
+      "executable": "/bin/launchctl",
+      "pid": 36671,
+      "ppid": 36658
+    },
+    "responsible_pid": 36657
+  },
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798662071974347000
+}

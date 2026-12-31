@@ -1,0 +1,46 @@
+matrix_context,scope,algorithm,radius,production_admitted,original_caps_pass,position_fine_gain_m,position_coarse_gain_m,speed_fine_gain_m_s,speed_coarse_gain_m_s,physical_validation,reason
+current-scoped-center,measured axes 3/4/6,E46-objective-current-scope-counterfactual,0.125,,False,-16160.05932095109,-16159.964327351396,0.4596159387862236,0.4596394119977004,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,P1,0.125,,True,1027.0002609692986,1027.0026581207283,0.40502153172368155,0.4050110872475852,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,P2,0.125,,True,2595.8778068573556,2595.8717552854273,0.4000235533174755,0.4000100170652874,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,P3,0.125,,True,5731.688878999311,5731.665947635406,0.39003441784546,0.39001473402213865,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,P4,0.125,,True,8869.44220841029,8869.402379652865,0.38003608045721,0.38001018575117174,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,P5,0.125,,True,11833.705413579759,11833.648855858628,0.3602767120796211,0.36024765484365945,False,diagnostic control/objective
+current-scoped-center,measured axes 3/4/6,old-E47-published,0.125,False,True,18.515978747392527,18.52379812029323,0.40823439803123446,0.40822593091756876,False,saved affine proposal only
+current-scoped-center,measured axes 3/4/6,repaired-E47-unpublished,0.125,True,True,17.64011181603561,17.647935903149467,0.4082371882056201,0.40822872281118683,False,saved affine proposal only
+current-scoped-center,measured axes 3/4/6,new-E47-default,0.125,True,True,12635.838790739428,12635.777150447493,0.3268318878550364,0.32680439254448396,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,8.0,True,True,1182049573.775202,1181951510.782218,46.21378400991425,46.230059387565205,False,saved affine proposal only
+historical-E46-center,measured full seven controls,repaired-E47-legacy,8.0,True,True,1182049573.7606645,1181951510.767684,46.21378401242519,46.230059389806,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,8.0,False,True,1446292559.181068,1446192682.178501,0.0559943480322836,0.0727927757043275,False,uncertified-endpoint
+historical-E46-center,measured full seven controls,E46-balance-blocks,4.0,True,True,593672821.811055,593614442.73893,46.17521714990582,46.1851381980815,False,saved affine proposal only
+historical-E46-center,measured full seven controls,repaired-E47-legacy,4.0,True,True,593672818.0708694,593614438.9987195,46.17521782452849,46.18513887873966,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,4.0,False,True,77394.19159770012,78886.33660197258,47.48348591149573,47.48348591149609,False,uncertified-endpoint
+historical-E46-center,measured full seven controls,E46-balance-blocks,2.0,True,True,251968064.6719408,251940629.18112278,46.26890597769169,46.2738913224137,False,saved affine proposal only
+historical-E46-center,measured full seven controls,repaired-E47-legacy,2.0,True,True,251968064.680506,251940629.18968916,46.26890597597508,46.27389131095529,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,2.0,False,True,473620581.0829294,473594203.6377871,0.014001690535142552,0.018973619601374957,False,uncertified-endpoint
+historical-E46-center,measured full seven controls,E46-balance-blocks,1.5,True,True,146711015.81603408,146692054.11070108,45.591212209604855,45.59475515795059,False,saved affine proposal only
+historical-E46-center,measured full seven controls,repaired-E47-legacy,1.5,True,True,146711015.90668917,146692054.2013514,45.59121219769303,45.594755146049785,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,1.5,True,True,232586626.15460157,232566666.53740048,29.88442282398278,29.888169537003318,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,1.0,True,True,10694306.64921403,10685606.23070836,45.561654384914476,45.56338489003356,False,saved affine proposal only
+historical-E46-center,measured full seven controls,repaired-E47-legacy,1.0,True,True,10694305.64640522,10685605.227936506,45.56165451666705,45.56338502161884,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,1.0,True,True,145504623.54617834,145491588.72632623,26.16464493638778,26.167155149049325,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,0.5,False,False,-133587138.24163556,-133586139.88233209,45.53209744265052,45.53201528247711,False,no-robust-two-block-prediction
+historical-E46-center,measured full seven controls,repaired-E47-legacy,0.5,True,True,3910.7776391506195,17.640185356140137,27.96608658562651,27.966904463838087,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,0.5,True,True,82680605.15056133,82674268.74744177,15.561882534285088,15.563153902071086,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,0.03125,False,False,-16169165.105868578,-16168782.671236992,6.297417687160313,6.2973313364778996,False,no-robust-two-block-prediction
+historical-E46-center,measured full seven controls,repaired-E47-legacy,0.03125,True,True,246.38646006584167,17.640185356140137,4.780467293979234,4.780489834858478,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,0.03125,True,True,10127070.76923132,10126686.393740177,2.992891136318137,2.9929444541123695,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,0.0009765625,False,False,-505155.08281588554,-505143.1415295601,0.2167637534115289,0.2167605539558048,False,no-robust-two-block-prediction
+historical-E46-center,measured full seven controls,repaired-E47-legacy,0.0009765625,True,True,23.705666065216064,17.640185356140137,0.17228771576774307,0.17228763715135867,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,0.0009765625,True,True,337628.21341991425,337616.21522426605,0.11504458751389757,0.11504542466119748,False,saved affine proposal only
+historical-E46-center,measured full seven controls,E46-balance-blocks,0.00048828125,False,False,-252576.4804315567,-252570.50986766815,0.1085207961303182,0.10851919323330513,False,no-robust-two-block-prediction
+historical-E46-center,measured full seven controls,repaired-E47-legacy,0.00048828125,True,True,20.67322611808777,17.640185356140137,0.08631647467047442,0.08631643010728876,False,saved affine proposal only
+historical-E46-center,measured full seven controls,new-E47-default,0.00048828125,True,True,168964.90565776825,168958.90664577484,0.0576887990584306,0.05768921118769795,False,saved affine proposal only
+historical-E46-center,measured full seven controls,original-E47,8.0,True,True,1182049573.7778127,1181951510.7848346,46.213784009463474,46.23005938734389,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,4.0,True,True,593672817.5950015,593614438.5228479,46.1752179103605,46.18513896437658,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,2.0,True,True,251968064.67918277,251940629.18836713,46.268905976242664,46.27389131122711,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,1.0,True,True,10694305.64640522,10685605.227936506,45.56165451666703,45.563385021618835,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,0.5,True,True,3911.6606283187866,18.52313995361328,27.966086469520064,27.96690434773759,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,0.03125,True,True,247.26941585540771,18.523108959197998,4.780467208217003,4.780489749102138,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,0.0009765625,True,True,24.58866000175476,18.52313995361328,0.1722876311285596,0.17228755251797848,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,0.00048828125,True,True,21.556220054626465,18.52313995361328,0.08631638996522525,0.0863163454078429,False,authenticated retained comparison
+historical-E46-center,measured full seven controls,original-E47,1.5,True,True,146711015.86750984,146692054.16217446,45.59121220284102,45.594755151195486,False,authenticated retained first proposal

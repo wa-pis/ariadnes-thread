@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "tests/test_e47_coordinate_handoff.py",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/pytest"
+  ],
+  "cpu_s": 16.579582000000002,
+  "cpu_system_s": 0.5352399999999999,
+  "cpu_user_s": 16.044342,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 16.612540250003804,
+  "ended_unix_ns": 1798628724078434000,
+  "maximum_resident_set_size_raw": 211091456,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 2294,
+  "raw_wait_status": 256,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 1,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/started.json",
+    "sha256": "e0f8298e084f32d379a54f8d57895d4c41114b19859dd1d930d23d388194093e"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/stdout",
+    "sha256": "9f5da618e3bc99d82f5aeb883dc3e214404970ee4ceecc08dc36e4fb63d06589"
+  }
+}

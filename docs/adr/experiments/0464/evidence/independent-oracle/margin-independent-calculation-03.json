@@ -1,0 +1,119 @@
+{
+  "actual_saved_fixture_projection_matches_full_numeric_operands": true,
+  "authorship_overlap": "This reviewer previously derived the CI755 diagonal analytic oracle and inspected E47 optimization source in this thread; did not author the production margin candidate or saved-case regression.",
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/tests/fixtures/scoped01-numeric-input.json",
+      "sha256": "b151376e9e0088024fbd2276eab5fac9c2ce01cf644dbad8b4f041473e2bab5b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/public-api-replay-01/proposal.json",
+      "sha256": "8aef7500637dac8de0c59db458e81777ac31142b0a406b400efcd798066f9e07"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-replay-01/proposal.json",
+      "sha256": "00c12ba21ff9c22c08d3f5bbc672bdf2c0f2f5227785225bda40a3d9b54625ca"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/source-snapshot/src/space_nav/research_e47/optimization.py",
+      "sha256": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/src/space_nav/research_e47/optimization.py",
+      "sha256": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f"
+    }
+  ],
+  "new_saved_receipt": {
+    "all_dual_nonnegative": true,
+    "analytic_reserve_kg": 159.93371319792547,
+    "caps_match_saved": true,
+    "complementarity_inf": 1.8156426506080073e-09,
+    "complementarity_sum": 1.816245882188019e-09,
+    "exact_feasible": true,
+    "exact_gap_matches_saved_fraction": true,
+    "exact_inactive_complement_zero": true,
+    "fine_position_gain_above_five_noise_m": 0.008846682008645246,
+    "full_seven_control_optimality_claim": false,
+    "full_stationarity_inf": 7.789285858750601e-12,
+    "gap": 1.8173116526387276e-09,
+    "objective_matches_saved_rounding": true,
+    "passes_unchanged_certificate": true,
+    "position_margin_1e_10_nominal_m": 0.8847136868446995,
+    "position_margin_1e_12_nominal_m": 0.008847136868446995,
+    "positive_multiplier_rows": [
+      {
+        "exact_complementarity": 1.8156426506080073e-09,
+        "exact_slack": 9.999109758196914e-13,
+        "index": 23,
+        "label": "fine-0",
+        "multiplier": 1815.8043010975132
+      },
+      {
+        "exact_complementarity": 6.032315800115723e-13,
+        "exact_slack": 1.884274721389363e-12,
+        "index": 25,
+        "label": "coarse-0",
+        "multiplier": 0.3201399313826074
+      }
+    ],
+    "represented_physical_domain_feasible": true,
+    "represented_reserve_kg": 159.9337131971999,
+    "restricted_box_support_correction": 1.0657704507087454e-12,
+    "restricted_stationarity_inf": 7.789285858750601e-12,
+    "tolerance": 1e-07
+  },
+  "old_saved_receipt": {
+    "all_dual_nonnegative": true,
+    "analytic_reserve_kg": 159.93371319792547,
+    "caps_match_saved": true,
+    "complementarity_inf": 1.815230843764453e-07,
+    "complementarity_sum": 1.816131839294761e-07,
+    "exact_feasible": true,
+    "exact_gap_matches_saved_fraction": true,
+    "exact_inactive_complement_zero": true,
+    "fine_position_gain_above_five_noise_m": 0.8847130951251003,
+    "full_seven_control_optimality_claim": false,
+    "full_stationarity_inf": 7.058067684018267e-11,
+    "gap": 1.816236565887532e-07,
+    "objective_matches_saved_rounding": true,
+    "passes_unchanged_certificate": false,
+    "position_margin_1e_10_nominal_m": 0.8847136868446995,
+    "position_margin_1e_12_nominal_m": 0.008847136868446995,
+    "positive_multiplier_rows": [
+      {
+        "exact_complementarity": 1.815230843764453e-07,
+        "exact_slack": 9.999995388133178e-11,
+        "index": 23,
+        "label": "fine-0",
+        "multiplier": 1815.2316809251295
+      },
+      {
+        "exact_complementarity": 9.009955303079514e-11,
+        "exact_slack": 1.008837847749753e-10,
+        "index": 25,
+        "label": "coarse-0",
+        "multiplier": 0.8931024270328998
+      }
+    ],
+    "represented_physical_domain_feasible": true,
+    "represented_reserve_kg": 159.9337131971999,
+    "restricted_box_support_correction": 1.0472659277091628e-11,
+    "restricted_stationarity_inf": 7.058067684018267e-11,
+    "tolerance": 1e-07
+  },
+  "only_production_change_is_open_solver_margin": true,
+  "review_scope": "independent stdlib calculation and source inspection; no source imports, optimizer, native, ODE, claims, Git or canonical mutations",
+  "source_diff": [
+    "--- ",
+    "+++ ",
+    "@@ -22,7 +22,7 @@",
+    " # Relative accuracy of the dimensionless convex objective, not a physical gate.",
+    " GAP_TOLERANCE = 1e-7",
+    " # Solve strictly inside the separately audited caps; protects boundary rounding.",
+    "-SOLVER_INTERIOR = 1e-10",
+    "+SOLVER_INTERIOR = 1e-12",
+    " CLOSED_SOLVER_INTERIOR = 1e-8",
+    " SOLVER_OBJECTIVE_SCALE = 1.0",
+    " SOLVER_FTOL = 1e-16"
+  ]
+}

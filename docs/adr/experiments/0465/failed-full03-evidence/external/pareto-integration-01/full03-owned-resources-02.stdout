@@ -1,0 +1,12 @@
+{
+  "record": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-owned-resource-02.json",
+  "owned_processes": 5,
+  "ps_stdout": "40373 40304 01:26:09   0:00.01   0.0    704 /Applications/Xcode.app/Contents/Developer/usr/bin/make\n40396 40373 01:26:06   0:00.25   0.0  27280 /opt/homebrew/Caskroom/miniforge/base/bin/python\n40397 40396 01:26:06   0:00.01   0.0   1184 /bin/bash\n40416 40397 01:26:05  20:28.43   0.0 1048848 python\n77987 40416    02:20   2:19.74 100.0 307152 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python\n",
+  "same_birth_after": {
+    "40373": true,
+    "40396": true,
+    "40397": true,
+    "40416": true,
+    "77987": true
+  }
+}

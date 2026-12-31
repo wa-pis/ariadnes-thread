@@ -1,0 +1,136 @@
+{
+  "capacity_observation_argv": {
+    "Foundation": [
+      "/usr/bin/osascript",
+      "-l",
+      "JavaScript",
+      "-e",
+      "ObjC.import('Foundation'); var url=$.NSURL.fileURLWithPath('/Users/agrudin/ariadna'); var err=Ref(); var result={}; var items=[['total',$.NSURLVolumeTotalCapacityKey],['available',$.NSURLVolumeAvailableCapacityKey],['important',$.NSURLVolumeAvailableCapacityForImportantUsageKey],['opportunistic',$.NSURLVolumeAvailableCapacityForOpportunisticUsageKey]]; items.forEach(function(item){var value=Ref(); var ok=url.getResourceValueForKeyError(value,item[1],err); result[item[0]]={ok:!!ok,value:ok&&value[0]?ObjC.deepUnwrap(value[0]):null};}); JSON.stringify(result);"
+    ],
+    "df": [
+      "/bin/df",
+      "-k",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01"
+    ]
+  },
+  "capacity_order": "Root records actual outside-sandbox df/Foundation immediately before/after control03 and bulk03, plus helper own statvfs fields. Foundation/df supplement rather than replace the unchanged helper >=256MiB reclaimed_bytes_observed bulk gate. Current Full04 is allocating concurrently; counters are net observations, not causal proof.",
+  "commands": [
+    {
+      "direct_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "inspect",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03"
+      ],
+      "executed": false,
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03",
+      "outside_sandbox_required_for_actual_root_execution": true,
+      "precondition": "Fresh current metadata/quiescence and root static review; no fixture mutation by inspect.",
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/inspect-process",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "inspect",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03"
+      ],
+      "stage": "inspect"
+    },
+    {
+      "direct_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03/result.json",
+        "--receipt-sha256",
+        "<ACTUAL_SUCCESSFUL_INSPECT03_RESULT_SHA256>"
+      ],
+      "executed": false,
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03",
+      "outside_sandbox_required_for_actual_root_execution": true,
+      "precondition": "Actual fresh outside-sandbox inspect03 raw0/success; review receipt before one-file mutation.",
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/control-process",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03/result.json",
+        "--receipt-sha256",
+        "<ACTUAL_SUCCESSFUL_INSPECT03_RESULT_SHA256>"
+      ],
+      "stage": "control"
+    },
+    {
+      "direct_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "bulk",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/bulk-03",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03/result.json",
+        "--receipt-sha256",
+        "<ACTUAL_SUCCESSFUL_CONTROL03_RESULT_SHA256>"
+      ],
+      "executed": false,
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/bulk-03",
+      "outside_sandbox_required_for_actual_root_execution": true,
+      "precondition": "Actual fresh outside-sandbox control03 raw0/success AND its own reclaimed_bytes_observed>=268435456; no Foundation/df substitution, no reuse02, no threshold relaxation.",
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/bulk-process",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+        "bulk",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+        "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/bulk-03",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03/result.json",
+        "--receipt-sha256",
+        "<ACTUAL_SUCCESSFUL_CONTROL03_RESULT_SHA256>"
+      ],
+      "stage": "bulk"
+    }
+  ],
+  "executed_by_preparer": false,
+  "fresh_output_direct_child_required": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01",
+  "helper": {
+    "bytes": 16343,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+    "sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d"
+  },
+  "no_mutation_scope": "No old01/02 outputs overwritten; no live Full04/F03/canonical/raw pack/claims/Q/source controls touched. Only exact29 inactive private Full02 portable archives may be clone targets when root later executes approved control/bulk.",
+  "plan": {
+    "bytes": 14198,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+    "sha256": "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d"
+  },
+  "schema": "ariadna-full02-cow03-future-commands-v1"
+}

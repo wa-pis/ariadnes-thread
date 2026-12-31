@@ -1,0 +1,396 @@
+{
+  "actual_cold_static_propose_check_passed": true,
+  "actual_input_staging_passed": true,
+  "actual_real_store_frozen_proposal_admitted": true,
+  "actual_static_seed_admitted": true,
+  "actual_strict_items_failed": 0,
+  "actual_strict_items_passed": 6,
+  "bytes": 19164536,
+  "candidate_source183_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e",
+  "claims_consumed": 0,
+  "created_unix_s": 1798630318.539575,
+  "files": 62,
+  "full_qualification_completed": false,
+  "independent_proposal_arithmetic_passed": true,
+  "input_custody_sha256": "66abf4ea9fb5516492274b169f2430ea3f09add3a37ac3d4816a5c5ed340667d",
+  "members": [
+    {
+      "bytes": 634,
+      "destination": "cold-proposal-process-01/pins.json",
+      "sha256": "1c8c1dd7330232fc538a34c00bedfca6b2c508b135bc6b38594955d54f78bd64",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/pins.json"
+    },
+    {
+      "bytes": 852,
+      "destination": "cold-proposal-process-01/process.json",
+      "sha256": "2a5441d23c282d5f1c65fa209fdb1cf91f26c1dc384d3282b3230825257690f0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/process.json"
+    },
+    {
+      "bytes": 1758,
+      "destination": "cold-proposal-process-01/record.py",
+      "sha256": "3ea021638f022f0af4dec8d942fce753c44f5b8bceaa36967e0400a241b369d3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/record.py"
+    },
+    {
+      "bytes": 421,
+      "destination": "cold-proposal-process-01/spawn.json",
+      "sha256": "382b501c7664849213316dc5cbd8d41f952fd515c7114c1f5eee5bcfcae7b11e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/spawn.json"
+    },
+    {
+      "bytes": 599,
+      "destination": "cold-proposal-process-01/started.json",
+      "sha256": "1c4a42a028962dc2b57d292cfae8c90e9123cb2bc52b19d58fe47e54dcf79397",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/started.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-proposal-process-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/stderr"
+    },
+    {
+      "bytes": 2712,
+      "destination": "cold-proposal-process-01/stdout",
+      "sha256": "fb047b94c3fb684af4c4c158110dcef8c6fc1c3d84f5857fb632722c629df925",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-proposal-process-01/stdout"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-scoped-proposal-01/check.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/check.stderr"
+    },
+    {
+      "bytes": 123,
+      "destination": "cold-scoped-proposal-01/check.stdout",
+      "sha256": "03c60f5676902b4e663577d458ed560963fa0d15f5a46975b27670c4467b794d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/check.stdout"
+    },
+    {
+      "bytes": 648,
+      "destination": "cold-scoped-proposal-01/guard.py",
+      "sha256": "f19c4db9eb803f13c15e94e2bd129f89aa81838cbe16b6cb8699209206f4c205",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/guard.py"
+    },
+    {
+      "bytes": 40735,
+      "destination": "cold-scoped-proposal-01/proposal/proposal.json",
+      "sha256": "66253816f3eb3db23e23ef9ae2d26ed759b15ed62c685490ff45e76fdd395fcb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal/proposal.json"
+    },
+    {
+      "bytes": 553,
+      "destination": "cold-scoped-proposal-01/proposal/return-00000000.json",
+      "sha256": "fbc0de45e0a5ce3577114a4906d53151f7843a7620123d45c530a72185738776",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal/return-00000000.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-scoped-proposal-01/propose.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/propose.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-scoped-proposal-01/propose.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/propose.stdout"
+    },
+    {
+      "bytes": 43427,
+      "destination": "cold-scoped-proposal-01/result.json",
+      "sha256": "2b00be83e887449b0ab200d0723fd916ff2880834e33c967e72d307f87d4045b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/result.json"
+    },
+    {
+      "bytes": 3147,
+      "destination": "cold-scoped-proposal-01/run.py",
+      "sha256": "2002a8d7b04b4856cdcc89a767bce9c517b1e97872aba4f250a2e1f2e914f326",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/run.py"
+    },
+    {
+      "bytes": 23266,
+      "destination": "cold-scoped-proposal-01/static.json",
+      "sha256": "a789a274b67342d7fb61707723709898ba191cbec217986e1ed5de2346007770",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/static.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-scoped-proposal-01/static.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/static.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "cold-scoped-proposal-01/static.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/static.stdout"
+    },
+    {
+      "bytes": 797,
+      "destination": "frozen-proposal-process-01/pins.json",
+      "sha256": "9b4f0685eb9ed405e05f4508440e9c25f2a78b0dc0c07a28e6f97b67f9614db0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/pins.json"
+    },
+    {
+      "bytes": 1103,
+      "destination": "frozen-proposal-process-01/process.json",
+      "sha256": "80a0e5580619403a50fc7d492cf652e37500ff4bc50e0bf13fccd926b2760ff6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/process.json"
+    },
+    {
+      "bytes": 1925,
+      "destination": "frozen-proposal-process-01/record.py",
+      "sha256": "94d0c7016bd4c7f15928ab47b04596d69d7ee2b5a8603b1f6f82eaff1a3f4d61",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/record.py"
+    },
+    {
+      "bytes": 667,
+      "destination": "frozen-proposal-process-01/spawn.json",
+      "sha256": "190e56cc5b68fa1e439d69947688c261a772e0215b5a9afefe995497d643d02f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/spawn.json"
+    },
+    {
+      "bytes": 845,
+      "destination": "frozen-proposal-process-01/started.json",
+      "sha256": "990bba801131c80cf5db816891788d4457074dba45551fbd7d91bd7f73249021",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/started.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "frozen-proposal-process-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/stderr"
+    },
+    {
+      "bytes": 370,
+      "destination": "frozen-proposal-process-01/stdout",
+      "sha256": "fc4fe9e4f70318e1d5a8594945775aeb2cb49f801869224d249af5a77ba1e993",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-process-01/stdout"
+    },
+    {
+      "bytes": 18826502,
+      "destination": "frozen-proposal-verification-01/initial.json",
+      "sha256": "ea04ab1bda3c798e8f9121616b88c4dcc3381e62787b4b37e7b02b0cc69624cc",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/initial.json"
+    },
+    {
+      "bytes": 22587,
+      "destination": "frozen-proposal-verification-01/inputs-after.json",
+      "sha256": "e1c44de454a7a306c9a95dea4c8052e14f056bb50109f9b4de6c161b20ca309b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/inputs-after.json"
+    },
+    {
+      "bytes": 22587,
+      "destination": "frozen-proposal-verification-01/inputs-before.json",
+      "sha256": "e1c44de454a7a306c9a95dea4c8052e14f056bb50109f9b4de6c161b20ca309b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/inputs-before.json"
+    },
+    {
+      "bytes": 818,
+      "destination": "frozen-proposal-verification-01/lineage.json",
+      "sha256": "e4520e816fc38a702d78e0e90d543d82f9db725cb7c5e4faed7983e98a9d7573",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/lineage.json"
+    },
+    {
+      "bytes": 18303,
+      "destination": "frozen-proposal-verification-01/preparation.json",
+      "sha256": "d303353be2d63a28b443a2a0fed3410f81458cbacc8ba997611c1924a6589828",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/preparation.json"
+    },
+    {
+      "bytes": 2498,
+      "destination": "frozen-proposal-verification-01/result.json",
+      "sha256": "36f5df4808858715b3623beb0c2e10f6fec9b3542469a81c143369470fbe599f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/frozen-proposal-verification-01/result.json"
+    },
+    {
+      "bytes": 10584,
+      "destination": "independent/actual-proposal-independent-06.json",
+      "sha256": "d2623828c57c845b95508a351f778caeb195a1617ed80e88c405c7f239cbc2a2",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/actual-proposal-independent-06.json"
+    },
+    {
+      "bytes": 7673,
+      "destination": "independent/actual-proposal-review-06.md",
+      "sha256": "84545534501df957faa05f1688fbc22bc483deb8248fe5fbcce4db4842a45c85",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/actual-proposal-review-06.md"
+    },
+    {
+      "bytes": 14174,
+      "destination": "independent/proposal_review_06.py",
+      "sha256": "7684b5a78b7b6db7679b7f20e55bd317c64e7807739852edf2a968a85a0725cc",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/proposal_review_06.py"
+    },
+    {
+      "bytes": 5720,
+      "destination": "input-stager/actual-staging-result.json",
+      "sha256": "80b9babcb4ad028626abfdb5106e3ffae49ac802f6c2853d281c39651a1fdd46",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/retained-inputs-01/result.json"
+    },
+    {
+      "bytes": 3714,
+      "destination": "input-stager/full02-cli-order.md",
+      "sha256": "393593cf0450060ae1762bd77176fef3600a25ccf9cd70c827ad3021894b7449",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/input-retention-01/full02-cli-order.md"
+    },
+    {
+      "bytes": 5466,
+      "destination": "input-stager/input-custody.schema.json",
+      "sha256": "543ebc1f72afcd33222070c025eb6b1417fd8f3c2c00fdeea1092a92225ab3c5",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/input-retention-01/input-custody.schema.json"
+    },
+    {
+      "bytes": 1219,
+      "destination": "input-stager/prepared.json",
+      "sha256": "885a6172994bd5e0336dc285f0c3442b81f849f11fb6f1e922f0a2b53f9f4f92",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/input-retention-01/prepared.json"
+    },
+    {
+      "bytes": 13827,
+      "destination": "input-stager/stage-inputs.py",
+      "sha256": "1e98373d4b3d060b5b2583bba9dad255f73a2f5fffb1e2ab843eb9212adfb759",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/input-retention-01/stage-inputs.py"
+    },
+    {
+      "bytes": 999,
+      "destination": "input-staging-process-01/process.json",
+      "sha256": "5f49fc6348bd8f3638d8ee7987b5a8003c8e323994551caaba73db2ee3a6903f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/process.json"
+    },
+    {
+      "bytes": 1962,
+      "destination": "input-staging-process-01/record.py",
+      "sha256": "f609e9cd9639cb8d91b75d52bf446dec5e1e975624925498ce8bd266fa8554a9",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/record.py"
+    },
+    {
+      "bytes": 566,
+      "destination": "input-staging-process-01/spawn.json",
+      "sha256": "8716ad8cfa2275fdc2a6dc7ed5fae4be559d98fcb9bf45d2e271714c73b469d0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/spawn.json"
+    },
+    {
+      "bytes": 743,
+      "destination": "input-staging-process-01/started.json",
+      "sha256": "bade8b433d119a127aef53d33c96cd03021d46b49a8c3bd274ed604852627cae",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/started.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "input-staging-process-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/stderr"
+    },
+    {
+      "bytes": 406,
+      "destination": "input-staging-process-01/stdout",
+      "sha256": "1d42d1bf77c1bc7a34757aed3dd0ab7396988a0fded56b45613828ff05a1a2ea",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/input-staging-process-01/stdout"
+    },
+    {
+      "bytes": 681,
+      "destination": "root-records/actual-remote-before.json",
+      "sha256": "b6a696acaa8397e0ed52007495372f19320f51334c8c70146d81646900d0511c",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/actual-remote-before.json"
+    },
+    {
+      "bytes": 1288,
+      "destination": "root-records/canonical-doc-evidence-copy-01.json",
+      "sha256": "e2a2509a395f16a318bf00e3ebb02cb494b4c44450da8ae80f6c0148bed85683",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/canonical-doc-evidence-copy-01.json"
+    },
+    {
+      "bytes": 1989,
+      "destination": "root-records/final-pre-full-docs-update-01.json",
+      "sha256": "d97b62e07483ac329ec1f99b328a578aa71bc61570b38d66eb2ab10dc11b58a0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/final-pre-full-docs-update-01.json"
+    },
+    {
+      "bytes": 338,
+      "destination": "root-records/seed-assembly-cleanup-02.json",
+      "sha256": "ef9303a9bd530a2c25ef1701e76055e07e7ad7dbd8ed50c280c423eb66d0102e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/seed-assembly-cleanup-02.json"
+    },
+    {
+      "bytes": 56524,
+      "destination": "source-api/inventory.json",
+      "sha256": "fc5d800aca8e5c59c179e782b094b58edcdad1364df29ab86e6f8ab8f46fc244",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/source-review-01/data/inventory.json"
+    },
+    {
+      "bytes": 7726,
+      "destination": "source-api/source-api-review.json",
+      "sha256": "1ff76cab2b8b98dcb73fee8650490aef57b3605d8fdd4a639ab384c3cfb1a84d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/source-review-01/data/source-api-review.json"
+    },
+    {
+      "bytes": 1306,
+      "destination": "strict-01/process.json",
+      "sha256": "57fb287e87dc68a7fd2689eeb2d87ebdcdbf723a817ea8a100824382138710f3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/process.json"
+    },
+    {
+      "bytes": 113,
+      "destination": "strict-01/spawn.json",
+      "sha256": "7661554888e63982c740d8bd8a3fdc25ccde028e7e233f7fbfc818ad1342d11e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/spawn.json"
+    },
+    {
+      "bytes": 2704,
+      "destination": "strict-01/started.json",
+      "sha256": "73875d43f7fba289b60140593c84d8e3debece28b11f3f96e656ca492f8c2c1a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/started.json"
+    },
+    {
+      "bytes": 1182,
+      "destination": "strict-01/stderr",
+      "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/stderr"
+    },
+    {
+      "bytes": 219,
+      "destination": "strict-01/stdout",
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/stdout"
+    },
+    {
+      "bytes": 1318,
+      "destination": "strict-02/process.json",
+      "sha256": "ef0f45a72f733aaaa2d9c38c6ae0586c90cf8298a307f5932a5026a2d12e6038",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02/process.json"
+    },
+    {
+      "bytes": 113,
+      "destination": "strict-02/spawn.json",
+      "sha256": "3a91475a514792f93b3fd10c4f0fbe6f252cfc69c6fc30fceac064d3099998bb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02/spawn.json"
+    },
+    {
+      "bytes": 2704,
+      "destination": "strict-02/started.json",
+      "sha256": "b73df358092f0e51796d616e34473eb14b09ed51765379ac74e83f1afd91f611",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02/started.json"
+    },
+    {
+      "bytes": 1182,
+      "destination": "strict-02/stderr",
+      "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02/stderr"
+    },
+    {
+      "bytes": 219,
+      "destination": "strict-02/stdout",
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02/stdout"
+    }
+  ],
+  "original_absolute_identities_rewritten": false,
+  "passed": true,
+  "physical_integrations": 0,
+  "physical_validation": false,
+  "retained_execution_authorized": false,
+  "schema": "ariadna-e47-actual-pre-full-evidence-v1"
+}

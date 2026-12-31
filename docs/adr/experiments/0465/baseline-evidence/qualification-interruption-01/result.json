@@ -1,0 +1,51 @@
+{
+  "before": {
+    "bytes": 4696377,
+    "sha256": "a0ac468022f4c6a2148fd0e509e2f20be63282c5374bb06b0a05f10913f8da4e"
+  },
+  "cancel_request": {
+    "bytes": 86,
+    "sha256": "2c4e4a2633d39c57189c81a708c0f09bd49c3f4f69bb07a61b7ba2272666de36"
+  },
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "disk_free_bytes": 77824000000,
+  "full_success": false,
+  "latest_user_request": {
+    "bytes": 78231,
+    "sha256": "c63323cd9233d3a633ab938e533712400979a03b8c12dc375693df9aebe0ee5f"
+  },
+  "live_result": "interrupted; no terminal test verdict",
+  "logs": {
+    "make.stderr": {
+      "bytes": 37,
+      "sha256": "7340771113bb1a423606bd916c7dd31e118e4cfbce0c0fd593d412755b90eb9d"
+    },
+    "make.stdout": {
+      "bytes": 17151,
+      "sha256": "f9bf9ddcee420ed47ae5ef2119e6f849b6eb234f9eb44055a7e55897d82c83b1"
+    }
+  },
+  "observer_exit": {
+    "bytes": 973,
+    "sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a"
+  },
+  "original_full_result_exists": false,
+  "physical_integrations": 0,
+  "portable_result": "12711 passed, 53 skipped, 532 deselected in 14078.49s (3:54:38)",
+  "power_cleanup": {
+    "bytes": 507,
+    "sha256": "95243c65c2727971dc7a8d51803a7e6ad5ae0ced19c99c1e40c2899199c25b3f"
+  },
+  "qualified": false,
+  "quiescent_snapshot_equals_before": true,
+  "recorded_monotonic_ns": 106063251049500,
+  "recorded_unix_ns": 1798648449583503000,
+  "schema": "ariadna-interrupted-full-qualification-preservation-v1",
+  "snapshot": {
+    "bytes": 4696377,
+    "sha256": "a0ac468022f4c6a2148fd0e509e2f20be63282c5374bb06b0a05f10913f8da4e"
+  },
+  "source_count": 183,
+  "source_digest": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e"
+}

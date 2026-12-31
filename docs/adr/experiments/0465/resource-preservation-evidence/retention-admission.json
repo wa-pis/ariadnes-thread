@@ -1,0 +1,85 @@
+{
+  "actual_copy_completed": true,
+  "actual_copy_process": {
+    "bytes": 672,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postretainer-resource-and-comparison-retention-01/copy-process.process.json",
+    "sha256": "382bf93ce63a25375235758629c136d4239bd2f4766eb4c51e31ac1a8cdba7d1"
+  },
+  "actual_copy_report": {
+    "bytes": 84967,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postretainer-resource-and-comparison-retention-01/actual-copy-report.json",
+    "sha256": "f1a5e0a01cbb92c31ab149d2a307e2ba9ac5654df0e584a56dbf5ed436f1e5ed"
+  },
+  "actual_copy_stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postretainer-resource-and-comparison-retention-01/copy-process.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_copy_stdout": {
+    "bytes": 2217,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postretainer-resource-and-comparison-retention-01/copy-process.stdout",
+    "sha256": "7079f42003eb0260580a5c6c9b996a90dbccc9f8f57709fbd89201a54e4c98fe"
+  },
+  "actual_retainer_Q_gate": {
+    "qualification": {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "retainer_process": {
+      "bytes": 766,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.process.json",
+      "sha256": "0e81ff16a892d895c03da817ab2e35bd79526b69d993fdb79f0e4e1d60926745"
+    },
+    "retainer_stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "retainer_stdout": {
+      "bytes": 635,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.stdout",
+      "sha256": "e81ae1728c83a12d54adcb3fa927725ab7608721b8fe81e5769f30a6bd8c2621"
+    },
+    "scope": "Actual successful retainer/Q gate for exact evidence copies only; independent Q review and science authority are separate."
+  },
+  "canonical_destination": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/resource-preservation-evidence/retention-admission.json",
+  "copied_resource_bytes": 593456,
+  "copied_resource_files": 100,
+  "copy_catalog": {
+    "bytes": 37298,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/resource-preservation-evidence/copy-catalog.json",
+    "sha256": "45f37da3ecec1a1d106d13bd15fe1c6a8b4793953747773ecae49e0dd1348271"
+  },
+  "exact_other_authorized_packets": [
+    {
+      "bytes": 48514,
+      "destination": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/first-physical-comparison-preregistration-01",
+      "files": 7
+    },
+    {
+      "bytes": 85253,
+      "destination": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/first-physical-comparison-independent-review-01",
+      "files": 13
+    }
+  ],
+  "historical_catalog_and_members_proposed_flags_preserved_verbatim": true,
+  "historical_members": {
+    "bytes": 34153,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/resource-preservation-evidence/members.json",
+    "sha256": "5bb7cd891c0e8e55daedc390ddf771beb0e91ec7cf829658d2b49e625300ad5b"
+  },
+  "independent_Q_review": "Separate root/peer review; this copy guard does not replace it.",
+  "meaning": "Historical proposed-only flags describe their original preparation stage. The actual successful guarded copy is evidenced by the separately pinned copy process/report; no historical original is rewritten.",
+  "no_bulk03": true,
+  "no_causal_reclamation_claim": true,
+  "no_source_sixdocs_tests_workflow_Q_old_artifact_mutations": true,
+  "original_source_proposal": {
+    "bytes": 4282,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postretainer-resource-and-comparison-retention-01/retention-admission.proposed.json",
+    "sha256": "ce69b997fe9fd163acb81584c72a0ea8e8d2d1e6088658a01823fb669e1e8e7e"
+  },
+  "schema": "ariadna-resource-preservation-retention-admission-v1",
+  "scope": "Byte-preserving text evidence retention only. No scientific integration/claim, Q re-admission, publication, CI, preflight or future outcome is conferred.",
+  "status": "guardedcopycompleted"
+}

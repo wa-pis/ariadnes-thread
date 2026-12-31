@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2026-12-30. Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2026-12-31 (Europe/Samara). Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -9,7 +9,36 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — retain scoped checkpoint; qualify combined numerical/CI repair
+## Immediate priority — publish the Full04 checkpoint and continue E47
+
+[ADR0465](../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
+implements endpoint-normalized norm-gain regret and epsilon polish with exact
+conic certificates. Selected184 production digest `a2dbd04c…`, genuine saved
+parent/cold/frozen-proposal checks and finite full/scientific owners are reviewed.
+CI756 portability repair and reviewed performance changes are integrated;
+historical recipes, exact certificate and physical gates remain fixed.
+
+Full03 failed one outer150ms watchdog-test assertion after catching the expected
+TimeoutError:12,844 portable passes/53 historical skips/532 deselected; live did
+not run and that failed attempt wrote no Q. Terminal cleanup/power and historical freeze were
+verified before root released the snapshot. The test-only timer/handler/delivery/
+restoration oracle passes35 affected checks and whole-tree Ruff02. Production184
+and owner pins are unchanged; completed Full04/full-native Q is recorded below.
+
+Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
+[Q0465](../docs/adr/experiments/0465-qualification.json), the [retainer](../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
+[independent cold admission](../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
+As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
+
+After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
+
+[ADR0464](../docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md)
+retains the earlier183-source cushion/seed-provenance repair and analytic CI
+oracle, including failures and saved regressions. It is integrated into the
+current184 candidate; its prior focused/portable results do not qualify changed
+selector/test bytes. The0463 result checkpoint remains published/remote-verified
+at `ea9676c4`; preserve its admitted response and accepted center, with no oldQ
+carry-over or consumed scoped01 repetition.
 
 [ADR0460](../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 first181 source/Q was published at `a2a52af1`, actual origin/dev verified, and
@@ -38,11 +67,13 @@ T2 probes/4,410 new arcs. Scoped response admitted; certificate gap then failed
 before any correction dispatch. Accepted center and radius remain unchanged.
 Genuine original-generation cold and independent full-file custody checks now
 pass before extension; [ADR0463](../docs/adr/0463-retain-scoped-e47-response-and-certificate-refusal.md)
-retains exact receipt/process/resource pins. Next combine the minimal open-block
-solver-cushion repair and independently justified CI755 analytic oracle in one
-reviewed, freshly qualified/published stage before distinct further science.
-The saved candidate remains unqualified/unexecuted; the original Linux CI
-scale4096 discrepancy has not yet been reproduced by the toy replay. This
+retains exact receipt/process/resource pins. The ADR0464 cushion/analytic-oracle repair is integrated into ADR0465's current184
+candidate. Full04 qualification is complete; publication, exact-head CI and preflight
+still precede distinct science.
+The actual Full04 and publication/CI/preflight statuses above remain
+authoritative; earlier Q cannot qualify changed bytes. The original CI755 point
+and exact gap were not retained. Same-build Linux emulation did not reproduce
+the exact scale4096 endpoint; no particular BLAS cause is established. This
 numerical refusal grants no coverage expansion or seven-control infeasibility.
 
 The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
@@ -52,13 +83,15 @@ native qualification and exact first181 sources/runtime. At ADR0461 result-only
 publication, no runtime suite was repeated. Preserve that Q, genuine old
 cold proof, raw evidence and consumed rights through any successor source change.
 
-The [latest CI755/full-campaign authorization](../docs/adr/experiments/0463-scoped-response/authorization/user-request.txt)
-requires continued correctly qualified iterations without another approval prompt
-or arbitrary iteration/refresh/time quota. Retain the completed checkpoint and
-qualify/publish/preflight the necessary numerical repair, then continue through full T2,
-conditional T3 and actual unreset confirmation. Mission, vehicle, seven controls,
-physics and original gates remain. No seam/orbit closure or physical validation
-is claimed; M3/task3.9 remains open and periodic automation stays paused.
+The [latest plan correction](../docs/adr/experiments/0465/baseline-evidence/qualification-interruption-01/user-plan-correction.txt)
+and [standing full-campaign grant](../docs/adr/experiments/0460/authorization-update/user-request.txt)
+authorize correctly qualified continuation without another confirmation or
+arbitrary quota. Preserve failures and consumed rights, satisfy actual
+publication/remote/final-head CI/preflight, then full T2/conditional T3 and actual
+unreset confirmation. Compare efficacy/model adequacy/cost before selecting scope;
+no automatic arrival-only micro loop or unselected refresh. Mission, vehicle,
+seven controls, physics and original gates remain; M3/task3.9/closure stay open
+and periodic automation remains paused.
 
 Completed CI-performance HEAD141a29f has two exact-HEAD normal successes,
 [CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and

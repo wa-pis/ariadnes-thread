@@ -1,0 +1,22 @@
+{
+  "schema": "ariadna-e47-continuation-v1",
+  "outcome": "numerical-orbit-closed",
+  "last_center_hex": [
+    "-0x1.7750cb50c6eaep-3",
+    "-0x1.657184ae7447ap-3",
+    "0x1.96189fe66a7eap+6",
+    "-0x1.657184ae74422p-3",
+    "-0x1.657184ae744acp-3",
+    "0x1.8ffffffffffd6p+6",
+    "0x1.b3cf00c03be85p-4"
+  ],
+  "last_t2": "case-00000004",
+  "last_t3": "case-00000005",
+  "accepted_steps": 3,
+  "orbit_closure": true,
+  "physical_validation": false,
+  "current_physical_rank": null
+}
+event-00000000.json [173.20508075688772, 173.20508075688772] True None [('endpoint-0', True, 5.089365879238961e-16), ('endpoint-1', True, 3.381903513063491e-16), ('regret', True, 2.665083202638868e-15), ('position-polish', True, 2.4894222187542132e-15), ('velocity-polish', True, 1.5601448652139394e-14)]
+event-00000001.json [138.8030013219255, 139.6403601904213] True None [('endpoint-0', True, 8.200613016076899e-16), ('endpoint-1', True, 2.3277181892901044e-16), ('regret', True, 1.4149083426014955e-15), ('position-polish', True, 2.427642591998094e-15), ('velocity-polish', True, 7.038669420741588e-15)]
+event-00000002.json [70.05595054045175, 72.57293758363596] True None [('endpoint-0', True, 1.3533193583447842e-14), ('endpoint-1', True, 7.29296634051088e-15), ('regret', True, 3.3344910795573803e-12), ('position-polish', True, 7.284641792508524e-15), ('velocity-polish', True, 7.17753357398442e-15)]

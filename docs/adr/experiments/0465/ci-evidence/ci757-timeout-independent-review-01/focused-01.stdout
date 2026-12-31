@@ -1,0 +1,8 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+../../../../../opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:475
+  /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /Users/agrudin/.pytest_cache/v/cache/nodeids: [Errno 1] Operation not permitted: '/Users/agrudin/pytest-cache-files-sqxd6fi9'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 0.08s

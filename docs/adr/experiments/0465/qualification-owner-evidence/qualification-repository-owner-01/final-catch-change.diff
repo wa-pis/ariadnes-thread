@@ -1,0 +1,11 @@
+--- controller-qualified-through-03.py
++++ scripts/e47_qualification_owner.py
+@@ -917,7 +917,7 @@
+             and terminal["worker_result"]
+             and terminal["worker_result"]["success"]
+         )
+-    except Exception as error:
++    except (OSError, ValueError, RuntimeError) as error:
+         terminal["failure"] = {"type": type(error).__name__, "message": str(error)}
+     finally:
+         cleanup = []

@@ -1,0 +1,34 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "cpu_s": 0.260011,
+  "cpu_system_s": 0.068356,
+  "cpu_user_s": 0.191655,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 0.38118258300528396,
+  "ended_unix_ns": 1798630004528911000,
+  "maximum_resident_set_size_raw": 116031488,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 5819,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/started.json",
+    "sha256": "73875d43f7fba289b60140593c84d8e3debece28b11f3f96e656ca492f8c2c1a"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/stderr",
+    "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-01/stdout",
+    "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+  }
+}

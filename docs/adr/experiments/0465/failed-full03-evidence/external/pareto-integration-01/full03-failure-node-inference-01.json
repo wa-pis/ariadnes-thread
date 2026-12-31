@@ -1,0 +1,26 @@
+{
+  "canonical_writes": 0,
+  "collected_selected_nodeids": 12898,
+  "collection_sha256": "cb1f7b2b64066cbf1ecd6642377ab4016e11baccb6caad301c8d951b1f0a4e84",
+  "collection_summary": "12898/13430 tests collected (532 deselected) in 2.61s",
+  "failures": [
+    {
+      "inferred_nodeid": "tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read",
+      "log_line": 94,
+      "marker": "F",
+      "neighbors": [
+        "tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[None]",
+        "tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[central-slsqp-interior-two-block-v1]",
+        "tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read",
+        "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+        "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[proposal-audit]"
+      ],
+      "ordinal_1based": 6481
+    }
+  ],
+  "make_stdout_observed_sha256": "a20b1b8056dd73268384cf340ef950aee77bbe48b8cffefcb590cef0aa59a500",
+  "observed_status_count": 6833,
+  "schema": "ariadna-full03-status-node-inference-v1",
+  "scope": "Inference from fresh no-execution/no-cache offline collection order and progress ordinal; actual traceback still required",
+  "tests_executed_by_collection": 0
+}

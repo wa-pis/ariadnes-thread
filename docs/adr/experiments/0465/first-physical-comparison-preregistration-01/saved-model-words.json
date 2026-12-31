@@ -1,0 +1,189 @@
+{
+  "SI_row_gates_hex": [
+    "0x1.4000000000000p+3",
+    "0x1.a36e2eb1c432dp-14"
+  ],
+  "baseline_scaled_hex": [
+    "0x1.04e11d6a3cb73p+27",
+    "0x1.88b8275d86066p+28",
+    "0x1.6fa3b51dad5f3p+29",
+    "0x1.5fb933341d340p+15",
+    "0x1.f903ef872fa2cp+16",
+    "0x1.f0014ac2401bcp+15"
+  ],
+  "baseline_signed_SI_hex": [
+    "0x1.461964c4cbe50p+30",
+    "0x1.eae63134e7880p+31",
+    "0x1.cb8ca26518b70p+32",
+    "0x1.2021c044e8000p+2",
+    "0x1.9db5666c496e0p+3",
+    "0x1.9653cc315b6e0p+2"
+  ],
+  "coarse_gate_matrix_hex": [
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.e22b52a89984bp+13",
+      "-0x1.22c897466665fp+9",
+      "0x0.0p+0",
+      "0x1.4d8fb25b8cbe5p+15"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.45669d39998b8p+12",
+      "0x1.0010d29999994p+12",
+      "0x0.0p+0",
+      "0x1.310748133325fp+13"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.11485d46665a8p+11",
+      "-0x1.db211824cccc2p+13",
+      "0x0.0p+0",
+      "0x1.2f0b7fd666593p+12"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.dd3ebe11bb159p+19",
+      "0x1.4261cbc222fe8p+15",
+      "0x0.0p+0",
+      "-0x1.a03803e19e8ffp+20"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.78c30fcf6d9ebp+18",
+      "-0x1.c8f8c40abcea1p+17",
+      "0x0.0p+0",
+      "0x1.4452011ff97dep+19"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.331225fb2e3f8p+17",
+      "0x1.cc1d1d97b987dp+19",
+      "0x0.0p+0",
+      "0x1.1476f5fe8adc8p+18"
+    ]
+  ],
+  "fine_gate_matrix_hex": [
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.e22c28d066875p+13",
+      "-0x1.22c906f33332cp+9",
+      "0x0.0p+0",
+      "0x1.4d90c97219b07p+15"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.4567400ccce31p+12",
+      "0x1.001142ffffffap+12",
+      "0x0.0p+0",
+      "0x1.310714accce1bp+13"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.1148ed0cccdf8p+11",
+      "-0x1.db21f7dccccc2p+13",
+      "0x0.0p+0",
+      "0x1.2f0b73a00014bp+12"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "-0x1.dd3fb2b5f55f8p+19",
+      "0x1.42626040e6c78p+15",
+      "0x0.0p+0",
+      "-0x1.a0398452df7c6p+20"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.78c3e55d929b3p+18",
+      "-0x1.c8f9c1e6c663bp+17",
+      "0x0.0p+0",
+      "0x1.4453ba20534dfp+19"
+    ],
+    [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.3312e16b3affbp+17",
+      "0x1.cc1e241bc2deep+19",
+      "0x0.0p+0",
+      "0x1.14786fcbaee77p+18"
+    ]
+  ],
+  "gain_definition": "||baseline signed SI block|| - ||baseline signed SI block + (saved gate-unit matrix * SI row gate) * exact saved normalized offset||. Every input binary64 word is lifted to Fraction before products/sums; square roots bounded by integer sqrt grid.",
+  "noise_gate_hex": [
+    "0x1.69169c959b8a6p-2",
+    "0x1.0f3105879f659p-7"
+  ],
+  "point_offsets_hex": {
+    "pareto-current": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3",
+      "-0x1.6ce2ef3d7e274p-6",
+      "0x0.0p+0",
+      "-0x1.53de2ecf2d645p-4"
+    ],
+    "published-original": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7f08313762397p-6",
+      "-0x1.0813ad02bbed3p-5",
+      "0x0.0p+0",
+      "-0x1.5a6b49de486f1p-6"
+    ],
+    "repaired-legacy-unpublished": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7ee64b13ece85p-6",
+      "-0x1.0813c8947144dp-5",
+      "0x0.0p+0",
+      "-0x1.5a57d528e2587p-6"
+    ]
+  },
+  "schema": "ariadna-preregistered-saved-affine-operands-v1",
+  "scope": {
+    "axes": [
+      3,
+      4,
+      6
+    ],
+    "kind": "coordinate",
+    "radius_cap_normalized": 0.125,
+    "unmeasured_columns": "undefined"
+  },
+  "source_seed": {
+    "bytes": 18933449,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465/accepted-e47-seed.json",
+    "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+  },
+  "sqrt_interval_grid_denominator": "100000000000000000000000000000000000",
+  "widths": [
+    0.25,
+    0.125
+  ]
+}

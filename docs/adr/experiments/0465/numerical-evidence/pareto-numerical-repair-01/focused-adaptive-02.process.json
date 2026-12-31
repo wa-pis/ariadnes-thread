@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "tests/test_e47_pareto.py",
+    "tests/test_e47_conic_certificate.py",
+    "tests/test_e47_optimization.py",
+    "tests/test_e47_optimization_scope.py",
+    "tests/test_e47_numerical_interior.py",
+    "tests/test_e47_continuous_bridge.py::test_scope_uses_same_controller_and_later_dynamic_solver"
+  ],
+  "cpu_s_host_recorder": 8.472742,
+  "elapsed_s": 8.66236995899817,
+  "maxrss_bytes_host_recorder": 155435008,
+  "pid": 19172,
+  "raw_wait_status": 256,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 1,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d4f6bbd199466d0a41f4a979d2e3ad65568017f3c1eae8737c0f8a2d29859299"
+}

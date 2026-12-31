@@ -1,0 +1,65 @@
+{
+  "Q_sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40",
+  "actual_Q_copy": {
+    "bytes": 892496,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "created_time_ns": 1798695551791564000,
+  "limits": [
+    "No authorize/preflight/prepare_initial_action or physical run.",
+    "No whole-current-checkout equality after documentation/evidence retention.",
+    "Extra Q.test_evidence and qualified_worktree_snapshot authenticated separately from maintained receipt, which does not specially replay them.",
+    "Publication, current-head CI and native-science preflight remain separate gates.",
+    "Original raw fixture/native owner installation dependencies remain absolute and externally pinned."
+  ],
+  "maintained_output": {
+    "bytes": 202,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/maintained-qualification.json",
+    "sha256": "38eb00c6784e7731e88aea7c19a709b8e23c7dfe3a9b42d87c3ab61889cad5d5"
+  },
+  "maintained_receipt": {
+    "bytes": 665,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/maintained-receipt-01.process.json",
+    "sha256": "153d8a6f74ff6056f6fc7894eaa0ff228a53563175fb16a88ef09dedf8d7ab01"
+  },
+  "maintained_result": {
+    "bytes": 1342,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/result.json",
+    "sha256": "ab9012d75c9fc39ce50dbfdafd022e8ec133571638efa96c678fa6eef7707f07"
+  },
+  "mission_dispatch": false,
+  "narrative": {
+    "bytes": 3464,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/report.md",
+    "sha256": "b29f70f7b06189d3407641ecf30235ccb823f80745d7322e01f1a77b12e46303"
+  },
+  "native_recollected": false,
+  "physical_validation": false,
+  "qualified_profile_files": 666,
+  "retained_execution_authorized": false,
+  "saved_custody_receipt": {
+    "bytes": 652,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/custody-review-01.process.json",
+    "sha256": "9ed653c2ae181ba0ab90c21730b976ecd0010fea30a5ac1cb3c23eb0fd16bddc"
+  },
+  "saved_custody_report": {
+    "bytes": 15838,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/custody-review.json",
+    "sha256": "337c4fdadb9cd45f66677a5ca41acc0340af83c9bf676f621505773d7d219479"
+  },
+  "schema": "ariadna-actual-full04-Q-independent-admission-delivery-v1",
+  "scientific_imports": 0,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "source_test_profile_hashes": {
+    "bytes": 144893,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-independent-admission-01/closure-before.json",
+    "sha256": "c481121543b18ded8075d3242fa5517baedb384ff8cbf56a1f033ccc5ec357ca"
+  },
+  "status": "PASS_ACTUAL_COLD_Q_RECEIPT_AND_SAVED_CUSTODY",
+  "target_closure": false,
+  "test_python_files": 392
+}

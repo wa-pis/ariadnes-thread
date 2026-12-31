@@ -1,0 +1,28 @@
+2026-12-31 00:23:42 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    1
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   InternalPreventDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 1005(sharingd): [0x0001b8910001a34a] 00:13:39 PreventUserIdleSystemSleep named: "Handoff"  
+   pid 346(powerd): [0x0001b83f0001a285] 00:15:01 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 346(powerd): [0x0001b8a30010826b] 00:00:23 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+	Timeout will fire in 276 secs Action=TimeoutActionTurnOff
+   pid 403(WindowServer): [0x0001b83f0009a282] 00:00:00 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+	Timeout will fire in 600 secs Action=TimeoutActionRelease
+   pid 711(coreaudiod): [0x0001bba00001a356] 00:00:36 PreventUserIdleSystemSleep named: "com.apple.audio.A4-F6-E6-85-7E-53:output.context.preventuseridlesleep"  
+	Created for PID: 3203. 
+	Resources: audio-out A4-F6-E6-85-7E-53:output 
+   pid 3155(Google Chrome): [0x0001bbb00001a402] 00:00:20 NoIdleSleepAssertion named: "Playing audio"  
+   pid 3155(Google Chrome): [0x0001bbb00005a401] 00:00:20 NoDisplaySleepAssertion named: "Video Wake Lock"  
+   pid 991(useractivityd): [0x0001bbc40001a405] 00:00:00 PreventUserIdleSystemSleep named: "BTLEAdvertisement.BDC6A14D-280D-4604-8279-DC263156C68B"  
+	Timeout will fire in 59 secs Action=TimeoutActionTurnOff
+No kernel assertions.

@@ -1,0 +1,15 @@
+# Independent first-request watchdog review
+
+Status: source review; actual Full03 traceback is pending. The node was inferred from the reported ordinal, not independently confirmed from a final traceback. An isolated pass does not establish cause. No canonical change, full interruption, scientific/native work or cross-process signal was performed here.
+
+The original test at lines200–210 measures elapsed time before `run_episode`, uses a .02-second budget and request stub sleeping .2 seconds, then requires external elapsed <.15 seconds. `research_central_trial_cli.run_episode:278–289` lazily imports `_episode_watchdog` before reading its own start clock. Thus the external assertion also measures uncapped lazy import and host scheduling. This is a credible hypothesis, not a diagnosis without the actual traceback. Inherited timer/handler state remains another possibility.
+
+The maintained `_episode_watchdog` (`research_sensitivity_derived.py:303–323`) rejects an existing real timer or non-main thread, saves handler/mask, installs the timeout handler, explicitly unblocks SIGALRM, checks the deadline and arms ITIMER_REAL before yielding. Finally it disarms and restores handler/mask. `_run_episode` calls `_request` before claim/output creation; a first-read TimeoutError propagates with state.claimed false.
+
+The deterministic oracle should inspect actual POSIX state at the first patched request: real one-shot timer remaining>0, interval=0, callable non-sentinel handler and unblocked SIGALRM. A self `raise_signal(SIGALRM)` must produce the maintained TimeoutError/message; fall-through must fail. Check handler/mask before signaling to prevent default/blocked delivery from killing or hanging a negative control. Keep the ordinary production cap; add no sleep, elapsed envelope or repetition loop.
+
+Require exactly one request entry, no output, timer exactly(0,0), sentinel handler restored by identity and exact saved mask restored. Enter with SIGALRM deliberately blocked and a test-owned callable sentinel: otherwise omitted unblocking and omitted mask restoration can pass on the usual empty initial mask. The test's outer finally should block SIGALRM before disarming and restoring the original handler/mask. Assert an inactive/no-pending baseline before tampering; do not silently cancel another timer. Deliberately pending-signal mutations need isolated-process cleanup before default-handler restoration.
+
+Author's held01 candidate (10687c92...) has a sound armed-timer/self-signal oracle and five actual finite negative controls, but it does not deliberately block/install a sentinel at entry. Strengthening02 was requested to make unblocking and mask restoration nonvacuous. The existing actual-expiry phase tests stay unchanged: all four parent phase readbacks already use real .5-second alarms around .7-second blocking work; derived tests cover grant/source/readback expiry too. No duplicate latency/quota loop is needed.
+
+Author coordination and final candidate/raw receipt review will be recorded separately. Failure attribution remains conditional on the original full traceback.

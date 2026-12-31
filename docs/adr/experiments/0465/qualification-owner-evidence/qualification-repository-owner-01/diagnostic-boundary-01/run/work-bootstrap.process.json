@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/supervisor/job.plist"
+  ],
+  "cpu_s": 0.0022949999999999997,
+  "maxrss_bytes": 1802240,
+  "pid": 31098,
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-01/run/supervisor/job.plist"
+      ],
+      "birth": [
+        1798659879,
+        848623
+      ],
+      "coalitions": [
+        71725,
+        71726
+      ],
+      "executable": "/bin/launchctl",
+      "pid": 31098,
+      "ppid": 31097
+    },
+    "responsible_pid": 31088
+  },
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798659879853371000
+}

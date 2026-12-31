@@ -1,0 +1,7 @@
+Helper02 permits only an OS-assigned value change of an already-present com.apple.provenance xattr on a replaced new inode. It never writes/restores/removes/disables provenance. All other xattr names/bytes, ACLs, ownership, mode, mtime and flags remain exact. The complete original/new provenance values remain in before/clone/after raw pins and each operation's explicit provenance record.
+
+Across-copy metadata comparison excludes only that value while retaining provenance presence. Prior-receipt and unchanged-path identity comparisons remain fully exact, including provenance. Final closure verifies every unreplaced file plus the anchor unchanged; replaced files must have new independent inodes and exact payloads. Post-rename metadata must match its verified cloned inode, including provenance.
+
+Root execution: fresh inspect-02; pin its actual successful result; fresh control-02; review tiny CoW, one replacement, raw metadata and actual free-byte recovery; fresh bulk-02 using the pinned actual control result. Exact argv and receipt placeholders are in commands-02.json. Helper01, plan01, inspect01/control01 receipts and the failed temporary inode remain untouched. No fixture mutation or02 execution was performed by the preparer.
+
+Static validation: Ruff PASS; --help raw0/empty stderr;17 pure positive/negative identity-contract checks using actual preserved inspect01 pins and the observed OS provenance difference.

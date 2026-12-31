@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "exec",
+    "ariadna-ci756-linux-green-02",
+    "/out/conda-env/bin/python3.12",
+    "-IB",
+    "-c",
+    "import json,psutil,sys,time\nexpected=json.loads(sys.argv[1]);p=psutil.Process(1)\nassert p.cmdline()==expected['argv'] and p.create_time()==expected['birth_unix_s']\npct=p.cpu_percent(interval=.25);cpu=p.cpu_times();rss=p.memory_info().rss\nassert p.cmdline()==expected['argv'] and p.create_time()==expected['birth_unix_s']\nassert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\nprint(json.dumps({'scope':'exact identity-checked QEMU test process PID1 only; current RSS/self CPU counters, not completed-tree peak/final wait4','identity':expected,'cpu_percent_one_core_is_100':pct,'cpu_times_s':cpu._asdict(),'rss_bytes':rss,'observed_unix_s':time.time(),'scientific_imports':[]},sort_keys=True))\n",
+    "{\"argv\": [\"/usr/bin/qemu-x86_64\", \"/out/conda-env/bin/python3.12\", \"/out/conda-env/bin/python3.12\", \"-IB\", \"/runner.py\", \"/source\", \"/out/runs/linux-green-02\", \"tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt\", \"tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes\", \"tests/test_e47_validation_entry.py::test_supplied_manufactured_runtime_is_copied_before_resource_hashes\", \"tests/test_e47_validation_entry.py::test_manufactured_native_stack_binds_current_runtime_before_qualification\", \"tests/test_e47_validation_entry.py::test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry\"], \"birth_unix_s\": 1798634090.46, \"pid\": 1, \"scope\": \"known container PID1 raw identity only; no workload CPU claim\"}"
+  ],
+  "cpu_s_host_recorder": 0.270712,
+  "elapsed_s": 1.4659149999934016,
+  "maxrss_bytes_host_recorder": 57294848,
+  "pid": 7868,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ecd533170e8988589999fe60be01db7e2dc7a3c3aa1e0b0bb6bce9f31c970005"
+}

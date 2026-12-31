@@ -1,0 +1,110 @@
+{
+  "actual_cold_diagnostic_admissions": {
+    "boundary": {
+      "admission": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold.stdout",
+        "sha256": "0ec1401c04f95acb5972955f24bd9402bd0233345b42caf5f95283c5a8f3d5bb"
+      },
+      "intent": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+        "sha256": "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+      },
+      "raw_process": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/cold.process.json",
+        "sha256": "a67a9877476ad0d20deb755e8852b598a81ad763bce2cb58596b7d45a667997b"
+      }
+    },
+    "descendant_cancel": {
+      "admission": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-04/cold.stdout",
+        "sha256": "3c45abd32c8a88550066abc6c96720ec8b09b35bc8000003e5dcca0becefac95"
+      },
+      "intent": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-04/run/intent.json",
+        "sha256": "f832f3d8ec05c43a2f508e25a021a300ae618986079768d0287803340788359e"
+      },
+      "raw_process": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-04/cold.process.json",
+        "sha256": "37ed19f7e9cf46fa2a7fcd14254eb48b317c15031372d42a29b95e285fc2e355"
+      }
+    },
+    "explicit_cancel": {
+      "admission": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-04/cold.stdout",
+        "sha256": "9354a369ef6c9ee4bef6c6a6aa532de37b5fd3544672c6868304e976ab43e22b"
+      },
+      "intent": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-04/run/intent.json",
+        "sha256": "30b01d784ee31e457b215c82a3f90a708a1f8b8f1ac459f00e37aa524ca2a1e2"
+      },
+      "raw_process": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-04/cold.process.json",
+        "sha256": "26beca8c155c0099590fd3b2eb3672e8b0f63c8667a935d76085b4ed670f44e6"
+      }
+    }
+  },
+  "component_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+    "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+  },
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+  },
+  "diagnostic_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+    "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+  },
+  "freeze_argv_template": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "freeze",
+    "--mode",
+    "full",
+    "--output",
+    "ROOT_SELECTED_FRESH_QUALIFICATION_DIRECTORY",
+    "--label",
+    "ROOT_SELECTED_NEW_LABEL",
+    "--requester-pid",
+    "ROOT_OBSERVED_REQUESTER_PID",
+    "--source-count",
+    "ROOT_FROZEN_FINAL_SOURCE_COUNT",
+    "--source-sha256",
+    "ROOT_FROZEN_FINAL_SOURCE_DIGEST",
+    "--evidence",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+    "--component-proof",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json"
+  ],
+  "full_workload_argv": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "gates": [
+    "root independent source and raw-evidence review",
+    "freeze final checkout and root-selected final source pins; no mutations throughout full Make",
+    "actual final requester birth before cold/launch; native owner birth/responsibility/registration admitted dynamically before worker release"
+  ],
+  "installation": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+  "interrupted_previous_full_not_reused": true,
+  "no_arbitrary_full_timeout": true,
+  "python": {
+    "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "restart": false,
+  "schedule": false,
+  "schema": "ariadna-repository-full-owner-pending-plan-v1",
+  "science_authority": false,
+  "status": "not frozen; no full launch",
+  "subsequent_commands": [
+    "cold INTENT_PATH INTENT_SHA256",
+    "launch INTENT_PATH INTENT_SHA256",
+    "audit INTENT_PATH INTENT_SHA256"
+  ]
+}

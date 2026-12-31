@@ -1,0 +1,24 @@
+[
+  {
+    "argv": [
+      "/usr/bin/clang",
+      "-fobjc-arc",
+      "-framework",
+      "AppKit",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/FiniteOwner.m",
+      "-o",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/FiniteOwner.app/Contents/MacOS/FiniteOwner"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--force",
+      "--sign",
+      "-",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/FiniteOwner.app"
+    ],
+    "returncode": 0
+  }
+]

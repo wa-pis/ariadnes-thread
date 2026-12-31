@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/agrudin/dev/my/ariadna",
+    "ls-remote",
+    "--exit-code",
+    "origin",
+    "refs/heads/dev"
+  ],
+  "returncode": 0,
+  "stderr": "",
+  "stdout": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4\trefs/heads/dev\n"
+}

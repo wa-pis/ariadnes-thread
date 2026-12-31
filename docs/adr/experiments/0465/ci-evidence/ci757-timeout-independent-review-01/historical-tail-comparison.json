@@ -1,0 +1,93 @@
+{
+  "actual_757": {
+    "common_nodes": 3123,
+    "first_to_last_start_seconds": 17942.968903,
+    "last_started": "tests/test_research_orbit_span.py::test_full239_by717_and_all_confirmation_reserves_preserve_source_and_seed",
+    "new_nodes_relative_to_prior": 215,
+    "started_nodes": 8430
+  },
+  "comparison": {
+    "limits": [
+      "Different revisions and different runners; start intervals include phases/report overhead, not isolated call CPU.",
+      "Historical tail duration is a reference, never a bound or forecast for new source.",
+      "The four old fixture setup errors will now execute and may add time."
+    ],
+    "matched_logged_interval_total_s": 13523.950395,
+    "median_node_ratio_for_prior_gt1s": 1.0278861735078548,
+    "prior_matched_phase_total_s": 12557.550428327973,
+    "ratio_of_totals": 1.0769576815309434
+  },
+  "last_prior_events": [],
+  "prior_52577678747": {
+    "elapsed_s": 14128.590739163,
+    "head": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+    "last_757_node_index": 8247,
+    "remaining_largest": [
+      {
+        "node": "tests/test_research_orbit_span_cli.py::test_actual_cold_span_parent_native_checker_complete_or_retained_partial[]",
+        "phases_s": 239.89109113999984
+      },
+      {
+        "node": "tests/test_research_orbit_span_cli.py::test_actual_cold_span_parent_native_checker_complete_or_retained_partial[collection-deadline]",
+        "phases_s": 186.6200899530013
+      },
+      {
+        "node": "tests/test_research_orbit_span_cli.py::test_actual_cold_span_parent_native_checker_complete_or_retained_partial[finalizer]",
+        "phases_s": 185.13340819099903
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_full239_by717_trace_uses_new_schema_without_new_caps",
+        "phases_s": 62.12252749200161
+      },
+      {
+        "node": "tests/test_research_orbit_span.py::test_full239_by717_and_all_confirmation_reserves_preserve_source_and_seed",
+        "phases_s": 62.00720764500147
+      },
+      {
+        "node": "tests/test_trajectory_spk.py::test_regular_solid_harmonics_degree_200_nonpolar",
+        "phases_s": 57.83340948899786
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_actual_scipy_genuine_expanded_domain_return_and_tighter_evidence",
+        "phases_s": 30.140661199002352
+      },
+      {
+        "node": "tests/test_research_orbit_span_cli.py::test_actual_cold_span_parent_native_checker_complete_or_retained_partial[native]",
+        "phases_s": 17.447877001999586
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_nominal_and_tighter_roots_with_known_profile_difference_stay_unconfirmed",
+        "phases_s": 8.866921754000941
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_failed_conditional_tighter_tail_is_retained_partial_evidence[span]",
+        "phases_s": 7.1156465870008105
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_independent_new_identity_original_words_effective_spans_and_recipe",
+        "phases_s": 6.950988899998265
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_failed_conditional_tighter_tail_is_retained_partial_evidence[legacy]",
+        "phases_s": 6.891762015000495
+      },
+      {
+        "node": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+        "phases_s": 6.832996697999988
+      },
+      {
+        "node": "tests/test_research_orbit_span.py::test_partial_native_or_resource_failure_is_retained_without_retry[final]",
+        "phases_s": 5.327803456995753
+      },
+      {
+        "node": "tests/test_research_orbit_span.py::test_nominal_root_with_profile_disagreement_never_claims_verified_closure",
+        "phases_s": 5.264154381999106
+      }
+    ],
+    "remaining_nodes_from_same_cutoff": 4315,
+    "remaining_phase_seconds": 1155.7444290900294,
+    "selected_nodes": 12562,
+    "sha256": "f9e72795f8e8f87fa3f498bd3f98bb806e830a6145ff9c8573df141886dd4cf1"
+  },
+  "schema": "ariadna-ci757-timeout-independent-comparison-v1"
+}

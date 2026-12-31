@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 274, in <module>
+    recorder(FULL / ('cleanup-before-' + str(index)), 113)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 95, in recorder
+    check(describe(Path(str(prefix) + '.' + channel))['sha256'] == process[channel + '_sha256'],
+                                                                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'stdout_sha256'

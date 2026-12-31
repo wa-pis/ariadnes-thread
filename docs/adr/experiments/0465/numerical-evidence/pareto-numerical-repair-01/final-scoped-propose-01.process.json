@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/run_scoped_default.py",
+    "propose",
+    "--snapshot",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/snapshot-07",
+    "--proposal",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/final-scoped-proposal-01.json",
+    "--receipt",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/final-scoped-propose-01.json"
+  ],
+  "cpu_s_host_recorder": 1.2976670000000001,
+  "elapsed_s": 1.2742126670054859,
+  "maxrss_bytes_host_recorder": 154959872,
+  "pid": 21489,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "bad5b62da025ef3ec9566ea467294d4d7f5c4c8275cab9c93fdf6c7a0e1d26e4"
+}

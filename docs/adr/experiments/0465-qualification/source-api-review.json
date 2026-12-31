@@ -1,0 +1,98 @@
+{
+  "changed_from_published_base": {
+    "src/space_nav/research_e47/native_entry.py": {
+      "new": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+      "old": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+    },
+    "src/space_nav/research_e47/optimization.py": {
+      "new": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7",
+      "old": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7"
+    },
+    "src/space_nav/research_e47/policy.py": {
+      "new": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29",
+      "old": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5"
+    },
+    "src/space_nav/research_e47/seed.py": {
+      "new": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+      "old": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+    }
+  },
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "compatibility": {
+    "changed_from_E46": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+      }
+    },
+    "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "new": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+      "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+      "src/space_nav/research_e47/native_entry.py": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+      "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+      "src/space_nav/research_e47/optimization.py": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7",
+      "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+      "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "src/space_nav/research_e47/pareto.py": "16121405c38a08252261e64b740b917ae709fb473b8fea32f505c2aa574c7d61",
+      "src/space_nav/research_e47/policy.py": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29",
+      "src/space_nav/research_e47/seed.py": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8",
+      "src/space_nav/research_e47/validation.py": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "new_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+    "previous_E46_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "review_required": true
+  },
+  "full_qualification_claimed": false,
+  "independent_countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/refined-conic-independent-review-01/review-result.json",
+    "sha256": "483e48216249d2e3842f2703bc293ae7b5e96daa551c2ba131b39e2e1823901b"
+  },
+  "limits": [
+    "Team peer review with disclosed authorship, not unaffiliated certification.",
+    "Fresh complete frozen portable/live/native Q, finite-owner qualification, current hosted CI, publication/remote verification and preflight remain separate gates.",
+    "Affine certificates and empirical envelopes do not establish physical accuracy, curvature bounds, global physical rank, final closure or safety.",
+    "Historical radius2 remains an honest numerical refusal; no coverage expansion or physical impossibility follows.",
+    "Only the mathematical production source review is finalized here; final repository lifecycle scripts have separate review and finite-evidence operands."
+  ],
+  "measured_dirty_worktree_base_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "native_dispatches": 0,
+  "new_from_published_base": {
+    "src/space_nav/research_e47/pareto.py": "16121405c38a08252261e64b740b917ae709fb473b8fea32f505c2aa574c7d61"
+  },
+  "numerical_policy_change_explicit": true,
+  "passed": true,
+  "physical_helpers_settings_and_gates_unchanged": true,
+  "physical_integrations": 0,
+  "physical_validation": false,
+  "prior_unchanged_api_review": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification/source-api-review.json",
+    "sha256": "136490f32cc78ad81c9efe5de921118ad2e180c91692d026c06d7e05f33358e9"
+  },
+  "review_author_overlap": [
+    "Root authored dispatch/current-recipe guards and additional tests; conic implementation and final mathematical audit used distinct collaborating agents."
+  ],
+  "reviewed": true,
+  "reviewed_api_contracts": [
+    "Original physical Domain, empirical noise/progress caps, seven controls, mission constants, propagation, trust acceptance, profiles, owner/one_shot and parent custody APIs are byte-identical to published base.",
+    "Joint-open solve dispatches to five certified endpoint/regret/ordered-polish stages; existing historical auditor/legacy recipe and closed-block objectives remain available.",
+    "Cold new selection reconstructs original inputs, exact primal/dual/gap, raw batches, nested refinements and deterministic candidate choice; solver success cannot admit a proposal.",
+    "Native frozen-proposal admission additionally rejects an old joint-open recipe at a new dispatch; historical cold replay remains accepted.",
+    "Coordinate seed projection retains an independent deepcopy of complete hashed provenance, preserving legacy projection behavior.",
+    "Equivalent cap rows and numerical guard refinement change discovery only; strict gap1e-7, original constraints and physical gates remain unchanged."
+  ],
+  "reviewer": "Root integration review with independent exact-conic/input-binding/cold countersign",
+  "schema": "ariadna-e47-source-api-review-v1",
+  "scientific_imports": [],
+  "source_count": 184,
+  "source_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/inventory.json",
+    "sha256": "5d2c60dd20baa88d1aba2ccff23c7a0840dd24e71e033247ed05f59eee8c56a6"
+  },
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "unchanged_published_source_count": 179
+}

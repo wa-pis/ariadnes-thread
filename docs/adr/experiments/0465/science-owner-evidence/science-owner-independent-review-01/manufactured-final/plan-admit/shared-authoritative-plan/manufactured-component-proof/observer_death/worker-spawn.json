@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "manufactured-worker"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json"
+    ],
+    "birth": [
+      100,
+      0
+    ],
+    "coalitions": [
+      701,
+      702
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 2101,
+    "ppid": 1
+  },
+  "plan_sha256": "d270706df93f7bf5f7f5fd245d0475053d224e3fe76b1c5208feede3b0f229f9",
+  "worker_pid": 2102
+}

@@ -1,0 +1,38 @@
+{
+  "canonical_writes": 0,
+  "external_destination_only": true,
+  "full_launches": 0,
+  "members": {
+    "full02-cli-order.md": {
+      "bytes": 3714,
+      "sha256": "393593cf0450060ae1762bd77176fef3600a25ccf9cd70c827ad3021894b7449"
+    },
+    "input-custody.schema.json": {
+      "bytes": 5466,
+      "sha256": "543ebc1f72afcd33222070c025eb6b1417fd8f3c2c00fdeea1092a92225ab3c5"
+    },
+    "stage-inputs.py": {
+      "bytes": 13827,
+      "sha256": "1e98373d4b3d060b5b2583bba9dad255f73a2f5fffb1e2ab843eb9212adfb759"
+    }
+  },
+  "overwrite_supported": false,
+  "physical_validation": false,
+  "qualification_authority": false,
+  "requires_actual_verifier_result_and_process_pins": true,
+  "retained_execution_authorized": false,
+  "schema": "ariadna-e47-external-input-retention-preparation-v1",
+  "script_ast_parsed": true,
+  "script_imports": [
+    "__future__",
+    "argparse",
+    "hashlib",
+    "json",
+    "pathlib",
+    "re",
+    "sys"
+  ],
+  "source_count": 183,
+  "source_schema_byte_exact_copy": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/revision-04/input-custody.schema.json",
+  "source_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e"
+}

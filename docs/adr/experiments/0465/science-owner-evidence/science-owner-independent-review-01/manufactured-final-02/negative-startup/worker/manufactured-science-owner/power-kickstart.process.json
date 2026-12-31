@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "kickstart",
+    "gui/501/org.ariadna.e47.unit.power"
+  ],
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      "birth": [
+        21,
+        0
+      ],
+      "coalitions": [
+        401,
+        402
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 201,
+      "ppid": 200
+    },
+    "responsible_pid": 200
+  },
+  "registration_error": null,
+  "returncode": 0
+}

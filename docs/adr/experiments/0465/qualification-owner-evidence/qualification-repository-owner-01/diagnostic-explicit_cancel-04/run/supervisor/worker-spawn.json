@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-04/run/intent.json",
+    "30b01d784ee31e457b215c82a3f90a708a1f8b8f1ac459f00e37aa524ca2a1e2"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-04/run/supervisor/plan.json"
+    ],
+    "birth": [
+      1798660639,
+      941502
+    ],
+    "coalitions": [
+      72087,
+      72088
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 34108,
+    "ppid": 1
+  },
+  "plan_sha256": "4d49f52cd7c65aec3ad6f92f03a018442c8e033d91ac87fdef6710c006f155ea",
+  "time_ns": 1798660640042578000,
+  "worker_pid": 34110
+}

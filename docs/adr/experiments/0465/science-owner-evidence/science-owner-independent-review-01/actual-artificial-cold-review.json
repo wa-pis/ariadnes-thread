@@ -1,0 +1,55 @@
+{
+  "OS_commands": 0,
+  "actual_new_Q_science_admission": "PENDING fullQ/CI/publication/preflight",
+  "actual_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/artificial-diagnostics-02.process.json",
+    "sha256": "9d432c4969cc00e5f035eccb1997501b9f2e00be795f920edc47a990bf8f2313"
+  },
+  "actual_source184_claims_and_implementation_custody_unchanged": true,
+  "all_five_exact_saved_identities_and_heartbeat_bytes_replayed": true,
+  "all_four_exact_service_absence_stderr_stdout_and_raw113_checked": true,
+  "both_case_all_artifact_pins_rehashed": true,
+  "canonical_writes": 0,
+  "cases": {
+    "boundary": {
+      "cancelled": false,
+      "cleanup_absent": true,
+      "mode": "artificial",
+      "raw_wait_status": 0,
+      "returncode": 0,
+      "success": true,
+      "sustained_observed_progress_s": 35.098956375,
+      "worker_started": true
+    },
+    "explicit_cancel": {
+      "cancelled": true,
+      "cleanup_absent": true,
+      "mode": "artificial",
+      "raw_wait_status": 15,
+      "returncode": -15,
+      "success": false,
+      "worker_started": true
+    }
+  },
+  "claims_consumed": 0,
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+  },
+  "diagnostic_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json",
+    "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+  },
+  "launches": 0,
+  "live_native_probes": 0,
+  "passed": true,
+  "physical_integrations": 0,
+  "raw_attribution_control_cleanup_replayed": true,
+  "same_native_executable_path_and_hash_as_maintained_five_case_proof": true,
+  "schema": "ariadna-science-owner-independent-actual-artificial-cold-review-v1",
+  "scientific_authority": false,
+  "scientific_imports": [],
+  "signals": 0,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

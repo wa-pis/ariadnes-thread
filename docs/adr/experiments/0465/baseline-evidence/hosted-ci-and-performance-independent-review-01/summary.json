@@ -1,0 +1,340 @@
+{
+  "canonical_writes": 0,
+  "changed_files": [
+    ".github/workflows/ci-portable-performance.yml",
+    "CURRENT_STATE.md",
+    "docs/adr/0458-isolate-synthetic-ci-cost-from-retained-archives.md",
+    "docs/adr/experiments/0458-ci-performance/portable-variance-plan.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md",
+    "scripts/ci_performance.py",
+    "scripts/ci_portable_cost.py",
+    "scripts/ci_report.py",
+    "scripts/ci_resources.py",
+    "scripts/ci_runner.py",
+    "tests/test_ci_observability.py",
+    "tests/test_ci_performance.py"
+  ],
+  "commits": [
+    {
+      "sha": "2dd0c11156c9d0b80ded46baf0cee7eca2f674c7",
+      "subject": "perf(ci): observe portable variance and remaining checkout hashes"
+    },
+    {
+      "sha": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+      "subject": "fix(ci): preserve diagnostic child signals and reporting boundaries"
+    }
+  ],
+  "common_base": "141a29fa6fbfc26d5bf1a7dbd809d7ea3e0e68e2",
+  "comparison": {
+    "ahead_by": 2,
+    "behind_by": 7,
+    "status": "diverged",
+    "total_commits": 2
+  },
+  "compatibility": {
+    "compatible_subset_files": 10,
+    "conflicts": [
+      "CURRENT_STATE.md",
+      "openspec/changes/refine-physical-trajectory/tasks.md"
+    ],
+    "environment_specification_changes": 0,
+    "mandatory_ci_workflow_changes": 0,
+    "patch_check_all_files": 1,
+    "patch_check_excluding_two_doc_conflicts": 0,
+    "production_source_changes": 0,
+    "required_adaptation": "Reconcile two documentation insertions with current dev state and distinguish historical completed branch runs from current E47 qualification; no code compatibility adaptation identified."
+  },
+  "git_fetch_or_ref_mutations": 0,
+  "jobs": [
+    {
+      "completed_at": "2026-12-29T17:47:25Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577645212/job/162685974242",
+      "id": 162685974242,
+      "name": "Python quality",
+      "observed_utc": "2026-12-30T16:41:10.451Z",
+      "required_lane_steps": [],
+      "run_id": 52577645212,
+      "started_at": "2026-12-29T17:42:52Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T21:00:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577645212/job/162685974763",
+      "id": 162685974763,
+      "name": "portable regression",
+      "observed_utc": "2026-12-30T16:41:10.451Z",
+      "required_lane_steps": [
+        {
+          "completed_at": "2026-12-29T20:56:47Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "started_at": "2026-12-29T17:47:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T20:56:48Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "started_at": "2026-12-29T20:56:47Z",
+          "status": "completed"
+        }
+      ],
+      "run_id": 52577645212,
+      "started_at": "2026-12-29T17:42:52Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T17:59:11Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577645212/job/162685975174",
+      "id": 162685975174,
+      "name": "live regression",
+      "observed_utc": "2026-12-30T16:41:10.451Z",
+      "required_lane_steps": [
+        {
+          "completed_at": "2026-12-29T17:58:49Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "started_at": "2026-12-29T17:47:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T17:58:50Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "started_at": "2026-12-29T17:58:49Z",
+          "status": "completed"
+        }
+      ],
+      "run_id": 52577645212,
+      "started_at": "2026-12-29T17:42:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T21:00:24Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577645212/job/162806860487",
+      "id": 162806860487,
+      "name": "Python quality and scientific tests",
+      "observed_utc": "2026-12-30T16:41:10.451Z",
+      "required_lane_steps": [],
+      "run_id": 52577645212,
+      "started_at": "2026-12-29T21:00:20Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T17:58:45Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577678747/job/162686096877",
+      "id": 162686096877,
+      "name": "live regression",
+      "observed_utc": "2026-12-30T16:41:10.553Z",
+      "required_lane_steps": [
+        {
+          "completed_at": "2026-12-29T17:58:25Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "started_at": "2026-12-29T17:47:02Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T17:58:25Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "started_at": "2026-12-29T17:58:25Z",
+          "status": "completed"
+        }
+      ],
+      "run_id": 52577678747,
+      "started_at": "2026-12-29T17:43:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T21:50:54Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577678747/job/162686097439",
+      "id": 162686097439,
+      "name": "portable regression",
+      "observed_utc": "2026-12-30T16:41:10.553Z",
+      "required_lane_steps": [
+        {
+          "completed_at": "2026-12-29T21:45:57Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "started_at": "2026-12-29T17:49:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-29T21:45:57Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "started_at": "2026-12-29T21:45:57Z",
+          "status": "completed"
+        }
+      ],
+      "run_id": 52577678747,
+      "started_at": "2026-12-29T17:43:04Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T17:48:27Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577678747/job/162686097548",
+      "id": 162686097548,
+      "name": "Python quality",
+      "observed_utc": "2026-12-30T16:41:10.553Z",
+      "required_lane_steps": [],
+      "run_id": 52577678747,
+      "started_at": "2026-12-29T17:43:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-29T21:51:10Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577678747/job/162836542124",
+      "id": 162836542124,
+      "name": "Python quality and scientific tests",
+      "observed_utc": "2026-12-30T16:41:10.553Z",
+      "required_lane_steps": [],
+      "run_id": 52577678747,
+      "started_at": "2026-12-29T21:51:05Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-30T12:04:10Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52735143805/job/163248445356",
+      "id": 163248445356,
+      "name": "Python quality",
+      "observed_utc": "2026-12-30T16:41:10.267Z",
+      "required_lane_steps": [],
+      "run_id": 52735143805,
+      "started_at": "2026-12-30T11:59:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-30T12:24:01Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52735143805/job/163248445787",
+      "id": 163248445787,
+      "name": "live regression",
+      "observed_utc": "2026-12-30T16:41:10.267Z",
+      "required_lane_steps": [
+        {
+          "completed_at": "2026-12-30T12:23:33Z",
+          "conclusion": "success",
+          "name": "Run complete required lane",
+          "started_at": "2026-12-30T12:05:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-30T12:23:33Z",
+          "conclusion": "success",
+          "name": "Verify mandatory completion and reports",
+          "started_at": "2026-12-30T12:23:33Z",
+          "status": "completed"
+        }
+      ],
+      "run_id": 52735143805,
+      "started_at": "2026-12-30T11:59:13Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52735143805/job/163248445908",
+      "id": 163248445908,
+      "name": "portable regression",
+      "observed_utc": "2026-12-30T16:41:10.267Z",
+      "required_lane_steps": [
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "name": "Run complete required lane",
+          "started_at": "2026-12-30T12:05:35Z",
+          "status": "in_progress"
+        },
+        {
+          "completed_at": null,
+          "conclusion": null,
+          "name": "Verify mandatory completion and reports",
+          "started_at": null,
+          "status": "pending"
+        }
+      ],
+      "run_id": 52735143805,
+      "started_at": "2026-12-30T11:59:14Z",
+      "status": "in_progress"
+    }
+  ],
+  "later_dev_runs_after_757": [],
+  "limitations": [
+    "Read-only patch checks against exact published dev files are not a merge, executed test suite, or current working-tree qualification.",
+    "Branch full successes do not qualify seven later dev commits or current frozen numerical candidate.",
+    "CI757 is still active at final observation; no terminal conclusion, original optimizer words, or partial-suite PASS is inferred."
+  ],
+  "remote_dev": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "remote_performance_branch": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+  "runs": [
+    {
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "head_sha": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577645212",
+      "id": 52577645212,
+      "observed_utc": "2026-12-30T16:40:20.707Z",
+      "run_attempt": 1,
+      "run_number": 751,
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "head_sha": "0d3188bf856f3417eab2eda3fd959ca38db1fc0c",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52577678747",
+      "id": 52577678747,
+      "observed_utc": "2026-12-30T16:40:20.581Z",
+      "run_attempt": 1,
+      "run_number": 752,
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "event": "push",
+      "head_sha": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52645456580",
+      "id": 52645456580,
+      "observed_utc": "2026-12-30T16:40:20.672Z",
+      "run_attempt": 1,
+      "run_number": 755,
+      "status": "completed"
+    },
+    {
+      "conclusion": "failure",
+      "event": "push",
+      "head_sha": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52715125954",
+      "id": 52715125954,
+      "observed_utc": "2026-12-30T16:40:20.549Z",
+      "run_attempt": 1,
+      "run_number": 756,
+      "status": "completed"
+    },
+    {
+      "conclusion": null,
+      "event": "push",
+      "head_sha": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+      "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52735143805",
+      "id": 52735143805,
+      "observed_utc": "2026-12-30T16:43:30.905Z",
+      "run_attempt": 1,
+      "run_number": 757,
+      "status": "in_progress"
+    }
+  ],
+  "schema": "ariadna-read-only-ci-and-two-commit-compatibility-review-v1",
+  "tests_launched": 0,
+  "workflow_mutations": 0
+}

@@ -1,0 +1,113 @@
+{
+  "bound": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04",
+  "bound_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/BOUND-DELIVERY-04.md",
+    "sha256": "90fd19031281c33c8ad7353216f719766c8d2fd7641d3c42b7122446e468d89b"
+  },
+  "checkout_freeze": "After root final retention/docs/source and science-owner finite review complete; no canonical changes/index/staging/commits while full or final read-only validation remains active",
+  "commands_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/commands",
+  "component_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+    "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+  },
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+  },
+  "copy_order": "Stage exact bound/review copies externally before actual intent freeze. freeze CLI requires an absent output directory and creates it. Copy staged support into that newly created full directory immediately after intent freeze, before cold/launch and worker snapshot.",
+  "evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+    "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+  },
+  "external_support_integrity": "Helper verifies staged support/current destination hashes before launch and after terminal; this supplements, and is distinct from, the worker before/after checkout snapshots.",
+  "fresh_output_absent_at_preparation": true,
+  "full_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03",
+  "full_workload": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "installation": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+  "label": "org.ariadna.e47.paretoqualification03",
+  "native_binary": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+  },
+  "no_actual_intent_created": true,
+  "python": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+  "remote_observation": {
+    "dev_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+    "local_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+    "raw_process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/actual-remote-read.process.json",
+      "sha256": "d71fa8c313913bc6b0184c6bf23c374dd165d176264f2193fd6b111fde459667"
+    },
+    "refresh_required_at_actual_freeze": true,
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/actual-remote-read.stdout",
+      "sha256": "239a13e026be72039fd69dd6c931a412e37440c2ea546a8276945320cb5be95c"
+    }
+  },
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "requester": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798647661,
+      815876
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 83075,
+    "ppid": 1
+  },
+  "schema": "ariadna-final-full-launch-preparation-v1",
+  "source_count": 184,
+  "source_review": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01",
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "stage": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-preparation-01/support-stage-01",
+  "support_operands": {
+    "data/inventory.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/inventory.json",
+      "sha256": "5d2c60dd20baa88d1aba2ccff23c7a0840dd24e71e033247ed05f59eee8c56a6"
+    },
+    "data/runtime-comparison.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/runtime-comparison.json",
+      "sha256": "58fba4867a4a441d7c2f8a10e4258c528304f4190dbbd176e4a124069a4953a9"
+    },
+    "data/source-api-review.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/source-api-review.json",
+      "sha256": "1173d6d6bb58ded139966984c5adf96c21015b72714e2e5b5a17130668fe6c52"
+    },
+    "expected-sources.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/expected-sources.json",
+      "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+    },
+    "materialization.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/materialization.json",
+      "sha256": "8c253c342e2064311127f442139aeb7237d9bffec67b8d00c82ff8fb6d7d5c20"
+    },
+    "prepare-retention-config.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/prepare-retention-config.py",
+      "sha256": "a4f88059385f87f3c52970409e20c80485bf65262d58d56265a78f523328acbd"
+    },
+    "retain-e47.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retain-e47.py",
+      "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24"
+    },
+    "retention-spec.example.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retention-spec.example.json",
+      "sha256": "30cb87bc04b2be886d543499e2d863ebbf32f6982af86919c69217495dffe746"
+    },
+    "validate-full-for-retention-v3.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/validate-full-for-retention-v3.py",
+      "sha256": "72c767a37f577eae864aad1f9e3c501bf52b9f54f0e90ebf3110a861a4f86cea"
+    }
+  },
+  "workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+}

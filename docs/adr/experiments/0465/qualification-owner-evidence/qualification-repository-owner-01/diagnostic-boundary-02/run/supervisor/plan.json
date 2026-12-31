@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/intent.json",
+    "568e7adcae96d03cc941c2afe226ebc5ed90e302f02e3e564e5bf5baeae0ae3e"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/intent.json",
+      "568e7adcae96d03cc941c2afe226ebc5ed90e302f02e3e564e5bf5baeae0ae3e"
+    ],
+    "birth": [
+      1798660091,
+      942107
+    ],
+    "coalitions": [
+      71825,
+      71826
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 31889,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.repositoryproof.boundary02.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-02/run/supervisor",
+  "proposal_sha256": "f41bd0c621d271685d0aade66adbbfa0d9573e11b9bf281673c8d9ba7fd22615",
+  "qualification_sha256": "c387ab31736de84fc4b66f95f554f4139055c3edc649baab6777897cc636909c",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

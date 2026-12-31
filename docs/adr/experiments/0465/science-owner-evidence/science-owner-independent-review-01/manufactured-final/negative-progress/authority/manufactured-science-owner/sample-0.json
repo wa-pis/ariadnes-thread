@@ -1,0 +1,104 @@
+{
+  "heartbeat_operands": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/negative-progress/authority/manufactured-science-owner/heartbeat-00000.json",
+      "sha256": "224b4d3953e87c717eec24901267724f2ef8a0c9e56071558dfe1cb77644be36"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/negative-progress/authority/manufactured-science-owner/heartbeat-00001.json",
+      "sha256": "06c5b8bd8a8b379bf7c59eb2834794fc3b66fb74d2524d551658365597ea4df9"
+    }
+  ],
+  "heartbeats": 2,
+  "monotonic_ns": 1000000000,
+  "observed_identities": {
+    "controller": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      "birth": [
+        21,
+        0
+      ],
+      "coalitions": [
+        401,
+        402
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 201,
+      "ppid": 200
+    },
+    "native_owner": {
+      "argv": [
+        "manufactured-native"
+      ],
+      "birth": [
+        20,
+        0
+      ],
+      "coalitions": [
+        401,
+        402
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 200,
+      "ppid": 1
+    },
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      "birth": [
+        22,
+        0
+      ],
+      "coalitions": [
+        501,
+        502
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 210,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "manufactured-power"
+      ],
+      "birth": [
+        24,
+        0
+      ],
+      "coalitions": [
+        601,
+        602
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 220,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      "birth": [
+        23,
+        0
+      ],
+      "coalitions": [
+        501,
+        502
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 211,
+      "ppid": 210
+    }
+  },
+  "same_identities": {
+    "controller": true,
+    "native_owner": true,
+    "observer": true,
+    "power": true,
+    "worker": true
+  },
+  "time_ns": 100
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AbandonProcessGroup</key>
+	<false/>
+	<key>KeepAlive</key>
+	<false/>
+	<key>Label</key>
+	<string>org.ariadna.e47.repositorycore01.observer-death</string>
+	<key>LaunchOnlyOnce</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Standard</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12</string>
+		<string>-I</string>
+		<string>/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py</string>
+		<string>/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/plan.json</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/observer.stderr</string>
+	<key>StandardOutPath</key>
+	<string>/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/observer.stdout</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle</string>
+</dict>
+</plist>

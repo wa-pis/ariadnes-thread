@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "MKL_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "tests/test_e47_optimization.py",
+    "tests/test_e47_optimization_scope.py",
+    "tests/test_e47_numerical_interior.py",
+    "tests/test_e47_seed.py",
+    "tests/test_e47_coordinate_handoff.py",
+    "tests/test_e47_continuous_bridge.py",
+    "tests/test_e47_imported_scope_refresh.py",
+    "tests/test_e47_frozen_compat.py",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/focused-02/pytest"
+  ],
+  "pid": 2816
+}

@@ -1,0 +1,117 @@
+F.F...F.                                                                 [100%]
+=================================== FAILURES ===================================
+_ test_coordinate_projection_preserves_hashed_provenance_and_rejects_tampering[coordinate-observed] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1021518b0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/pytest/test_coordinate_projection_pre0')
+kind = 'coordinate-observed'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_coordinate_projection_preserves_hashed_provenance_and_rejects_tampering(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, kind)
+        original = deepcopy(value)
+        projected = seed._model_projection(value)
+>       assert projected == value and digest(projected) == digest(value)
+E       AssertionError: assert ({'admitted': ...[], ...}, ...} == {'admitted': ...[], ...}, ...}
+E         
+E         Omitting 20 identical items, use -vv to show
+E         Differing items:
+E         {'inputs': {'axes': [3, 4, 6], 'center_hex': ['0x1.43bf41242d434p-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11',...'-0x1.d0ad62325447ep-3', '0x1.89b9d2107f326p+11', ...], 'kind': 'coordinate-observed', 'noise_floor': [0.0, 0.0], ...}} != {'inputs': {'axes': [3, 4, 6], 'center_hex': ['0x1.43bf41242d434p-2', '0x1.d0ad2c80276eap-3', '0x1.4950850577bb1p+11',...'-0x1.d0ad62325447ep-3', '0x1.89b9d2107f326p+11', ...], 'kind': 'coordinate-observed', 'noise_floor': [0.0, 0.0], ...}}
+E         {'provenance': {'oracle': 'manuf...
+E         
+E         ...Full output truncated (2 lines hidden), use '-vv' to show)
+
+tests/test_e47_coordinate_handoff.py:76: AssertionError
+_ test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101c407a0>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/pytest/test_audited_coordinate_parent0')
+kind = 'coordinate-observed'
+
+    @pytest.mark.parametrize('kind', ['coordinate-observed', 'coordinate-invalidated'])
+    def test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path, kind: str) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, kind)
+        calls = len(f.original.physical.events)
+>       _seal_model(f, value, tmp_path)
+
+tests/test_e47_coordinate_handoff.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_coordinate_handoff.py:93: in _seal_model
+    f.persist()
+tests/test_e47_continuous_bridge.py:112: in persist
+    review = seed.review_inputs(self.parent, self.prefix, self.value, self.base, self.request, self.bridge)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+______ test_new_coordinate_kind_still_requires_exact_model_reconstruction ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a7e030>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/pytest/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, 'coordinate-observed')
+        value['fine'][0][0] = 1.0  # Invented derivative in the undefined complement.
+        f.value['model'] = f.prefix['last_state']['model'] = value
+        f.prefix['last_state_sha256'] = digest(f.prefix['last_state'])
+        count = len(f.original.physical.events)
+        with pytest.raises(ValueError, match='model differs from saved operands'):
+>           seed.review_inputs(f.parent, f.prefix, f.value, f.base, f.request, f.bridge)
+
+tests/test_e47_coordinate_handoff.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e47/seed.py:121: in review_inputs
+    require(state["center_hex"] == center == seed["domain"]["center_hex"]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = "E47 seed is not the prefix's accepted center/model"
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+>           raise ValueError(f"E37: {message}")
+E           ValueError: E37: E47 seed is not the prefix's accepted center/model
+
+src/space_nav/research_e37/inputs.py:34: ValueError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a7e030>
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/handoff-red-01/pytest/test_new_coordinate_kind_still0')
+
+    def test_new_coordinate_kind_still_requires_exact_model_reconstruction(
+            monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+        f = E47Parent(monkeypatch, tmp_path)
+        value = _parent_model(f, 'coordinate-observed')
+        value['fine'][0][0] = 1.0  # Invented derivative in the undefined complement.
+        f.value['model'] = f.prefix['last_state']['model'] = value
+        f.prefix['last_state_sha256'] = digest(f.prefix['last_state'])
+        count = len(f.original.physical.events)
+>       with pytest.raises(ValueError, match='model differs from saved operands'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'model differs from saved operands'
+E        Input: "E37: E47 seed is not the prefix's accepted center/model"
+
+tests/test_e47_coordinate_handoff.py:147: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_coordinate_handoff.py::test_coordinate_projection_preserves_hashed_provenance_and_rejects_tampering[coordinate-observed]
+FAILED tests/test_e47_coordinate_handoff.py::test_audited_coordinate_parent_preserves_exact_scope_admission_center_and_radius[coordinate-observed]
+FAILED tests/test_e47_coordinate_handoff.py::test_new_coordinate_kind_still_requires_exact_model_reconstruction
+3 failed, 5 passed in 16.51s

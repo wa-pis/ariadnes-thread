@@ -1,0 +1,177 @@
+{
+  "CI": {
+    "actual_verdict_executed_or_fabricated_by_reviewer": false,
+    "all_four_mandatory_jobs_preserved": true,
+    "current_validator": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+      "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+    },
+    "future_config_must_pin_current_validator": true,
+    "only_workflow_constant_changed": true,
+    "workflow": {
+      "path": "/Users/agrudin/dev/my/ariadna/.github/workflows/ci.yml",
+      "sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+    }
+  },
+  "actual_artificial_cases": {
+    "boundary": {
+      "cancelled": false,
+      "cleanup_absent": true,
+      "mode": "artificial",
+      "raw_wait_status": 0,
+      "returncode": 0,
+      "success": true,
+      "sustained_observed_progress_s": 35.098956375,
+      "worker_started": true
+    },
+    "explicit_cancel": {
+      "cancelled": true,
+      "cleanup_absent": true,
+      "mode": "artificial",
+      "raw_wait_status": 15,
+      "returncode": -15,
+      "success": false,
+      "worker_started": true
+    }
+  },
+  "actual_artificial_cold_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/actual-artificial-cold-review.json",
+    "sha256": "afc002cbcd32957d63d63d9d7bd639fa98684e5514b7ddc34d170592478d2771"
+  },
+  "actual_boundary_scope": "Synthetic requester attribution cleanup and positive-control kill followed by 35.098956375 seconds of exact observed progress; no user app quit or loginwindow caller claim.",
+  "actual_new_scientific_Q_admission": "PENDING actual full0465 qualification, same-HEAD hosted CI, publication/remote check, zero-arc preflight and final inputs/confirmation/native plan. Manufactured unit-positive Q records are not authority.",
+  "all_case_artifact_pins_rehashed": true,
+  "all_five_exact_identities_and_raw_heartbeat_progress_replayed": true,
+  "all_four_exact_cleanup_absence_stdout_stderr_checked": true,
+  "all_four_initial_action_preflight_shapes_checked": true,
+  "artificial_payload_has_no_scientific_inputs_or_authority": true,
+  "author_first_actual_adapter_failure": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/artificial-diagnostics-01.process.json",
+    "sha256": "70ec1aab93dbc7a9ab7d1a5e86221d6e6820a604a5c9ed180effbfe6b642a5d8"
+  },
+  "authoritative_api_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/authoritative-api-check.json",
+    "sha256": "955af485e2b430edd49c21f8a11aa2d96c55e38ce49291d08ffbea9b501fb9df"
+  },
+  "authoritative_signatures_checked": true,
+  "cleanup_status_encoding": {
+    "raw_wait_status": 28928,
+    "returncode": 113,
+    "targets_checked": 4
+  },
+  "final_cold_checks": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/final-cold-checks-02.json",
+    "sha256": "36707a9b40805c7a8ce4662f15e5554010594296af165bb8bea1092e0dd78359"
+  },
+  "final_diagnostic_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json",
+    "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+  },
+  "findings": [
+    {
+      "finder": "independent reviewer",
+      "id": "R1",
+      "issue": "Pre-start cancellation correctly refused work release, but old audit required absent worker receipts and raised FileNotFoundError.",
+      "reproduction": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/startup-audit-reproduction-02.json",
+        "sha256": "0080a6917c5886733da177a7d7e5220c905bb2ca8f23f800046215e9e84c4c1c"
+      },
+      "resolution": "Three explicit no-start audit phases now replay bound cancellation and raw registration/idle/cleanup/power/native terminal, refuse worker/kick artifacts, and report absent worker status as null. Three positive phases and ten changed-operand negative controls pass.",
+      "status": "resolved"
+    },
+    {
+      "finder": "author actual first adapter; independently reproduced with actual final native receipt",
+      "id": "R2",
+      "issue": "Strict project-canonical JSON reader rejected valid compact native NSJSON object receipts before launch.",
+      "resolution": "Receipt read delegates to existing helper JSON reader with object guard. Explicit scientific intent/config canonical checks remain. Actual compact terminal bytes accept in final source and reject in preceding strict source; array refusal passes. Failed first adapter is preserved.",
+      "status": "resolved"
+    },
+    {
+      "finder": "author; independently reviewed and replayed",
+      "id": "R3",
+      "issue": "Saved identity flags and heartbeat counts alone did not support independent raw progress replay.",
+      "resolution": "Samples retain all five observed exact identities and pinned heartbeat bytes; cold replay checks birth/PID/authority/index/prefix/time/progress. Positive and nine changed-operand controls pass, as does actual final evidence.",
+      "status": "resolved"
+    }
+  ],
+  "full_owner_helper": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+  },
+  "full_qualification_completed_by_reviewer": false,
+  "guarded_review_workloads": {
+    "OS_commands": 0,
+    "canonical_writes": 0,
+    "claims_consumed": 0,
+    "live_native_probes": 0,
+    "native_or_science_launches": 0,
+    "physical_integrations": 0,
+    "signals": 0
+  },
+  "historical_Q_app_mismatch_correctly_refused": true,
+  "independent_cold_check_count": 30,
+  "maintained_five_case_component_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+    "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+  },
+  "native_executable": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+  },
+  "passed": true,
+  "power_admission_and_release_replayed": true,
+  "preserved_initial_harness_failure": "reproduce-process.process.json raw256/return1: relocated snapshot retained its old helper path; failed before setup or native launch. Corrected harness -02 reproduced the actual finding and returned raw0. No failure hidden or replaced.",
+  "producer_final_live_quiescence": "Author/root owns final live receipt; reviewer cold replay deliberately prohibited live native probes.",
+  "raw_review_processes": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/actual-artificial-process.process.json",
+      "sha256": "9b4b7f70346ddd02bcf846670c7e4f2672db6dd9f7c507a09e9b956628ea5342"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/api-process.process.json",
+      "sha256": "ad7894c6f29bf018403bd411d3bc140b844704928310296ef25ae938e92ebb73"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/final-cold-02-process.process.json",
+      "sha256": "05c738c01ea6db5b98fc7a4395d3a106edbffa73951ac04826bffa40df48b8fb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/final-cold-process.process.json",
+      "sha256": "d35dc0a39c24263e90b3f00750b14770fdd375552de0517b61a5eb07039f26bc"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/reproduce-process-02.process.json",
+      "sha256": "1efc46814e1a104bf80252191508463c6da4f423d5f759644ab2c60c7ac655d0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/reproduce-process.process.json",
+      "sha256": "1e337b61e176d64d806dfe880ba027eafe4da77e7e3364452af54ac72d174ac9"
+    }
+  ],
+  "real_historical_Q_relative_proposal_to_absolute_intent_checked": true,
+  "reviewed": true,
+  "reviewer_role": "independent-preparation-agent",
+  "same_native_executable_path_and_hash_as_component_proof": true,
+  "schema": "ariadna-e47-science-owner-independent-review-v1",
+  "scientific_admission_produced": false,
+  "scientific_authority_produced": false,
+  "scope": "Final scientific controller and tests; maintained source/API/descriptor compatibility; independent guarded cold controls and replay of actual final native artificial lifecycle evidence. No scientific execution or real new-Q admission.",
+  "shared_exact_plan_confirmation_native_argv_admit_audit_checked": true,
+  "source": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+  },
+  "source184_claims_and_implementation_custody_unchanged": true,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "supersedes": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/report.json",
+    "reason": "Clarifies the cleanup wait-status encoding: returncode113, raw wait28928. No review finding or outcome changed.",
+    "sha256": "9e55a3cbcf8f2fa564ca39c8f37217bfec64879bf5da239584af52e1f9c30c55"
+  },
+  "tests": {
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_science_owner.py",
+    "sha256": "6985e4d023a0bbd7263e452cd37ae8ad422e2810cada2a425fdba3e37015e0c3"
+  },
+  "unresolved_source_blockers": []
+}

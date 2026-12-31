@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 192, in <module>
+    check(value['cpu_s'] is None and value['maxrss_bytes'] is None, 'no-invented-lane-resources:' + lane)
+                                     ~~~~~^^^^^^^^^^^^^^^^
+KeyError: 'maxrss_bytes'

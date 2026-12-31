@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "37214"
+  ],
+  "assertions": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-assertions-start.stdout",
+    "sha256": "dc89d4d959f72a15c26db5f3ba71e4fb78498dae4e4196205ef6de4f95895763"
+  },
+  "identity": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "37214"
+    ],
+    "birth": [
+      1798662118,
+      695702
+    ],
+    "coalitions": [
+      72355,
+      72356
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 37220,
+    "ppid": 1
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+      "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+    ],
+    "birth": [
+      1798662118,
+      524565
+    ],
+    "coalitions": [
+      72353,
+      72354
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 37214,
+    "ppid": 1
+  }
+}

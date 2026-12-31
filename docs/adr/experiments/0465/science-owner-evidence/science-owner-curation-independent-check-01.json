@@ -1,0 +1,331 @@
+{
+  "active_process_scope": "No OS/process or native probes; only terminal status completeness of all saved recorders checked. Final live quiescence is separately attributed to author/root.",
+  "all_hashes_and_sizes_match": true,
+  "all_saved_recorder_files_terminal": true,
+  "canonical_writes": 0,
+  "launches": 0,
+  "manifest": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/curation-manifest.json",
+    "sha256": "81432368be868cf75b7a0906f25a9b8503e475b66d5d101d689c4ccbceae3dbc"
+  },
+  "member_bytes": 779373,
+  "member_count": 469,
+  "no_duplicate_retention_paths": true,
+  "no_self_reference": true,
+  "no_symlink_members": true,
+  "passed": true,
+  "saved_recorders": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/artificial-diagnostics-01.process.json",
+      "raw_wait_status": 256,
+      "returncode": 1
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/artificial-diagnostics-02.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-01/open-requester.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/attribution-cleanup.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/bounded-os.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/cold-completion-audit.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control-final-print.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/freeze.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/launch.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/open-requester.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/requester-asn.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/requester-retained-info.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/absent-before.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-absent.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-assertions-final.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-assertions-start.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-bootstrap.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-cleanup-after.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-cleanup-before.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-cleanup-bootout.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/power-kickstart.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/work-bootstrap.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/work-cleanup-after.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/work-cleanup-before.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/work-kickstart.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/work-loaded-idle.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/cancel.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/cold-completion-audit.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/freeze.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/launch.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/open-requester.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/absent-before.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-absent.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-assertions-final.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-assertions-start.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-bootstrap.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-cleanup-after.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-cleanup-before.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-cleanup-bootout.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power-kickstart.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/work-bootstrap.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/work-cleanup-after.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/work-cleanup-before.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/work-kickstart.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/work-loaded-idle.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/final-quiescence-01.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/focused-01.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/focused-02.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-control.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-power.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-work.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/explicit_cancel-power.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/explicit_cancel-work.process.json",
+      "raw_wait_status": 28928,
+      "returncode": 113
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/final-power.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/science-ruff-check-01.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/science-ruff-check-02.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/science-ruff-format-01.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/science-ruff-format-02.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/shared-owner-focused-01.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/shared-owner-focused-02.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/shared-owner-focused-03.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/shared-owner-focused-04.process.json",
+      "raw_wait_status": 0,
+      "returncode": 0
+    }
+  ],
+  "schema": "ariadna-e47-science-owner-curation-independent-check-v1",
+  "signals": 0
+}

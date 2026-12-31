@@ -1,13 +1,13 @@
 # 0460 — Constrain closure-aware trajectory corrections
 
 Date: 2026-12-29 (Europe/Samara)
-Decision status: accepted under the explicit E47 implementation authorization
+Decision status: superseded for prospective joint-open selection by ADR0465; accepted closed-block, execution and historical contracts remain
 Implementation: first181 qualified/published at `a2a52af1`, preflight passed, first correction accepted and genuine cold checkpoint complete; scoped continuous successor qualification remains pending
 Scope / milestone: E47 / M3 task3.9, fixed seven-control Moon-to-Mars transfer
 Base revision: `d0609e00daed5fddeaf04560db345f81ba2d6558` (integrated CI history); implementation measured in the exact dirty tree based on `6a08ca2d2bc2c85a9ae43b6b19fe7c1652d0d016`, not claimed to exist in that base commit
 Related OpenSpec: [proposal](../../openspec/changes/refine-physical-trajectory/proposal.md), [design](../../openspec/changes/refine-physical-trajectory/design.md#e47--closure-aware-constrained-correction), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md#e47--implement-and-qualify-closure-aware-corrections), [requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-align-e47-optimization-with-open-and-closed-physical-blocks)
 Supersedes: [ADR0457](0457-balance-proposal-blocks-with-strict-physical-gates.md), prospective E47 proposal policy only; original E41–E46 recipes and receipts remain reproducible
-Superseded by: none
+Superseded by: [ADR0465](0465-select-e47-pareto-gains-with-conic-certificates.md), prospective joint-open proposal selection only; original receipts and closed-block choices remain
 
 ## Context and constraints
 

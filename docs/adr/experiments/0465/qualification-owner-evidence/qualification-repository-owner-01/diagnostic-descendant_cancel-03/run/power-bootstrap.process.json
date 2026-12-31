@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power/job.plist"
+  ],
+  "cpu_s": 0.00274,
+  "maxrss_bytes": 1802240,
+  "pid": 32823,
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power/job.plist"
+      ],
+      "birth": [
+        1798660232,
+        105510
+      ],
+      "coalitions": [
+        71905,
+        71906
+      ],
+      "executable": "/bin/launchctl",
+      "pid": 32823,
+      "ppid": 32814
+    },
+    "responsible_pid": 32813
+  },
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798660232111497000
+}

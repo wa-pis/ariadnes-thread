@@ -1,0 +1,274 @@
+{
+  "files_present": {
+    "after.json": false,
+    "before.json": true,
+    "cold-admission.json": true,
+    "live-admission.json": true,
+    "native-owner-terminal.json": false,
+    "owner-completion.json": false,
+    "release.json": true,
+    "result.json": false
+  },
+  "full_verdict": "pending terminal/raw/freeze/native verification; progress is not PASS",
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+    "sha256": "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+  },
+  "make_stdout_bytes": 14074,
+  "make_stdout_tail": ".................. [ 68%]\n........................................................................ [ 68%]\n........................................................................ [ 69%]\n........................................................................ [ 69%]\n........................................................................ [ 70%]\n........................................................................ [ 70%]\n........................................................................ [ 71%]\n........................................................................ [ 72%]\n........................................................................ [ 72%]\n........................................................................ [ 73%]\n........................................................................ [ 73%]\n........................................................................ [ 74%]\n....................ssssssssssssssssssssssssssss........................ [ 74%]\n........................................................................ [ 75%]\n........................................................................ [ 75%]\n........................................................................ [ 76%]\n........................................................................ [ 77%]\n........................................................................ [ 77%]\n........................................................................ [ 78%]\n........................................................................ [ 78%]\n........................................................................ [ 79%]\n........................................................................ [ 79%]\n........................................................................ [ 80%]\n........................................................................ [ 80%]\n........................................................................ [ 81%]\n........................................................................ [ 82%]\n........................................................................ [ 82%]\n........................................................................ [ 83%]\n........................................................................ [ 83%]\n........................................................................ [ 84%]\n........................................................................ [ 84%]\n........................................................................ [ 85%]\n........................................................................ [ 85%]\n........................................................................ [ 86%]\n........................................................................ [ 87%]\n........................................................................ [ 87%]\n........................................................................ [ 88%]\n........................................................................ [ 88%]\n........................................................................ [ 89%]\n........................................................................ [ 89%]\n........................................................................ [ 90%]\n........................................................................ [ 90%]\n........................................................................ [ 91%]\n........................................................................ [ 92%]\n........................................................................ [ 92%]\n........................................................................ [ 93%]\n........................................................................ [ 93%]\n........................................................................ [ 94%]\n........................................................................ [ 94%]\n........................................................................ [ 95%]\n........................................................................ [ 96%]\n......................................................................",
+  "observations": {
+    "controller": {
+      "current": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          238326
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40297,
+        "ppid": 40296
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          238326
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40297,
+        "ppid": 40296
+      },
+      "same_birth_alive": true
+    },
+    "make": {
+      "current": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798662521,
+          969215
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 40373,
+        "ppid": 40304
+      },
+      "expected": {
+        "argv": [
+          "make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798662521,
+          969215
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/usr/bin/git",
+        "pid": 40373,
+        "ppid": 40304
+      },
+      "same_birth_alive": true
+    },
+    "native_owner": {
+      "current": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          138451
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 40296,
+        "ppid": 1
+      },
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          138451
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 40296,
+        "ppid": 1
+      },
+      "same_birth_alive": true
+    },
+    "observer": {
+      "current": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662513,
+          403970
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40302,
+        "ppid": 1
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662513,
+          403970
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40302,
+        "ppid": 1
+      },
+      "same_birth_alive": true
+    },
+    "power": {
+      "current": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "40302"
+        ],
+        "birth": [
+          1798662513,
+          522619
+        ],
+        "coalitions": [
+          72473,
+          72474
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 40307,
+        "ppid": 1
+      },
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "40302"
+        ],
+        "birth": [
+          1798662513,
+          522619
+        ],
+        "coalitions": [
+          72473,
+          72474
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 40307,
+        "ppid": 1
+      },
+      "same_birth_alive": true
+    },
+    "worker": {
+      "current": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          508815
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40304,
+        "ppid": 40302
+      },
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          508815
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40304,
+        "ppid": 40302
+      },
+      "same_birth_alive": true
+    }
+  },
+  "time_ns": 1798672696669227000
+}

@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "-w",
+    "200"
+  ],
+  "assertions": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/negative-startup/cancel-pin/manufactured-science-owner/power-assertions-start.stdout",
+    "sha256": "2b4d5ba990e389b8f706cbfaf7c609575d9e870015064fb3e18c626e63b54309"
+  },
+  "identity": {
+    "argv": [
+      "manufactured-caffeinate"
+    ],
+    "birth": [
+      22,
+      0
+    ],
+    "coalitions": [
+      601,
+      602
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 300,
+    "ppid": 1
+  },
+  "native_owner": {
+    "argv": [
+      "manufactured-native"
+    ],
+    "birth": [
+      20,
+      0
+    ],
+    "coalitions": [
+      401,
+      402
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 200,
+    "ppid": 1
+  }
+}

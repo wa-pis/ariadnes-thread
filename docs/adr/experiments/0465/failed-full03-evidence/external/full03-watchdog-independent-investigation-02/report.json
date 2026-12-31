@@ -1,0 +1,118 @@
+{
+  "actual_full_traceback": "PENDING. Actual full traceback is required before deciding/applying the remedy; ordinal inference alone is insufficient.",
+  "applied": false,
+  "candidate_function": {
+    "bytes": 2470,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py",
+    "sha256": "9a1201906ccd26212dfef943d682c7827033ffd20d8371bbf33cfb8a24746fa3"
+  },
+  "candidate_patch": {
+    "bytes": 2939,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-test-only.patch",
+    "sha256": "5f7ab72e0a0d8e9a80d86d1f7a214731e585faa01ca073155a2967ee3d9d97bf"
+  },
+  "canonical_writes": 0,
+  "decision_gate": "Await actual full traceback and natural terminal/freeze release. Root decides canonical application and qualification; no current full failure is relabelled success.",
+  "existing_actual_expiry_tests": "Unchanged and not rerun: sensitivity_derived tests296/410/436/531 plus central parent-readback phase cases. They cover actual expiry/caps separately; no duplicate latency suite.",
+  "finite_negative_control_count": 7,
+  "full_failure_cause_confirmed": false,
+  "held01_preserved": {
+    "all_recorded_member_bytes_still_match": true,
+    "members": {
+      "bytes": 3006,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/members.json",
+      "sha256": "ad92fb8d9da01242b946075125cd8cc70a88563c70539756f55334a9867b3d5e"
+    },
+    "report": {
+      "bytes": 8442,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-01/report.json",
+      "sha256": "396df1e8e9369587247d10b12859820c9ccdf08b1fb8354e603ffad0aedf9a9f"
+    }
+  },
+  "held_candidate_verified": true,
+  "improvement_vs01": [
+    "Assert no active real timer and no pending SIGALRM at original baseline.",
+    "Install test-owned callable sentinel and enter run_episode with SIGALRM deliberately blocked.",
+    "Observe actual temporary handler replacement and unblocked mask at first request, not merely an already-unblocked default.",
+    "Require exact caller sentinel and initial-mask-union-ALRM restoration before safety cleanup.",
+    "Finally block ALRM before disarming, drain only test-owned pending ALRM after absent-pending baseline, and restore original handler/mask."
+  ],
+  "independent_review": "Source/API/patch read by refined_conic_independent_review: PASS/no blocker on candidate9a120190 and patch5f7ab72; final raw seven-control receipt review requested and pending separate countersignature.",
+  "negative_controls": {
+    "bytes": 2787,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.json",
+    "sha256": "32728e3840fda52786ffeb18bd7d362a4995619254c6998d50acab5a3cf7be3d"
+  },
+  "negative_controls_refused": [
+    "unarmed-before-request",
+    "nonraising-handler",
+    "blocked-before-request",
+    "timer-leak",
+    "handler-not-restored",
+    "omit-entry-unblock",
+    "omit-blocked-mask-restoration"
+  ],
+  "other_process_signals": 0,
+  "physical_or_native_science_operations": 0,
+  "positive_node": "Exactly one external equivalent candidate node, actual repository offline guard, -IB/no cache/fresh external basetemp; natural raw0/return0 and empty stderr.",
+  "private_signal_states_restored": true,
+  "processes": {
+    "candidate-isolated-01": {
+      "elapsed_s": 0.13423687500471715,
+      "receipt": {
+        "bytes": 1037,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.process.json",
+        "sha256": "f3be7f6d93c26e8dd3d71e0452dfeb0f8f19437f3f7a0f379a731966b8d36b02"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 98,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.stdout",
+        "sha256": "35d86279d96ed65491ba8ff0748e1c8e7891711531404dc5d4b9cd6ae33de3ec"
+      }
+    },
+    "candidate-negative-controls-01": {
+      "elapsed_s": 0.09014649999153335,
+      "receipt": {
+        "bytes": 670,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.process.json",
+        "sha256": "097c23f4b54c1ae13ad6471c95c5d855cbdac6034553f5fe28174b66c2b68588"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 85,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.stdout",
+        "sha256": "6893125b688d9b123a272765808c1f47fe66c2eef22efdeec9cee7284c2f4ee2"
+      }
+    }
+  },
+  "retry_until_green": false,
+  "safety_cleanup_uses_real_primitives_in_control_driver": true,
+  "schema": "ariadna-full03-watchdog-held02-investigation-v1",
+  "source_after": {
+    "bytes": 473,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/after-source-pins.json",
+    "sha256": "ee3d5d436b695f7222ddd139b77d6cb510ec21bc0ed495bf43863001f6942aa5"
+  },
+  "source_before": {
+    "bytes": 473,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/before-source-pins.json",
+    "sha256": "ee3d5d436b695f7222ddd139b77d6cb510ec21bc0ed495bf43863001f6942aa5"
+  },
+  "source_unchanged": true,
+  "two_new_controls_refused_at_exact_expected_assertions": true,
+  "unchanged_contract": [
+    "Ordinary unmodified total cap420 seconds; no shortened20ms callback-arrival race.",
+    "No host-latency elapsed bound or increased tolerance.",
+    "Real self-only SIGALRM must invoke actual maintained TimeoutError handler at first request before output/claim.",
+    "All production sources, caps, inward deadline arithmetic and physical/scientific gates unchanged."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "apply",
+    "--check",
+    "--verbose",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-and-performance-independent-review-01/compatible-code-tests-docs-v1.diff"
+  ],
+  "cwd": "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-and-performance-independent-review-01/dev-patch-check",
+  "returncode": 0,
+  "excluded_document_conflicts": [
+    "CURRENT_STATE.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "checked_files": 10,
+  "mutation": false
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "ariadna-e47-continuation-v1",
+  "outcome": "uncertified-endpoint",
+  "last_center_hex": [
+    "-0x1.acee9f37bebd6p-4",
+    "-0x1.acee9f37bebd5p-4",
+    "0x1.1800000000000p+7",
+    "-0x1.85e1cc3b67501p-4",
+    "-0x1.acee9f37bebd5p-4",
+    "0x1.1800000000000p+7",
+    "0x1.acee9f37bebd6p-4"
+  ],
+  "last_t2": "case-00000002",
+  "last_t3": "case-00000003",
+  "accepted_steps": 2,
+  "orbit_closure": false,
+  "physical_validation": false,
+  "current_physical_rank": null
+}
+event-00000000.json [173.20508075688772, 173.20508075688772] True None [('endpoint-0', True, 5.089365879238961e-16), ('endpoint-1', True, 3.381903513063491e-16), ('regret', True, 2.665083202638868e-15), ('position-polish', True, 2.794551355950575e-15), ('velocity-polish', True, 1.7133732910257942e-14)]
+event-00000001.json [138.8030013219255, 139.6403601904213] True None [('endpoint-0', True, 6.597785646204119e-16), ('endpoint-1', True, 2.3277181892901044e-16), ('regret', True, 1.776870289275867e-15), ('position-polish', True, 2.1272661449631265e-15), ('velocity-polish', True, 5.544751069549476e-15)]
+event-00000002.json [70.05595054045178, 72.57293758363532] False uncertified-endpoint [('endpoint-0', True, 0.38157255489504954)]

@@ -1,0 +1,36 @@
+{
+  "canonical_source_equals_snapshot": true,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "cold_exact_replays": 28,
+  "exact_gap_gate": 1e-07,
+  "exact_summary": {
+    "all_admitted_have_passing_stage_certificates": true,
+    "all_receipts_recomputed_exactly": true,
+    "attempt_count": 50,
+    "candidate_proof_count": 69,
+    "passing_proposals": 9,
+    "proposal_count": 10,
+    "raw_dual_return_count": 98,
+    "raw_solver_return_count": 58,
+    "stage_count": 47
+  },
+  "full_native_qualification_performed": false,
+  "historical_new_pareto_admissions": 8,
+  "historical_new_pareto_cases": 9,
+  "historical_radius2_endpoint1_gap": 1.542294258918126e-07,
+  "limitations": [
+    "Saved affine numerical certificates only; empirical envelope is not a physical or nonlinear error bound.",
+    "Current measured axes are 3/4/6; undefined complement remains fixed.",
+    "No claim that all radii or all solver problems admit.",
+    "Earlier prototype transient raw-call evidence remains incomplete as disclosed by author."
+  ],
+  "negative_controls_rejected": 13,
+  "nominal_final_frontier_position_improvement_upper_m": 2.3684198124127744e-08,
+  "original_saved_input_binding_cases": 10,
+  "pareto_sha256": "16121405c38a08252261e64b740b917ae709fb473b8fea32f505c2aa574c7d61",
+  "physical_integrations": 0,
+  "schema": "independent-final-conic-review-v1",
+  "source_count": 184,
+  "verdict": "no-blocker-found-in-reviewed-frozen-source-and-retained-cases"
+}

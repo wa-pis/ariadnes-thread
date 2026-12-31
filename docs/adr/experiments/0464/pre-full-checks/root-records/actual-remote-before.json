@@ -1,0 +1,19 @@
+{
+  "actual_command": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/dev"
+  ],
+  "actual_returncode": 0,
+  "actual_stderr": "",
+  "actual_stdout": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4\trefs/heads/dev\n",
+  "authorship": "root observation of actual exec tool response; not an os.wait4 receipt",
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "first_permission_review": "timed out before execution; sandboxattempt failed DNS; authorized retry completed",
+  "is_fresh_live_remote_query": true,
+  "observed_unix_s": 1798629676.951603,
+  "remote_dev": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "schema": "ariadna-actual-remote-pre-full-v1",
+  "tool_session": 16153
+}

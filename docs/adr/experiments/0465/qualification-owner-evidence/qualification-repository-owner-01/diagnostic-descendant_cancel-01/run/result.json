@@ -1,0 +1,31 @@
+{
+  "cancelled_signals": [
+    15
+  ],
+  "command": [
+    "make",
+    "-f",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-01/run/diagnostic.Makefile",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "diagnostic"
+  ],
+  "cpu_system_s": 0.648129,
+  "cpu_user_s": 1.367211,
+  "diagnostic_lifecycle_frozen": true,
+  "elapsed_s": 54.76180891599506,
+  "exit_code": 0,
+  "frozen_checkout": true,
+  "intent_sha256": "5a52389e6ce825780f7f680a51748786a443d389dda8869d104088e4b7de122d",
+  "log_sha256": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "e4d726f87387865ded6481c4261baf65a8a2bf2ac450576f8b474758ac0ba9ce"
+  },
+  "maxrss_bytes": 110264320,
+  "mode": "diagnostic",
+  "raw_wait_status": 0,
+  "schema": "ariadna-full-qualification-work-result-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "success": false
+}

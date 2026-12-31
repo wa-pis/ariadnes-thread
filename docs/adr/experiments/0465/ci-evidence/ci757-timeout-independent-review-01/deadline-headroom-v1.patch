@@ -1,0 +1,29 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -116,10 +116,11 @@
+       matrix:
+         include:
+           - lane: portable
+-            # Merged E45 qualification reached 150 min with 4,386 tests
+-            # unstarted; retain all independent pack checks and report margin.
+-            pytest_minutes: 300
+-            job_minutes: 330
++            # CI757 exhausted 300 min before the remaining native audit cases.
++            # Keep complete coverage; reserve 15 min of the hosted 360-min job
++            # for environment preparation and failure/success evidence upload.
++            pytest_minutes: 345
++            job_minutes: 360
+           - lane: live
+             pytest_minutes: 60
+             job_minutes: 90
+--- a/tests/test_ci_observability.py
++++ b/tests/test_ci_observability.py
+@@ -969,7 +969,7 @@
+     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
+     assert "continue-on-error" not in text and "|| true" not in text
+     assert "if: always()\n    needs: [ruff, regression]" in text
+-    assert "pytest_minutes: 300" in text and "job_minutes: 330" in text
++    assert "pytest_minutes: 345" in text and "job_minutes: 360" in text
+     assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
+     assert "fetch-depth: 0" in text
+ 

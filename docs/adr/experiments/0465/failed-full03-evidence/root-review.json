@@ -1,0 +1,32 @@
+{
+  "actual_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/failed-full03-root-check-01.process.json",
+    "sha256": "20395fca944fc94cdeb0e06c9178e83b5f48a83ce21dc25eda3149afe503d19d"
+  },
+  "canonical_copy_authorized": true,
+  "catalog": {
+    "bytes": 68525,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/failed-full03-retention-preparation-01/selected-members.json",
+    "sha256": "bc2fa73e29b836f4458ac094d4e9f9cad0824cb19c5e6bc910fe2115497d494d"
+  },
+  "helper": {
+    "bytes": 11788,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/failed-full03-retention-preparation-01/retain-failed-full03.py",
+    "sha256": "f96257e6a61f11b0172e814473922ea031f0d70b66ab886bd20e9814f40577ea"
+  },
+  "physical_execution_authorized": false,
+  "proposal": {
+    "bytes": 4025,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/failed-full03-retention-preparation-01/proposal.json",
+    "sha256": "4a241b2aac3e0a1e0adf1a0f2ca0511f5d13e72edcfe2cfc689ae56cdae063dd"
+  },
+  "qualification_passed": false,
+  "review_basis": [
+    "Root read exact helper source, full catalog destinations, facts and proposal; fixed absent canonical target and Full04 intent gate; selected UTF8 immutable originals and explicit unarchived dependencies.",
+    "Actual failed result2/raw512, owner cleanuptrue/successfalse and independent terminal review confirm no live/Q/PASS; current test-only correction35focused and Ruff02 actualraw0."
+  ],
+  "reviewer": "root",
+  "schema": "ariadna-failed-full03-retention-review-v1",
+  "time_ns": 1798677475335859000,
+  "verdict": "PASS"
+}

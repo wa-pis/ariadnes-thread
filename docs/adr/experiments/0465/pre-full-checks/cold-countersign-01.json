@@ -1,0 +1,65 @@
+{
+  "all_child_stderr_empty": true,
+  "all_raw_returns_exact": true,
+  "all_three_raw_children_zero": true,
+  "claims_consumed": 0,
+  "coarse_reductions": [
+    1263.5777150392532,
+    3268.0439254448575
+  ],
+  "final_gap": 1.9965036073142738e-12,
+  "fine_reductions": [
+    1263.5838791131973,
+    3268.3188785503735
+  ],
+  "initial_radius": 1.5,
+  "local_scope_and_fixed_complement": true,
+  "offset": [
+    0.0,
+    0.0,
+    0.0,
+    0.125,
+    -0.02227090228368174,
+    0.0,
+    -0.0829755619514226
+  ],
+  "offset_hex": [
+    "0x0.0p+0",
+    "0x0.0p+0",
+    "0x0.0p+0",
+    "0x1.0000000000000p-3",
+    "-0x1.6ce2ef3d7e274p-6",
+    "0x0.0p+0",
+    "-0x1.53de2ecf2d645p-4"
+  ],
+  "passed": true,
+  "physical_integrations": 0,
+  "physical_validation": false,
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/proposal/proposal.json",
+    "sha256": "12691ff0f2b91025c97e95e15bc2e9b34e22593699a461eb3156d69126489565"
+  },
+  "qualified": false,
+  "raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-process.process.json",
+    "sha256": "8c0a493b736419076c2fa2a31da4ef533afe46a93fcb71fd3df56c5a8bcca5c3"
+  },
+  "raw_solver_returns": 5,
+  "recipe": "joint-open-attainable-gain-regret-v1",
+  "result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/result.json",
+    "sha256": "1c2063c6d5ccbf3f38ab758267ac7ca7177304206010205aeda19a89f6f2c344"
+  },
+  "schema": "ariadna-e47-actual-joint-open-cold-countersign-v1",
+  "solver_calls": 1493,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "source_unchanged": true,
+  "stage_gaps": [
+    1.4687193089603937e-11,
+    8.311301408537753e-11,
+    6.700192751194477e-11,
+    1.6979757463783023e-11,
+    1.9965036073142738e-12
+  ]
+}

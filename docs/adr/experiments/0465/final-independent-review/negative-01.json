@@ -1,0 +1,85 @@
+{
+  "all_rejected": true,
+  "auditors": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/refined-conic-independent-review-01/audit_refined_conic.py",
+      "sha256": "5ddf6dbd929cd8d592fb061851d904cc8dfa676dbb76c044e21d94e1edc17e84"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/refined-conic-independent-review-01/audit_refined_saved_binding.py",
+      "sha256": "2d0f5aabf670a0a0ba21c851e1374b35033990a1ca94f0a71fad3a6ef0131b7c"
+    }
+  ],
+  "case_count": 13,
+  "cases": [
+    {
+      "case": "alter-exact-gap-receipt",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "negative-dual-multiplier",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "support-outside-unit-ball",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "delete-stage-raw-return",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "reorder-top-raw-ledger",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "alter-interior-guard",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "delete-first-failed-refinement",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "flip-failed-certificate-pass",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "detach-raw-coordinate-from-proof",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "alter-raw-objective",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "remove-implied-cap-row",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "swap-ordered-polishes",
+      "exception_type": "AssertionError",
+      "rejected": true
+    },
+    {
+      "case": "alter-saved-secant-matrix",
+      "exception_type": "AssertionError",
+      "rejected": true
+    }
+  ],
+  "driver_sha256": "0b512556869e3eea004dcc445f9ef1ecc5694131fa5f2766abc2dd578f27063e",
+  "no_project_or_third_party_imports": true,
+  "schema": "independent-refined-auditor-negative-controls-v1",
+  "wall_s": 0.2698970829951577
+}

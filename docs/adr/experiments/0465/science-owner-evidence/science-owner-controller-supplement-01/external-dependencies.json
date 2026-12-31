@@ -1,0 +1,122 @@
+{
+  "compiled_native_bundles_excluded": [
+    {
+      "bytes": 606,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/Info.plist",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "efea1652d804ac56527860d2b2171755d9047cdd84b4168b26da0befdb6bd479"
+    },
+    {
+      "bytes": 74144,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    {
+      "bytes": 2200,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/_CodeSignature/CodeResources",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "bytes": 490,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/Info.plist",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "1c4e18340995295907046c53b0fb1c9681cb01f680f23171bd86d723f91ee70a"
+    },
+    {
+      "bytes": 56464,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "09a573ee9860e3105558e0a8ba09929770820ba1c36d1725f11a0ab5d7b8a4e3"
+    },
+    {
+      "bytes": 2200,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/_CodeSignature/CodeResources",
+      "reason": "compiled native bundle, metadata or signature; pin only",
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    }
+  ],
+  "final_implementation": {
+    "controller": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+    },
+    "helper": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "identity_module": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "lifecycle_helpers": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    "native_binary": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    "native_info": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/Info.plist",
+      "sha256": "efea1652d804ac56527860d2b2171755d9047cdd84b4168b26da0befdb6bd479"
+    },
+    "native_signature": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    "native_source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.m",
+      "sha256": "45b056e53725644e31946bc782ce17b473246dca7f514d3dd001c3989bb7c4c9"
+    },
+    "python": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    }
+  },
+  "main_packet_manifest": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/curation-manifest.json",
+    "sha256": "81432368be868cf75b7a0906f25a9b8503e475b66d5d101d689c4ccbceae3dbc"
+  },
+  "no_canonical_changes_or_native_work_after_root_freeze": true,
+  "referenced_support_and_core_proof": [
+    {
+      "bytes": 1330,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "sha256": "5035b7b6dbd29c34694122c143a001caf6e6af669842d6c1f4ab5976eff6d8b6"
+    },
+    {
+      "bytes": 1260,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+      "sha256": "1cecb570c65aec7880212c16254ea70e7b149687257ade051b71aafaabdbe5fd"
+    },
+    {
+      "bytes": 3886,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Origin.m",
+      "sha256": "86eb8eca60f3c346069f8013d7b424dbf6ba918abf2fa4dc90fbad6f7477e8c7"
+    },
+    {
+      "bytes": 4654,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.m",
+      "sha256": "45b056e53725644e31946bc782ce17b473246dca7f514d3dd001c3989bb7c4c9"
+    },
+    {
+      "bytes": 2107,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/build-manifest.json",
+      "sha256": "411baf8c4227a944ac37072cab7ee84948acef676db4d80a099f2d95737f83e5"
+    },
+    {
+      "bytes": 4532,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+      "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+    },
+    {
+      "bytes": 1335247,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-curation-01/curation-manifest.json",
+      "sha256": "b2f09cd0ad0368ca25b389b78678a17fc0e8a01b6062b54e1399213ee76b2c90"
+    }
+  ],
+  "schema": "ariadna-science-owner-external-dependencies-v1",
+  "source_runtime_claim_scope": "Scientific/native_entry payload was never invoked; these artificial receipts authorize process mechanics only. Core proof raw dependencies are separately retained in the referenced full-owner packet. Original absolute native/runtime paths remain required for cold replay."
+}

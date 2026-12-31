@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "space_nav.research_e47.native_entry",
+    "run",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-science-owner/run",
+    "/Users/agrudin/dev/my/ariadna",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-Q.json",
+    "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "--confirmation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-science-owner/supervisor/confirmation.json"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/artificial-client"
+    ],
+    "birth": [
+      20,
+      0
+    ],
+    "coalitions": [
+      501,
+      502
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/artificial-client",
+    "pid": 1101,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.unit.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-science-owner/supervisor",
+  "proposal_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "qualification_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

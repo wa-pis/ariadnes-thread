@@ -12,6 +12,8 @@ Supersedes / Superseded by: none; ADR0454–0457 and all historical evidence rem
 
 ## Current verification snapshot
 
+Subsequent exact141a29 normal runs [52477183163](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and [52477303733](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733) passed all mandatory jobs with authenticated external terminal receipts. Portable149.673/233.799min remains variable. The [follow-up measurement plan](experiments/0458-ci-performance/portable-variance-plan.md) preserves all19 remaining real freezes and measures their actual wall/CPU/bytes separately from global runner throughput. New observer code is pending fresh Linux/full-suite verification; historical receipts do not qualify it.
+
 The [reproducible Linux report](experiments/0458-ci-performance/reproducible-linux-report.md)
 and [authenticated package](experiments/0458-ci-performance/reproducible-linux-diagnostic-01.json)
 record the current measured implementation. Diagnostic52471563542 successfully

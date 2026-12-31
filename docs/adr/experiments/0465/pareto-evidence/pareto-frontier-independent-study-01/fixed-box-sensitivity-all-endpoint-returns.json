@@ -1,0 +1,766 @@
+{
+  "dual_returns": [
+    {
+      "beta_m_s": 17.632265956464867,
+      "cpu_s": 0.003310999999999953,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "speed",
+      "nit": 2,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0012037499982398003,
+      "x": [
+        0.0,
+        3.179341561710734e-06,
+        8.23582264093043e-09,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0007499999999999174,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "position",
+      "nit": 2,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0007503329979954287,
+      "x": [
+        0.0,
+        3.2390288643981293,
+        6581.940198902713,
+        106149.67697364518,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 33.55739174770979,
+      "cpu_s": 0.0006509999999999572,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "speed",
+      "nit": 7,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0006522920011775568,
+      "x": [
+        0.0008309144697635413,
+        3.1875757344000834e-06,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0009830000000000672,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "position",
+      "nit": 2,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0009842500003287569,
+      "x": [
+        0.0,
+        1.239439190842968,
+        6588.77864223777,
+        106147.96286114947,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 49.48251753895471,
+      "cpu_s": 0.0005859999999999754,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "speed",
+      "nit": 2,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0005852080066688359,
+      "x": [
+        0.0,
+        3.187583255530208e-06,
+        -5.880190486992823e-12,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0007730000000000237,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "position",
+      "nit": 3,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0007730420038569719,
+      "x": [
+        0.0,
+        0.0,
+        6594.868138623571,
+        106146.24493507457,
+        1.1616057675417087e-05,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 81.33276912144456,
+      "cpu_s": 0.0008799999999999919,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "speed",
+      "nit": 3,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.000891167001100257,
+      "x": [
+        0.0,
+        3.187039088337622e-06,
+        5.383010411779175e-10,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0008169999999999566,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "mode": "position",
+      "nit": 2,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0008202500030165538,
+      "x": [
+        0.0,
+        0.026523791614815582,
+        6604.5755299444,
+        106142.79760395574,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "numerical_returns": [
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0013960000000000083,
+      "epigraph_value_SI": 0.40822874785251806,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -3.552713678800501e-15,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 14,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0013959579955553636,
+      "z": [
+        0.023369967260859013,
+        -0.03223593705374065,
+        -0.021139056698938567
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0020179999999999643,
+      "epigraph_value_SI": 0.40822874785251734,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -3.552713678800501e-15,
+      "mode": "speed",
+      "nfev": 76,
+      "nit": 20,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.002018415994825773,
+      "z": [
+        0.02336996725144553,
+        -0.03223593704658132,
+        -0.021139056694804457
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0005159999999999609,
+      "epigraph_value_SI": 0.40822874785251656,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.092494983367942e-14,
+      "mode": "speed",
+      "nfev": 11,
+      "nit": 7,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0005169590003788471,
+      "z": [
+        0.023369967184396115,
+        -0.03223593699588383,
+        -0.021139056665567642
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0007919999999999594,
+      "epigraph_value_SI": 0.40822874785251684,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.7763568394002505e-15,
+      "mode": "speed",
+      "nfev": 15,
+      "nit": 12,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0007974170002853498,
+      "z": [
+        0.02336996735473567,
+        -0.03223593709529395,
+        -0.02113905671798004
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.021967999999999988,
+      "epigraph_value_SI": 15787.321574523618,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.998131211389784e-12,
+      "mode": "position",
+      "nfev": 84,
+      "nit": 24,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.003165417001582682,
+      "z": [
+        0.12499999999999996,
+        -0.003965206866099966,
+        -0.08986388014468905
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.0029120000000000257,
+      "epigraph_value_SI": 15787.321574364623,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -2.220446049250313e-15,
+      "mode": "position",
+      "nfev": 6,
+      "nit": 4,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0004160410026088357,
+      "z": [
+        0.125,
+        -0.003965206820267017,
+        -0.08986388011016705
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.023329999999999962,
+      "epigraph_value_SI": 15787.321574594373,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -2.0192514327277422e-11,
+      "mode": "position",
+      "nfev": 159,
+      "nit": 33,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0051848750008502975,
+      "z": [
+        0.125,
+        -0.003965206805973529,
+        -0.08986388009971581
+      ]
+    },
+    {
+      "beta_m_s": 4.138054751032789e-06,
+      "cpu_s": 0.004828999999999972,
+      "epigraph_value_SI": 15787.321574756417,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -3.2016611584140264e-11,
+      "mode": "position",
+      "nfev": 157,
+      "nit": 33,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.004829209006857127,
+      "z": [
+        0.125,
+        -0.003965206515240513,
+        -0.0898638798837346
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0012550000000000061,
+      "epigraph_value_SI": 0.4081779852819696,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.3996981351738213e-14,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 14,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0012678329949267209,
+      "z": [
+        0.023516917009621004,
+        -0.03223500337134484,
+        -0.021223397277042057
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.002226999999999979,
+      "epigraph_value_SI": 0.40817798528600646,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -1.0091705249237748e-11,
+      "mode": "speed",
+      "nfev": 64,
+      "nit": 25,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0022472919954452664,
+      "z": [
+        0.023516917118985577,
+        -0.03223500329402945,
+        -0.02122339720570231
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0030040000000000067,
+      "epigraph_value_SI": 0.40817798528324983,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -3.2009950245992513e-12,
+      "mode": "speed",
+      "nfev": 138,
+      "nit": 26,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0030040830024518073,
+      "z": [
+        0.023516917290219125,
+        -0.03223500358533768,
+        -0.021223397400746784
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0008129999999999526,
+      "epigraph_value_SI": 0.4081779852819696,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -3.3306690738754696e-15,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 13,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0008130420028464869,
+      "z": [
+        0.023516917003017106,
+        -0.03223500336632392,
+        -0.021223397274144545
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.004466999999999999,
+      "epigraph_value_SI": 15783.573538732355,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -1.2683631922527638e-11,
+      "mode": "position",
+      "nfev": 129,
+      "nit": 29,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.004477582988329232,
+      "z": [
+        0.125,
+        -0.003986977262400612,
+        -0.08985568806627889
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0011609999999999676,
+      "epigraph_value_SI": 15783.573538678158,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -1.1687539824833948e-11,
+      "mode": "position",
+      "nfev": 24,
+      "nit": 12,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.001160832995083183,
+      "z": [
+        0.125,
+        -0.003986977234043128,
+        -0.08985568804489691
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.003338000000000063,
+      "epigraph_value_SI": 15783.573539522682,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.702138051292941e-11,
+      "mode": "position",
+      "nfev": 89,
+      "nit": 25,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0033415829966543242,
+      "z": [
+        0.125,
+        -0.0039869771139406695,
+        -0.08985568795955061
+      ]
+    },
+    {
+      "beta_m_s": 0.0005730914051813206,
+      "cpu_s": 0.0016399999999999748,
+      "epigraph_value_SI": 15783.573538652006,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.426903702092204e-12,
+      "mode": "position",
+      "nfev": 37,
+      "nit": 18,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0016402920009568334,
+      "z": [
+        0.125,
+        -0.00398697724249959,
+        -0.08985568805116433
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0010789999999999411,
+      "epigraph_value_SI": 0.40812722271133844,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": 0.0,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 14,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0010788749932544306,
+      "z": [
+        0.023663866759385914,
+        -0.03223406968952299,
+        -0.02130773785561757
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0010630000000000361,
+      "epigraph_value_SI": 0.40812722271133856,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -2.5558222205290805e-15,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 16,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0010626659932313487,
+      "z": [
+        0.02366386675484859,
+        -0.032234069686072814,
+        -0.021307737853624605
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0009540000000000104,
+      "epigraph_value_SI": 0.40812722271133767,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -4.998668146072305e-15,
+      "mode": "speed",
+      "nfev": 35,
+      "nit": 9,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0009544159984216094,
+      "z": [
+        0.023663866810501276,
+        -0.03223406972248086,
+        -0.021307737873670594
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0012140000000000484,
+      "epigraph_value_SI": 0.4081272227113381,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": 6.661338147750939e-16,
+      "mode": "speed",
+      "nfev": 34,
+      "nit": 15,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0012342079862719402,
+      "z": [
+        0.02366386675484965,
+        -0.03223406968607312,
+        -0.021307737853625153
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0030050000000000354,
+      "epigraph_value_SI": 15779.822746568756,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -8.808885695529844e-12,
+      "mode": "position",
+      "nfev": 84,
+      "nit": 24,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0030091669905232266,
+      "z": [
+        0.125,
+        -0.004008763647630746,
+        -0.0898474899481122
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0021900000000000253,
+      "epigraph_value_SI": 15779.823556887215,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -1.228221275064497e-07,
+      "mode": "position",
+      "nfev": 60,
+      "nit": 18,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0021903750021010637,
+      "z": [
+        0.12499999999999989,
+        -0.004008758986055258,
+        -0.08984749175032747
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0017399999999999638,
+      "epigraph_value_SI": 15779.822747183138,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.365979432990335e-11,
+      "mode": "position",
+      "nfev": 36,
+      "nit": 20,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0017649170040385798,
+      "z": [
+        0.125,
+        -0.004008763662057955,
+        -0.08984748996248498
+      ]
+    },
+    {
+      "beta_m_s": 0.0011420447556116085,
+      "cpu_s": 0.0018359999999999488,
+      "epigraph_value_SI": 15779.822748079509,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -2.328440773524676e-10,
+      "mode": "position",
+      "nfev": 51,
+      "nit": 19,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.0018361250113230199,
+      "z": [
+        0.125,
+        -0.0040087636495004225,
+        -0.08984748995911612
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0008599999999999719,
+      "epigraph_value_SI": 0.4080256975698274,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.1715428627212532e-14,
+      "mode": "speed",
+      "nfev": 23,
+      "nit": 14,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0008594160026405007,
+      "z": [
+        0.023957766261234966,
+        -0.0322322023270879,
+        -0.02147641901388116
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0009050000000000447,
+      "epigraph_value_SI": 0.4080256975698273,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -9.01110297490959e-15,
+      "mode": "speed",
+      "nfev": 24,
+      "nit": 16,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0009057079878402874,
+      "z": [
+        0.02395776625921195,
+        -0.03223220232554692,
+        -0.021476419012990838
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0004870000000000152,
+      "epigraph_value_SI": 0.40802569756982754,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.3528733688872309e-15,
+      "mode": "speed",
+      "nfev": 13,
+      "nit": 6,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0004868749965680763,
+      "z": [
+        0.023957766259199067,
+        -0.032232202325626215,
+        -0.021476419013051955
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0007810000000000317,
+      "epigraph_value_SI": 0.4080256975698271,
+      "message": "Optimization terminated successfully",
+      "minimum_scaled_constraint": -1.5049295143398921e-15,
+      "mode": "speed",
+      "nfev": 22,
+      "nit": 13,
+      "radius": 0.125,
+      "status": 0,
+      "success": true,
+      "wall_s": 0.0007815419958205894,
+      "z": [
+        0.023957766259238494,
+        -0.032232202325565756,
+        -0.02147641901300199
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.007349999999999968,
+      "epigraph_value_SI": 15772.312868097079,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.34192870630235e-12,
+      "mode": "position",
+      "nfev": 246,
+      "nit": 40,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.007366292004007846,
+      "z": [
+        0.125,
+        -0.0040523850330700115,
+        -0.08983107590836896
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0011679999999999469,
+      "epigraph_value_SI": 15772.31286852089,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -4.490630090003833e-11,
+      "mode": "position",
+      "nfev": 28,
+      "nit": 14,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.001167916998383589,
+      "z": [
+        0.125,
+        -0.004052384671717259,
+        -0.0898310756398023
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0028239999999999377,
+      "epigraph_value_SI": 15772.312868616387,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -9.42449755389485e-11,
+      "mode": "position",
+      "nfev": 80,
+      "nit": 24,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.002824082999723032,
+      "z": [
+        0.125,
+        -0.00405238467570628,
+        -0.08983107564618693
+      ]
+    },
+    {
+      "beta_m_s": 0.002279951456472184,
+      "cpu_s": 0.0065470000000000805,
+      "epigraph_value_SI": 15772.312868172497,
+      "message": "Positive directional derivative for linesearch",
+      "minimum_scaled_constraint": -1.6105117239817446e-11,
+      "mode": "position",
+      "nfev": 215,
+      "nit": 39,
+      "radius": 0.125,
+      "status": 8,
+      "success": false,
+      "wall_s": 0.006547165990923531,
+      "z": [
+        0.12499999999999999,
+        -0.004052384672093689,
+        -0.08983107563968946
+      ]
+    }
+  ]
+}

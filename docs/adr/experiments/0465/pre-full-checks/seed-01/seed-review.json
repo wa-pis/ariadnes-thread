@@ -1,0 +1,63 @@
+{
+  "accepted_radius_hex": "0x1.8000000000000p+0",
+  "accepted_refs": {
+    "T2": "baseline-T2",
+    "T3": "baseline-T3"
+  },
+  "center_hex": [
+    "0x1.84824c7f80fa5p-3",
+    "0x1.2fd3b0cb3fe78p-3",
+    "0x1.58f0850577bb1p+11",
+    "-0x1.8ec5a95839b04p+1",
+    "-0x1.ac0cad501ee7bp-4",
+    "0x1.8a45f5a3868cep+11",
+    "0x1.83ba77ff3c44dp+1"
+  ],
+  "cross_context_forward_reuse": false,
+  "cross_context_forward_reuse_scope": "observation-cache",
+  "native_dispatch_authorized": false,
+  "new_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "new_physical_context_sha256": "3fa3c2b083af7e665bd1c5f7bc9f9dd3f4d96f20e5899800bd87ff76e87cc604",
+  "new_runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "old_authority_reused": false,
+  "parent_bridge_sha256": "77f3a7a054edd27335d2e4e02c0369827061ad71f04277778211c0111d8ac241",
+  "parent_check_sha256": "047cb876637c5d084c2b9962361213467de39dced81d4a91363cb634f58189ad",
+  "parent_configuration_sha256": "74e401b86e6d6eac84d58964761731919da6991232c0769bf05885d2ebe7d435",
+  "parent_context_sha256": "e59b02a5814a2e9d1ebbd53c3c6e13ef8a610a3b18e2fd64993347cf78455502",
+  "parent_evidence_sha256": "b4162d50678c6f4edb98cfb828eede72fb433da9b1585e0aeff97510cb49b019",
+  "parent_invocation_sha256": "63bbc37155dd7cdd838ba8f6f101f0ed429770f825c826cce5abaf5752e2abcb",
+  "parent_kind": "E47",
+  "parent_model_kind": "coordinate-observed",
+  "parent_prefix_sha256": "7dad4b64e64b6cdb484b8f1ae9b325bf2be1607226763af2c62e95120a6dbcf2",
+  "parent_profile_sha256": "d407f555a26bdaecd2b95f050b59028ddb2c3cd25899f17c992efeb6b638c47a",
+  "parent_root": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+  "schema": "ariadna-e47-parent-seed-review-v1",
+  "seed_sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+  "source_compatibility": {
+    "added": {
+      "src/space_nav/research_e47/pareto.py": "16121405c38a08252261e64b740b917ae709fb473b8fea32f505c2aa574c7d61"
+    },
+    "changed": {
+      "src/space_nav/research_e47/native_entry.py": {
+        "new": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+        "old": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9"
+      },
+      "src/space_nav/research_e47/optimization.py": {
+        "new": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7",
+        "old": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7"
+      },
+      "src/space_nav/research_e47/policy.py": {
+        "new": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29",
+        "old": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5"
+      },
+      "src/space_nav/research_e47/seed.py": {
+        "new": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+        "old": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+      }
+    },
+    "new_sources_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "old_sources_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+  },
+  "terminal_parent_prefix_scope": "actual-unreset-arrival-only",
+  "validation_required": false
+}

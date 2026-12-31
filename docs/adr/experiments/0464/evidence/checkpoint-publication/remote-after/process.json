@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/usr/bin/git",
+    "-C",
+    "/Users/agrudin/dev/my/ariadna",
+    "ls-remote",
+    "origin",
+    "refs/heads/dev"
+  ],
+  "child_side_effects_scope": "Only the explicitly recorded command; preflight authority is determined by its own receipt, never this resource wrapper.",
+  "cpu_s": 0.021955999999999996,
+  "cpu_system_s": 0.008003999999999999,
+  "cpu_user_s": 0.013951999999999999,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_s": 1.0426189999998314,
+  "forwarded_signals": [],
+  "kind": "publication-read",
+  "maximum_resident_set_size_bytes": 9814016,
+  "maximum_resident_set_size_raw": 9814016,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 99450,
+  "raw_wait_status": 0,
+  "recorder_changed_checkout": false,
+  "recorder_created_scientific_claims": false,
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/remote-after/request.json",
+    "sha256": "e9945860dabc480d1e9b7dab5d239eb2ccd50aa09287cee8567d2fcda6c1531f"
+  },
+  "resource_scope": "OS wait4 usage for this child; no independently sampled process-tree sum or quota.",
+  "returncode": 0,
+  "schema": "ariadna-e47-recorded-process-v1",
+  "spawn_or_wait_error": null,
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/remote-after/started.json",
+    "sha256": "221228a5ce87e93913c3572ae1ce36851f2619448cf2e911a660cba133857fdc"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/remote-after/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-result-release-01/remote-after/stdout",
+    "sha256": "239a13e026be72039fd69dd6c931a412e37440c2ea546a8276945320cb5be95c"
+  }
+}

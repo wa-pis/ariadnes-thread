@@ -1,0 +1,33 @@
+{
+  "aggregate": "failure",
+  "conclusion": "failure",
+  "head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "live": "success",
+  "log_sha256": "5c2c075251fb87797807e11959665853370d6cf2254b09e84280680a4d7d283a",
+  "new_integrated_changes_included": false,
+  "partial_failures": [
+    {
+      "line": 7052,
+      "node": "tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]",
+      "result": "2026-12-30T13:18:33.2340528Z ERROR [ 17%]CI report: tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion] setup"
+    },
+    {
+      "line": 7517,
+      "node": "tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]",
+      "result": "2026-12-30T13:18:34.9648435Z ERROR [ 17%]CI report: tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation] setup"
+    },
+    {
+      "line": 7979,
+      "node": "tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]",
+      "result": "2026-12-30T13:18:36.4138286Z ERROR [ 17%]CI report: tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion] setup"
+    },
+    {
+      "line": 8444,
+      "node": "tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]",
+      "result": "2026-12-30T13:18:40.4504205Z ERROR [ 17%]CI report: tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation] setup"
+    }
+  ],
+  "portable_terminal": "GitHub step timed out after300minutes; suite did not produce terminal summary",
+  "quality": "success",
+  "run_id": 52735143805
+}

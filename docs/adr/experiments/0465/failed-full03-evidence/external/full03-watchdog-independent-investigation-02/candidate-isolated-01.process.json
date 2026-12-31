@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/run-external-pytest.py",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-basetemp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py::test_watchdog_is_active_before_first_request_read"
+  ],
+  "cpu_s_host_recorder": 0.131077,
+  "elapsed_s": 0.13423687500471715,
+  "maxrss_bytes_host_recorder": 36421632,
+  "pid": 89905,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "35d86279d96ed65491ba8ff0748e1c8e7891711531404dc5d4b9cd6ae33de3ec"
+}

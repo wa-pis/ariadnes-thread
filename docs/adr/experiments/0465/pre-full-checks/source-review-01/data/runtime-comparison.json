@@ -1,0 +1,68 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "2600cad96ca4bf05bcd3c3d1b1ee77b9d3ab0a37dbfdeed87ad8887e53ef1b2f"
+  },
+  "elapsed_s": 2.0643941660091514,
+  "forbidden_import_attempts": [],
+  "inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/inventory.json",
+    "sha256": "5d2c60dd20baa88d1aba2ccff23c7a0840dd24e71e033247ed05f59eee8c56a6"
+  },
+  "native_dispatches": 0,
+  "owner_runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "owner_runtime_matches_actual_inventory": true,
+  "passed": true,
+  "physical_integrations": 0,
+  "schema": "ariadna-e47-full-worker-runtime-inventory-comparison-v1",
+  "scientific_imports": [],
+  "scientific_runtime": {
+    "id": "CPython 3.12.14 (darwin; arm64)",
+    "packages": {
+      "numpy": {
+        "build": "numpy-1.26.4-py312h8442bc7_0",
+        "sha256": "6d744345532cde670532e62b9bb7764cb4523d4e13553fac0c856ae5d6229642"
+      },
+      "python": {
+        "build": "python-3.12.14-hd05a0c4_3_cpython",
+        "sha256": "1ac066bc02e3b470f5e7fa74b0f91f9cfe21a8c87d76417f2a8c7531f38e5201"
+      },
+      "scipy": {
+        "build": "scipy-1.17.1-py312h4519d97_1",
+        "sha256": "dfa871d30291cb51ada809623a668e1dfee292fd10057016924f1a4200fdbd23"
+      },
+      "spiceypy": {
+        "build": "spiceypy-8.2.0-py312hf57c059_0",
+        "sha256": "c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8"
+      },
+      "tudat-resources": {
+        "build": "tudat-resources-2.4-h947b425_5",
+        "sha256": "e4f61d504a68b7e47cc211d59124e8e35adfb73b3c4506dae7a175f29605e14d"
+      },
+      "tudatpy": {
+        "build": "tudatpy-1.0.0-py312h2196d89_3",
+        "sha256": "26b84d68ee96cc430a708bd90d42d574954abfa79145c6fe12aed517a4390cc9"
+      }
+    },
+    "python_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+  },
+  "scientific_runtime_matches_actual_inventory": true,
+  "source_api_reviewed": false,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

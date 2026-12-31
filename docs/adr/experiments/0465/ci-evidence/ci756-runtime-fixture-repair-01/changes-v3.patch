@@ -1,0 +1,205 @@
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -18,6 +18,23 @@
+     from test_native_ignition_entry import build_ignition_template
+ 
+     with immutable_template(build_ignition_template(tmp_path_factory)) as template:
++        yield template
++
++
++@pytest.fixture(scope="session")
++def e47_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
++    """Share only a new artificial parent bound to this session's actual runtime."""
++    from copy import deepcopy
++
++    from immutable_test_template import immutable_template
++    from space_nav.research_e33.native import qualification_inputs
++    from test_native_ignition_entry import build_ignition_template
++
++    runtime = qualification_inputs(Path(__file__).resolve().parents[1])["runtime"]
++    original = deepcopy(runtime)
++    parent = build_ignition_template(tmp_path_factory, runtime=runtime)
++    assert runtime == original
++    with immutable_template(parent) as template:
+         yield template
+ 
+ 
+--- a/tests/ignition_entry_data.py
++++ b/tests/ignition_entry_data.py
+@@ -36,10 +36,13 @@
+     path.write_bytes(encode(value))
+ 
+ 
+-def synthetic_bundle(scratch: Path) -> tuple[CaseData, CaseData]:
++def synthetic_bundle(scratch: Path, *, runtime: CaseData | None = None) -> tuple[CaseData, CaseData]:
+     """Expand synthetic physical inputs for the actual context/target verifiers."""
+     bundle, minimal, _, _ = fixture_data()
+     base = deepcopy(read(REPO/"docs/adr/experiments/0443/base.json")["base"])
++    if runtime is not None:
++        # Manufactured logical metadata, never a replay of historical native data.
++        base["manifest"]["runtime"] = deepcopy(runtime)
+     seed = base["seed"]
+     seed.update(deepcopy({k: v for k, v in minimal["seed"].items()
+                           if k not in {"resources", "resources_sha256"}}))
+--- a/tests/test_e47_native_entry.py
++++ b/tests/test_e47_native_entry.py
+@@ -215,10 +215,11 @@
+ 
+ 
+ @pytest.fixture(scope="module")
+-def native_fixture(ignition_template: Path, tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
++def native_fixture(e47_ignition_template: Path,
++                   tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
+     temporary = tmp_path_factory.mktemp("e47-native-entry")
+     repo = temporary / "repo"
+-    copy_template(ignition_template, repo)
++    copy_template(e47_ignition_template, repo)
+     prior = repo / entry.PRIOR_Q
+     prior.parent.mkdir(parents=True, exist_ok=True)
+     shutil.copyfile(REPO / entry.PRIOR_Q, prior)
+--- a/tests/test_e47_validation_entry.py
++++ b/tests/test_e47_validation_entry.py
+@@ -12,6 +12,8 @@
+ from ignition_entry_data import put
+ from immutable_test_template import copy_template
+ from space_nav.research_e31.tnw_refusal_contract import file_sha256
++from space_nav.research_e33.native import qualification_inputs
++from space_nav.research_e36.trial import digest
+ from space_nav.research_e37.inputs import read
+ from space_nav.research_e41 import numerics as n
+ from space_nav.research_e41.storage import files
+@@ -469,3 +471,57 @@
+     q["proposal"] = _pin(repo, "wrong-purpose.json")
+     with pytest.raises(ValueError, match="purpose differs"):
+         entry.prepare_initial_action(repo, q, initial, store, parent.base)
++
++
++def test_supplied_manufactured_runtime_is_copied_before_resource_hashes(tmp_path: Path) -> None:
++    from ignition_entry_data import synthetic_bundle
++
++    supplied = qualification_inputs(REPO)["runtime"]
++    original = deepcopy(supplied)
++    bundle, _ = synthetic_bundle(tmp_path, runtime=supplied)
++    base = bundle["original_base"]
++    assert supplied == original
++    assert base["manifest"]["runtime"] == base["saved"]["reference_manifest"] == original
++    assert base["seed"]["resources"]["runtime_sha256"] == digest(original)
++    assert base["seed"]["resources_sha256"] == digest(base["seed"]["resources"])
++    base["manifest"]["runtime"]["id"] = "deliberately changed manufactured copy"
++    base["manifest"]["runtime"]["packages"]["numpy"]["build"] = "changed manufactured build"
++    assert supplied == original
++    assert base["saved"]["reference_manifest"] == original
++
++
++def test_manufactured_native_stack_binds_current_runtime_before_qualification(
++        request: pytest.FixtureRequest) -> None:
++    repo, _ = request.getfixturevalue("native_fixture")
++    data = read(repo / "fixture.json")
++    runtime = qualification_inputs(REPO)["runtime"]
++    base = data["bundle"]["original_base"]
++    assert data["runtime"] == base["manifest"]["runtime"] == runtime
++    assert base["saved"]["reference_manifest"] == runtime
++    assert base["seed"]["resources"]["runtime_sha256"] == digest(runtime)
++    assert base["seed"]["resources_sha256"] == digest(base["seed"]["resources"])
++    q = read(repo / "qualification.json")
++    assert q["inputs"]["runtime"] == runtime
++    assert read(repo / "committed-qualification.json") == q
++
++
++def test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry(
++        request: pytest.FixtureRequest, tmp_path: Path) -> None:
++    original, wrapper = request.getfixturevalue("native_fixture")
++    repo = tmp_path / "wrong-runtime-repo"
++    copy_template(original, repo)
++    actual = deepcopy(EntryBoundary.inputs(repo)["runtime"])
++    q = read(repo / "qualification.json")
++    q["inputs"]["runtime"]["id"] = "deliberately wrong manufactured runtime"
++    put(repo / "qualification.json", q)
++    put(repo / "committed-qualification.json", q)
++    pin = file_sha256(repo / "qualification.json")
++    assert read(repo / "qualification.json")["inputs"]["runtime"] != actual
++    assert EntryBoundary.inputs(repo)["runtime"] == actual
++    output = tmp_path / "wrong-runtime-preflight"
++    before = _claims(repo)
++    process = _invoke(repo, wrapper, "preflight", output, str(repo / "qualification.json"), pin)
++    assert process.returncode != 0
++    assert b"E47 qualification incomplete or inputs changed" in process.stderr
++    assert b"qualification digest differs" not in process.stderr
++    assert not output.exists() and _claims(repo) == before
+--- a/tests/test_immutable_test_template.py
++++ b/tests/test_immutable_test_template.py
+@@ -74,21 +74,31 @@
+             pytest.fail("linked template must not be yielded")
+ 
+ 
++@pytest.mark.parametrize("fixture_name", ["ignition_template", "e47_ignition_template"])
+ @pytest.mark.parametrize("tamper", [False, True])
+ def test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown(
+-    tmp_path: Path, tamper: bool,
++    tmp_path: Path, tamper: bool, fixture_name: str,
+ ) -> None:
+     # Exercise the actual conftest fixture in a fresh pytest process. Its delayed
+     # builder import resolves to tiny explicit artificial data in this sandbox.
+     for name in ("conftest.py", "immutable_test_template.py"):
+         shutil.copyfile(TESTS / name, tmp_path / name)
++    runtime_module = tmp_path / "space_nav/research_e33"
++    runtime_module.mkdir(parents=True)
++    for directory in (runtime_module.parent, runtime_module):
++        (directory / "__init__.py").write_text("")
++    (runtime_module / "native.py").write_text('''
++def qualification_inputs(repo):
++    return {"runtime": {"manufactured_runtime_provider": True}}
++''')
+     (tmp_path / "test_native_ignition_entry.py").write_text('''
+ import sys
+ from pathlib import Path
+ 
+-def build_ignition_template(tmp_path_factory):
++def build_ignition_template(tmp_path_factory, *, runtime=None):
+     assert not any(name.split('.')[0] in ('tudatpy', 'spiceypy', 'numpy', 'scipy')
+                    for name in sys.modules)
++    assert runtime is None or runtime == {"manufactured_runtime_provider": True}
+     marker = Path(__file__).with_name('builder-calls.txt')
+     with marker.open('a') as stream:
+         stream.write('built\\n')
+@@ -110,8 +120,8 @@
+     (copy / 'controls.bin').write_bytes(b'changed first consumer')
+     assert (ignition_template / 'controls.bin').read_bytes() == b'immutable artificial controls'
+     Path(__file__).with_name('first-parent.txt').write_text(str(ignition_template))
+-''')
+-    (tmp_path / "test_b.py").write_text('''
++'''.replace("ignition_template", fixture_name))
++    (tmp_path / "test_b.py").write_text(('''
+ from pathlib import Path
+ from immutable_test_template import copy_template
+ 
+@@ -123,7 +133,7 @@
+     (copy / 'controls.bin').write_bytes(b'changed second consumer')
+     if ''' + repr(tamper) + ''':
+         (ignition_template / 'controls.bin').write_bytes(b'corrupted shared parent')
+-''')
++''').replace("ignition_template", fixture_name))
+     env = dict(os.environ, PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="",
+                PYTHONDONTWRITEBYTECODE="1")
+     env.pop("PYTEST_PLUGINS", None)
+--- a/tests/test_native_ignition_entry.py
++++ b/tests/test_native_ignition_entry.py
+@@ -137,7 +137,8 @@
+     return Entry(repo, temporary, invoke)
+ 
+ 
+-def build_ignition_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
++def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
++                            runtime: CaseData | None = None) -> Path:
+     """Construct and independently audit the full immutable artificial parent."""
+     temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+     repo = temporary/"repo"
+@@ -146,7 +147,7 @@
+         destination = repo/name
+         destination.parent.mkdir(parents=True, exist_ok=True)
+         shutil.copyfile(REPO/name, destination)
+-    bundle, raw_bridge = synthetic_bundle(temporary)
++    bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+     source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+     sources = {name: file_sha256(repo/name) for name in source_paths}
+     previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}

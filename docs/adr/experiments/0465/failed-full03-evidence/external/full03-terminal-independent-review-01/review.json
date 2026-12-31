@@ -1,0 +1,428 @@
+{
+  "before_equals_after": true,
+  "cancelled_signals": [],
+  "canonical_mutations_by_review": false,
+  "cold_owner_audit": {
+    "cleanup_complete": true,
+    "completion": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/owner-completion.json",
+      "sha256": "177e4a4a6e3a0147bb6d6f649966e164c2d12029126843cb66e1c6e3c0cd716a"
+    },
+    "context_replayed": true,
+    "intent_sha256": "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe",
+    "raw_result": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/result.json",
+      "sha256": "e968aa47eb5499ab837df025cfe8c378a541c259f8504c081f279d96c74e4f9d"
+    },
+    "schema": "ariadna-finite-owner-cold-completion-audit-v1",
+    "success": false
+  },
+  "evidence": {
+    "after.json": {
+      "bytes": 6687685,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/after.json",
+      "sha256": "b9d45f1246d8871e4037582bf1a6d371e27837b881a7b0c0c9d95ae78aa2c623"
+    },
+    "before.json": {
+      "bytes": 6687685,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/before.json",
+      "sha256": "b9d45f1246d8871e4037582bf1a6d371e27837b881a7b0c0c9d95ae78aa2c623"
+    },
+    "intent.json": {
+      "bytes": 26922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+      "sha256": "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+    },
+    "live-admission.json": {
+      "bytes": 4537,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/live-admission.json",
+      "sha256": "184cac6806862acef3b64b71007dffd5a8efcd908e7ad5fd457b4e2d4aae407f"
+    },
+    "make.stderr": {
+      "bytes": 145,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/make.stderr",
+      "sha256": "e97a2522d08c70b6da95f1c56667701710cb5e6c86ddc09a317838a8e6cbdc19"
+    },
+    "make.stdout": {
+      "bytes": 18132,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/make.stdout",
+      "sha256": "434d6abfefb3f9fe68e63d529f8b58ddb37654bc22b3c8937905054605192f9d"
+    },
+    "native-owner-terminal.json": {
+      "bytes": 116,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/native-owner-terminal.json",
+      "sha256": "7aaaa21f16a31a7fdfc17973142cbdb8f2df5ffc3fd1299ef56b634754c431da"
+    },
+    "owner-completion.json": {
+      "bytes": 5629,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/owner-completion.json",
+      "sha256": "177e4a4a6e3a0147bb6d6f649966e164c2d12029126843cb66e1c6e3c0cd716a"
+    },
+    "power-assertions-final.stdout": {
+      "bytes": 1102,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/power-assertions-final.stdout",
+      "sha256": "d828e5282e6fdfabd0dfa32680a63b527f5c16849d6183793ffbeab3b5d24511"
+    },
+    "power-assertions-start.stdout": {
+      "bytes": 2037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/power-assertions-start.stdout",
+      "sha256": "adddf596b02916d3718653ef93707257d26296da7907fbcd237d0d65f9804cc5"
+    },
+    "release.json": {
+      "bytes": 2485,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/release.json",
+      "sha256": "106176e0b1db35221d3d5468013542f554e218043ffa8c551d5b477cc48dcc72"
+    },
+    "result.json": {
+      "bytes": 864,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/result.json",
+      "sha256": "e968aa47eb5499ab837df025cfe8c378a541c259f8504c081f279d96c74e4f9d"
+    },
+    "supervisor/observer-exit.json": {
+      "bytes": 981,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/observer-exit.json",
+      "sha256": "bd2bbdb89f51945e4d7e1320afbc160544c0b8ed0693c0c9e9becc8e71ec09b5"
+    },
+    "supervisor/worker-spawn.json": {
+      "bytes": 1077,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/worker-spawn.json",
+      "sha256": "d419b845f0a2cccec646af19fea58d8df502ae35bcc8d5c628eeff97cb42955a"
+    },
+    "worker-admission.json": {
+      "bytes": 12568,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/worker-admission.json",
+      "sha256": "671d99a27dcde57c2b2cc2ab29527d7c4c792c01aa55d9586501925f106ba116"
+    },
+    "workload-start.json": {
+      "bytes": 509,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/workload-start.json",
+      "sha256": "dc706186fd8fd888fae9460e50f7b480df9bfcfdc1a17475b65c34af87ae99b4"
+    }
+  },
+  "exit_code": 2,
+  "failure": {
+    "asserted_upper_s": 0.15,
+    "expected_timeout_caught": true,
+    "line": 208,
+    "observed_elapsed_s": 0.16187154200451914,
+    "test": "tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read"
+  },
+  "fresh_exact_births_absent": true,
+  "fresh_exact_launchd_jobs_absent": true,
+  "full_pass": false,
+  "limitations": [
+    "No live-suite PASS or new Q follows from this failed full run.",
+    "Current full snapshot need not equal old snapshot after root's announced release.",
+    "Fresh process inspection is restricted to the six exact known PID/birth pairs.",
+    "No proposed test patch was applied or executed by this review."
+  ],
+  "live_suite_evidence": "Make stops at test-unit failure; no live pytest command in complete log",
+  "live_suite_executed": false,
+  "logs": {
+    "stderr": {
+      "bytes": 145,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/make.stderr",
+      "sha256": "e97a2522d08c70b6da95f1c56667701710cb5e6c86ddc09a317838a8e6cbdc19"
+    },
+    "stdout": {
+      "bytes": 18132,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/make.stdout",
+      "sha256": "434d6abfefb3f9fe68e63d529f8b58ddb37654bc22b3c8937905054605192f9d"
+    }
+  },
+  "native_identity_continuity_verified": true,
+  "new_qualification_written": false,
+  "observation_gap": {
+    "from": "monitor-0199",
+    "interpretation": "observation gap; no cause asserted",
+    "to": "monitor-0200"
+  },
+  "outcome": "failed qualification; historical terminal closure verified",
+  "portable": {
+    "deselected": 532,
+    "elapsed_s": 10199.59,
+    "failed": 1,
+    "passed": 12844,
+    "skipped": 53
+  },
+  "post_release": {
+    "changed_files": [
+      "tests/test_research_central_trial_cli.py"
+    ],
+    "changed_sections": [
+      "files",
+      "status_hex"
+    ],
+    "current_equals_historical_before": false,
+    "root_announced": "Failed Full03 freeze released after actual root gate; test-only patch authorized",
+    "sources_and_permanent_claims_unchanged": true
+  },
+  "power_release_receipt": true,
+  "raw_wait_status": 512,
+  "registration": {
+    "power-bootstrap": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/power/job.plist"
+      ],
+      "cpu_s": 0.0020759999999999997,
+      "maxrss_bytes": 1802240,
+      "pid": 40305,
+      "raw_wait_status": 0,
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/power/job.plist"
+          ],
+          "birth": [
+            1798662513,
+            515630
+          ],
+          "coalitions": [
+            72469,
+            72470
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 40305,
+          "ppid": 40297
+        },
+        "responsible_pid": 40296
+      },
+      "registration_error": null,
+      "returncode": 0,
+      "time_ns": 1798662513519314000
+    },
+    "power-kickstart": {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "gui/501/org.ariadna.e47.paretoqualification03.power"
+      ],
+      "cpu_s": 0.001844,
+      "maxrss_bytes": 1802240,
+      "pid": 40306,
+      "raw_wait_status": 0,
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "gui/501/org.ariadna.e47.paretoqualification03.power"
+          ],
+          "birth": [
+            1798662513,
+            519765
+          ],
+          "coalitions": [
+            72469,
+            72470
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 40306,
+          "ppid": 40297
+        },
+        "responsible_pid": 40296
+      },
+      "registration_error": null,
+      "returncode": 0,
+      "time_ns": 1798662513523098000
+    },
+    "work-bootstrap": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/job.plist"
+      ],
+      "cpu_s": 0.0021190000000000002,
+      "maxrss_bytes": 1802240,
+      "pid": 40299,
+      "raw_wait_status": 0,
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/job.plist"
+          ],
+          "birth": [
+            1798662513,
+            393532
+          ],
+          "coalitions": [
+            72469,
+            72470
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 40299,
+          "ppid": 40297
+        },
+        "responsible_pid": 40296
+      },
+      "registration_error": null,
+      "returncode": 0,
+      "time_ns": 1798662513397823000
+    },
+    "work-kickstart": {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "gui/501/org.ariadna.e47.paretoqualification03.work"
+      ],
+      "cpu_s": 0.0015559999999999999,
+      "maxrss_bytes": 1802240,
+      "pid": 40301,
+      "raw_wait_status": 0,
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "gui/501/org.ariadna.e47.paretoqualification03.work"
+          ],
+          "birth": [
+            1798662513,
+            401505
+          ],
+          "coalitions": [
+            72469,
+            72470
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 40301,
+          "ppid": 40297
+        },
+        "responsible_pid": 40296
+      },
+      "registration_error": null,
+      "returncode": 0,
+      "time_ns": 1798662513404392000
+    }
+  },
+  "retainer_invoked_by_review": false,
+  "root_pre_release_gate": {
+    "full03-current-frozen-gate-01": {
+      "pins": {
+        "process.json": {
+          "bytes": 2172,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-current-frozen-gate-01.process.json",
+          "sha256": "85385daff7c5b8d3e1afcba5e1bd911215cebecb6c49b7e6a44ccc022a509b54"
+        },
+        "stderr": {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-current-frozen-gate-01.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 587,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-current-frozen-gate-01.stdout",
+          "sha256": "8f7bd9c2edec3e38b300aa30ca777183d87252598b5db59be6bbd9d4303bbf40"
+        }
+      },
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-c",
+          "from pathlib import Path; import importlib.util,json; base=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\"); f=base/\"numerical-ci-qualification-20261230-03\"; s=importlib.util.spec_from_file_location(\"held_launch\",base/\"qualification-full-launch-preparation-01/full-launch.py\"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); L=m.L; intent=L.load_intent(f/\"intent.json\",\"a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe\"); before=L.read(f/\"before.json\"); assert L.read(f/\"after.json\")==before==L.snapshot(intent); known={**L.read(f/\"release.json\")[\"identities\"],**{k:L.read(f/\"live-admission.json\")[k] for k in (\"native_owner\",\"controller\")},\"make\":L.read(f/\"workload-start.json\")[\"identity\"]}; alive={};\nfor name,expected in known.items():\n try: actual=L.identity(expected[\"pid\"])\n except (OSError,ValueError): actual=None\n alive[name]=actual is not None and actual[\"birth\"]==expected[\"birth\"]\nassert not any(alive.values()); result=L.read(f/\"result.json\"); assert result[\"success\"] is False and result[\"exit_code\"]==2 and result[\"raw_wait_status\"]==512 and result[\"cancelled_signals\"]==[]; print(json.dumps({\"frozen_current_equals_before_after\":True,\"source_count\":len(before[\"sources\"]),\"source_sha256\":L.digest(before[\"sources\"]),\"head\":before[\"head\"],\"snapshot_sha256\":L.digest(before),\"tracked_births_alive\":alive,\"permanent_claims_unchanged\":True,\"qualification_passed\":False,\"scientific_execution_authorized_by_this_check\":False,\"failed_full_safe_to_correct\":True},sort_keys=True))"
+        ],
+        "cpu_s_host_recorder": 5.8594740000000005,
+        "elapsed_s": 5.749827749998076,
+        "maxrss_bytes_host_recorder": 610549760,
+        "pid": 94015,
+        "raw_wait_status": 0,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8f7bd9c2edec3e38b300aa30ca777183d87252598b5db59be6bbd9d4303bbf40"
+      },
+      "value": {
+        "failed_full_safe_to_correct": true,
+        "frozen_current_equals_before_after": true,
+        "head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+        "permanent_claims_unchanged": true,
+        "qualification_passed": false,
+        "scientific_execution_authorized_by_this_check": false,
+        "snapshot_sha256": "b9d45f1246d8871e4037582bf1a6d371e27837b881a7b0c0c9d95ae78aa2c623",
+        "source_count": 184,
+        "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+        "tracked_births_alive": {
+          "controller": false,
+          "make": false,
+          "native_owner": false,
+          "observer": false,
+          "power": false,
+          "worker": false
+        }
+      }
+    },
+    "full03-terminal-owner-audit-01": {
+      "pins": {
+        "process.json": {
+          "bytes": 918,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-terminal-owner-audit-01.process.json",
+          "sha256": "65dd49b099ea207f22a3e52f63e8d893d61ce7e84fc7c97f262f14e756d9ba73"
+        },
+        "stderr": {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-terminal-owner-audit-01.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 639,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full03-terminal-owner-audit-01.stdout",
+          "sha256": "800795aa588a162a6a8538da050305d060317263cc2f3977f65f46a7892d4b67"
+        }
+      },
+      "process": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "--installation",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+          "audit",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "cpu_s_host_recorder": 0.062766,
+        "elapsed_s": 0.06563708301109727,
+        "maxrss_bytes_host_recorder": 27164672,
+        "pid": 93925,
+        "raw_wait_status": 0,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "800795aa588a162a6a8538da050305d060317263cc2f3977f65f46a7892d4b67"
+      },
+      "value": {
+        "cleanup_complete": true,
+        "completion": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/owner-completion.json",
+          "sha256": "177e4a4a6e3a0147bb6d6f649966e164c2d12029126843cb66e1c6e3c0cd716a"
+        },
+        "context_replayed": true,
+        "intent_sha256": "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe",
+        "raw_result": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/result.json",
+          "sha256": "e968aa47eb5499ab837df025cfe8c378a541c259f8504c081f279d96c74e4f9d"
+        },
+        "schema": "ariadna-finite-owner-cold-completion-audit-v1",
+        "success": false
+      }
+    }
+  },
+  "schema": "ariadna-full03-terminal-independent-review-v1",
+  "signals_sent": false,
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "time_ns": 1798677006673644000,
+  "utc": "2026-12-31T00:30:06.673655+00:00",
+  "workloads_launched": false
+}

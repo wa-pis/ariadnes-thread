@@ -1,0 +1,45 @@
+{
+  "ci_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/initial-action/frozen-proposal/manufactured-published-repo/manufactured-ci-gate.py",
+    "sha256": "2dd9c8926ba523f634e8353628d8c595b3b1469495439464613a995b65bf27fb"
+  },
+  "confirmation_template": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/initial-action/frozen-proposal/manufactured-published-repo/confirmation-template.json",
+    "sha256": "448da43b1a4df7f9c0014d09559cd344ebf253f4bd316a4324b974de31cee111"
+  },
+  "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "hosted_ci": {
+    "verdict": {
+      "manufactured": true
+    }
+  },
+  "preflight": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/initial-action/frozen-proposal/manufactured-published-repo/preflight.json",
+    "sha256": "4a031bbeb74113c87cb76c84b756b98a6e7df744cc79a5294c662344adbc794f"
+  },
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/initial-action/frozen-proposal/manufactured-published-repo/proposal.json",
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "qualification": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/initial-action/frozen-proposal/manufactured-published-repo/Q.json",
+    "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "runtime": {
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+    "machine": "arm64",
+    "python": [
+      3,
+      12,
+      14
+    ],
+    "release": "27.2.0",
+    "system": "Darwin",
+    "uid": 501,
+    "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+  },
+  "schema": "ariadna-e47-science-owner-inputs-v1",
+  "source_count": 1,
+  "source_sha256": "8f2d4148b017a1621c1541cef69691d93e439d85d5c447d4fa58718aa1744317"
+}

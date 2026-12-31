@@ -1,0 +1,119 @@
+F......F................................................................ [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+______ test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff ______
+
+    def test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff() -> None:
+        value, baseline = tradeoff()
+        legacy = o.solve_legacy(value, baseline, domain(), 1.0)
+>       current = o.solve(value, baseline, domain(), 1.0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_pareto.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e47/optimization.py:667: in solve
+    return pareto.solve(model, baseline, dom, radius, record_return=record_return)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:719: in solve
+    return _result(model, baseline, dom, radius, record_return=record_return)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:646: in _result
+    stages, endpoints, refusal = _run(ctx, saved=saved, record_return=record_return)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:606: in _run
+    item = execute(problem)
+           ^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:594: in execute
+    item = _stage(ctx, problem, endpoints, saved=None if saved is None else saved[len(stages)],
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = {'base': (Fraction(1000000, 1), Fraction(0, 1), Fraction(0, 1), Fraction(20, 1), Fraction(0, 1), Fraction(0, 1)), 'bas..., 0.0), 'box_halfwidths': (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, ...), ...}, 'envelope': (Fraction(0, 1), Fraction(0, 1)), ...}
+problem = {'block': 1, 'bounds': ((Fraction(-1, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(-1, 1), Fracti... 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), ...)), ...}], 'dimension': 8, ...}
+endpoints = [{'gain': Fraction(34359738367, 8589934592), 'lower': Fraction(96713678712908058702266769604607, 96714065569170333976494080), 'upper': Fraction(8589900232261633, 8589934592)}]
+
+    def _stage(ctx: Record, problem: Record, endpoints: list[Record], *,
+               saved: Record | None, seed: Rational,
+               record_return: Callable[[Record], None] | None) -> Record:
+        interior = (1e-12,) * len(problem["cones"])
+        attempts: list[Record] = []
+        seen: set[tuple[str, ...]] = set()
+        previous: Fraction | None = None
+        while True:
+            n.need(saved is None or len(saved["attempts"]) > len(attempts), "E47 conic refinement missing")
+            item = _attempt(ctx, problem, endpoints, saved=None if saved is None else saved["attempts"][len(attempts)],
+                            seed=seed, interior=interior, record_return=record_return)
+            attempts.append(item)
+            if item["certificate"]["passed"] or item["numerical_refusal"] is not None:
+                break
+            proof = min(item["candidate_proofs"], key=lambda value: _merit(problem, value))
+            merit = _merit(problem, proof)
+            if previous is not None and merit >= previous:
+                break
+            previous = merit
+            proposed = _next_interior(problem, proof, interior)
+>           if proposed is None or n.words(proposed) in seen:
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unhashable type: 'list'
+
+src/space_nav/research_e47/pareto.py:572: TypeError
+______ test_joint_cold_replay_imports_no_scientific_or_optimizer_modules _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1290ee780>
+
+    def test_joint_cold_replay_imports_no_scientific_or_optimizer_modules(
+            monkeypatch: pytest.MonkeyPatch) -> None:
+        value, baseline = tradeoff()
+>       proposal = o.solve(value, baseline, domain(), 1.0)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_pareto.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/space_nav/research_e47/optimization.py:667: in solve
+    return pareto.solve(model, baseline, dom, radius, record_return=record_return)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:719: in solve
+    return _result(model, baseline, dom, radius, record_return=record_return)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:646: in _result
+    stages, endpoints, refusal = _run(ctx, saved=saved, record_return=record_return)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:606: in _run
+    item = execute(problem)
+           ^^^^^^^^^^^^^^^^
+src/space_nav/research_e47/pareto.py:594: in execute
+    item = _stage(ctx, problem, endpoints, saved=None if saved is None else saved[len(stages)],
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = {'base': (Fraction(1000000, 1), Fraction(0, 1), Fraction(0, 1), Fraction(20, 1), Fraction(0, 1), Fraction(0, 1)), 'bas..., 0.0), 'box_halfwidths': (1.0, 1.0, 1.0, 1.0, 1.0, 1.0, ...), ...}, 'envelope': (Fraction(0, 1), Fraction(0, 1)), ...}
+problem = {'block': 1, 'bounds': ((Fraction(-1, 1), Fraction(1, 1)), (Fraction(-1, 1), Fraction(1, 1)), (Fraction(-1, 1), Fracti... 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), ...)), ...}], 'dimension': 8, ...}
+endpoints = [{'gain': Fraction(34359738367, 8589934592), 'lower': Fraction(96713678712908058702266769604607, 96714065569170333976494080), 'upper': Fraction(8589900232261633, 8589934592)}]
+
+    def _stage(ctx: Record, problem: Record, endpoints: list[Record], *,
+               saved: Record | None, seed: Rational,
+               record_return: Callable[[Record], None] | None) -> Record:
+        interior = (1e-12,) * len(problem["cones"])
+        attempts: list[Record] = []
+        seen: set[tuple[str, ...]] = set()
+        previous: Fraction | None = None
+        while True:
+            n.need(saved is None or len(saved["attempts"]) > len(attempts), "E47 conic refinement missing")
+            item = _attempt(ctx, problem, endpoints, saved=None if saved is None else saved["attempts"][len(attempts)],
+                            seed=seed, interior=interior, record_return=record_return)
+            attempts.append(item)
+            if item["certificate"]["passed"] or item["numerical_refusal"] is not None:
+                break
+            proof = min(item["candidate_proofs"], key=lambda value: _merit(problem, value))
+            merit = _merit(problem, proof)
+            if previous is not None and merit >= previous:
+                break
+            previous = merit
+            proposed = _next_interior(problem, proof, interior)
+>           if proposed is None or n.words(proposed) in seen:
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: unhashable type: 'list'
+
+src/space_nav/research_e47/pareto.py:572: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_e47_pareto.py::test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff
+FAILED tests/test_e47_pareto.py::test_joint_cold_replay_imports_no_scientific_or_optimizer_modules
+2 failed, 83 passed in 7.06s

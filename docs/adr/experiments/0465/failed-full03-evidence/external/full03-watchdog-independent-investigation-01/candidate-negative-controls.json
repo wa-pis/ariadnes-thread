@@ -1,0 +1,63 @@
+{
+  "all_private_signal_states_restored": true,
+  "candidate_sha256": "10687c9288acc1e2995b2e95261a8dd5a85c25f5631cba786f186b4a329c68c8",
+  "canonical_writes": 0,
+  "controls": [
+    {
+      "candidate_frame": {
+        "code": "assert 0 < remaining <= trial._CAPS['total'] and interval == 0",
+        "line": 17
+      },
+      "damage": "unarmed-before-request",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "raise AssertionError('watchdog signal handler did not interrupt the request')",
+        "line": 24
+      },
+      "damage": "nonraising-handler",
+      "exception": "AssertionError",
+      "message": "watchdog signal handler did not interrupt the request",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.SIGALRM not in signal.pthread_sigmask(signal.SIG_BLOCK, set())",
+        "line": 20
+      },
+      "damage": "blocked-before-request",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.getitimer(signal.ITIMER_REAL) == timer",
+        "line": 32
+      },
+      "damage": "timer-leak",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.getsignal(signal.SIGALRM) == handler",
+        "line": 33
+      },
+      "damage": "handler-not-restored",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    }
+  ],
+  "count": 5,
+  "passed": true,
+  "physical_integrations": 0,
+  "schema": "ariadna-watchdog-oracle-finite-negative-controls-v1",
+  "scientific_imports": [],
+  "scope": "Five explicitly declared broken watchdog boundaries, each executed once against only the candidate function. No retry loop, other project test, scientific dispatch or full-process signal."
+}

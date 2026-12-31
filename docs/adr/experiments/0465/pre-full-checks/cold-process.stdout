@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "sources_unchanged": true,
+  "records": [
+    {
+      "mode": "static",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/guard.py",
+        "static",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/static.json",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 0.3503944580006646,
+      "cpu_s": 0.34635799999999994,
+      "maximum_rss_bytes": 193921024
+    },
+    {
+      "mode": "propose",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/guard.py",
+        "propose",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 1.9116987919987878,
+      "cpu_s": 1.442036,
+      "maximum_rss_bytes": 218513408
+    },
+    {
+      "mode": "check",
+      "command": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/guard.py",
+        "check",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/proposal",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/accepted-e47-seed.json",
+        "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1",
+        "--radius",
+        "1.5"
+      ],
+      "exit_code": 0,
+      "raw_wait_status": 0,
+      "wall_s": 0.47939033299917355,
+      "cpu_s": 0.476067,
+      "maximum_rss_bytes": 192315392
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnose.py", line 134, in <module>
+    descendant=case('descendant_cancel',suffix)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnose.py", line 100, in case
+    wait(lambda:(run/'owner-completion.json').exists(),'native owner terminal cleanup',25)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnose.py", line 26, in wait
+    def wait(predicate,message,seconds=20):return L.wait(predicate,message,seconds)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py", line 283, in wait
+    raise TimeoutError(message)
+TimeoutError: native owner terminal cleanup

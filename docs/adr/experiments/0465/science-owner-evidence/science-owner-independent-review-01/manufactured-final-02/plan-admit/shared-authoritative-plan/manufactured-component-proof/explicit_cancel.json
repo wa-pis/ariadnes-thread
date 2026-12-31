@@ -1,0 +1,117 @@
+{
+  "artifacts": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/plan.json",
+      "sha256": "a65c82faf9679f7cbe04b3af201ed4c23fc6bddf8cdb1aa6daf47d55a6a676e1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/observer-start.json",
+      "sha256": "a3fc6d4437448b9dd387cc0d2601fb65ece2b47bd36726e2a5c5bcde00c0adaa"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/job.plist",
+      "sha256": "17ae988ca5c9f171c1160da05453d4d67014d6fd6deee84b39bde7d466e18bd6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/loaded-idle.json",
+      "sha256": "18bd639ab023cd4e5d2d3a0debd0056e18bbd60a87b9b0638bc267f71f6a1c49"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/worker-spawn.json",
+      "sha256": "b8edb3bb6112652053af8683d694e5c64c7d1e418bf417279304f246cce0f2c0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/worker-ready.json",
+      "sha256": "daee1bc12dc137a94ce3a176fbf28f0365264b6bdea6ed28e918d49910643b8d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/authority.claim",
+      "sha256": "ff7d11688b3fc400ebc8176228fc2f8fda6004a15c53ade5417e4b9ec187417a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/cancel-request.json",
+      "sha256": "9b912754b62c83783e93044fc1772404b056f2fccab66b60353f9a32ea0f036c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/observer-exit.json",
+      "sha256": "166c11400f36db3a6300b950804ca6b6dfe809cec6ecc1f65392c706a3636572"
+    }
+  ],
+  "facts": {
+    "claim_sha256": "ff7d11688b3fc400ebc8176228fc2f8fda6004a15c53ade5417e4b9ec187417a",
+    "lease_released": true,
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/plan.json"
+      ],
+      "birth": [
+        100,
+        0
+      ],
+      "coalitions": [
+        701,
+        702
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 2101,
+      "ppid": 1
+    },
+    "receipt": {
+      "observer_identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/explicit_cancel/plan.json"
+        ],
+        "birth": [
+          100,
+          0
+        ],
+        "coalitions": [
+          701,
+          702
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 2101,
+        "ppid": 1
+      },
+      "raw_wait_status": 15,
+      "returncode": -15,
+      "worker_pid": 2102,
+      "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status_after": "",
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "manufactured-worker"
+      ],
+      "birth": [
+        101,
+        0
+      ],
+      "coalitions": [
+        701,
+        702
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 2102,
+      "ppid": 2101
+    }
+  },
+  "name": "explicit_cancel"
+}

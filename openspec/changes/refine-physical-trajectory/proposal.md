@@ -1,4 +1,31 @@
-## Current — retain measured scope and resolve certificate refusal
+## Current — actual Full04 checkpoint and remaining E47 gates
+
+[ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
+implements certified endpoint norm-gain scales, minimax regret and epsilon
+polish, preserving historical/closed-block recipes and all physical gates.
+Current184 digest `a2dbd04c…` passes independent arithmetic, genuine saved-parent,
+cold static/propose/check and frozen-proposal admission. Finite full-owner960573
+and separate scientific owner828348 are qualified in their artificial scopes;
+CI portability/performance repairs are integrated without weaker identity guards.
+
+Full03 portable failed only the watchdog test's outer150ms assertion after the
+expected TimeoutError, with12,844 passed/53 historical skips/532 deselected.
+Full03 live never ran; that failed attempt wrote no Q. Historical freeze, exact process/job cleanup and
+temporary power release were verified before root released the snapshot. The
+test-only armed timer/handler/real-signal/restoration oracle passes35 affected
+checks; whole src/tests/scripts Ruff02 passes. The completed Full04/full-native qualification is recorded below.
+
+Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
+[Q0465](../../../docs/adr/experiments/0465-qualification.json), the [retainer](../../../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
+[independent cold admission](../../../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
+As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
+
+After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
+
+[ADR0464](../../../docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md)
+retains the earlier cushion/analytic-oracle/seed-provenance repair, original
+failures and saved regressions. Its183-source results remain historical;
+current184 qualifies separately. No CI755 endpoint or BLAS cause is invented.
 
 [ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) specifies the
 scoped measurement, empirical local action cap, evidence-bound coverage
@@ -10,9 +37,9 @@ admission. Source/Q `0c0adc26` was published/remote-verified and preflight passe
 retains12 completed T2 probes and an admitted scoped refresh, followed by a
 numerical certificate refusal before correction dispatch. Genuine original-generation
 cold and independent custody checks passed before source extension; accepted
-center/pair/radius and admitted response scope held. Retain that result checkpoint
-separately, then combine the evidenced minimal numerical repair and independently
-justified CI755 analytic oracle in one freshly qualified implementation stage.
+center/pair/radius and admitted response scope held. That result checkpoint was separately published/remote-verified at `ea9676c4`.
+The ADR0464 repair is integrated into the current ADR0465 candidate.
+The actual Full04/Q checkpoint above is authoritative; distinct scientific execution remains separately gated.
 
 [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
 implemented joint useful progress, symmetric closed-block fine/coarse constraints,

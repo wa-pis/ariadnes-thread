@@ -1,0 +1,9 @@
+The full failure cause is UNCONFIRMED: ordinal inference names this node, but actual traceback remains required. One authorized unchanged isolated run passed (raw0, empty stderr, pytest 1 passed in 0.11 s). It cannot explain the full run's failure.
+
+Source review confirms the old elapsed assertion measures across a lazy import before run_episode's internal start and across scheduling/cleanup. The production contract arms the alarm before _request, preserves deadline caps and restores timer/handler/mask; it supplies no 150 ms bound on outer host latency.
+
+The external test-only patch uses the ordinary unchanged maintained total cap. At first request it observes a positive one-shot timer within the declared cap, a temporary callable SIGALRM handler and unblocked mask. It raises SIGALRM only in its own private test process, requires the real handler TimeoutError before any output, and checks exact restoration before safety cleanup. No sleeps, tight elapsed assertion or production tolerance change is introduced.
+
+One external candidate run passed with actual offline guard/no cache/fresh external basetemp. Five finite broken-contract controls were each refused once: no arming, nonraising handler, blocked delivery, timer leak and handler restoration failure. Every private timer/handler/mask was restored. Existing derived tests296/410/436/531 already cover smaller-only caps, actual expiration, claimed timeout and phase/readback behavior; none was rerun here.
+
+No canonical/source/cache modifications, physical work or signal to another process occurred. The candidate is not applied. Await actual full traceback, natural terminal and root freeze release before deciding the remedy. Preserve all full results and failed evidence; no current failure is converted into success by these isolated checks.

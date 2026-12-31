@@ -1,0 +1,75 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "cause": "suite uses maximum_rss_bytes",
+      "original_evidence_changed": false,
+      "process": {
+        "bytes": 659,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-01.process.json",
+        "sha256": "0bd319a642ba535e36fef0ab6d6ccc80a074380a6a58f51ae89d76ce23e2b71c"
+      },
+      "source_variant": {
+        "bytes": 31550,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody-01.py",
+        "sha256": "136a3f74d672bfcea4a675b8fb33e185422e2e975851a1c960299cc5125da79c"
+      }
+    },
+    {
+      "attempt": 2,
+      "cause": "five generated egg-info files outside frozen inventory",
+      "original_evidence_changed": false,
+      "process": {
+        "bytes": 659,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-02.process.json",
+        "sha256": "4e3bfe4944771931cc68fbe9adf0c6f5456ab43e7e4ae036fd5bd764f43d69f7"
+      },
+      "source_variant": {
+        "bytes": 31555,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody-02.py",
+        "sha256": "58e855fd83230fa40e954b828ea53956dc6fc433393825bc1d4485c0878ae7dc"
+      }
+    },
+    {
+      "attempt": 3,
+      "cause": "controller receipts lack host-recorder stream digest keys; bind retained member bytes explicitly",
+      "original_evidence_changed": false,
+      "process": {
+        "bytes": 658,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-03.process.json",
+        "sha256": "5327880b1535176661dec6d57d36e247c1639997cdfb9b040bbe9a840a9f4ed8"
+      },
+      "source_variant": {
+        "bytes": 31931,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody-03.py",
+        "sha256": "65c9eb8621cf9a311e01f6fa65aee8e83fa945f6aae4cea42e65985f1aa1ea7b"
+      }
+    },
+    {
+      "attempt": 4,
+      "cause": "maintained output uses qualification_valid and retained_execution_authorized",
+      "original_evidence_changed": false,
+      "process": {
+        "bytes": 658,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-04.process.json",
+        "sha256": "8857ed7ceecfbb83b8335a48ba62f7d9373b51f91c647a70b29cafb907871949"
+      },
+      "source_variant": {
+        "bytes": 32437,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody-04.py",
+        "sha256": "f59b2e0bf3b66ad73fe80c6e29058e8c7d2f255709aa2793515ea78257e1f9b2"
+      }
+    }
+  ],
+  "final_raw_process": {
+    "bytes": 665,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-05.process.json",
+    "sha256": "839a2c748f8b6890c45456723fba54161f27512ea55bf05bf19f2bd74cd36e87"
+  },
+  "final_source": {
+    "bytes": 32944,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py",
+    "sha256": "863514112f742743cd0bfb89f336188bc0940b017dfcbae7596ca1dbbbf70827"
+  },
+  "schema": "ariadna-independent-custody-audit-attempt-history-v1"
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "freeze",
+    "--mode",
+    "diagnostic",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run",
+    "--label",
+    "org.ariadna.e47.repositoryproof.explicitcancel02",
+    "--requester-pid",
+    "32422"
+  ],
+  "cpu_s": 0.095395,
+  "maxrss_bytes": 35913728,
+  "pid": 32423,
+  "raw_wait_status": 0,
+  "registration": null,
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798660156555193000
+}

@@ -1,0 +1,11 @@
+Full03 is a failed qualification with verified terminal closure. The independent review completed with exit 0 and empty stderr; its full findings and exact input pins are in `review.json`.
+
+Make and the supervised worker both ended with exit 2 / raw wait status 512. Native termination status is 2. Cancellation receipts are empty. Portable pytest completed with 1 failed, 12,844 passed, 53 skipped, and 532 deselected in 10,199.59 seconds. The failure is `tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read`, line 208: the expected TimeoutError was caught, then elapsed 0.161871542 seconds exceeded the asserted 0.15-second bound. The complete log contains no live-suite command; Make stopped at test-unit. No full PASS or new qualification authority follows.
+
+The recorded stdout/stderr hashes match the final result. The observer raw receipt equals the owner completion receipt, the completion embeds the identical worker result, and native/controller/observer/worker/power identities match their admission/release records. All four actual registration calls were responsible to native owner 40296 in its coalitions. A fresh exact-PID/birth check found all six owned births absent; fresh exact work/power launchctl queries returned 113. Both the root's recorded cold audit and the independently replayed cold audit report cleanup complete and success false.
+
+Historical before.json equals after.json exactly. The root's actual pre-release gate has raw status 0 and authenticates a fresh snapshot equal to both, with unchanged claims, before announcing release of the failed-run freeze for the reviewed test-only correction. This review then captured a separate post-release snapshot: its only changed repository file is `tests/test_research_central_trial_cli.py`; scientific sources and permanent claims remain identical. This later snapshot is not presented as the original frozen snapshot.
+
+The gap between monitor-0199 and monitor-0200 is an observation gap. No cause is asserted. Terminal receipts place completion at 23:18:54 UTC.
+
+This review did not apply or execute the correction, invoke the retainer, write Q, launch a workload, send signals, or change canonical files. A successor qualification must have its own fresh intent and results.

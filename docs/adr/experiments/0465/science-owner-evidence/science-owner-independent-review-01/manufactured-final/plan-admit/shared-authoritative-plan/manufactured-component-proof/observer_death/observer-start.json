@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json"
+  ],
+  "helper_sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+  "identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json"
+    ],
+    "birth": [
+      100,
+      0
+    ],
+    "coalitions": [
+      701,
+      702
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 2101,
+    "ppid": 1
+  },
+  "launchctl_print": "gui/501/org.ariadna.manufactured.observer_death = {\n pid = 2101\n path = /Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/job.plist\n arguments = {\n/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n-I\n/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json\n }\n}\n",
+  "launchctl_target": "gui/501/org.ariadna.manufactured.observer_death",
+  "plan_sha256": "d270706df93f7bf5f7f5fd245d0475053d224e3fe76b1c5208feede3b0f229f9",
+  "schema": "ariadna-manual-one-shot-plan-v1"
+}

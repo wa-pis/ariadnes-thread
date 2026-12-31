@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py",
+    "sha256": "9a1201906ccd26212dfef943d682c7827033ffd20d8371bbf33cfb8a24746fa3"
+  },
+  "canonical_original": {
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_research_central_trial_cli.py",
+    "sha256": "13b226c4178b4c7e34d5fe7d26ca00c46d7ef115e9a4dc6e0f9a79dca99e12d1"
+  },
+  "canonical_patch_applied": false,
+  "exact_in_memory_diff": true,
+  "only_existing_function_body_changed": true,
+  "original_end_line": 210,
+  "original_line": 200,
+  "passed": true,
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-test-only.patch",
+    "sha256": "5f7ab72e0a0d8e9a80d86d1f7a214731e585faa01ca073155a2967ee3d9d97bf"
+  },
+  "production_source_changed": false,
+  "project_api_imports": 0,
+  "schema": "ariadna-watchdog-test-only-patch-scope-v1",
+  "signals_sent_by_reviewer": 0,
+  "source_references": {
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_central_trial_cli.py": [
+      278,
+      280,
+      281,
+      289,
+      300
+    ],
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_sensitivity_derived.py": [
+      303,
+      305,
+      312,
+      315,
+      317,
+      320
+    ]
+  },
+  "test_runs_by_reviewer": 0
+}

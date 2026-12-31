@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/assemble-scoped-seed.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-01"
+  ],
+  "cpu_s": 195.825804,
+  "cpu_system_s": 25.948923,
+  "cpu_user_s": 169.876881,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 204.29271479199815,
+  "ended_unix_ns": 1798628494766545000,
+  "maximum_resident_set_size_raw": 1616953344,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 99996,
+  "raw_wait_status": 256,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 1,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/seed-assembly-process-01/started.json",
+    "sha256": "8ec3d12677d40d991cdc481c483f3ad09fece3f924b3e71440ee49e949777219"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/seed-assembly-process-01/stderr",
+    "sha256": "254168576d5cd230eeb9710f1155ba78fa44923dc2f352e4b3f3ae9e6a34a87f"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/seed-assembly-process-01/stdout",
+    "sha256": "cb82e702bcd5d0b59f22b692b56d9091a7bc64470441c6bf9d4503eeaf129b88"
+  }
+}

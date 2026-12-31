@@ -1,0 +1,1030 @@
+{
+  "actual_ci755": {
+    "api": {
+      "bytes": 12160,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/run-api-02.stdout",
+      "sha256": "3b7700ac7fe920f29a3f63c79d0b9f4115f4e9bd612ee7f5e17a691ae3beb1f4"
+    },
+    "artifact": {
+      "bytes": 5171358,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/portable-artifact.zip",
+      "sha256": "ba38c666fd8bafd83ae015d777f0136ea2c7113c64bffceb298f7f221745bb10"
+    },
+    "certificate_gap_and_offsets_retained": false,
+    "conclusion": "failure",
+    "excess_gate_units": 2.611244553918368e-12,
+    "excess_speed_m_s": 2.6112445539183685e-16,
+    "excess_ulps": 1470.0,
+    "failing_block": "speed in gate units",
+    "failure_node": "tests/test_e47_optimization.py::test_equivalent_objective_scaling_preserves_certified_physical_optimum[4096.0]",
+    "fine_norms": [
+      10.0,
+      10.000000000002611
+    ],
+    "head_sha": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+    "important_ordering": "admitted assertion passed; gap<1e-10 assertion followed failed norm assertion and did not execute",
+    "job_api": {
+      "bytes": 14589,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/jobs-api-02.stdout",
+      "sha256": "4faa2a81b4878f2bb4346f3f6aad5a40d61bb61c5a3be7ba84ab04df36d25c4f"
+    },
+    "observed_admitted": true,
+    "portable_summary": "1failed,12604passed,54skipped,532deselected;12503.36s",
+    "run_number": 755,
+    "status": "completed",
+    "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52645456580"
+  },
+  "actual_ci756": {
+    "conclusion": null,
+    "head_sha": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+    "html_url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/52715125954",
+    "run_number": 756,
+    "status": "in_progress",
+    "updated_at": "2026-12-30T08:49:16Z"
+  },
+  "all_scales_three_repeats": [
+    {
+      "admitted": true,
+      "certificate_gap": 2.7755575615628914e-17,
+      "complementarity_inf": 2.7755575615628914e-17,
+      "fine_norms": [
+        10.000000000000002,
+        10.0
+      ],
+      "norm_error_ulps": [
+        1.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac first181",
+      "scale": 0.00390625,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 2.7755575615628914e-17
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac first181",
+      "scale": 1.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.000000000003ap+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000039p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac first181",
+      "scale": 256.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000310p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.000000000030bp+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac first181",
+      "scale": 4096.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 2.7755575615628914e-17,
+      "complementarity_inf": 2.7755575615628914e-17,
+      "fine_norms": [
+        10.000000000000002,
+        10.0
+      ],
+      "norm_error_ulps": [
+        1.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac continuous183",
+      "scale": 0.00390625,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 2.7755575615628914e-17
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac continuous183",
+      "scale": 1.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.000000000003ap+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000039p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac continuous183",
+      "scale": 256.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000310p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.000000000030bp+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Mac continuous183",
+      "scale": 4096.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 2.7755575615628914e-17,
+      "complementarity_inf": 2.7755575615628914e-17,
+      "fine_norms": [
+        10.000000000000002,
+        10.0
+      ],
+      "norm_error_ulps": [
+        1.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux first181",
+      "scale": 0.00390625,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 2.7755575615628914e-17
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000002p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000005p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux first181",
+      "scale": 1.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 3.913536161803736e-15,
+      "complementarity_inf": 3.858025010572479e-15,
+      "fine_norms": [
+        10.0,
+        10.000000000000155
+      ],
+      "norm_error_ulps": [
+        0.0,
+        87.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.fffffffffff75p-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000055p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.fffffffffff75p-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux first181",
+      "scale": 256.0,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 3.858025010572449e-15
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.00000000005d7p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.000000000083ep+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux first181",
+      "scale": 4096.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 2.7755575615628914e-17,
+      "complementarity_inf": 2.7755575615628914e-17,
+      "fine_norms": [
+        10.000000000000002,
+        10.0
+      ],
+      "norm_error_ulps": [
+        1.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.fffffffffffffp-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux continuous183",
+      "scale": 0.00390625,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 2.7755575615628914e-17
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000002p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000005p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux continuous183",
+      "scale": 1.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 3.913536161803736e-15,
+      "complementarity_inf": 3.858025010572479e-15,
+      "fine_norms": [
+        10.0,
+        10.000000000000155
+      ],
+      "norm_error_ulps": [
+        0.0,
+        87.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.fffffffffff75p-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.0000000000055p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.fffffffffff75p-1",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux continuous183",
+      "scale": 256.0,
+      "stationarity_inf": 2.7755575615628914e-17,
+      "true_gap": 3.858025010572449e-15
+    },
+    {
+      "admitted": true,
+      "certificate_gap": 0.0,
+      "complementarity_inf": 0.0,
+      "fine_norms": [
+        10.0,
+        10.0
+      ],
+      "norm_error_ulps": [
+        0.0,
+        0.0
+      ],
+      "offset_hex": [
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.0000000000000p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_offset_hex": [
+        "-0x1.00000000005d7p+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "-0x1.000000000083ep+0",
+        "0x0.0p+0",
+        "0x0.0p+0",
+        "0x0.0p+0"
+      ],
+      "original_test_pass": true,
+      "primal_violation": 0.0,
+      "runtime_source": "Linux continuous183",
+      "scale": 4096.0,
+      "stationarity_inf": 0.0,
+      "true_gap": 0.0
+    }
+  ],
+  "author": "custody_ci; optimizer experiment/test candidate author, not an independent reviewer of own candidate",
+  "authority": {
+    "CI_retriggers": 0,
+    "Git_mutations": 0,
+    "NumPy_SciPy_optimizer_calls": "explicitly authorized numerical-only experiments; compiled libraries used",
+    "Tudat_SPICE_imports": 0,
+    "canonical_source_test_docs_index_writes": 0,
+    "claims": 0,
+    "native_propagations": 0
+  },
+  "candidate": {
+    "canonical_integration": false,
+    "checks": {
+      "Linux combined-margin oracle7": {
+        "process": {
+          "bytes": 1331,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-combined.process.json",
+          "sha256": "64c5d2fa68e216f0fdba5faf2fae00d94bb6e0b4868e892e4dc9d29b3497c335"
+        },
+        "stdout": {
+          "bytes": 113,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-combined.stdout",
+          "sha256": "0ba3d97dc73897ad699d6d478e96fb3639007b04671e043efd72b81dae03bc74"
+        },
+        "text": ".......                                                                  [100%]\n7 passed, 27 deselected in 2.29s"
+      },
+      "Linux original-margin oracle7": {
+        "process": {
+          "bytes": 1301,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-oracle.process.json",
+          "sha256": "7e7b5d39e9fa7aa8b611c7967a84ed5b252298cbe83cae27c6874e18c7b7b2e4"
+        },
+        "stdout": {
+          "bytes": 113,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-oracle.stdout",
+          "sha256": "2a2c06bd0b264f93829f641e1db934f7241427b41fc31451dc767d49a9ce3b4b"
+        },
+        "text": ".......                                                                  [100%]\n7 passed, 27 deselected in 2.22s"
+      },
+      "Linux revised-margin regression3": {
+        "process": {
+          "bytes": 1408,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-margin-tests.process.json",
+          "sha256": "19044efe62f7bcf2d8ef6a19042f97c2b8543d6cc11235adfaf0f7a6122d0134"
+        },
+        "stdout": {
+          "bytes": 98,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-margin-tests.stdout",
+          "sha256": "5b7e7b522f3e984e762b5c591d7eb56c3d6589a45d23d3111bf880de8c05a50e"
+        },
+        "text": "...                                                                      [100%]\n3 passed in 2.20s"
+      },
+      "Mac combined-margin oracle7": {
+        "process": {
+          "bytes": 1041,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/mac-combined.process.json",
+          "sha256": "bce6b168d445540adb113d7657c3ecbe7c5ceffc69812ed81e4ab8d16027f71e"
+        },
+        "stdout": {
+          "bytes": 113,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/mac-combined.stdout",
+          "sha256": "7c2321888b93b6193b1e29542d17a6e54bdf68edc6033f21788334a29bf17aea"
+        },
+        "text": ".......                                                                  [100%]\n7 passed, 27 deselected in 0.29s"
+      },
+      "Mac original-margin oracle7": {
+        "process": {
+          "bytes": 1002,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/mac-oracle.process.json",
+          "sha256": "0eda02190cfb1b359eeafe321742f651ec4bf40662b07f275132792a4e944128"
+        },
+        "stdout": {
+          "bytes": 113,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/mac-oracle.stdout",
+          "sha256": "7f99abc5ee332bba6831ae7a8623f83cfb51b2bf1abed0422fb2218330738fdd"
+        },
+        "text": ".......                                                                  [100%]\n7 passed, 27 deselected in 0.30s"
+      },
+      "candidate Ruff": {
+        "process": {
+          "bytes": 676,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/ruff.process.json",
+          "sha256": "f021c90284e0a70eb02b96bae955b2e8ead7bdd0c52a4cf9508ee384e9cb23e6"
+        },
+        "stdout": {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/ruff.stdout",
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        "text": "All checks passed!"
+      }
+    },
+    "diff": {
+      "bytes": 4436,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/changes.patch",
+      "sha256": "27b87fceaa6209bfa061b973bf8cde7563bc83c84d3867303f4634b1a2b6f534"
+    },
+    "full_qualification": false,
+    "requirements": [
+      "all four positive objective scales retained",
+      "exact Fraction box and response cap feasibility",
+      "independent trueD decomposition and f*=1/4",
+      "0<=D<=Fraction(certificate.gap_fraction)<1/10**10 unchanged",
+      "exact certificate objective/lower-bound rounding consistency",
+      "fine/coarse norms bounded by neighbor binary64 squares at independently rounded affine residual",
+      "reject1ulp-outside box, feasible -0.999 objective-gap defect, inconsistent reported norm"
+    ],
+    "test": {
+      "bytes": 20210,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/test_e47_optimization.py",
+      "sha256": "b801bf3a51394f19baed18e5669b9f6c8d612ba83f427fe90dc17cb2096e73b0"
+    }
+  },
+  "classification": {
+    "analytic_optimum": "correct: relevant first six controls(-1,0,0,-1,0,0), seventh null; f*=1/4; block norms10gateunits",
+    "fix_kind": "independent exact-rational mathematical contract; no numerical/physical tolerance widening, skip, xfail, or gate relaxation",
+    "fresh_ci_required": "Actual future CI outcome remains required; the original4096gap was not retained so no claim that original receipt already passed new contract",
+    "not_only_final_hypot_rounding": "1470ulps exceeds documented below1ulp hypot error; raw CI endpoint/solver path is unavailable to isolate coordinate versus affine arithmetic contribution.",
+    "original_exact_failure_reproduced": false,
+    "proved_contract_defect": "absolute2e-12 endpoint tolerance has no derivation from unchanged1e-10 test objective gap or SLSQP stopping tolerance",
+    "reproduction_limit": "Exact numerical-core CI Conda builds, but emulatedAMD64 on ARM host, different kernel/glibc and3transitive packages. Do not attribute the exact original endpoint to a particular BLAS core or invent unretained CI KKT/offset words."
+  },
+  "controlled_blas": [
+    {
+      "actual_runtime": {
+        "openblas_get_config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Barcelona MAX_THREADS=128",
+        "openblas_get_corename": "Barcelona",
+        "openblas_get_num_threads": 2
+      },
+      "output": {
+        "bytes": 231709,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-root/linux-blas-default-core.json",
+        "sha256": "842bf74a35768e2b1c658dc8c6f0986f4166fda86283a161ce6e482be6d5e77d"
+      },
+      "process": {
+        "bytes": 1225,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-blas-default-core.process.json",
+        "sha256": "19b5073fcb858afe418ed0202002f1f126128fa1baabfd446da799e7ec600109"
+      },
+      "requested_core": "default-core",
+      "returncode": 0
+    },
+    {
+      "failure": "NumPy import sanity check failed before optimizer under forced unsupported/emulated kernel; no proposal produced",
+      "process": {
+        "bytes": 1301,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-blas-haswell.process.json",
+        "sha256": "4a5ed1c2a9b944ff48aaf781513d13e7b5201ed51b3663e67c459aeab1fc53a0"
+      },
+      "requested_core": "haswell",
+      "returncode": 1
+    },
+    {
+      "failure": "NumPy import sanity check failed before optimizer under forced unsupported/emulated kernel; no proposal produced",
+      "process": {
+        "bytes": 1313,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-blas-sandybridge.process.json",
+        "sha256": "0aa246eb3ff4d0cacc34fda32ce2bfd99e9582eb6c57266a715c005e6af229c2"
+      },
+      "requested_core": "sandybridge",
+      "returncode": 1
+    },
+    {
+      "actual_runtime": {
+        "openblas_get_config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Nehalem MAX_THREADS=128",
+        "openblas_get_corename": "Nehalem",
+        "openblas_get_num_threads": 1
+      },
+      "output": {
+        "bytes": 231709,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-root/linux-blas-nehalem.json",
+        "sha256": "0604f44a57487562e24eac7af17e3f7e163cde27320e33506d3cc1c385921d12"
+      },
+      "process": {
+        "bytes": 1297,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-blas-nehalem.process.json",
+        "sha256": "ecfcb9c7bba0c43e466a417d442f0a3da119cfbfc6343abb512de64e90ff1adf"
+      },
+      "requested_core": "nehalem",
+      "returncode": 0
+    },
+    {
+      "actual_runtime": {
+        "openblas_get_config": "OpenBLAS 0.3.34 DYNAMIC_ARCH NO_AFFINITY Prescott MAX_THREADS=128",
+        "openblas_get_corename": "Prescott",
+        "openblas_get_num_threads": 1
+      },
+      "output": {
+        "bytes": 231712,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-root/linux-blas-prescott.json",
+        "sha256": "43a41d5931204fd5e98271250e16ad8e31c3f50becd3142f63fcfaf8ea4a4673"
+      },
+      "process": {
+        "bytes": 1302,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-blas-prescott.process.json",
+        "sha256": "a59bd2abf3e0099e7eeb555fd9ef658aaf82d449a653f75c0459c488e9f8c579"
+      },
+      "requested_core": "prescott",
+      "returncode": 0
+    }
+  ],
+  "created_utc": "2026-12-30T10:50:40.188779+00:00",
+  "failed_attempts": [
+    "initial restricted-network GitHub read failed; retry under authorized escalation succeeded",
+    "one GitHub jobs API EOF then successful retry",
+    "quality artifact download EOF with temporary signed URL in originalstderr; redacted publication copy retained",
+    "fallback micromamba GitHub API TLS handshake timeout; primary public download ultimately succeeded",
+    "Linux probe command returned1 because expected x86 CPU model text absent from underlying ARM procinfo; numerical runtime itself succeeded",
+    "two forced Haswell/Sandybridge NumPy import sanity failures before solve, no optimizer results",
+    "some tool attempts aborted before dispatch by incoming messages, no files/actions from those attempts"
+  ],
+  "independent_oracle": {
+    "all_passed": true,
+    "author": "ci_oracle_review; separate mathematical reviewer, no optimizer or canonical edits",
+    "calculated_proposals": 48,
+    "method": "standard-library Fraction rederives all27constraints, primal feasibility, supplied dual stationarity/complementarity/weak lower bound, analytic objective gap and norm rounding",
+    "raw": {
+      "bytes": 196185,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/independent-replay.stdout",
+      "sha256": "9ea4ec999223a5ac51e2300cef04736f8d9b312bda724022cce151377907b5fc"
+    },
+    "source": {
+      "bytes": 10774,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/oracle.py",
+      "sha256": "6d526b8406e55412ba56652d029e1623e228e7693e9b8e3fbc294a2d20674616"
+    }
+  },
+  "publication_handling": {
+    "do_not_publish_runtime_env_caches": [
+      "linux-root/conda-env",
+      "linux-root/mamba"
+    ],
+    "do_not_treat_host_wait4_as_VM_resources": true,
+    "exclude_raw_signed_url_stderr": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/quality-artifact.zip.stderr",
+    "external_raw_trees_immutable": true,
+    "redaction": {
+      "bytes": 590,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/download-error-redaction.json",
+      "sha256": "6e25651b98119753ab03a15f627486ae129a85e72626f8bf4eb6ebf051e7e39b"
+    }
+  },
+  "request": {
+    "bytes": 17271,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/user-request.txt",
+    "sha256": "55c44ca29d489b255cac35d05cee183d27ddfffa539d3bf9b958ce6bc22383b6"
+  },
+  "runtime": {
+    "CI_lock_package_count": 389,
+    "Linux_exact_CI_URL_matches": 43,
+    "Linux_fidelity": "linux-64 Python3.12.14/NumPy1.26.4/SciPy1.17.1 exact CI builds and OpenBLAS0.3.34 pthreads; DebianGLIBC2.41/kernel6.8/QEMU-user x86_64 over aarch64Colima versus CIUbuntu24.04/GLIBC2.39/kernel7.0/nativeX86_64",
+    "Linux_subset_package_count": 46,
+    "Mac_manifest": {
+      "bytes": 2801,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/mac-conda-numerical-packages.json",
+      "sha256": "1dc0bc8c59f7504bfc731530d4b847fa021a03e09b5fb726e411786d2bd79717"
+    },
+    "actual_ci": {
+      "architecture": "x86_64",
+      "executable": "/home/runner/miniconda3/envs/space-nav-ci-portable/bin/python",
+      "head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+      "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+      "prefix": "/home/runner/miniconda3/envs/space-nav-ci-portable",
+      "python": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]"
+    },
+    "different_transitive_packages": [
+      {
+        "build": "h0737f62_100",
+        "md5": "58aa278e4b324ff08a42ddb01ced45bd",
+        "name": "libsqlite",
+        "sha256": "bd0b15ef6da53c7ab1e762a19ed5ac97b24e25bc6034d5f13c011444fb375b23",
+        "subdir": "linux-64",
+        "url": "https://conda.anaconda.org/conda-forge/linux-64/libsqlite-3.55.0-h0737f62_100.conda",
+        "version": "3.55.0"
+      },
+      {
+        "build": "pyhc364b38_0",
+        "md5": "df83250ef4f2a8c4ed3a3fea9f13f96f",
+        "name": "packaging",
+        "sha256": "168392f26ecbcf0156efa425ac730d19466ccffad55b15cb90b7f19683b18a31",
+        "subdir": "noarch",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/packaging-26.4-pyhc364b38_0.conda",
+        "version": "26.4"
+      },
+      {
+        "build": "pyhe730653_0",
+        "md5": "d41f95b8f1553165b2cc2f37162dac9c",
+        "name": "setuptools",
+        "sha256": "17add609d1a31c874e39a03935072be59bcafb06d42383eceabea746d12e6025",
+        "subdir": "noarch",
+        "url": "https://conda.anaconda.org/conda-forge/noarch/setuptools-84.2.1-pyhe730653_0.conda",
+        "version": "84.2.1"
+      }
+    ],
+    "package_manifest": {
+      "bytes": 17703,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-conda-packages.json",
+      "sha256": "748e22cc580383b81b0e0da674960644b5703cdd683902478eb633bb09ca0f64"
+    }
+  },
+  "runtime_cleanup": {
+    "all_own_containers_removed": true,
+    "final_config": {
+      "colima_config_sha256": "1374ea24f1a46c5a99e1deb91dd8657a3b9ec7962224cadffebb6b27b1af2489",
+      "docker_context": "colima-pg17-three-servers"
+    },
+    "final_profiles": [
+      {
+        "arch": "aarch64",
+        "cpus": 2,
+        "disk": 10737418240,
+        "memory": 2147483648,
+        "name": "default",
+        "status": "Stopped"
+      },
+      {
+        "arch": "aarch64",
+        "cpus": 2,
+        "disk": 17179869184,
+        "memory": 4294967296,
+        "name": "mcp-trino-compare",
+        "status": "Stopped"
+      },
+      {
+        "arch": "aarch64",
+        "cpus": 6,
+        "disk": 51539607552,
+        "memory": 8589934592,
+        "name": "pg17-three-servers",
+        "status": "Stopped"
+      }
+    ],
+    "final_stop": {
+      "bytes": 525,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/colima-stop-02.process.json",
+      "sha256": "ba1a4be2d7c09cbb72d59815bc21b9089b81b23dbebf1a74fbd3709b137c9b11"
+    },
+    "original_configuration_and_Docker_context_equal": true,
+    "original_default_state": "Stopped",
+    "raw_profiles": {
+      "bytes": 330,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/runtime-profiles-after-02.stdout",
+      "sha256": "ee489bf9fa96717f6b6e0ce73afb9794258c040a2d9c7d40a44e47cbe5261aa3"
+    },
+    "temporary_starts": 2
+  },
+  "saved_scoped_margin_candidate": {
+    "admitted": true,
+    "certificate_gap": 1.8173116718299336e-09,
+    "diagnostic": {
+      "bytes": 3484,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-root/saved-margin-replay/diagnostic.json",
+      "sha256": "2eb0ec7c00792d980e367f2614f6629cda3be6de40abe3cdda44b9a7a01d44b4"
+    },
+    "driver": {
+      "bytes": 2586,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/saved-margin-replay-linux.py",
+      "sha256": "98f2bef90e33aa62730c0dfd53636664ce93e2ad27700b61790a4ac7436a10fd"
+    },
+    "fine_norms_gate_units": [
+      884713685.0806881,
+      146821.5664907579
+    ],
+    "fine_reductions_SI": {
+      "position_m": 17.64011263847351,
+      "speed_m_s": 0.40823718820562066
+    },
+    "fine_reductions_gate_units": [
+      1.764011263847351,
+      4082.3718820562062
+    ],
+    "full_proposal": {
+      "bytes": 16664,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/linux-root/saved-margin-replay/proposal.json",
+      "sha256": "45de876d231d7cee95b86ff9ba8e8015f1f2f98b3d665ab8d079f852e0fbb3c6"
+    },
+    "important_units_correction": "Earlier agent message mislabeled gate-unit reductions as SI; this report corrects units without altering raw diagnostic.",
+    "internal_cpu_s": 2.79667025,
+    "internal_elapsed_s": 2.634212049000098,
+    "internal_maxrss_bytes": 248844288,
+    "margin": 1e-12,
+    "native_imports": [],
+    "physical_dispatches": 0,
+    "scope": "optimizer-only forecast, not accepted physical progress; unchanged gates and future fullQ required",
+    "source": {
+      "bytes": 38215,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/src/space_nav/research_e47/optimization.py",
+      "sha256": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f"
+    },
+    "unchanged_certificate_tolerance": 1e-07
+  },
+  "schema": "ariadna-e47-ci755-scaling-root-cause-analysis-v1"
+}

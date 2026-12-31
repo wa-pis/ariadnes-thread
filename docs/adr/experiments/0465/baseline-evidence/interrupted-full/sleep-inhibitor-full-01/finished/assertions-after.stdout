@@ -1,0 +1,24 @@
+2026-12-30 20:31:27 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 374(apsd): [0x00019da8000b9a8a] 00:00:04 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 15 secs Action=<unknown action>
+   pid 374(apsd): [0x00019da8000b9a8d] 00:00:04 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 16 secs Action=<unknown action>
+   pid 374(apsd): [0x00019da8000b9a8f] 00:00:04 ApplePushServiceTask named: "com.apple.apsd-waitingformessages-push.apple.com"  
+	Timeout will fire in 16 secs Action=<unknown action>
+   pid 346(powerd): [0x000195e90001993b] 00:33:07 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 481(mds_stores): [0x00019dac000b9a93] 00:00:00 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+   pid 403(WindowServer): [0x000195e900099933] 00:03:20 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d52 service:AppleMultitouchDevice product:Apple Internal Keyboard / Trackpad eventType:11"  
+	Timeout will fire in 400 secs Action=TimeoutActionRelease
+No kernel assertions.

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "exec",
+    "ariadna-ci756-linux-green-02",
+    "/out/conda-env/bin/python3.12",
+    "-IB",
+    "-c",
+    "import json,psutil; p=psutil.Process(1); print(json.dumps({'scope':'known container PID1 raw identity only; no workload CPU claim','pid':1,'birth_unix_s':p.create_time(),'argv':p.cmdline()},sort_keys=True))"
+  ],
+  "cpu_s_host_recorder": 0.35602599999999995,
+  "elapsed_s": 1.9213686659932137,
+  "maxrss_bytes_host_recorder": 56492032,
+  "pid": 7684,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f109133b10190d2992d7faafcd7349b1b79911d58018be9e7ba2dc45b03d1d30"
+}

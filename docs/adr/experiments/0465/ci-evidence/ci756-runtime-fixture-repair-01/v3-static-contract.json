@@ -1,0 +1,26 @@
+{
+  "created_unix": 1798635180.707669,
+  "dedicated_current_runtime_template_scope": "session",
+  "legacy_fixture_default_runtime": null,
+  "legacy_ignition_template_AST_exact": true,
+  "legacy_ignition_template_function_source_exact": true,
+  "measured_cost": {
+    "case1_junit_s": 566.7,
+    "case2_junit_s": 355.529,
+    "limit": "mtime interval is observed builder-stage evidence, not independently measured CPU or strict function timing",
+    "observed_inventory_to_qualification_mtime_s": 562.9145083427429
+  },
+  "native_fixture_consumer_scope": "module",
+  "new_mutable_global_cache": false,
+  "production_and_moon_equal_to_v2_baseline_canonical_before": true,
+  "production_count": 183,
+  "runtime_caller_alias_guard": "deepcopy actual runtime before builder and assert unchanged after; optional operand independently deep-copied inside synthetic_bundle before all hashes",
+  "schema": "ariadna-e47-runtime-fixture-v3-static-contract-v1",
+  "shared_parent_guard": "existing immutable_template yields across whole session; each module copy_template creates disjoint mutable consumer",
+  "v2_running_inputs_untouched": true,
+  "verification_pending": [
+    "independent v3 static review",
+    "meaningful real multi-module fixture proof",
+    "running v2 full cold routes"
+  ]
+}

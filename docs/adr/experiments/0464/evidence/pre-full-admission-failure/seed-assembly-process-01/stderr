@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/assemble-scoped-seed.py", line 97, in <module>
+    review = seed.review_inputs(parent, prefix, source, base, request, authority)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py", line 130, in review_inputs
+    model.audit(seed["model"])
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/model.py", line 323, in audit
+    n.need(encode(rebuilt) == encode(model), "E47 model differs from saved operands")
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/numerics.py", line 27, in need
+    raise ValueError(f"E41: {message}")
+ValueError: E41: E47 model differs from saved operands

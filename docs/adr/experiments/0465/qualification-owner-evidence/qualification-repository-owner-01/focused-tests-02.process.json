@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/pytest-temp-02",
+    "tests/test_e47_qualification_owner.py"
+  ],
+  "cpu_s_host_recorder": 0.216314,
+  "elapsed_s": 0.25623641700076405,
+  "maxrss_bytes_host_recorder": 53231616,
+  "pid": 31828,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "eba750768810cdb50c7c923ac3d0cd6946d422ac71b754504f0645d1744edd6f"
+}

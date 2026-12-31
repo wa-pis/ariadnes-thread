@@ -1,0 +1,369 @@
+{
+  "custody_equal": true,
+  "failed_attempt_requester": {
+    "observed": null,
+    "ready": {
+      "pid": 36468,
+      "ppid": 1,
+      "responsible_pid": 36468,
+      "time_s": 1798661992.847866
+    }
+  },
+  "identities": {
+    "boundary.control_observer": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control/plan.json"
+        ],
+        "birth": [
+          1798662072,
+          498896
+        ],
+        "coalitions": [
+          72329,
+          72330
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 36680,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.control_worker": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control-synthetic-registry",
+          "synthetic-only"
+        ],
+        "birth": [
+          1798662072,
+          601017
+        ],
+        "coalitions": [
+          72329,
+          72330
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 36682,
+        "ppid": 36680
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.controller": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+          "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+        ],
+        "birth": [
+          1798662071,
+          794972
+        ],
+        "coalitions": [
+          72317,
+          72318
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 36658,
+        "ppid": 36657
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.native_owner": {
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+          "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+        ],
+        "birth": [
+          1798662071,
+          714037
+        ],
+        "coalitions": [
+          72317,
+          72318
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 36657,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.observer": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662071,
+          980805
+        ],
+        "coalitions": [
+          72327,
+          72328
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 36674,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.power": {
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "36657"
+        ],
+        "birth": [
+          1798662071,
+          885839
+        ],
+        "coalitions": [
+          72321,
+          72322
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 36664,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.requester": {
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/requester"
+        ],
+        "birth": [
+          1798662071,
+          414219
+        ],
+        "coalitions": [
+          72315,
+          72316
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 36653,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "boundary.worker": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+          "artificial-worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+          "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+        ],
+        "birth": [
+          1798662072,
+          60005
+        ],
+        "coalitions": [
+          72327,
+          72328
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 36676,
+        "ppid": 36674
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.controller": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+        ],
+        "birth": [
+          1798662118,
+          605398
+        ],
+        "coalitions": [
+          72353,
+          72354
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 37215,
+        "ppid": 37214
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.native_owner": {
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+        ],
+        "birth": [
+          1798662118,
+          524565
+        ],
+        "coalitions": [
+          72353,
+          72354
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 37214,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.observer": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662118,
+          788556
+        ],
+        "coalitions": [
+          72357,
+          72358
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 37228,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.power": {
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "37214"
+        ],
+        "birth": [
+          1798662118,
+          695702
+        ],
+        "coalitions": [
+          72355,
+          72356
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 37220,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.requester": {
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/requester"
+        ],
+        "birth": [
+          1798662118,
+          242552
+        ],
+        "coalitions": [
+          72351,
+          72352
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+        "pid": 37210,
+        "ppid": 1
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    },
+    "explicit_cancel.worker": {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+          "artificial-worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+          "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+        ],
+        "birth": [
+          1798662118,
+          877565
+        ],
+        "coalitions": [
+          72357,
+          72358
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 37230,
+        "ppid": 37228
+      },
+      "observed": null,
+      "same_exact_identity_alive": false
+    }
+  },
+  "physical_integrations": 0,
+  "power_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/final-power.process.json",
+    "sha256": "218b89cec6df4834ccb1e9b45a45d241ec09158cd96adc14a196e984b88c1e3f"
+  },
+  "scientific_claims": 0,
+  "service_receipts": {
+    "boundary-control": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-control.process.json",
+      "sha256": "1d301e2f6b6b6621206516794ec49e628af8cd31130467346e574d446cfaaaf3"
+    },
+    "boundary-power": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-power.process.json",
+      "sha256": "19628d2154d603289d512244e1da29cd66fc08310c797e4f22fdb4ce60544df8"
+    },
+    "boundary-work": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/boundary-work.process.json",
+      "sha256": "f949c5e83abe613b0e043ea958f9ab0a9014306aaeb5e5bec6af790fb19e4b8b"
+    },
+    "explicit_cancel-power": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/explicit_cancel-power.process.json",
+      "sha256": "4ebdf47ecf8ac2d4377aac4c6cd8cf7d29a2acda8250b540f168e7cba1c01ba4"
+    },
+    "explicit_cancel-work": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/quiescence-01/explicit_cancel-work.process.json",
+      "sha256": "45b40f33c49c73627030dd23926bc17bfdab0af52f49c0b3fdb35f007bf66d33"
+    }
+  },
+  "sources_count": 184
+}

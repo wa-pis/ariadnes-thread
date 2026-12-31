@@ -1,0 +1,41 @@
+F811 Redefinition of unused `native_fixture` from line 33
+   --> e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py:494:9
+    |
+493 | def test_manufactured_native_stack_binds_current_runtime_before_qualification(
+494 |         native_fixture: tuple[Path, Path]) -> None:
+    |         ^^^^^^^^^^^^^^ `native_fixture` redefined here
+495 |     repo, _ = native_fixture
+496 |     data = read(repo / "fixture.json")
+    |
+   ::: e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py:33:53
+    |
+ 31 |     _invoke, _load_store, _pin,
+ 32 | )
+ 33 | from test_e47_native_entry import native_fixture as native_fixture
+    |                                                     -------------- previous definition of `native_fixture` here
+ 34 |
+ 35 | Record = dict[str, Any]
+    |
+help: Remove definition: `native_fixture`
+
+F811 Redefinition of unused `native_fixture` from line 33
+   --> e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py:509:9
+    |
+508 | def test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry(
+509 |         native_fixture: tuple[Path, Path], tmp_path: Path) -> None:
+    |         ^^^^^^^^^^^^^^ `native_fixture` redefined here
+510 |     original, wrapper = native_fixture
+511 |     repo = tmp_path / "wrong-runtime-repo"
+    |
+   ::: e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py:33:53
+    |
+ 31 |     _invoke, _load_store, _pin,
+ 32 | )
+ 33 | from test_e47_native_entry import native_fixture as native_fixture
+    |                                                     -------------- previous definition of `native_fixture` here
+ 34 |
+ 35 | Record = dict[str, Any]
+    |
+help: Remove definition: `native_fixture`
+
+Found 2 errors.

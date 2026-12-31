@@ -1,0 +1,76 @@
+{
+  "frontier_points": 44,
+  "ranges": {
+    "position_ideal_m": 15787.321572859279,
+    "position_nadir_m": 17.63540049424851,
+    "speed_ideal_m_s": 0.4082287378525168,
+    "speed_nadir_m_s": 4.138054751032789e-06,
+    "position_range_m": 15769.68617236503,
+    "speed_range_m_s": 0.40822459979776576
+  },
+  "selections": {
+    "minmax_regret": {
+      "beta_m_s": 0.32669718593062724,
+      "z": [
+        0.12499999998983699,
+        -0.022259476335483867,
+        -0.08297986142435991
+      ],
+      "worst_position_gain_m": 12637.744258134788,
+      "worst_speed_gain_m_s": 0.32669718593983915,
+      "metrics": {
+        "position_utility": 0.8002764747313841,
+        "speed_utility": 0.8002777099835034,
+        "minmax_regret": 0.19972352526861592,
+        "ideal_distance": 0.28245084470604265,
+        "knee_chord_distance": 0.42465593648185546
+      },
+      "position_dual_gap_m_up": "0.000031081222"
+    },
+    "ideal_distance": {
+      "beta_m_s": 0.34809740182985377,
+      "z": [
+        0.1249999999898363,
+        -0.024885252594852025,
+        -0.08199179773676464
+      ],
+      "worst_position_gain_m": 12185.685295138597,
+      "worst_speed_gain_m_s": 0.3480974018379818,
+      "metrics": {
+        "position_utility": 0.7716101488416284,
+        "speed_utility": 0.8527003614080975,
+        "minmax_regret": 0.22838985115837163,
+        "ideal_distance": 0.27177032148755365,
+        "knee_chord_distance": 0.44145419536361474
+      },
+      "position_dual_gap_m_up": "0.000004590380"
+    },
+    "knee_chord_distance": {
+      "beta_m_s": 0.36281958381995716,
+      "z": [
+        0.12499999999999858,
+        -0.02747528354760322,
+        -0.08101718461547469
+      ],
+      "worst_position_gain_m": 11739.780269066288,
+      "worst_speed_gain_m_s": 0.3628195838199649,
+      "metrics": {
+        "position_utility": 0.7433340613406787,
+        "speed_utility": 0.8887642879555824,
+        "minmax_regret": 0.2566659386593213,
+        "ideal_distance": 0.27973342256852163,
+        "knee_chord_distance": 0.44696102916420916
+      },
+      "position_dual_gap_m_up": "0.000000000504"
+    }
+  },
+  "resources": {
+    "wall_s": 4.059439415999805,
+    "cpu_s": 3.9542230000000003,
+    "maximum_rss_bytes": 341966848,
+    "numerical_attempts": 714,
+    "failed_numerical_returns": 374,
+    "dual_attempts": 221,
+    "failed_dual_returns": 0
+  }
+}

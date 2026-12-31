@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+    "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+      "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+    ],
+    "birth": [
+      1798659944,
+      84039
+    ],
+    "coalitions": [
+      71767,
+      71768
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 31404,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.repositoryproof.explicitcancel01.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/supervisor",
+  "proposal_sha256": "b16e4b98de7a9a5248d1e2088a79651c601817c5d6a7d5f3fe39400366b5ccb7",
+  "qualification_sha256": "c387ab31736de84fc4b66f95f554f4139055c3edc649baab6777897cc636909c",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

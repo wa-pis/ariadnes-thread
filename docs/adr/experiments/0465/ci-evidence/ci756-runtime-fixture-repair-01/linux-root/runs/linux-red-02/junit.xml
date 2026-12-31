@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="3756.439" timestamp="2026-12-30T12:34:58.359449+00:00" hostname="e91aeb0fb6af"><testcase classname="tests.test_e47_validation_entry" name="test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]" time="3712.111"><error message="failed on setup with &quot;AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}&#10;  &#10;  Omitting 183 identical items, use -vv to show&#10;  Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}&#10;  &#10;  Differing items:&#10;  {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}&#10;  {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show)&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-red-02/pytest/test_persisted_recursive_store0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+&gt;       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:136: in _persisted_case
+    parent, _, _ = coverage_parent(patch, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:39: in __init__
+    repo, old_sources, new_sources, runtime = source_fixture(root)
+                                              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/out/runs/linux-red-02/pytest/test_persisted_recursive_store0/original-parents')
+
+    def sources(path: Path) -&gt; tuple[Path, Record, Record, Record]:
+        old_repo, _, _, runtime = original_sources(path)
+        shutil.copytree(repo / "src", old_repo / "src", dirs_exist_ok=True)
+        current = parent_check.sources(old_repo)
+&gt;       assert current == actual["sources"] and runtime == actual["runtime"]
+E       AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}
+E         
+E         Omitting 183 identical items, use -vv to show
+E         Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}
+E         
+E         Differing items:
+E         {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}
+E         {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests/test_e47_validation_entry.py:128: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]" time="4.241"><error message="failed on setup with &quot;AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}&#10;  &#10;  Omitting 183 identical items, use -vv to show&#10;  Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}&#10;  &#10;  Differing items:&#10;  {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}&#10;  {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show)&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-red-02/pytest/test_persisted_recursive_store1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+&gt;       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:138: in _persisted_case
+    parent = E47Parent(patch, root, closed=True, deferred_model=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:39: in __init__
+    repo, old_sources, new_sources, runtime = source_fixture(root)
+                                              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/out/runs/linux-red-02/pytest/test_persisted_recursive_store1/original-parents')
+
+    def sources(path: Path) -&gt; tuple[Path, Record, Record, Record]:
+        old_repo, _, _, runtime = original_sources(path)
+        shutil.copytree(repo / "src", old_repo / "src", dirs_exist_ok=True)
+        current = parent_check.sources(old_repo)
+&gt;       assert current == actual["sources"] and runtime == actual["runtime"]
+E       AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}
+E         
+E         Omitting 183 identical items, use -vv to show
+E         Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}
+E         
+E         Differing items:
+E         {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}
+E         {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests/test_e47_validation_entry.py:128: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]" time="4.172"><error message="failed on setup with &quot;AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}&#10;  &#10;  Omitting 183 identical items, use -vv to show&#10;  Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}&#10;  &#10;  Differing items:&#10;  {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}&#10;  {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show)&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-red-02/pytest/test_actual_cold_persisted_cov0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+&gt;       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:136: in _persisted_case
+    parent, _, _ = coverage_parent(patch, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_coverage_expansion.py:29: in _parent
+    f = E47Parent(monkeypatch, root)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:39: in __init__
+    repo, old_sources, new_sources, runtime = source_fixture(root)
+                                              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/out/runs/linux-red-02/pytest/test_actual_cold_persisted_cov0/original-parents')
+
+    def sources(path: Path) -&gt; tuple[Path, Record, Record, Record]:
+        old_repo, _, _, runtime = original_sources(path)
+        shutil.copytree(repo / "src", old_repo / "src", dirs_exist_ok=True)
+        current = parent_check.sources(old_repo)
+&gt;       assert current == actual["sources"] and runtime == actual["runtime"]
+E       AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}
+E         
+E         Omitting 183 identical items, use -vv to show
+E         Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}
+E         
+E         Differing items:
+E         {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}
+E         {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests/test_e47_validation_entry.py:128: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]" time="22.506"><error message="failed on setup with &quot;AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}&#10;  &#10;  Omitting 183 identical items, use -vv to show&#10;  Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}&#10;  &#10;  Differing items:&#10;  {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}&#10;  {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...&#10;  &#10;  ...Full output truncated (3 lines hidden), use '-vv' to show)&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-red-02/pytest/test_actual_cold_persisted_cov1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+        original, _ = request.getfixturevalue("native_fixture")
+        repo = tmp_path / "repo"
+        copy_template(original, repo)
+        grant = repo / GRANT
+        grant.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO / GRANT, grant)
+        root = tmp_path / "original-parents"
+        root.mkdir()
+&gt;       retained = _persisted_case(repo, root, request.param)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_e47_validation_entry.py:138: in _persisted_case
+    parent = E47Parent(patch, root, closed=True, deferred_model=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_continuous_bridge.py:39: in __init__
+    repo, old_sources, new_sources, runtime = source_fixture(root)
+                                              ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/out/runs/linux-red-02/pytest/test_actual_cold_persisted_cov1/original-parents')
+
+    def sources(path: Path) -&gt; tuple[Path, Record, Record, Record]:
+        old_repo, _, _, runtime = original_sources(path)
+        shutil.copytree(repo / "src", old_repo / "src", dirs_exist_ok=True)
+        current = parent_check.sources(old_repo)
+&gt;       assert current == actual["sources"] and runtime == actual["runtime"]
+E       AssertionError: assert ({'src/space_n...a919f45', ...} == {'src/space_n...a919f45', ...}
+E         
+E         Omitting 183 identical items, use -vv to show
+E         Use -v to get more diff and {'id': 'CPyth...28d94faa99ab'} == {'id': 'CPyth...956d501475c2'}
+E         
+E         Differing items:
+E         {'packages': {'numpy': {'build': 'numpy-1.26.4-py312heda63a1_0', 'sha256': '1e0dabf7922be5c85447927b9990b5d088fbd31f4a... 'spiceypy-8.2.0-py312h0ec8046_1', 'sha256': 'dd0a2856de21145114292abf52378c83afd83339839bf477704b23c1c3a53c40'}, ...}} != {'packages': {'numpy': {'build': 'numpy-1.26.4-py312h8442bc7_0', 'sha256': '6d744345532cde670532e62b9bb7764cb4523d4e13... 'spiceypy-8.2.0-py312hf57c059_0', 'sha256': 'c5f76727768f4e5aa937585f394426c02c3d6163394960a363e75d61e2fd0ea8'}, ...}}
+E         {'id': 'CPython 3.12.14 (linux; x86_64)'} != {'id': 'CPython 3.12.14 (darwin...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show)
+
+tests/test_e47_validation_entry.py:128: AssertionError</error></testcase></testsuite></testsuites>

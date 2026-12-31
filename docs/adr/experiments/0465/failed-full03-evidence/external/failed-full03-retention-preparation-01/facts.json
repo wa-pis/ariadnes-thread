@@ -1,0 +1,60 @@
+{
+  "actual_Make": {
+    "cancelled_signals": [],
+    "cpu_system_s": "584.709301",
+    "cpu_total_s": "10105.382141",
+    "cpu_user_s": "9520.67284",
+    "elapsed_s": "10212.535633166",
+    "exit_code": 2,
+    "maxrss_bytes": 1921613824,
+    "raw_wait_status": 512
+  },
+  "actual_pytest": {
+    "cause_limit": "Actual trace proves only the elapsed assertion failed after expected TimeoutError. It does not identify OS clock, cold import or host scheduling as cause.",
+    "deselected": 532,
+    "elapsed_s": "10199.59",
+    "expected_TimeoutError_was_caught": true,
+    "failed": 1,
+    "failed_node": "tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read",
+    "failure_assertion": "time.monotonic()-started < .15",
+    "failure_line": 208,
+    "observed_elapsed_s": "0.161871542",
+    "passed": 12844,
+    "skipped": 53
+  },
+  "canonical_writes_by_producer": 0,
+  "corrected_test_snapshot": {
+    "bytes": 20060,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/failed-full03-retention-preparation-01/corrected-test-snapshot.py",
+    "sha256": "51283aefd0d4c47e35d321001f4ad34726b66366b0881086cb9570f34a61cb69"
+  },
+  "earlier_watchdog_review_pending_trace_text_retained_as_historical": true,
+  "exact_held02_patch_applied_by_root": true,
+  "head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "new_science_or_physical_integrations_by_producer": 0,
+  "observational_gap": {
+    "monitor0199_utc": "2026-12-30T23:18:16.669227+00:00",
+    "monitor0200_utc": "2026-12-30T23:52:30.838761+00:00",
+    "scope": "Saved monitor snapshots bound the observation interval only; date/timestamp differences are not evidence of an OS clock cause."
+  },
+  "original_external_full_tree_preserved": true,
+  "original_source_map_entry": {
+    "bytes": 18371,
+    "sha256": "13b226c4178b4c7e34d5fe7d26ca00c46d7ef115e9a4dc6e0f9a79dca99e12d1"
+  },
+  "original_test_from_actual_Git_head": {
+    "bytes": 18371,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/failed-full03-retention-preparation-01/original-test-from-git.py",
+    "sha256": "13b226c4178b4c7e34d5fe7d26ca00c46d7ef115e9a4dc6e0f9a79dca99e12d1"
+  },
+  "pytest_tree_traversed_or_hashed_by_producer": false,
+  "qualification_passed": false,
+  "root_postpatch_focused_scope": "35 passed: full central-trial module plus four unchanged derived actual-expiry nodes; not a full-suite result",
+  "schema": "ariadna-full03-authenticated-historical-failure-facts-v1",
+  "scientific_execution_authorized": false,
+  "terminal_observations": {
+    "exact_six_births_gone": true,
+    "global_process_scan": false,
+    "signals_sent_by_monitor": false
+  }
+}

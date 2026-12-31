@@ -1,0 +1,109 @@
+{
+  "comparison_to_admitted_scoped_parent": {
+    "added": [],
+    "changed": {
+      "src/space_nav/research_e47/optimization.py": {
+        "new": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f",
+        "old": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7"
+      },
+      "src/space_nav/research_e47/seed.py": {
+        "new": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+        "old": "89a38445455c39c2127540594f7cdfeca7facc08793103750010ff5b42c1d697"
+      }
+    },
+    "parent_base": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/base.json",
+      "sha256": "e59b02a5814a2e9d1ebbd53c3c6e13ef8a610a3b18e2fd64993347cf78455502"
+    },
+    "parent_source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c",
+    "removed": [],
+    "unchanged_sources": 181
+  },
+  "compatibility": {
+    "changed_from_E46": {
+      "src/space_nav/research_e41/continuation.py": {
+        "new": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed",
+        "old": "27c69998a76066ec9259326864e7c8fd3a27b0d61fe3694cb68308115532bb3c"
+      }
+    },
+    "historical_case_sources_sha256": "3425291beb6fd804f6b914620f7c6d30a25c2045169b79cd3122aabaf16efb9b",
+    "new": {
+      "src/space_nav/research_e47/__init__.py": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed",
+      "src/space_nav/research_e47/__main__.py": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855",
+      "src/space_nav/research_e47/model.py": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672",
+      "src/space_nav/research_e47/native_entry.py": "18f1e6cd5561ae0e046906f7a47278749abfeacfcb2011907b9eb51e0e6c44f9",
+      "src/space_nav/research_e47/one_shot.py": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+      "src/space_nav/research_e47/optimization.py": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f",
+      "src/space_nav/research_e47/owner.py": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+      "src/space_nav/research_e47/parent_check.py": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "src/space_nav/research_e47/policy.py": "6825500957bd9b3bf046aba269b6ae89e0dd36669aaaf2be59f02b1c3aff2cf5",
+      "src/space_nav/research_e47/seed.py": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+      "src/space_nav/research_e47/trust.py": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8",
+      "src/space_nav/research_e47/validation.py": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "new_sources_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e",
+    "old_sources_sha256": "4eff79accec466b36a5a99ad43c343d16b3276032bc6005ce30045681168d4bc",
+    "previous_E46_sources_sha256": "3a4b3b102704b5bcb011a8f402cbd6092544faba338cc7a822b3ba980bb24ef7",
+    "review_required": true
+  },
+  "findings": [
+    "Only the numerical optimizer interior constant and scoped seed projection change among the admitted parent source map; all 181 other source bytes match, including physical helpers, model/auditor, gates, native entry, owner and parent check.",
+    "SOLVER_INTERIOR changes from 1e-10 to 1e-12. GAP_TOLERANCE remains 1e-7, CLOSED_SOLVER_INTERIOR remains 1e-8, and physical constraints and the independently audited primal/dual certificate are unchanged.",
+    "Scoped model inputs include provenance evidence in reference.observed_sha256. Historical evidence stripping changed that hash-bound input; the preserved failed model differs only by those two evidence removals. Returning an independent full deepcopy for coordinate-observed and coordinate-invalidated preserves audit identity.",
+    "The legacy observed/surrogate projection body is unchanged. model.audit still reconstructs exact operands and rejects mismatch; no digest is recomputed as a waiver, no admission flag or cache/claim/dispatch authority is imported.",
+    "The evidence-bearing handoff fixture, independent-copy/input-tamper checks, real maintained seed/open/initial path checks and original E46-only/custody rejection tests exercise the defect while preserving refusal behavior. Saved root RED and focused logs are retained separately.",
+    "Revision04 programs bind the actual b3e source inventory and updated cold-runner hash. The countersign is rehashed and checked against the seed/config before Q writes; its actual bytes are copied and original/retained descriptors are bound in the summary. No prepared program was run by this reviewer."
+  ],
+  "independent_byte_checks": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/source-readonly-checks-05.json",
+    "sha256": "ed087c4ff01a94bb2f68ec7a9743d4d5f39235b3779a0acbd26255bec934ac8a"
+  },
+  "limitations": [
+    "No project imports, optimizer, native engine, ODE, tests or prepared script were executed by this reviewer.",
+    "Successful genuine saved-model audit/seed assembly and current static/proposal/check/full/native/lifecycle receipts must be established by their actual independent runtime evidence.",
+    "This review creates no new qualification or retained mission authority."
+  ],
+  "numerical_policy_change_explicit": true,
+  "passed": true,
+  "physical_helpers_settings_and_gates_unchanged": true,
+  "reviewed": true,
+  "reviewer_independence": {
+    "authored_seed_fix_or_regressions_or_successor_scripts": false,
+    "prior_overlap": "This reviewer previously reviewed the diagonal oracle, numerical margin/regression candidates and successor source interfaces. The genuine failed assembly exposed the previously unestablished projection roundtrip condition.",
+    "prior_reviews": [
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/report.md",
+        "sha256": "0052091ed3c16c7313b43263f9e0e4cc173d51093bbe4599225b67a801a41d64"
+      },
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/followup-review-02.md",
+        "sha256": "d7497a178979877fd069ebfdf0f41b3129d6287832c335fcb12b3c044a160c70"
+      },
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/final-candidate-review-03.md",
+        "sha256": "800f15109564a6ed4173e4f28cbe6075c7c24a1fd8e66615658436944fe0146a"
+      },
+      {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/successor-preparation-review-04.md",
+        "sha256": "3fb1771df6d21029cd14aba0d6ffdfb3be25fcd3dd8e1e5515f0274a55eac0e4"
+      }
+    ]
+  },
+  "runtime_and_qualification_status_at_review": {
+    "actual_seed_assembly_02": "pending; not certified here",
+    "fresh_full": "pending; not certified here",
+    "native_collection": "not performed by this reviewer",
+    "qualified": false,
+    "retained_execution_authorized": false,
+    "root_focused_02_saved_summary": "112 passed in 61.33s",
+    "static_propose_check": "pending; not certified here"
+  },
+  "schema": "ariadna-e47-source-api-review-v1",
+  "scope": "Independent read-only review of exact current source/API compatibility and associated regression sources; these flags do not assert full, native, cold-seed or qualification success.",
+  "source_count": 183,
+  "source_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/source-review-01/data/inventory.json",
+    "sha256": "fc5d800aca8e5c59c179e782b094b58edcdad1364df29ab86e6f8ab8f46fc244"
+  },
+  "source_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e"
+}

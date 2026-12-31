@@ -1,0 +1,180 @@
+{
+  "candidate_and_author_evidence": {
+    "candidate-isolated-01.process.json": {
+      "bytes": 1037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.process.json",
+      "sha256": "f3be7f6d93c26e8dd3d71e0452dfeb0f8f19437f3f7a0f379a731966b8d36b02"
+    },
+    "candidate-negative-controls-01.process.json": {
+      "bytes": 670,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.process.json",
+      "sha256": "097c23f4b54c1ae13ad6471c95c5d855cbdac6034553f5fe28174b66c2b68588"
+    },
+    "candidate-negative-controls.json": {
+      "bytes": 2787,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.json",
+      "sha256": "32728e3840fda52786ffeb18bd7d362a4995619254c6998d50acab5a3cf7be3d"
+    },
+    "candidate-negative-controls.py": {
+      "bytes": 4627,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.py",
+      "sha256": "069dd5a8b5d92d82a71146e89e1957f0416414d8016eeb3dbba29868012996bc"
+    },
+    "candidate-test-only.patch": {
+      "bytes": 2939,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-test-only.patch",
+      "sha256": "5f7ab72e0a0d8e9a80d86d1f7a214731e585faa01ca073155a2967ee3d9d97bf"
+    },
+    "candidate_test.py": {
+      "bytes": 2470,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py",
+      "sha256": "9a1201906ccd26212dfef943d682c7827033ffd20d8371bbf33cfb8a24746fa3"
+    },
+    "held02_members": {
+      "bytes": 2515,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/members.json",
+      "sha256": "c9aa26faf9324cf63020a3feb72972f363e93cd8d17ceb87c468f78c06d462d3"
+    }
+  },
+  "canonical_patch_applied": false,
+  "canonical_source_pins": {
+    "src/space_nav/research_central_response_cli.py": {
+      "bytes": 32402,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_central_response_cli.py",
+      "sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "src/space_nav/research_central_trial_cli.py": {
+      "bytes": 25056,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_central_trial_cli.py",
+      "sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    "src/space_nav/research_sensitivity_derived.py": {
+      "bytes": 20382,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_sensitivity_derived.py",
+      "sha256": "e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7"
+    },
+    "tests/conftest.py": {
+      "bytes": 16472,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/conftest.py",
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550"
+    },
+    "tests/test_research_central_trial_cli.py": {
+      "bytes": 18371,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_research_central_trial_cli.py",
+      "sha256": "13b226c4178b4c7e34d5fe7d26ca00c46d7ef115e9a4dc6e0f9a79dca99e12d1"
+    },
+    "tests/test_research_sensitivity_derived.py": {
+      "bytes": 31848,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_research_sensitivity_derived.py",
+      "sha256": "7b26dfa678f5cb2ae0583f51dbcfe5f1a98217a8b190b862a5a1a1082e7c2340"
+    }
+  },
+  "check_count": 97,
+  "checks": [
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py",
+    "exact author pin candidate_test.py",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-test-only.patch",
+    "exact author pin candidate-test-only.patch",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.py",
+    "exact author pin candidate-negative-controls.py",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.json",
+    "exact author pin candidate-negative-controls.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.process.json",
+    "exact author pin candidate-negative-controls-01.process.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.process.json",
+    "exact author pin candidate-isolated-01.process.json",
+    "safe unique member after-source-pins.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/after-source-pins.json",
+    "member bytes after-source-pins.json",
+    "safe unique member before-source-pins.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/before-source-pins.json",
+    "member bytes before-source-pins.json",
+    "safe unique member candidate-isolated-01.process.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.process.json",
+    "member bytes candidate-isolated-01.process.json",
+    "safe unique member candidate-isolated-01.stderr",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.stderr",
+    "member bytes candidate-isolated-01.stderr",
+    "safe unique member candidate-isolated-01.stdout",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-isolated-01.stdout",
+    "member bytes candidate-isolated-01.stdout",
+    "safe unique member candidate-negative-controls-01.process.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.process.json",
+    "member bytes candidate-negative-controls-01.process.json",
+    "safe unique member candidate-negative-controls-01.stderr",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.stderr",
+    "member bytes candidate-negative-controls-01.stderr",
+    "safe unique member candidate-negative-controls-01.stdout",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls-01.stdout",
+    "member bytes candidate-negative-controls-01.stdout",
+    "safe unique member candidate-negative-controls.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.json",
+    "member bytes candidate-negative-controls.json",
+    "safe unique member candidate-negative-controls.py",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-negative-controls.py",
+    "member bytes candidate-negative-controls.py",
+    "safe unique member candidate-test-only.patch",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate-test-only.patch",
+    "member bytes candidate-test-only.patch",
+    "safe unique member candidate_test.py",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/candidate_test.py",
+    "member bytes candidate_test.py",
+    "safe unique member report.json",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/report.json",
+    "member bytes report.json",
+    "safe unique member report.md",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/report.md",
+    "member bytes report.md",
+    "safe unique member run-external-pytest.py",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/run-external-pytest.py",
+    "member bytes run-external-pytest.py",
+    "held member manifest complete",
+    "regular non-symlink /Users/agrudin/ariadna/e47-implementation-20261229/full03-watchdog-independent-investigation-02/members.json",
+    "before and after source lists identical",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/src/space_nav/research_central_response_cli.py",
+    "canonical still frozen src/space_nav/research_central_response_cli.py",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/src/space_nav/research_central_trial_cli.py",
+    "canonical still frozen src/space_nav/research_central_trial_cli.py",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/src/space_nav/research_sensitivity_derived.py",
+    "canonical still frozen src/space_nav/research_sensitivity_derived.py",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/tests/test_research_central_trial_cli.py",
+    "canonical still frozen tests/test_research_central_trial_cli.py",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/tests/test_research_sensitivity_derived.py",
+    "regular non-symlink /Users/agrudin/dev/my/ariadna/tests/conftest.py",
+    "exact in-memory patch",
+    "only existing target body differs",
+    "actual production caps unchanged",
+    "natural success candidate-isolated-01",
+    "actual 3.12 isolated Python candidate-isolated-01",
+    "raw stream bound candidate-isolated-01.stdout",
+    "raw stream bound candidate-isolated-01.stderr",
+    "empty stderr candidate-isolated-01",
+    "single external node, offline and no cache",
+    "positive stream confirms exactly one pass",
+    "natural success candidate-negative-controls-01",
+    "actual 3.12 isolated Python candidate-negative-controls-01",
+    "raw stream bound candidate-negative-controls-01.stdout",
+    "raw stream bound candidate-negative-controls-01.stderr",
+    "empty stderr candidate-negative-controls-01",
+    "exact held negative source invoked",
+    "exact seven distinct controls",
+    "specific oracle refusal unarmed-before-request",
+    "specific oracle refusal nonraising-handler",
+    "specific oracle refusal blocked-before-request",
+    "specific oracle refusal timer-leak",
+    "specific oracle refusal handler-not-restored",
+    "specific oracle refusal omit-entry-unblock",
+    "specific oracle refusal omit-blocked-mask-restoration",
+    "negative report candidate bound",
+    "negative report restored all private state",
+    "negative raw stream agrees"
+  ],
+  "full_failure_cause_confirmed": false,
+  "limitation": "Verifies saved author execution/custody and patch scope; source semantics independently reviewed separately. Actual Full03 traceback remains required.",
+  "passed": true,
+  "project_imports": 0,
+  "schema": "ariadna-first-request-watchdog-independent-custody-v1",
+  "scientific_or_native_operations": 0,
+  "signals_sent_by_reviewer": 0,
+  "test_runs_by_reviewer": 0
+}

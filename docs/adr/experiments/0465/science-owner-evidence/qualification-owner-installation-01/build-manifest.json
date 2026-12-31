@@ -1,0 +1,58 @@
+{
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "b16e4b98de7a9a5248d1e2088a79651c601817c5d6a7d5f3fe39400366b5ccb7"
+  },
+  "installation": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+  "launch_performed": false,
+  "native_binary": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+  },
+  "operations": [
+    {
+      "argv": [
+        "/usr/bin/clang",
+        "-fobjc-arc",
+        "-framework",
+        "AppKit",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.m",
+        "-o",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--force",
+        "--sign",
+        "-",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app"
+      ],
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app"
+      ],
+      "returncode": 0
+    }
+  ],
+  "qualification_performed": false,
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "schema": "ariadna-external-owner-build-v1",
+  "sources": {
+    "ProductionOwner.m": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner/ProductionOwner.m",
+      "sha256": "45b056e53725644e31946bc782ce17b473246dca7f514d3dd001c3989bb7c4c9"
+    },
+    "synthetic-work.py": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner/synthetic-work.py",
+      "sha256": "7620b3c8befde144cc31066d0c7bea995718923f346a4a825cd2c61170284480"
+    }
+  }
+}

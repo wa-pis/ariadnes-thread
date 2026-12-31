@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--info",
+    "--debug",
+    "--timezone",
+    "UTC",
+    "--start",
+    "2026-12-30 19:48:10+0000",
+    "--end",
+    "2026-12-30 19:49:15+0000",
+    "--predicate",
+    "process == \"launchd\" AND (eventMessage CONTAINS \"org.ariadna.e47.repositoryproof.boundary02\" OR subsystem CONTAINS \"org.ariadna.e47.repositoryproof.boundary02\" OR eventMessage CONTAINS \"coalition=71824\")"
+  ],
+  "cpu_s": 0.20531,
+  "maxrss_bytes": 26558464,
+  "pid": 32410,
+  "raw_wait_status": 0,
+  "registration": null,
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798660156288214000
+}

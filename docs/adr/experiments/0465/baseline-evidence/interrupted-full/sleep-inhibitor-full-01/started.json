@@ -1,0 +1,53 @@
+{
+  "actual_parent_pid_is_launchd": true,
+  "assertion_observed": true,
+  "checkout_writes": 0,
+  "claims_consumed": 0,
+  "cleanup": "After exact observer exits, run this same helper finish; verify assertion/PID gone and bootout job.",
+  "native_integrations": 0,
+  "observer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/plan.json"
+    ],
+    "birth": [
+      1798631850,
+      532718
+    ],
+    "coalitions": [
+      52388,
+      52389
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 7349,
+    "ppid": 1
+  },
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/sleep-inhibitor-full-01/plan.json",
+    "sha256": "da8293cd4a495e00927c28b1c8edf63bd980d9777778a747b04458e1902f6a69"
+  },
+  "power_process": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-i",
+      "-w",
+      "7349"
+    ],
+    "birth": [
+      1798631872,
+      137852
+    ],
+    "coalitions": [
+      52454,
+      52455
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 7460,
+    "ppid": 1
+  },
+  "qualified_observer_argv_unchanged": true,
+  "schema": "ariadna-e47-temporary-idle-sleep-started-v1",
+  "settings_changed": false
+}

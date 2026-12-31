@@ -1,0 +1,90 @@
+--- tests/test_e47_optimization.py
++++ tests/test_e47_optimization.py
+@@ -2,6 +2,7 @@
+ from copy import deepcopy
+ import builtins
+ from decimal import Decimal, localcontext
++from fractions import Fraction
+ import math
+ from typing import Any
+ 
+@@ -210,6 +211,50 @@
+         o.audit_prediction(value, baseline, changed, dom)
+ 
+ 
++def _assert_diagonal_analytic_certificate(proposal: dict[str, Any]) -> None:
++    """Check this exact fixture independently of optimizer arithmetic."""
++    z = tuple(Fraction(float.fromhex(word)) for word in proposal["offset_hex"])
++    assert len(z) == 7 and all(abs(value) <= 1 for value in z)
++    # Throughout this box the manufactured Domain has durations10..30s,
++    # strictly ordered epochs, elevation<=1degree and reserve>=1440kg.
++    residual = tuple(Fraction(20 if j in (0, 3) else 0) + 10 * z[j]
++                     for j in range(6))
++    squared = tuple(sum((value * value for value in residual[k:k + 3]), Fraction())
++                    for k in (0, 3))
++    cap = Fraction(20.0 - 4096.0 * math.ulp(20.0))
++    assert all(100 <= value <= cap * cap for value in squared)
++    delta0, delta3 = z[0] + 1, z[3] + 1
++    true_gap = ((delta0 + delta3) / 4
++                + (delta0**2 + z[1]**2 + z[2]**2
++                   + delta3**2 + z[4]**2 + z[5]**2) / 8)
++    objective = sum(squared, Fraction()) / 800
++    assert objective - Fraction(1, 4) == true_gap
++    certificate = proposal["certificate"]
++    gap = Fraction(*map(int, certificate["gap_fraction"]))
++    # The analytic primal/dual optimum is1/4. Retain the existing1e-10
++    # objective requirement and independently verify the claimed lower bound.
++    assert 0 <= true_gap <= gap < Fraction(1, 10**10)
++    assert certificate["feasible"] is certificate["passed"] is True
++    assert certificate["primal_violation"] == 0.0
++    assert certificate["objective"] == float(objective)
++    assert certificate["lower_bound"] == float(objective - gap)
++    # Each diagonal affine component uses one rounded product and one rounded
++    # addition. Python3.12 hypot has error below one ulp. Neighbor squares
++    # reconcile the reported norms without a point-to-optimum tolerance.
++    rounded = tuple((20.0 if j in (0, 3) else 0.0) + 10.0 * float(z[j])
++                    for j in range(6))
++    for key in ("fine_norms", "coarse_norms"):
++        norms = proposal[key]
++        assert len(norms) == 2
++        for block, norm in enumerate(norms):
++            assert math.isfinite(norm) and norm > 0.0
++            actual_squared = sum((Fraction(value)**2
++                                  for value in rounded[3 * block:3 * block + 3]), Fraction())
++            lower = Fraction(math.nextafter(norm, -math.inf))**2
++            upper = Fraction(math.nextafter(norm, math.inf))**2
++            assert lower <= actual_squared <= upper
++
++
+ @pytest.mark.parametrize("objective_scale", [1.0 / 256.0, 1.0, 256.0, 4096.0])
+ def test_equivalent_objective_scaling_preserves_certified_physical_optimum(
+     monkeypatch: pytest.MonkeyPatch, objective_scale: float,
+@@ -217,8 +262,7 @@
+     monkeypatch.setattr(o, "SOLVER_OBJECTIVE_SCALE", objective_scale)
+     proposal = o.solve(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
+     assert proposal["admitted"], proposal
+-    assert proposal["fine_norms"] == pytest.approx([10.0, 10.0], abs=2e-12)
+-    assert proposal["certificate"]["gap"] < 1e-10
++    _assert_diagonal_analytic_certificate(proposal)
+ 
+ 
+ def test_projection_retains_original_words_and_rechecks_other_constraints() -> None:
+@@ -328,3 +372,18 @@
+ 
+     monkeypatch.setattr(builtins, "__import__", guarded)
+     assert o.audit_prediction(value_model, baseline, proposal, dom) == proposal
++
++
++@pytest.mark.parametrize("mutation", ["outside-box", "objective-gap", "reported-norm"])
++def test_diagonal_oracle_rejects_invalid_or_unresolved_points(mutation: str) -> None:
++    proposal = o.solve(model(diagonal()), row((20.0, 0, 0, 20.0, 0, 0)), domain(), 1.0)
++    _assert_diagonal_analytic_certificate(proposal)
++    changed = deepcopy(proposal)
++    if mutation == "outside-box":
++        changed["offset_hex"][0] = math.nextafter(-1.0, -math.inf).hex()
++    elif mutation == "objective-gap":
++        changed["offset_hex"][0] = (-0.999).hex()
++    else:
++        changed["fine_norms"][0] = 10.000000001
++    with pytest.raises(AssertionError):
++        _assert_diagonal_analytic_certificate(changed)

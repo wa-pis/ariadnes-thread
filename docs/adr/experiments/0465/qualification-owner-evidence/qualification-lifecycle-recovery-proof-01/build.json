@@ -1,0 +1,36 @@
+[
+  {
+    "argv": [
+      "/usr/bin/clang",
+      "-Wall",
+      "-Wextra",
+      "-O2",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/disclaim-launchctl.c",
+      "-o",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/disclaim-launchctl"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/clang",
+      "-fobjc-arc",
+      "-framework",
+      "AppKit",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Origin.m",
+      "-o",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Origin.app/Contents/MacOS/Origin"
+    ],
+    "returncode": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/codesign",
+      "--force",
+      "--sign",
+      "-",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Origin.app"
+    ],
+    "returncode": 0
+  }
+]

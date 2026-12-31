@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--style",
+    "json",
+    "--info",
+    "--debug",
+    "--timezone",
+    "UTC",
+    "--start",
+    "2026-12-30 20:21:10+0000",
+    "--end",
+    "2026-12-30 20:21:57+0000",
+    "--predicate",
+    "process == \"launchd\" AND (eventMessage CONTAINS \"org.ariadna.e47.scienceproof.boundary02\" OR subsystem CONTAINS \"org.ariadna.e47.scienceproof.boundary02\" OR eventMessage CONTAINS \"coalition=72316\")"
+  ],
+  "cpu_s": 0.17019299999999998,
+  "maxrss_bytes": 28901376,
+  "pid": 37199,
+  "raw_wait_status": 0,
+  "registration": null,
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798662118203400000
+}

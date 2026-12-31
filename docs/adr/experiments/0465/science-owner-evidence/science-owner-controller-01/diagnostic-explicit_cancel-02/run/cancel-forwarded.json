@@ -1,0 +1,27 @@
+{
+  "observer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/supervisor/plan.json"
+    ],
+    "birth": [
+      1798662118,
+      788556
+    ],
+    "coalitions": [
+      72357,
+      72358
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 37228,
+    "ppid": 1
+  },
+  "request": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/cancel.json",
+    "sha256": "9650c5d472f6d0cd48b8ed24e412c3ab1812e12dcaeab5cef4cc68d13c771f7f"
+  },
+  "signal": 15,
+  "time_ns": 1798662119318423000
+}

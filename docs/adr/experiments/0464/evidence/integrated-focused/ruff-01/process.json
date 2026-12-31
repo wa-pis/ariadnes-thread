@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+    "check",
+    "--no-cache",
+    "src",
+    "tests",
+    "scripts"
+  ],
+  "cpu_s": 0.276533,
+  "cpu_system_s": 0.046165,
+  "cpu_user_s": 0.230368,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 0.039105125004425645,
+  "ended_unix_ns": 1798628246232882000,
+  "maximum_resident_set_size_raw": 77430784,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 99799,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/ruff-01/started.json",
+    "sha256": "2ef5930d3987ed46c3717ceff90752af8aca6c81b29674568e23cdff2d6a9f86"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/ruff-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/ruff-01/stdout",
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  }
+}

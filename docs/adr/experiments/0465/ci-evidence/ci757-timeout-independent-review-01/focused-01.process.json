@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci757-timeout-independent-review-01/candidate/tests/test_ci_observability.py::test_workflow_independence_and_event_groups_are_explicit"
+  ],
+  "cpu_s_host_recorder": 0.177892,
+  "elapsed_s": 0.19311675000062678,
+  "maxrss_bytes_host_recorder": 46333952,
+  "pid": 16741,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "522c0bb1e017a9737838fa149c1d300e3737a4745227e38f4a6b881477f493cf"
+}

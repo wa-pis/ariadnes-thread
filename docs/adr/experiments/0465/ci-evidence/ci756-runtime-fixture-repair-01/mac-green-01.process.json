@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/run-focused.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01",
+    "tests/test_e47_validation_entry.py::test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt",
+    "tests/test_e47_validation_entry.py::test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes",
+    "tests/test_e47_validation_entry.py::test_supplied_manufactured_runtime_is_copied_before_resource_hashes",
+    "tests/test_e47_validation_entry.py::test_manufactured_native_stack_binds_current_runtime_before_qualification",
+    "tests/test_e47_validation_entry.py::test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry"
+  ],
+  "cpu_s_host_recorder": 2911.517113,
+  "elapsed_s": 3054.9650313750026,
+  "maxrss_bytes_host_recorder": 603799552,
+  "pid": 9508,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "9868fbb74d2dba0a249764d1a434e7050ce227e85f20afe47e1bb8e146378620"
+}

@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json",
+      "sha256": "50edd4242d758cbcb90d7176d3d7f42539a794036d6588c051a85ef437116a49"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/observer-start.json",
+      "sha256": "646ad1f3a9d550c1facb93be3ea20a8f343616292360d615780ab9d127e3bb2d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/job.plist",
+      "sha256": "d82768f6fb19c14b1d88c79432b7237f4d4e9bd653db9fa2cd85bc3d04ba3c31"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/loaded-idle.json",
+      "sha256": "18bd639ab023cd4e5d2d3a0debd0056e18bbd60a87b9b0638bc267f71f6a1c49"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/worker-spawn.json",
+      "sha256": "4c93b2f3e6f235b041dcad8e3692653b87f0cfd3ce017dc6f5614c0eb3598391"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/worker-ready.json",
+      "sha256": "daee1bc12dc137a94ce3a176fbf28f0365264b6bdea6ed28e918d49910643b8d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/authority.claim",
+      "sha256": "ff7d11688b3fc400ebc8176228fc2f8fda6004a15c53ade5417e4b9ec187417a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/kill-request.json",
+      "sha256": "5f79d5d07b12682993a331a8a21cdb36f5d0637eb3afffc95336c756e0fc94f3"
+    }
+  ],
+  "facts": {
+    "claim_sha256": "ff7d11688b3fc400ebc8176228fc2f8fda6004a15c53ade5417e4b9ec187417a",
+    "lease_released": true,
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/manufactured-final-02/plan-admit/shared-authoritative-plan/manufactured-component-proof/observer_death/plan.json"
+      ],
+      "birth": [
+        100,
+        0
+      ],
+      "coalitions": [
+        701,
+        702
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 2101,
+      "ppid": 1
+    },
+    "receipt": {
+      "no_success_claim": true,
+      "observer_exit_receipt_present": false
+    },
+    "status_after": "",
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "manufactured-worker"
+      ],
+      "birth": [
+        101,
+        0
+      ],
+      "coalitions": [
+        701,
+        702
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 2102,
+      "ppid": 2101
+    }
+  },
+  "name": "observer_death"
+}

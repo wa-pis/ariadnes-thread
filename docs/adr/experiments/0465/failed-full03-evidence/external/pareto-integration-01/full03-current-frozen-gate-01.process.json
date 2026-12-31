@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path; import importlib.util,json; base=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\"); f=base/\"numerical-ci-qualification-20261230-03\"; s=importlib.util.spec_from_file_location(\"held_launch\",base/\"qualification-full-launch-preparation-01/full-launch.py\"); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); L=m.L; intent=L.load_intent(f/\"intent.json\",\"a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe\"); before=L.read(f/\"before.json\"); assert L.read(f/\"after.json\")==before==L.snapshot(intent); known={**L.read(f/\"release.json\")[\"identities\"],**{k:L.read(f/\"live-admission.json\")[k] for k in (\"native_owner\",\"controller\")},\"make\":L.read(f/\"workload-start.json\")[\"identity\"]}; alive={};\nfor name,expected in known.items():\n try: actual=L.identity(expected[\"pid\"])\n except (OSError,ValueError): actual=None\n alive[name]=actual is not None and actual[\"birth\"]==expected[\"birth\"]\nassert not any(alive.values()); result=L.read(f/\"result.json\"); assert result[\"success\"] is False and result[\"exit_code\"]==2 and result[\"raw_wait_status\"]==512 and result[\"cancelled_signals\"]==[]; print(json.dumps({\"frozen_current_equals_before_after\":True,\"source_count\":len(before[\"sources\"]),\"source_sha256\":L.digest(before[\"sources\"]),\"head\":before[\"head\"],\"snapshot_sha256\":L.digest(before),\"tracked_births_alive\":alive,\"permanent_claims_unchanged\":True,\"qualification_passed\":False,\"scientific_execution_authorized_by_this_check\":False,\"failed_full_safe_to_correct\":True},sort_keys=True))"
+  ],
+  "cpu_s_host_recorder": 5.8594740000000005,
+  "elapsed_s": 5.749827749998076,
+  "maxrss_bytes_host_recorder": 610549760,
+  "pid": 94015,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8f7bd9c2edec3e38b300aa30ca777183d87252598b5db59be6bbd9d4303bbf40"
+}

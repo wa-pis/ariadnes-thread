@@ -1,0 +1,126 @@
+{
+  "heartbeat_operands": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/heartbeat-00000.json",
+      "sha256": "3fdbbea5ab51924b4755c6661662047fe6902c7cdfeaf484b370a2c327937c07"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/heartbeat-00001.json",
+      "sha256": "c2e84c0f08bafe862607a309dddc6b554c59a7b2bed1ec865a23814a98072c07"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/heartbeat-00002.json",
+      "sha256": "9d32e6471da30b32854ef9884eb3c9d8bac0ab5b5522e00539ef98417ab66e6d"
+    }
+  ],
+  "heartbeats": 3,
+  "monotonic_ns": 113455325796083,
+  "observed_identities": {
+    "controller": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+        "supervise",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+        "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+      ],
+      "birth": [
+        1798662071,
+        794972
+      ],
+      "coalitions": [
+        72317,
+        72318
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36658,
+      "ppid": 36657
+    },
+    "native_owner": {
+      "argv": [
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+        "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+      ],
+      "birth": [
+        1798662071,
+        714037
+      ],
+      "coalitions": [
+        72317,
+        72318
+      ],
+      "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "pid": 36657,
+      "ppid": 1
+    },
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798662071,
+        980805
+      ],
+      "coalitions": [
+        72327,
+        72328
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36674,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "36657"
+      ],
+      "birth": [
+        1798662071,
+        885839
+      ],
+      "coalitions": [
+        72321,
+        72322
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 36664,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+        "artificial-worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run/intent.json",
+        "84272bae7adf5ef1357c1a9f8d785bd640df087075ada9471bb93bc9015ded1f"
+      ],
+      "birth": [
+        1798662072,
+        60005
+      ],
+      "coalitions": [
+        72327,
+        72328
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 36676,
+      "ppid": 36674
+    }
+  },
+  "same_identities": {
+    "controller": true,
+    "native_owner": true,
+    "observer": true,
+    "power": true,
+    "worker": true
+  },
+  "time_ns": 1798662072806184000
+}

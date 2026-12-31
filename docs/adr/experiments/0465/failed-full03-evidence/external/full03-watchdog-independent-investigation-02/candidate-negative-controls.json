@@ -1,0 +1,89 @@
+{
+  "all_private_signal_states_restored": true,
+  "candidate_sha256": "9a1201906ccd26212dfef943d682c7827033ffd20d8371bbf33cfb8a24746fa3",
+  "canonical_writes": 0,
+  "controls": [
+    {
+      "candidate_frame": {
+        "code": "assert 0 < remaining <= trial._CAPS['total'] and interval == 0",
+        "line": 21
+      },
+      "damage": "unarmed-before-request",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "raise AssertionError('watchdog signal handler did not interrupt the request')",
+        "line": 28
+      },
+      "damage": "nonraising-handler",
+      "exception": "AssertionError",
+      "message": "watchdog signal handler did not interrupt the request",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.SIGALRM not in signal.pthread_sigmask(signal.SIG_BLOCK, set())",
+        "line": 24
+      },
+      "damage": "blocked-before-request",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.getitimer(signal.ITIMER_REAL) == timer",
+        "line": 38
+      },
+      "damage": "timer-leak",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.getsignal(signal.SIGALRM) is sentinel",
+        "line": 39
+      },
+      "damage": "handler-not-restored",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.SIGALRM not in signal.pthread_sigmask(signal.SIG_BLOCK, set())",
+        "line": 24
+      },
+      "damage": "omit-entry-unblock",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    },
+    {
+      "candidate_frame": {
+        "code": "assert signal.pthread_sigmask(signal.SIG_BLOCK, set()) == mask | {signal.SIGALRM}",
+        "line": 40
+      },
+      "damage": "omit-blocked-mask-restoration",
+      "exception": "AssertionError",
+      "message": "",
+      "refused": true
+    }
+  ],
+  "count": 7,
+  "held02_coverage_gap_closed": [
+    "Incoming SIGALRM blocked and callable sentinel force actual unblock/handler replacement.",
+    "Omitting unblock fails at request mask oracle; omitting blocked-mask restoration fails post mask oracle."
+  ],
+  "other_process_signals": 0,
+  "passed": true,
+  "physical_integrations": 0,
+  "real_primitives_used_for_safety_cleanup": true,
+  "schema": "ariadna-watchdog-held02-finite-negative-controls-v1",
+  "scientific_imports": [],
+  "scope": "Seven explicitly named faults, each once against the same candidate function; no retry-until-green or other project node."
+}

@@ -1,0 +1,50 @@
+{
+  "exact_optimum": {
+    "box_feasible": true,
+    "independent_gap_requirement_met": true,
+    "norm_excess_bound_gate_units": 0.0,
+    "norm_excess_bound_position_m": 0.0,
+    "norm_excess_bound_speed_m_s": 0.0,
+    "objective": 0.25,
+    "objective_exact": [
+      "1",
+      "4"
+    ],
+    "primal_feasible": true,
+    "response_cap_feasible": true,
+    "squared_norms_exact": [
+      [
+        "100",
+        "1"
+      ],
+      [
+        "100",
+        "1"
+      ]
+    ],
+    "true_gap": 0.0,
+    "true_gap_exact": [
+      "0",
+      "1"
+    ]
+  },
+  "feasible_but_suboptimal_witness_rejected": true,
+  "implied_max_norm_excess_gate_units": 4e-09,
+  "implied_max_norm_excess_position_m": 4e-08,
+  "implied_max_norm_excess_speed_m_s": 4e-13,
+  "infeasible_one_ulp_outside_bound_rejected": true,
+  "known_ci_scalar": 10.000000000002611,
+  "known_ci_scalar_excess_gate_units": 2.611244553918368e-12,
+  "known_ci_scalar_excess_position_m": 2.6112445539183682e-11,
+  "known_ci_scalar_excess_speed_m_s": 2.6112445539183685e-16,
+  "known_ci_scalar_excess_ulps_at_10": 1470.0,
+  "known_ci_scalar_hex": "0x1.40000000005bep+3",
+  "proposal_inputs": [],
+  "read_only_source_sha256": {
+    "src/space_nav/research_e41/numerics.py": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c",
+    "src/space_nav/research_e47/optimization.py": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+    "tests/test_e47_optimization.py": "7ed40fda033ae1ce201a98ee7e16f75522187e960246dfa5f1bb8b6f53bb4378"
+  },
+  "scope": "independent analytic oracle only; no optimizer/native/ODE execution",
+  "unchanged_test_objective_gap_limit": "1/10000000000"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/actual-full04-q-custody-independent-review-01/audit-custody.py", line 421, in <module>
+    read(peer / 'maintained-qualification.json')['valid'] is True and
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'valid'

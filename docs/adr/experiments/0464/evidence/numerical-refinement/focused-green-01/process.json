@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-c",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/pyproject.toml",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/tests/test_e47_numerical_interior.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/tests/test_e47_optimization.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/tests/test_e47_optimization_scope.py"
+  ],
+  "elapsed_s": 0.6942061669979012,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "stderr": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/focused-green-01/stderr",
+  "stdout": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/focused-green-01/stdout",
+  "wait4_max_rss_bytes": 93208576,
+  "wait4_system_cpu_s": 0.088887,
+  "wait4_user_cpu_s": 0.6389079999999999
+}

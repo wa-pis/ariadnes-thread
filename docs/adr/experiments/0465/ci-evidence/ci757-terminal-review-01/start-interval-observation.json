@@ -1,0 +1,104 @@
+{
+  "scope": "Logged start-to-next-start elapsed; includes complete test phases, not CPU/causal attribution",
+  "started_cases": 8442,
+  "largest_intervals": [
+    {
+      "node": "tests/test_e46_entry.py::test_actual_cold_entry_all_modes_use_complete_raw_qualification_and_independent_audit",
+      "to_next_start_s": 1740.946289,
+      "line": 6261,
+      "next": "tests/test_e46_entry.py::test_actual_cold_inspect_and_nonclaiming_check_preserve_consumed_audit"
+    },
+    {
+      "node": "tests/test_e47_native_entry.py::test_actual_cold_qualified_preflight_run_and_nonclaiming_check",
+      "to_next_start_s": 1285.39933,
+      "line": 6739,
+      "next": "tests/test_e47_native_entry.py::test_first_retained_run_requires_separate_confirmation_before_claim"
+    },
+    {
+      "node": "tests/test_e47_validation_entry.py::test_actual_cold_inventory_qualify_preflight_validation_run_and_nonclaiming_check",
+      "to_next_start_s": 1037.831171,
+      "line": 8907,
+      "next": "tests/test_e47_validation_entry.py::test_semantic_starting_plan_refusal_precedes_output_and_claim[accepted-profile]"
+    },
+    {
+      "node": "tests/test_native_ignition_entry.py::test_full4398_per_profile_actual_cold_entry_and_independent_audit",
+      "to_next_start_s": 762.975536,
+      "line": 12579,
+      "next": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[prefix-mismatch-1]"
+    },
+    {
+      "node": "tests/test_e47_validation_entry.py::test_semantic_starting_plan_refusal_precedes_output_and_claim[refused-stencil]",
+      "to_next_start_s": 528.553292,
+      "line": 8911,
+      "next": "tests/test_e47_validation_entry.py::test_validation_input_must_be_exact_lineage_seed_before_claim"
+    },
+    {
+      "node": "tests/test_e47_validation_entry.py::test_semantic_starting_plan_refusal_precedes_output_and_claim[accepted-profile]",
+      "to_next_start_s": 514.475468,
+      "line": 8909,
+      "next": "tests/test_e47_validation_entry.py::test_semantic_starting_plan_refusal_precedes_output_and_claim[refused-stencil]"
+    },
+    {
+      "node": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[stop-after-100-100]",
+      "to_next_start_s": 511.178318,
+      "line": 12587,
+      "next": "tests/test_native_ignition_entry.py::test_original_cancellation_is_persisted_without_later_profile[cancel-before-first-0]"
+    },
+    {
+      "node": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[epoch-refusal-4]",
+      "to_next_start_s": 503.189792,
+      "line": 12583,
+      "next": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4]"
+    },
+    {
+      "node": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[missing-proof-4]",
+      "to_next_start_s": 503.142345,
+      "line": 12585,
+      "next": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[stop-after-100-100]"
+    },
+    {
+      "node": "tests/test_research_orbit_continuation_cli.py::test_actual_cold_campaign_chains_distinct_latest_seeds_and_stops_at_stationarity",
+      "to_next_start_s": 500.053666,
+      "line": 21748,
+      "next": "tests/test_research_orbit_continuation_cli.py::test_latest_closed_evidence_damage_refuses_without_factory[schema]"
+    },
+    {
+      "node": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[prefix-mismatch-1]",
+      "to_next_start_s": 499.934039,
+      "line": 12581,
+      "next": "tests/test_native_ignition_entry.py::test_first_failure_has_exact_prefix_and_no_conditional_t3[epoch-refusal-4]"
+    },
+    {
+      "node": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_old_to_padded_to_padded_chain_preserves_source_methods_and_anchor",
+      "to_next_start_s": 493.371456,
+      "line": 22486,
+      "next": "tests/test_research_orbit_padded_exact_cli.py::test_actual_cold_padded_full239_717_and_retained_partial[]"
+    }
+  ],
+  "last_started": [
+    [
+      "2026-12-30T17:05:30.081253",
+      "tests/test_research_orbit_span.py::test_invalid_policy_evidence_domain_or_mass_refuses_before_factory[retained-pin]"
+    ],
+    [
+      "2026-12-30T17:05:30.091248",
+      "tests/test_research_orbit_span.py::test_invalid_policy_evidence_domain_or_mass_refuses_before_factory[zero-span]"
+    ],
+    [
+      "2026-12-30T17:05:30.101646",
+      "tests/test_research_orbit_span.py::test_invalid_policy_evidence_domain_or_mass_refuses_before_factory[collapsed-span]"
+    ],
+    [
+      "2026-12-30T17:05:30.112890",
+      "tests/test_research_orbit_span.py::test_invalid_policy_evidence_domain_or_mass_refuses_before_factory[seed-outside]"
+    ],
+    [
+      "2026-12-30T17:05:30.123616",
+      "tests/test_research_orbit_span.py::test_invalid_policy_evidence_domain_or_mass_refuses_before_factory[seed-mass]"
+    ],
+    [
+      "2026-12-30T17:05:30.134762",
+      "tests/test_research_orbit_span.py::test_full239_by717_and_all_confirmation_reserves_preserve_source_and_seed"
+    ]
+  ]
+}

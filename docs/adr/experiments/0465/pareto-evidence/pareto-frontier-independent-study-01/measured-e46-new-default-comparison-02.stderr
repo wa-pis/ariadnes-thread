@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/compare_measured_e46.py", line 102, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/compare_measured_e46.py", line 45, in main
+    from space_nav.research_e47 import optimization as current,model as structured
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/optimization.py", line 17, in <module>
+    from ..research_e41 import continuation_model as saved_model
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation_model.py", line 16, in <module>
+    from ..research_e37.inputs import read
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/inputs.py", line 12, in <module>
+    from ..research_e33 import native
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/native.py", line 16, in <module>
+    from .admission import ArchiveAdmission, COVERAGE_ROLES, FrozenSeed, ResourceReceipt, prepare_seed
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/admission.py", line 49
+    type KernelList = tuple[tuple[str, str], ...]
+         ^^^^^^^^^^
+SyntaxError: invalid syntax

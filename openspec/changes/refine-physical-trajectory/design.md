@@ -1,11 +1,53 @@
 ## E47 — closure-aware constrained correction
 
-[ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md)
-defines the prospective recipe; E41–E46 replay keeps its existing defaults.
+[ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md)
+defines the prospective joint-open Pareto selector; historical ADR0460 and
+E41–E46 receipts keep their original recipes and auditors. Two certified robust
+endpoints set attainable norm-gain scales; minimize their worst normalized
+regret and use an epsilon-constrained Pareto polish with explicit ties. Keep
+the existing one-open/closed-block objective. Exact rational conic support/box
+certificates must cover every endpoint/selection/polish stage, including norm
+enclosures, raw returns, empirical uncertainty and numerical failure. The
+current184 candidate retains genuine saved/cold/frozen-proposal checks. Full03
+failed one outer elapsed assertion after the expected watchdog TimeoutError;
+12,844 portable passes/53 historical skips do not supply Q and live did not run.
+Historical freeze and exact cleanup/power release were verified before root
+released the snapshot. The test-only timer/handler/real-delivery/restoration
+oracle passes35 affected checks and whole-tree Ruff02.
+
+Full04 passed:12,845 portable/53 skipped/532 deselected and532 live/12,898 deselected.
+[Q0465](../../../docs/adr/experiments/0465-qualification.json), the [retainer](../../../docs/adr/experiments/0465/science-owner-evidence/postfull-retention-readiness-02/retainer-process.process.json) and
+[independent cold admission](../../../docs/adr/experiments/0465/actual-full04-q-independent-admission-01/custody-review.json) are retained.
+As of2026-12-31T09:41:09+04:00, publication, actual remote verification, all four exact-head CI jobs and scientific preflight remain pending.
+
+After actual publication/remote, four-job exact-head CI, preflight and native-owner admission, continue the full campaign automatically without another confirmation or iteration quota. Compare full T2/conditional T3 gains, model error/adequacy and cost before selecting the next scope. E47.7/f/g, campaign and unreset closure remain open; keep later receipts external.
+
+The qualified lifecycle route uses a finite self-responsible native owner
+to perform actual registration and retain it through the concrete one-shot's
+terminal or explicit cancellation path. Bind its executable, policy, actual
+registering-child responsibility/coalitions and requester/owner/observer births.
+Qualify the maintained component's five lifecycle cases for that executable
+scope, plus an actual synthetic requester attribution-cleanup positive control.
+Retain raw completion, exact job absence and temporary power release. This is
+neither an observed real user-app quit nor logout/reboot survival. It introduces
+no schedule, KeepAlive, autonomous relaunch or permanent power change.
 Use one physical store/controller with explicit numerical policy hooks and
 ADR0458 durable atomic observations/events. Static/propose/check E47 entry
 must be exercised in an actual cold process with the data boundary injected.
 It consumes no retained claims and performs no propagation.
+
+[ADR0464](../../../docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md)
+changes the numerical policy only through the open-block solver cushion1e-10→1e-12; original mathematical
+caps, closed cushion1e-8, exact gap1e-7 and physical gates remain fixed. The
+diagonal fixture uses exact analytic objective gap, primal feasibility and
+independent weak-duality/norm-rounding checks for all four scales; null-control
+nonuniqueness is preserved. The saved/scalar regressions authenticate old output
+separately from new platform solver words. ADR0464's183-source predecessor
+retains its failed coordinate-parent handoff and independent deepcopy remedy,
+legacy projection/audit predicates and112 affected focused checks. Those repairs
+are integrated into current184 `a2dbd04c…`; genuine saved-parent, cold
+static/propose/check and real-store frozen-proposal admission pass without new
+physical work. Fresh Full04/full/native Q must bind the entire corrected tree.
 
 [ADR0462](../../../docs/adr/0462-measure-scoped-e47-response.md) extends that
 path with an explicit measured coordinate scope, symmetric durable validation
@@ -62,8 +104,9 @@ This completes the first-source checkpoint, not the continuous campaign.
 ADR0461 result-only publication did not repeat runtime suites; the separate183
 qualification is retained in ADR0462.
 
-For both open blocks, minimize their relative quadratic subject to useful
-fine/coarse norm reductions, existing physical Domain and trust box. Once one
+For both open blocks, use ADR0465's endpoint-scaled norm-gain minimax regret
+subject to useful fine/coarse reductions, existing physical Domain and trust box.
+The relative quadratic remains available only under its historical recipe. Once one
 block closes at the original SI scalar gate, remove it from the objective and
 constrain its fine AND coarse norm at an inner cap; minimize only the open
 block. Speed cap is at most1e-4 m/s, position cap at most10 m. Retain five-noise
@@ -122,9 +165,9 @@ coordinate refresh. The following feasible point failed the exact gap tolerance
 before correction dispatch; it is numerical error, not a certified restricted
 refusal or expansion grant. Genuine original-generation cold and independent
 full-file custody checks passed before source extension. Preserve the original183
-source/Q/runtime/logical paths and raw event/process seal. Next combine the
-minimal open-block cushion repair and independently justified CI755 analytic
-oracle in one reviewed fresh full/native Q before distinct further science;
+source/Q/runtime/logical paths and raw event/process seal. The minimal open-block cushion repair and independently justified CI755
+analytic oracle are integrated under ADR0464 and require fresh full/native Q
+before distinct further science;
 closed cushion1e-8, exact gap1e-7 and all physical gates stay fixed. Any actual
 unreset confirmation and accepted successor correction remain open.
 A scoped refusal does not establish seven-control infeasibility; broader coverage

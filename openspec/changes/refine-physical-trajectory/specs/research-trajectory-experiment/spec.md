@@ -2,14 +2,15 @@
 
 ### Requirement: Align E47 optimization with open and closed physical blocks
 
-E47 SHALL follow ADR0460 using a distinct closure-aware constrained recipe,
+E47 SHALL follow ADR0460 and ADR0465 using distinct versioned constrained recipes,
 the existing seven controls and physical Domain, and unchanged SI gates.
 Historical E41–E46 recipes and receipts SHALL remain reproducible.
 
 #### Scenario: Make useful progress while both blocks remain open
 
 - **WHEN** both baseline position and speed exceed their unchanged SI scalar gates
-- **THEN** the affine problem SHALL constrain fine and coarse block norms to useful joint progress while minimizing the relative-block quadratic, subject to the original trust box, mass/fuel, elevation, duration and represented-epoch constraints; physical prediction/actual acceptance SHALL retain the original noise and progress rules.
+- **THEN** the prospective joint-open recipe SHALL retain useful fine/coarse progress and the original trust box, mass/fuel, elevation, duration and represented-epoch constraints while minimizing worst normalized regret in attainable position and speed norm gains. Two independently certified robust endpoint solves SHALL determine the scales; no fixed block weight, retained control point or chosen velocity percentage SHALL define the compromise.
+- **AND** an epsilon-constrained Pareto polish SHALL preserve the compromise's screened gains, with a deterministic documented tie rule. Physical prediction/actual acceptance SHALL retain the original noise and progress rules; historical relative-quadratic receipts SHALL retain their original recipe and auditor.
 - **AND** a conflicting objective or uncertified solver return SHALL NOT cause a sequence of blind radius halvings or be reported as physical infeasibility.
 
 #### Scenario: Minimize position after speed closes
@@ -28,6 +29,18 @@ Historical E41–E46 recipes and receipts SHALL remain reproducible.
 - **WHEN** an E47 constrained solution is considered for dispatch
 - **THEN** its receipt SHALL retain raw solver returns, represented controls, objective/constraint scales, analytic derivatives, conditioning, primal violation, stationarity and complementarity; independent standard-library exact-rational arithmetic SHALL certify nonnegative multipliers, primal feasibility and a convex trust-box dual gap no greater than1e-7*max(1, dimensionless objective).
 - **AND** solver success alone SHALL NOT admit a proposal, solver failure alone SHALL NOT prove infeasibility, and cold replay SHALL reject altered recipes, caps, operands, gradients, dual witnesses or controls without optimizer/native imports.
+
+#### Scenario: Certify the prospective norm-gain selection
+
+- **WHEN** a joint-open Pareto proposal is generated or replayed
+- **THEN** every endpoint, compromise and polish subproblem SHALL retain its exact operands, raw returns, box and conic primal/dual witnesses; standard-library rational arithmetic SHALL verify nonnegative multipliers, Lorentz support directions of norm at most one, original represented-domain feasibility and a supporting-plane weak-duality gap within the unchanged dimensionless1e-7 rule.
+- **AND** baseline norm enclosures and attainable endpoint norm upper bounds SHALL define explicit positive gain scales and endpoint optimality intervals. The auditor SHALL reconstruct the complete deterministic selection and reject missing, reordered, altered or uncertified stages. A certificate for the old quadratic objective SHALL NOT certify a new conic objective.
+
+#### Scenario: Screen model uncertainty without claiming physical bounds
+
+- **WHEN** open-block Pareto gains are compared or dispatched
+- **THEN** both measured resolutions, five-noise progress and retained directional column uncertainty SHALL be screened; unavailable complementary derivatives SHALL remain undefined and fixed. Reports SHALL distinguish exact represented-model certificates, empirical uncertainty, unmeasured curvature/cross terms and future full T2/conditional T3 results.
+- **AND** offline epsilon-constraint frontier, endpoint, knee, normalized-regret and sensitivity comparisons SHALL precede the first new physical correction; only the qualified deterministic selector SHALL dispatch one candidate, rather than physically integrating the whole frontier.
 
 ### Requirement: Control E47 surrogate error against observed physical structure
 
@@ -129,8 +142,10 @@ CI-performance work; and keep all mission/model/vehicle/scientific gates fixed.
 
 #### Scenario: Preserve independently owned one-shot execution across application exit
 
-- **WHEN** the explicitly authorized first E47 retained experiment is launched with its exact runtime confirmation
+- **WHEN** an explicitly authorized first or subsequent E47 retained experiment is launched with its exact runtime confirmation
 - **THEN** the qualification SHALL bind the exact manually initiated supervisor/template/runtime and artificial application quit/relaunch, cancellation, process-death and duplicate-owner evidence; actual worker/observer ownership outside the interactive application coalition and the confirmed concrete launch plan SHALL be validated before any retained claim.
+- **AND** fresh qualification SHALL bind the actual registering process responsibility and service attribution to a separately self-responsible finite owner that remains through terminal receipt or explicit cancellation. A positive control SHALL demonstrate actual synthetic requester's attributed-service cleanup while the candidate retains exact owner/observer/worker births and continues progress to completion; PPID1, separate coalitions or normal client exit alone SHALL NOT establish this boundary. The owner executable/policy, component proof and concrete operands SHALL be pinned, with cleanup and power-release evidence retained separately from scientific success.
+- **AND** the scientific controller SHALL construct the unchanged native-entry plan from its observed actual native parent and match that executable/hash to Q's lifecycle proof before registration. Separate full-qualification and artificial-diagnostic intents SHALL NOT authorize scientific work; current source/runtime/Q, publication, preflight and standing authorization SHALL remain mandatory.
 - **AND** the process SHALL use no schedule, trigger, KeepAlive, automatic restart or permanently installed LaunchAgent; the transient job SHALL be manually bootstrapped idle and separately kicked, and first failures and interrupted custody SHALL remain truthful, and cold replay SHALL authenticate saved ownership evidence without OS actions or new dispatch.
 
 ### Requirement: Continue the authorized E47 campaign beyond a first-pair checkpoint

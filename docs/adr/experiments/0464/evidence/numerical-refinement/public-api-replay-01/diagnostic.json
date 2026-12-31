@@ -1,0 +1,92 @@
+{
+  "authored_as_native": false,
+  "certificate": {
+    "box_halfwidths_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3",
+      "0x1.0000000000000p-3",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3"
+    ],
+    "complementarity_inf": 1.815230843764453e-07,
+    "feasible": true,
+    "full_gradient_stationarity_inf": 7.058067684018267e-11,
+    "full_seven_control_optimality_claim": false,
+    "gap": 1.816236565887532e-07,
+    "gap_fraction": [
+      "3030826374141626680960313089490224210688123968471879427806056002230918910715612390689653",
+      "16687398718132110018711107079449625895333629080911349765211262561111091607661254297054391304192"
+    ],
+    "lower_bound": 0.9733131372408744,
+    "method": "exact-rational-convex-scoped-box-lower-bound-v1",
+    "objective": 0.973313318864531,
+    "passed": false,
+    "primal_violation": 0.0,
+    "response_scope": {
+      "axes": [
+        3,
+        4,
+        6
+      ],
+      "kind": "coordinate",
+      "radius_cap_normalized": 0.125,
+      "unmeasured_columns": "undefined"
+    },
+    "stationarity_inf": 7.058067684018267e-11,
+    "tolerance": 1e-07
+  },
+  "constraints": [
+    {
+      "float_complementarity": 1.8152318311180722e-07,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0,
+        -2.19648467698932e-06,
+        -1.2922658613558205e-05,
+        0.0,
+        1.737233825264964e-05
+      ],
+      "index": 23,
+      "label": "fine-0",
+      "lambda": 1815.2316809251295,
+      "value_float": -1.000000082740371e-10
+    },
+    {
+      "float_complementarity": 9.009956780075755e-11,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0,
+        -2.1964647476373146e-06,
+        -1.2922564853434716e-05,
+        0.0,
+        1.7372259142230595e-05
+      ],
+      "index": 25,
+      "label": "coarse-0",
+      "lambda": 0.8931024270328998,
+      "value_float": -1.0088380131278996e-10
+    }
+  ],
+  "cpu_s": 0.46821999999999997,
+  "elapsed_s": 0.9363780840067193,
+  "maximum_resident_set_size_bytes": 192348160,
+  "native_imports": [],
+  "objective_gradient": [
+    0.0,
+    0.0,
+    0.0,
+    0.003989090310915253,
+    0.023469160491144954,
+    0.0,
+    -0.031550333974760106
+  ],
+  "offset_equal": true,
+  "original_equal": true,
+  "solver_calls": 8,
+  "solver_iterations": 7,
+  "source_path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/source-snapshot/src/space_nav/research_e47/optimization.py"
+}

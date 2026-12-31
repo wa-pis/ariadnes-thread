@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "OPENBLAS_NUM_THREADS=1",
+    "OMP_NUM_THREADS=1",
+    "VECLIB_MAXIMUM_THREADS=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-p",
+    "no:cacheprovider",
+    "-q",
+    "tests/test_e47_optimization.py",
+    "tests/test_e47_optimization_scope.py",
+    "tests/test_e47_numerical_interior.py",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/focused-01/pytest"
+  ],
+  "cpu_s": 0.646372,
+  "cpu_system_s": 0.080315,
+  "cpu_user_s": 0.5660569999999999,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "elapsed_clock": "monotonic",
+  "elapsed_s": 0.6233090829919092,
+  "ended_unix_ns": 1798628234624410000,
+  "maximum_resident_set_size_raw": 86179840,
+  "maximum_resident_set_size_raw_unit": "bytes",
+  "pid": 99758,
+  "raw_wait_status": 0,
+  "resource_scope": "Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.",
+  "returncode": 0,
+  "schema": "ariadna-e47-auxiliary-actual-process-v1",
+  "started": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/focused-01/started.json",
+    "sha256": "8e152c7f76e686a4b7a34ccfff01ba75313e6c5d75432ba4d074f17ae9d1e70e"
+  },
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/focused-01/stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/focused-01/stdout",
+    "sha256": "3a8eaec0f00996b3e211f5a7af7d8fa4f81cba1c5881ceea5f1c21c4c8f2ff07"
+  }
+}

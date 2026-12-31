@@ -1,0 +1,95 @@
+{
+  "claims_consumed": 0,
+  "driver_sha256": "d92504390383d5e755c361fef650021ff5437eaf0b0e3ee8fbe6a6de66172001",
+  "final_speed_lower_at_least_retained_floor": true,
+  "final_worst_position_gain_lower_m": [
+    "126357771504474901000003713961499092191840673",
+    "10000000000000000000000000000000000000000"
+  ],
+  "final_worst_speed_gain_lower_m_s": [
+    "817010981361212968483527947192656399537",
+    "2500000000000000000000000000000000000000"
+  ],
+  "gains_SI_exact_enclosures": {
+    "coarse": [
+      [
+        [
+          "126357771504474901000003713961499092191840673",
+          "10000000000000000000000000000000000000000"
+        ],
+        [
+          "5054310860178996040000148558459963687673627",
+          "400000000000000000000000000000000000000"
+        ]
+      ],
+      [
+        [
+          "817010981361212968483527947192656399537",
+          "2500000000000000000000000000000000000000"
+        ],
+        [
+          "65360878508897037478682235775412511963",
+          "200000000000000000000000000000000000000"
+        ]
+      ]
+    ],
+    "fine": [
+      [
+        [
+          "25271677581478852233033285635318063360878191",
+          "2000000000000000000000000000000000000000"
+        ],
+        [
+          "126358387907394261165166428176590316804390957",
+          "10000000000000000000000000000000000000000"
+        ]
+      ],
+      [
+        [
+          "3268318878550376443588697392726029611627",
+          "10000000000000000000000000000000000000000"
+        ],
+        [
+          "3268318878550376443588697392726029611629",
+          "10000000000000000000000000000000000000000"
+        ]
+      ]
+    ]
+  },
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0463-scoped-response/run/events/event-00000000.json",
+      "sha256": "05e2ab8cd276986824ad46b742e895fceb72c26de98259aca8c8278f9350cbce"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0463-scoped-response/reviews/actual-scoped-response-independent-review-01/countersign.json",
+      "sha256": "5aaf41e671a927df9162a7cc05b9a712af1a8d0ad0c97a5c6b0ab58c5b58fdbb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/new-default-independent-extension.json",
+      "sha256": "5a35c6c1567f588648060952de75095ce1bdbf2dec00451c80862e4441cfb6cd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/final-scoped-proposal-01.json",
+      "sha256": "a7302b361dd95e2dc32685319d2b34e7f3c36e496fcf61439128b3a8b3ca829e"
+    }
+  ],
+  "no_project_or_third_party_imports": true,
+  "physical_integrations": 0,
+  "position_improvement_upper_at_final_speed_m": [
+    "1032887092871620033980928782579104027915614529414936646077502917258813906350874041893440286055699156397625017363112661048382762568896918501880294528845370959324204886032721898916364966585369803293260807914816108272004584035276837580173917",
+    "43610811202402055064802795698279714381751973924664459214095536359955445826772741183228423082667280307761657322513490368577523084649169845511021858893898381530107794584459448631619801532323301118592401014784000000000000000000000000000000000000000"
+  ],
+  "position_improvement_upper_at_final_speed_m_float": 2.3684198124127744e-08,
+  "retained_bound_recomputed_exactly": true,
+  "retained_restricted_speed_floor_m_s": [
+    "1471796140486379",
+    "4503599627370496"
+  ],
+  "schema": "independent-final-nominal-frontier-bound-transfer-v1",
+  "scope": "Nominal saved fine/coarse affine response on measured axes 3/4/6 within +/-0.125. No empirical-uncertainty or nonlinear physical frontier claim."
+}

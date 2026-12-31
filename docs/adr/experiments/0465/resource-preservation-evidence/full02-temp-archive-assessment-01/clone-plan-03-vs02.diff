@@ -1,0 +1,103 @@
+--- clone-plan-02.json
++++ clone-plan-03.json
+@@ -3,7 +3,7 @@
+   "anchor": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+   "bulk_replacements": 27,
+   "control_replacements": 1,
+-  "control_target": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
++  "control_target": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+   "excluded": [
+     "allFull02 live pytest-3 native fixture trees/raw controls",
+     "allFull02 other root/support/log/source-review/supervisor files",
+@@ -20,13 +20,13 @@
+     "parent-directory mtime/ctime changes from temporary creation and atomic replacement",
+     "Only replaced new-inode com.apple.provenance value may differ; helper never writes, restores, removes or disables it. All other metadata remains exact; all unreplaced paths including anchor retain full exact identity."
+   ],
+-  "maximum_candidate_allocated_saving_bytes": 15640690688,
++  "maximum_candidate_allocated_saving_bytes": 15082094592,
+   "minimum_control_reclaim_bytes": 268435456,
+   "no_mutation_executed_by_preparer": true,
+   "paths": [
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
++    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+-    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authenticated_saved_right0/repo/controls.tar.gz",
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede28/repo/controls.tar.gz",
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede29/repo/controls.tar.gz",
+@@ -54,7 +54,7 @@
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+     "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz"
+   ],
+-  "prepared_time_ns": 1798678533198604000,
++  "prepared_time_ns": 1798692618351911000,
+   "preserved_failed_attempt": {
+     "diagnosis": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/full02-cow-control-failure-diagnosis-01.stdout",
+     "diagnosis_sha256": "c2aff102ea474a03bb192cf89a4e527e7dcbe4c8c466dcc0dcd7b19540610c51",
+@@ -79,6 +79,40 @@
+     "all non-provenance extended attribute bytes",
+     "original and new provenance bytes recorded; OS-only new-inode provenance value difference allowed"
+   ],
++  "prospective_generation": {
++    "exact_path_set_unchanged": true,
++    "fresh_output_direct_children": [
++      "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-03",
++      "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-03",
++      "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/bulk-03"
++    ],
++    "helper_byte_identical_02": true,
++    "minimum_control_reclaim_bytes_unchanged": 268435456,
++    "name": "CoW03",
++    "never_reuse_02_receipts_for03": true,
++    "old_births_before": {
++      "bytes": 1954,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/old-births-before.json",
++      "sha256": "6bbc6f9a6e48bcb8387358a5e68c720e019efbd1ff99ecdced9708cce045492f"
++    },
++    "ordering_change": "Only original indices1 and2 swapped; anchor index0 unchanged. Previously cloned row1 is now index2, so fresh control uses previously unreplaced row2. Bulk27 includes one already-cloned harmless redundant replacement and26 new operands.",
++    "preparation_scope": "External preparation only; no clone/control/bulk/fixture mutation executed.",
++    "previous_control": {
++      "bytes": 24112,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-02/result.json",
++      "sha256": "28f6318b303473acb96ca94568fd317f7ffc222b23986c3f85a205b1b1a40858"
++    },
++    "previous_plan": {
++      "bytes": 11446,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-02.json",
++      "sha256": "4c7e9392c3c88035ac083bd51ba4fda3623cae986254887bc5abf0889df4b14c"
++    },
++    "readiness_current_metadata": {
++      "bytes": 23306,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/current-29-pins.json",
++      "sha256": "2223497707a7a8abb80103c4ba589744572b04fcda94f54db475269a150eef1c"
++    }
++  },
+   "protected_pins": [
+     {
+       "bytes": 7008,
+@@ -119,6 +153,16 @@
+       "bytes": 334,
+       "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-3/test_dynamic_native_prefix_ori0/dynamic-native-controls-pack.json",
+       "sha256": "4a411189da626ca2dcb749c1638798135092a089988ccaba246b398b6ebea73c"
++    },
++    {
++      "bytes": 26922,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/intent.json",
++      "sha256": "4de9bb04008847a5b73309e64959bab7eab41596e93d3f24ab0cb0657a130c5a"
++    },
++    {
++      "bytes": 6785062,
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/before.json",
++      "sha256": "7f9354e0a3e54ba4b62f96aa89f7f9797eea07c8c81478098047a05e71ae3c54"
+     }
+   ],
+   "raw_descriptor_paths_missing": [
+@@ -129,7 +173,7 @@
+     "Review this helper and fixed29 path plan before any mutation.",
+     "Confirm current exact Full02 owner/worker/Make descendants are inactive; historical quiescence receipt is preserved, not substituted for current root knowledge.",
+     "Root executes inspect then reviews its successful receipt; executes control then reviews actual CoW/metadata/free-space receipt; executes bulk only after both pass.",
+-    "Do not launch Full04 until fresh actual available bytes provide its required headroom."
++    "Full04 is already active/frozen: never touch its pytest/logs/source/Q. Root must run fresh inspect03/control03 outside sandbox with actual df/Foundation capacity observations; helper control reclaimed_bytes_observed must itself be >=268435456 before bulk03. Zero or insufficient counter forbids bulk without reinterpretation."
+   ],
+   "schema": "ariadna-full02-private-portable-cow-plan-v2"
+ }

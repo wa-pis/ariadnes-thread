@@ -1,0 +1,31 @@
+F......F................................................................ [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+______ test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff ______
+
+    def test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff() -> None:
+        value, baseline = tradeoff()
+        legacy = o.solve_legacy(value, baseline, domain(), 1.0)
+        current = o.solve(value, baseline, domain(), 1.0)
+>       assert legacy["admitted"] and current["admitted"], (legacy, current)
+E       AssertionError: ({'action': 'dispatch', 'admitted': True, 'arithmetic': {'constraint_gradients_hex': [['0x0.0p+0', '-0x1.6c16c16c16c17...ible': True}], 'feasible': True, 'full_seven_control_optimality_claim': True, 'gap': 1.249948772026812e-07, ...}, ...})
+E       assert (True and False)
+
+tests/test_e47_pareto.py:36: AssertionError
+______ test_joint_cold_replay_imports_no_scientific_or_optimizer_modules _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f0f5f0>
+
+    def test_joint_cold_replay_imports_no_scientific_or_optimizer_modules(
+            monkeypatch: pytest.MonkeyPatch) -> None:
+        value, baseline = tradeoff()
+        proposal = o.solve(value, baseline, domain(), 1.0)
+>       assert proposal["admitted"], proposal
+E       AssertionError: {'action': 'stop', 'admitted': False, 'block_predictions_pass': [True, True], 'certificate': {'cone_checks': [{'cap_no...sible': True}], 'feasible': True, 'full_seven_control_optimality_claim': True, 'gap': 1.249948772026812e-07, ...}, ...}
+E       assert False
+
+tests/test_e47_pareto.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_e47_pareto.py::test_joint_default_prevents_starvation_on_analytic_scalar_tradeoff
+FAILED tests/test_e47_pareto.py::test_joint_cold_replay_imports_no_scientific_or_optimizer_modules
+2 failed, 83 passed in 7.01s

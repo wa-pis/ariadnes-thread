@@ -1,0 +1,19 @@
+[
+  {
+    "argv": [
+      "/bin/launchctl",
+      "bootstrap",
+      "gui/501",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/control/job.plist"
+    ],
+    "log": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/control-bootstrap.log"
+  },
+  {
+    "argv": [
+      "/bin/launchctl",
+      "kickstart",
+      "gui/501/org.ariadna.e47.repositoryproof.boundary04.control"
+    ],
+    "log": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/requester/control-kickstart.log"
+  }
+]

@@ -1,0 +1,138 @@
+{
+  "constraints": [
+    {
+      "index": 23,
+      "label": "fine-0",
+      "value_float": -9.999778782798785e-13,
+      "lambda": 1815.8042853039158,
+      "float_complementarity": 1.8157641165897208e-09,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0,
+        -2.1964846762368393e-06,
+        -1.2922658613951861e-05,
+        0.0,
+        1.7372338257992802e-05
+      ]
+    },
+    {
+      "index": 25,
+      "label": "coarse-0",
+      "value_float": -1.8842150062425844e-12,
+      "lambda": 0.32015572506130224,
+      "float_complementarity": 6.032422214949807e-13,
+      "gradient": [
+        0.0,
+        0.0,
+        0.0,
+        -2.196464746884871e-06,
+        -1.292256485382837e-05,
+        0.0,
+        1.737225914757361e-05
+      ]
+    }
+  ],
+  "objective_gradient": [
+    0.0,
+    0.0,
+    0.0,
+    0.003989089490690117,
+    0.0234691561240684,
+    0.0,
+    -0.03155032808217323
+  ],
+  "original_equal": false,
+  "offset_equal": false,
+  "certificate": {
+    "method": "exact-rational-convex-scoped-box-lower-bound-v1",
+    "feasible": true,
+    "objective": 0.9733131390681166,
+    "lower_bound": 0.9733131372508048,
+    "gap": 1.8173116718299336e-09,
+    "gap_fraction": [
+      "121304817851765417726665681482443819303023868465973974225812187520147686141074872369471",
+      "66749594872528440074844428317798503581334516323645399060845050244444366430645017188217565216768"
+    ],
+    "tolerance": 1e-07,
+    "stationarity_inf": 7.78894405475929e-12,
+    "primal_violation": 0.0,
+    "complementarity_inf": 1.8156426346411287e-09,
+    "passed": true,
+    "response_scope": {
+      "kind": "coordinate",
+      "axes": [
+        3,
+        4,
+        6
+      ],
+      "unmeasured_columns": "undefined",
+      "radius_cap_normalized": 0.125
+    },
+    "box_halfwidths_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3",
+      "0x1.0000000000000p-3",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3"
+    ],
+    "full_gradient_stationarity_inf": 7.78894405475929e-12,
+    "full_seven_control_optimality_claim": false
+  },
+  "elapsed_s": 2.634212049000098,
+  "cpu_s": 2.79667025,
+  "maximum_resident_set_size_bytes": 248844288,
+  "source_path": "/source/src/space_nav/research_e47/optimization.py",
+  "native_imports": [],
+  "authored_as_native": false,
+  "margin": 1e-12,
+  "fine_reductions": [
+    1.764011263847351,
+    4082.3718820562062
+  ],
+  "fine_norms": [
+    884713685.0806881,
+    146821.5664907579
+  ],
+  "admitted": true,
+  "block_predictions_pass": [
+    true,
+    true
+  ],
+  "domain_margins": {
+    "feasible": true,
+    "controls_and_phase_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8eb84bb89af2dp+1",
+      "-0x1.ae5aa19d6cd50p-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.83ae610b9f423p+1"
+    ],
+    "epochs_tdb_s_hex": [
+      "0x1.d3de1f6af5aacp+29",
+      "0x1.d3de75a716ec2p+29",
+      "0x1.d3e8ab6af5aacp+29",
+      "0x1.db69bbc232707p+29",
+      "0x1.db6a1e53afd95p+29"
+    ],
+    "time_margins_s": [
+      2759.516237974167,
+      83640.48376202583,
+      15737354.904673934,
+      3154.186235189438
+    ],
+    "elevation_margins_rad": [
+      1.4224433402658454,
+      1.4657294252938449
+    ],
+    "analytic_reserve_kg": 159.93371319792547,
+    "represented_reserve_kg": 159.9337131971999
+  },
+  "module_sha256": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f",
+  "solver_calls": 9,
+  "solver_iterations": 8
+}

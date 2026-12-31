@@ -1,0 +1,943 @@
+{
+  "all_checks_true": true,
+  "artifacts": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cancel.process.json",
+      "sha256": "bb2d597ee3e93767be84f1ecebc350c0d0f5733d74758ddc6c4267045e400b0d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cancel.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cancel.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold-completion-audit.process.json",
+      "sha256": "e79c9aad0e9a4e1b19563a65770df3b355443a855a529ef491e27e49f826bf89"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold-completion-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold-completion-audit.stdout",
+      "sha256": "9cb2af8c54048502c33f5aa4c38e7f839b8a46be6062a2805ee04a02c4f45978"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold.process.json",
+      "sha256": "e7f9aff0c1652f8a91ccb794c8b72b4a6b074f45454103bd29c51199e1eb265b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/cold.stdout",
+      "sha256": "e73ba1080d950469d7dc37d86d88746affe218fb9ff072f32a4c54b92538ef0b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/descendants-after-cleanup.json",
+      "sha256": "d65c04330ccbe2dfc9dac966b0bdacd0c98a27c2fb330e461b96768a09a2a767"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/descendants-before-cancel.json",
+      "sha256": "12041208860a315fa8dfa8604f7a9ddd16ada5fac03401c773f000e8e500f6b6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/freeze.process.json",
+      "sha256": "130840a4998250e8127630760f63ffbbb6462bbe40686b05564de2108052969a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/freeze.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/freeze.stdout",
+      "sha256": "6ff9dbd95f127fbe74312396979523b05d64e797e826c6e7ac56c2ce44b9f1a4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/launch.process.json",
+      "sha256": "2650657b752af70dc242d9d512c9be2989c93fd24a3aebf46c72dfd596885d92"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/launch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/launch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/open-requester.process.json",
+      "sha256": "bbfc3cfa6694ec9a1195f9f303cf1d6ed50a5fa77160186a892ab96b240eac87"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/open-requester.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/open-requester.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/requester/origin-ready.json",
+      "sha256": "7983261ba09a62f643499c6cc220fae610c1a0036966293978e5022a1424da5a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/requester/origin-terminating.json",
+      "sha256": "d98c9bbda7889ea849964daec52016e23775e09f0da73405d6ba998fbaef4af1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/requester/quit",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/after.json",
+      "sha256": "89bd910cd51b2d6b8ba5cba3a02b16789746c4899b942a99bac1b2d99ca50de4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/before.json",
+      "sha256": "89bd910cd51b2d6b8ba5cba3a02b16789746c4899b942a99bac1b2d99ca50de4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cancel-forwarded.json",
+      "sha256": "3125467d71a468558d0e937a821d12da8ab9c316bb40cab8feaa5d5bae11a23c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cancel.json",
+      "sha256": "ef06d6dd12081bc675b28457bd09494ba73dbb0c11172cdb906ad752577c071c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/chain-grandchild-ready.json",
+      "sha256": "57ef27291d6d36f6b9bf7db014696727a9ba73c49fde23e2d4dac47ddfaa1a6f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/chain-leaf-ready.json",
+      "sha256": "2168a43b337d03b36ba8cdd0b5573621213f2ea07f67246cb697e4967e56a077"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-0.process.json",
+      "sha256": "aca46a44f4ed9db37976b28d1b760b4bba621d2cd9c7fb4c00044639d6c7cc90"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-0.stderr",
+      "sha256": "bd7aa0b2857ade81190c201535371bd160ea456753f1d012e4e32973efdee749"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-0.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-1.process.json",
+      "sha256": "313b01b24f0898da7377ff4bd995bf49cfc01e8b020207a76add4d2e59f22038"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-1.stderr",
+      "sha256": "b792654f944d1bc904251474b488b664b9a833d9f9062eb3baf799ac35ca87ef"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-after-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-0.process.json",
+      "sha256": "c19c285922f1839279b8c65e56777447e94299dd3fc24b2f9c555b6539085921"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-0.stderr",
+      "sha256": "bd7aa0b2857ade81190c201535371bd160ea456753f1d012e4e32973efdee749"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-0.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-1.process.json",
+      "sha256": "ed7eded3d96b75ed42c6931a190a707f79d40c434352bd41624b2e6c17fef9d3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-1.stderr",
+      "sha256": "b792654f944d1bc904251474b488b664b9a833d9f9062eb3baf799ac35ca87ef"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cleanup-before-1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/cold-admission.json",
+      "sha256": "f5f422315fc3f2d9851114e172c006f0466fe7e86167e28db4d0eb0fa59a3fc8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/controller.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic.Makefile",
+      "sha256": "39f3a227a96afafcb3fb4f3e1701aa412b164a379980b362905eb5364cc15da1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py",
+      "sha256": "bbc56a393a95479443fffb774f46cded0de855fba804fdd5d348ff079b66ed06"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00000.json",
+      "sha256": "a4c23923784a76b30871d40fae63e0a8631dcdc6730b7b20faa8836afd7c0c31"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00001.json",
+      "sha256": "ce82c2fae0aededbcf971a6c73872c17eaf6680c1cb2f49891e98639558a0898"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00002.json",
+      "sha256": "d394d9ec0b3be7a5a9e248a0211fcf68e8ac4820f48e1f521a5064a12ce7c445"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00003.json",
+      "sha256": "537e72ea2aa4bb6947f8e8144bb0699d00606b30d669ed9ffc9a535ee0ca7890"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00004.json",
+      "sha256": "6830682e29f4b291b2cf316ae49a81907eafba3726fcd40df7fd69622ff0fc6f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00005.json",
+      "sha256": "02b811dd4a0badeea8a23845cae326ed8656faa405b68a41c56f242569ef73af"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00006.json",
+      "sha256": "a72fa6dccf9057522b19e336823a3330cd1c5780fe573ce4770a4f28fab52095"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00007.json",
+      "sha256": "b25934039203e8c873548ca2bc104ac6439a08ee76b10b2d83469da8bfc7f744"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00008.json",
+      "sha256": "c4b0b04a70ef99af025d70c7f47cc41477e14e584f21f773c014185b0e758f70"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00009.json",
+      "sha256": "8a285e677459b227e720db19ba95d3371baa8758f114f0571d20bb9bc24892e8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00010.json",
+      "sha256": "291bd3f5f913fb31b79f5167923a1212d4d9e4e9aaee2c24c50e335d2530981b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00011.json",
+      "sha256": "a4019d3eb910a2aa32b2c56b68921cc742f829c9d7cb9c9d8f45ce4b03afbdb5"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00012.json",
+      "sha256": "bf4e73430b76fc1f74990021443412940d1d0d795f17df29b0f2b6691640360a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00013.json",
+      "sha256": "3451e0ec8821c3d2b3946dae347ab52d6f4db8356f373f2672e95abaa1233cc4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00014.json",
+      "sha256": "aa3a56fbb1a53d211586c9293e83fdec0e5da63f5053eada3729a62a2274d464"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00015.json",
+      "sha256": "20d61facbd3987482197163d6c61c2e96ec004d311e977ccdf6dcfd077bfd789"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00016.json",
+      "sha256": "9d58dede3ee37052527da33d9c822d72d591a3ea8df38412b2db8cfa9382edc9"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00017.json",
+      "sha256": "06726b43fb9057325eeb6ee4a2b06d65db241bbd6b65812dffb77682664db0bf"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00018.json",
+      "sha256": "6d506b56b32d4357dbb5bf7b3719011ebd9ffe0aa41f5d04d9b9338ac7e35b2f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00019.json",
+      "sha256": "80224360d70132fd16744516135f9aa0de12f3d7f34558cb0dd4502fbf3fe1ad"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00020.json",
+      "sha256": "a3ed7fd71168ffb293b9067761a8d39cbc9df91fd0538098e541448f13117d3d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00021.json",
+      "sha256": "0f6395b00450323f299015ef46b235f3c0083b21ec2553c6d48ab798640b7aee"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00022.json",
+      "sha256": "50b0113e81a7b44b4ef0216fd2af1ef82e0725e35faf4374da16511dc7a2016d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00023.json",
+      "sha256": "b27c741a6ef4b539dec18d69fb98352068131339cd27c97301828b8b01c59131"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00024.json",
+      "sha256": "6188fa9563cf006c42b7fa59603159e1d04c3662b7bea11f937cf8535a77b5a7"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00025.json",
+      "sha256": "769ce1e7f4fdb3bf0a13df10ca6ede7254403f18ea7ad4bf214b97caa0828bf9"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00026.json",
+      "sha256": "1a30eb18644b1aa2d792b5136079fbc9eb7b6629a0d60114d51324d8a2e184f0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/grandchild-heartbeat-00027.json",
+      "sha256": "4c810f03640062822d732f8c032ce9014d77f9b9482735c2fca1f28cb5e85dfd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/intent.json",
+      "sha256": "a1f5926ee16b09afb6737c7bde2427f282430bf9656237986a56eb6642cd573c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00000.json",
+      "sha256": "53d0cbf06183875bfc15a4ad2564a0f9ed8d6b9164a7860b3b1b3040c4695307"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00001.json",
+      "sha256": "aa16bdba149193f8b2f358d90e3a2c45bff95bc24670a523032b7df9dc6d32b3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00002.json",
+      "sha256": "679b6eaa08e84682261c06f93bf1ccdae2b7bbb3c7657b844e26f6e1bae43e12"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00003.json",
+      "sha256": "e23afcb28e90b55c510f0a6f01163c9bc3710505fb285bded4eeaf6225e8b784"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00004.json",
+      "sha256": "933e38ec8a890b1f4a9a7aef5e4e83658cc6f631973eb39274b209b76f57240b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00005.json",
+      "sha256": "4bcee21de8a2e17eb8f6db2ca19f947038cb96c25097065938f5c7d83b533161"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00006.json",
+      "sha256": "d5fd9e563e3c087cf06cb9207aa169eb77ff52a5bc03c712084be3821d7311de"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00007.json",
+      "sha256": "5712b5423a0b2fd4242bea761d1d382488c78ee9d73aae1d5a72d71ea24c0f33"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00008.json",
+      "sha256": "240968f6beee68af6d96a25b831373e8bedaa8e2146a7fb3166a63e9a818675d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00009.json",
+      "sha256": "2fc007af8f748a3c8c5ba9c0ab524eeddf07a6fd2c866f89a073a9e0393c2a5a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00010.json",
+      "sha256": "4055b82bb055440fd0d39a6ba878316331404e8a5f9623dd12ea55a694307695"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00011.json",
+      "sha256": "9710fab946b88d4e97e33d56f12a8634c84d93cd5878e022ca0b78c528448d1f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00012.json",
+      "sha256": "b9d2605d438e64ca2c222186dfb033ec9a6acd3f7f990858d906c88abe9044cd"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00013.json",
+      "sha256": "c842826325198e7c7931e75e880d8716442c1d406cf1476bd31f20329244cc55"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00014.json",
+      "sha256": "495243ed511d0f919b9ca28a6b986d72518f73a4a0c09d30ebeaa10fb6b03c0b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00015.json",
+      "sha256": "6e19a740279396c81b2e3d6daaa0d67263d4a2ccc7f926975f557e8e94ec3acf"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00016.json",
+      "sha256": "b81d13ea690dbf67f59e9004e179628740c8c274309825c38aa070c545d223eb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00017.json",
+      "sha256": "89e2647fefaf393ebc56066ae226ccffd82e08c4183d7ea70119a3b716fdfe53"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00018.json",
+      "sha256": "d05b24498f43f7ec22d862e39acbff4848928ab2b1dd1479ff074f47199dd4a6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00019.json",
+      "sha256": "283821fe3f7a8aad528c6c89befa3c49e7b29f265ab03a71912220c626a06557"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00020.json",
+      "sha256": "3c6557cf1b1c3ccd5de744061f353bee481f3bb4f5c850a3711d6b7514db4dd4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00021.json",
+      "sha256": "2e4be2c996fa90b2c23e0469e44f9a529a946e708e2d4b5fa3859533f3b02a94"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00022.json",
+      "sha256": "b782e89f86afeee61f7c8d47ebc4a27295a6ac2e4cb745f6675efb4fcaca6d24"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00023.json",
+      "sha256": "fddaf2b0210d4eb2e28908b9b5f7fc8788b5d12446982d9be285cceac1ce322d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00024.json",
+      "sha256": "6693cb911bf1b396ab790cd17bcc6d393105eaa1e41f011857acd945679463e5"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00025.json",
+      "sha256": "85ae4fcba65b81ab80ae489470d7d9cfb554ae2297e60b26681587a7fcad5f9a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/leaf-heartbeat-00026.json",
+      "sha256": "e4e34b4969ad064df487ce3ba417e10117d7cdeeeb0934e50c1fc867fe7a54a6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/live-admission.json",
+      "sha256": "08ef07539717b1baeb183f7af159bda77ed8c600824612808832f0673e626d58"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/make.stderr",
+      "sha256": "3396ebb5442fac29d97a1a1339055c0208782a96237bf1e9c75ec7015c530fa6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/make.stdout",
+      "sha256": "5bb43c04fda8b264055b8df17deb4e6cd3012b4b8b7da70a54b5d1d94a7aa84b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/native-owner-ready.json",
+      "sha256": "000085972e00dbc2b19bce17d805a46ebe7910826c9bae58f8c4b0144c2f6e69"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/native-owner-terminal.json",
+      "sha256": "28319d4f273b4401d072c383e6fb15da819bbbcaf4fe96e6fffec33e73b74099"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/owner-completion.json",
+      "sha256": "f1c7fc2427474a62e799fa88754c0b39492a77f3aa1dfa9642d2b747871419a0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power/job.plist",
+      "sha256": "f45fd4393d8d3ec38d1cf5957289e2dbcd8a13c09770f79115fc8c001b863cb2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-final.process.json",
+      "sha256": "b2be7ef2a7ac14ee37996977dcaa8ce650098f96820845c28cd8028fcce13cbe"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-final.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-final.stdout",
+      "sha256": "c95514aa2801a4ffd118e232ee726514fe885df0630a38eca2057623d0da30a5"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-start.process.json",
+      "sha256": "8cac794e29f7bfbf6cbd22107c08d92f6dc28bf2a0e703b44dd9246decd639c2"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-start.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-assertions-start.stdout",
+      "sha256": "1104fd9e72585c8f767cae68412147f21a71395966bbec33197ccd8c5634a5e3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-bootstrap.process.json",
+      "sha256": "75be10cefe98bafd3a8b9f6485d40fdc986e455035f90bc13548d5bf135b6199"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-bootstrap.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-bootstrap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-kickstart.process.json",
+      "sha256": "39b4226f642c5ca430b806f142e801011555043f979c566c9eca56d567cbf0f0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-kickstart.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-kickstart.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-running.process.json",
+      "sha256": "91c31a0cf54f679a861c4eed67b1b17d87d4abd7f758014202da454c5c7e30e3"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-running.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/power-running.stdout",
+      "sha256": "e38b03abb03b4f664d59d659515e69a907dcdce6cf4975d9b9ed6ebb217c98fc"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/release.json",
+      "sha256": "cbbce7ac506a73f23edec17b859ce9df768d95fcc96a29e296da3e90491e8fc0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/result.json",
+      "sha256": "fe38aa8d988906bb0662a12fa05da134308432820c354a574ae560728daf118b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/cancel-request.json",
+      "sha256": "39f382e0dfe98c379e02660375961ba356c50c6772906d402090303339c0f8a9"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/job.plist",
+      "sha256": "6ea426882c70c94e22e18a07ed0f57d945d0f38cd2e9dd5df8f66908da26e8e9"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/observer-exit.json",
+      "sha256": "db0a70b08a95b54b66bab35ea083d239786eadbe13283dd30beffd4dd6e233c4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/observer-start.json",
+      "sha256": "528798592666f8d72277acbd87ef37e3b87e227ca33e29ececfee69a8e9e77ef"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/observer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/observer.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/plan.json",
+      "sha256": "06ab5befbc6a15edd43d8381bf58abd542459a0084093455ea3cf6af6fa53941"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/worker-spawn.json",
+      "sha256": "212b53b341d31f782dbe7299ac6fd773e1e11d4486610bcaed380bbb8a5b3ffb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/worker.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/supervisor/worker.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-bootstrap.process.json",
+      "sha256": "ab0ddd4c47bf7aac43f852b6f4068872369eed2cd865b73bddc46aaf401b72c0"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-bootstrap.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-bootstrap.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-kickstart.process.json",
+      "sha256": "53802638bc0c0645768d88b0f45cb7ebcf08db98882ae7e561bcff8ebd58a5ea"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-kickstart.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-kickstart.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-loaded-idle.process.json",
+      "sha256": "f80bde64e3e1039d03a4b20ff6f73bc9267b3c0a86bbd47429ca6db32c88f95c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-loaded-idle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/work-loaded-idle.stdout",
+      "sha256": "8c28af6c9dfd42b46f931f0394306c516abbfb1d970ecea10469b281d0c0fc52"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/worker-admission.json",
+      "sha256": "a4a42039fee3efc8da6642755d5250f15b5a1477f9208a6abec5c74be8cb7313"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/worker-cancel-forwarded.json",
+      "sha256": "3dd26e53c651040fa7f0a54ec8b4dea6cdf05e45b077034c8868831479dcfac1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/workload-exit.json",
+      "sha256": "c8db487285ad8a659c5f23b8f3f447b6e01f51e5953a3e9ef1960bd344812676"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/workload-start.json",
+      "sha256": "18dcccd0f058ff6e572bc5eb51b2a4bc7790e9b29afc4cde46cffa3f78668c65"
+    }
+  ],
+  "case": "descendant_cancel",
+  "checks": {
+    "actual_conda_ancestor": true,
+    "actual_pytest_leaf": true,
+    "all_pinned_descendants_gone": true,
+    "cleanup": true,
+    "cold_context": true,
+    "explicit_cancel_intent": true,
+    "explicit_cancel_raw": true,
+    "final_owner_gone": true,
+    "grandchild_observed": true,
+    "native_terminal": true,
+    "owner_self_responsible": true,
+    "power-bootstrap": true,
+    "power-kickstart": true,
+    "work-bootstrap": true,
+    "work-kickstart": true
+  },
+  "descendants": [
+    {
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660242,
+          349237
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32889,
+        "ppid": 32866
+      },
+      "pgid": 32818,
+      "sid": 1
+    },
+    {
+      "identity": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmp4kw7irxl"
+        ],
+        "birth": [
+          1798660241,
+          452920
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/bin/bash",
+        "pid": 32866,
+        "ppid": 32857
+      },
+      "pgid": 32818,
+      "sid": 1
+    },
+    {
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660240,
+          854596
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 32857,
+        "ppid": 32856
+      },
+      "pgid": 32818,
+      "sid": 1
+    },
+    {
+      "identity": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "-f",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic.Makefile",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "diagnostic"
+        ],
+        "birth": [
+          1798660240,
+          835371
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 32856,
+        "ppid": 32822
+      },
+      "pgid": 32818,
+      "sid": 1
+    },
+    {
+      "identity": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run",
+          "--grandchild"
+        ],
+        "birth": [
+          1798660242,
+          485136
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32890,
+        "ppid": 32889
+      },
+      "pgid": 32818,
+      "sid": 1
+    }
+  ],
+  "final_descendant_observations": [
+    {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660242,
+          349237
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32889,
+        "ppid": 32866
+      },
+      "observed": null,
+      "same_birth_alive": false,
+      "time_ns": 1798660249003185000
+    },
+    {
+      "expected": {
+        "argv": [
+          "/bin/bash",
+          "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmp4kw7irxl"
+        ],
+        "birth": [
+          1798660241,
+          452920
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/bin/bash",
+        "pid": 32866,
+        "ppid": 32857
+      },
+      "observed": null,
+      "same_birth_alive": false,
+      "time_ns": 1798660249003200000
+    },
+    {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+          "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "run",
+          "--no-capture-output",
+          "-n",
+          "space-nav",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "-m",
+          "pytest",
+          "-q",
+          "-s",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic_descendant_test.py"
+        ],
+        "birth": [
+          1798660240,
+          854596
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+        "pid": 32857,
+        "ppid": 32856
+      },
+      "observed": null,
+      "same_birth_alive": false,
+      "time_ns": 1798660249003217000
+    },
+    {
+      "expected": {
+        "argv": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+          "-f",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/diagnostic.Makefile",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "diagnostic"
+        ],
+        "birth": [
+          1798660240,
+          835371
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+        "pid": 32856,
+        "ppid": 32822
+      },
+      "observed": null,
+      "same_birth_alive": false,
+      "time_ns": 1798660249003232000
+    },
+    {
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run",
+          "--grandchild"
+        ],
+        "birth": [
+          1798660242,
+          485136
+        ],
+        "coalitions": [
+          71907,
+          71908
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 32890,
+        "ppid": 32889
+      },
+      "observed": null,
+      "same_birth_alive": false,
+      "time_ns": 1798660249003246000
+    }
+  ],
+  "final_descendant_same_identity_alive": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "final_owner_same_identity_alive": false,
+  "implementation": {
+    "controller": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "f41bd0c621d271685d0aade66adbbfa0d9573e11b9bf281673c8d9ba7fd22615"
+    },
+    "helper": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "identity_module": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "native_binary": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    "native_info": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/Info.plist",
+      "sha256": "efea1652d804ac56527860d2b2171755d9047cdd84b4168b26da0befdb6bd479"
+    },
+    "native_signature": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/_CodeSignature/CodeResources",
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    "native_source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.m",
+      "sha256": "45b056e53725644e31946bc782ce17b473246dca7f514d3dd001c3989bb7c4c9"
+    },
+    "python": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    },
+    "synthetic": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+      "sha256": "7620b3c8befde144cc31066d0c7bea995718923f346a4a825cd2c61170284480"
+    }
+  },
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-descendant_cancel-03/run/intent.json",
+    "sha256": "a1f5926ee16b09afb6737c7bde2427f282430bf9656237986a56eb6642cd573c"
+  },
+  "scope": "finite artificial reusable-wrapper diagnostic only"
+}

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "exec",
+    "ariadna-ci756-linux-green-02",
+    "/out/conda-env/bin/python3.12",
+    "-IB",
+    "-c",
+    "import json,psutil,sys,time\np=psutil.Process(1)\nargv=p.cmdline()\nassert argv[0]=='/out/conda-env/bin/python3.12' and argv[2]=='/runner.py'\nassert argv[4]=='/out/runs/linux-green-02'\nbirth=p.create_time()\npct=p.cpu_percent(interval=0.25)\ncpu=p.cpu_times();rss=p.memory_info().rss\nassert p.create_time()==birth and p.cmdline()==argv\nassert not any(n.split('.')[0] in {'numpy','scipy','tudatpy','spiceypy'} for n in sys.modules)\nprint(json.dumps({'scope':'exact known container pytest PID1 only; current RSS and CPU counters, not completed-tree peak or final wait4','pid':1,'birth_unix_s':birth,'argv':argv,'cpu_percent_one_core_is_100':pct,'cpu_times_s':cpu._asdict(),'rss_bytes':rss,'observed_unix_s':time.time(),'scientific_imports':[]},sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.351668,
+  "elapsed_s": 1.7231696660019225,
+  "maxrss_bytes_host_recorder": 53706752,
+  "pid": 7362,
+  "raw_wait_status": 256,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 1,
+  "stderr_sha256": "c0435851c8d2d437cfc15bea3926bd62f65584c216de1a8dd8d7f37d77778bc3",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

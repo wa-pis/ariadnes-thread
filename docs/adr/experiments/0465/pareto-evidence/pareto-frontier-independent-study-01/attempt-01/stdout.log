@@ -1,0 +1,73 @@
+{
+  "frontier_points": 44,
+  "ranges": {
+    "position_ideal_m": 15787.321572859279,
+    "position_nadir_m": 17.63540049424851,
+    "speed_ideal_m_s": 0.4082287378525168,
+    "speed_nadir_m_s": 4.138054751032789e-06,
+    "position_range_m": 15769.68617236503,
+    "speed_range_m_s": 0.40822459979776576
+  },
+  "selections": {
+    "minmax_regret": {
+      "beta_m_s": 0.3307961520668181,
+      "z": [
+        0.12499999998983699,
+        -0.022706092776737054,
+        -0.08281180237146467
+      ],
+      "worst_position_gain_m": 12560.853868825168,
+      "worst_speed_gain_m_s": 0.3307961520713668,
+      "metrics": {
+        "position_utility": 0.7954006396342745,
+        "speed_utility": 0.8103186681559367,
+        "minmax_regret": 0.20459936036572546,
+        "ideal_distance": 0.27899803926228883,
+        "knee_chord_distance": 0.42830823003407986
+      }
+    },
+    "ideal_distance": {
+      "beta_m_s": 0.34637575244642343,
+      "z": [
+        0.12499998983699667,
+        -0.0246402142915536,
+        -0.08208399857504338
+      ],
+      "worst_position_gain_m": 12227.870530594177,
+      "worst_speed_gain_m_s": 0.346375759654775,
+      "metrics": {
+        "position_utility": 0.7742852328600729,
+        "speed_utility": 0.8484829718042869,
+        "minmax_regret": 0.2257147671399271,
+        "ideal_distance": 0.2718539422894066,
+        "knee_chord_distance": 0.4403636206255405
+      }
+    },
+    "knee_chord_distance": {
+      "beta_m_s": 0.3624851104966763,
+      "z": [
+        0.12499999898369966,
+        -0.02740082802355045,
+        -0.08104520120620658
+      ],
+      "worst_position_gain_m": 11752.598576284265,
+      "worst_speed_gain_m_s": 0.3624851108005601,
+      "metrics": {
+        "position_utility": 0.7441469061289561,
+        "speed_utility": 0.8879449521792219,
+        "minmax_regret": 0.25585309387104394,
+        "ideal_distance": 0.279315483612173,
+        "knee_chord_distance": 0.4469564393425189
+      }
+    }
+  },
+  "resources": {
+    "wall_s": 2.129587374991388,
+    "cpu_s": 1.6667450000000001,
+    "maximum_rss_bytes": 369836032,
+    "numerical_attempts": 220,
+    "failed_numerical_returns": 110,
+    "dual_attempts": 63,
+    "failed_dual_returns": 0
+  }
+}

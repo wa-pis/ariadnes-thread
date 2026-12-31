@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control-synthetic-registry",
+    "synthetic-only"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/control/plan.json"
+    ],
+    "birth": [
+      1798662072,
+      498896
+    ],
+    "coalitions": [
+      72329,
+      72330
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 36680,
+    "ppid": 1
+  },
+  "plan_sha256": "6df5e9825ae90c4ab256e60d5591ecbacf7000243c3cbc8776de11c9a6df579d",
+  "time_ns": 1798662072601856000,
+  "worker_pid": 36682
+}

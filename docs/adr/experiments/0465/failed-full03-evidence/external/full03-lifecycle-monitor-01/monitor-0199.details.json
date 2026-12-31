@@ -1,0 +1,69 @@
+{
+  "births": {
+    "controller": true,
+    "make": true,
+    "native_owner": true,
+    "observer": true,
+    "power": true,
+    "worker": true
+  },
+  "bytes": 14074,
+  "files": {
+    "after.json": false,
+    "before.json": true,
+    "cold-admission.json": true,
+    "live-admission.json": true,
+    "native-owner-terminal.json": false,
+    "owner-completion.json": false,
+    "release.json": true,
+    "result.json": false
+  },
+  "global_process_scan": false,
+  "latest_percent": 96,
+  "make_stderr_bytes": 0,
+  "make_stderr_tail": "",
+  "pytest_failure_status_marker_present": true,
+  "pytest_failure_status_rows": [
+    {
+      "E_count": 0,
+      "F_count": 1,
+      "line_number": 94,
+      "text": "F.....................................................s................. [ 50%]"
+    }
+  ],
+  "shallow_latest_tmp_directories": [
+    {
+      "directory_count": 1,
+      "most_recent_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin",
+      "mtime_ns": 1798667111709434826,
+      "parent": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest"
+    },
+    {
+      "directory_count": 4,
+      "most_recent_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0",
+      "mtime_ns": 1798672690889208717,
+      "parent": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin"
+    },
+    {
+      "directory_count": 3135,
+      "most_recent_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_gravity_input_rejection_i0",
+      "mtime_ns": 1798672690889905147,
+      "parent": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0"
+    }
+  ],
+  "signals_sent": false,
+  "snapshot": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-lifecycle-monitor-01/monitor-0199.json",
+  "targeted_ps": {
+    "argv": [
+      "/bin/ps",
+      "-p",
+      "40297,40373,40296,40302,40307,40304",
+      "-o",
+      "pid=,ppid=,%cpu=,time=,etime=,state="
+    ],
+    "error": "PermissionError: [Errno 1] Operation not permitted: '/bin/ps'",
+    "optional_probe_unavailable": true
+  },
+  "terminal": {},
+  "utc": "2026-12-30T23:18:16.669227+00:00"
+}

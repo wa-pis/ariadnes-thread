@@ -1,0 +1,214 @@
+{
+  "certificate_proof": "For convex f and g_i<=0 with lambda_i>=0, L(x)>=L(z)+s.(x-z). On the scoped box, min s.x=-sum width_j*abs(s_j), so f*>=L(z)-sum(width_j*abs(s_j)+s_j*z_j). The saved exact gap equals f(z) minus this weak bound. This needs neither unique optimum nor full rank.",
+  "checks": {
+    "all_raw_returns_retained_and_no_extra_files": true,
+    "both_blocks_open_and_caps_match": true,
+    "coordinate_transform_is_exact_measured_scope_box": true,
+    "empirical_envelope_and_undefined_complement_match": true,
+    "model_center_radius_exactly_match_checked_parent": true,
+    "no_physical_execution_or_authority_claim": true,
+    "noise_matches_admitted_model": true,
+    "objective_and_lower_bound_match_exact_fraction_rounding": true,
+    "objective_arithmetic_receipt_matches_independent_float_evaluation": true,
+    "proposal_head_is_published_parent_checkpoint": true,
+    "record_runtime_matches_actual_inventory": true,
+    "record_sources_match_actual_current_inventory": true,
+    "scope_is_exact_and_no_full_control_claim": true,
+    "seed_sha_matches_proposal_and_cold": true,
+    "selected_dual_witness_is_recorded_nonnegative_NNLS_return": true,
+    "single_complete_trace_and_unchanged_safe_point": true,
+    "solver_accounting_matches_raw_ledger": true,
+    "unchanged_radius_and_exact_frozen_complement": true
+  },
+  "documents": {
+    "broken_local_links": [],
+    "files": [
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/CURRENT_STATE.md",
+        "sha256": "78a99e36e2e8806382bc13ed38dc3b186438b166532aaf039fc88a8b59067e3c"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/README.md",
+        "sha256": "ef6d8f4e32c7058021c28ac5e783019074a1d7419773fec02f12f53f730d5d87"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/openspec/ROADMAP.md",
+        "sha256": "50e611530298bec85c36f3d910fda1a42c6390a0eca11d6244a7e150a83fc81b"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/design.md",
+        "sha256": "014573fd4d932236ffdc721d7ec191118487bbe251354b8d95af819da26409ba"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/proposal.md",
+        "sha256": "8197e34b0f6f331679c228b73ccac820c98074994a2ad7d532f9181bb0fa110c"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/openspec/changes/refine-physical-trajectory/tasks.md",
+        "sha256": "0fbdd330c9222b3307a8c822f87b4a774cd675b8965c3b8535c6f5bc164f1bb1"
+      },
+      {
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/0464-refine-open-block-solver-cushion-and-analytic-ci-oracle.md",
+        "sha256": "3237a7611eee42805e8cbcfe86e7836e65991ef778f34fbfb7fea92189d0be34"
+      }
+    ],
+    "local_link_count": 1269,
+    "semantic_findings": [
+      "Current documents still label new-source cold as pending although actual cold static/propose/check now passed; update status with that receipt and keep full/native Q, hosted CI and successor physical execution pending.",
+      "Design opening says changes only the solver cushion before describing the seed fix; qualify that as the numerical policy, since two production modules changed."
+    ]
+  },
+  "exact_certificate": {
+    "all_dual_nonnegative": true,
+    "analytic_reserve_kg": 159.93371319792547,
+    "caps_match_saved": true,
+    "complementarity_inf": 1.8156426506080073e-09,
+    "complementarity_sum": 1.816245882188019e-09,
+    "exact_feasible": true,
+    "exact_gap_matches_saved_fraction": true,
+    "exact_inactive_complement_zero": true,
+    "fine_position_gain_above_five_noise_m": 0.008846682008645246,
+    "full_seven_control_optimality_claim": false,
+    "full_stationarity_inf": 7.789285858750601e-12,
+    "gap": 1.8173116526387276e-09,
+    "objective_matches_saved_rounding": true,
+    "passes_unchanged_certificate": true,
+    "position_margin_1e_10_nominal_m": 0.8847136868446995,
+    "position_margin_1e_12_nominal_m": 0.008847136868446995,
+    "positive_multiplier_rows": [
+      {
+        "exact_complementarity": 1.8156426506080073e-09,
+        "exact_slack": 9.999109758196914e-13,
+        "index": 23,
+        "label": "fine-0",
+        "multiplier": 1815.8043010975132
+      },
+      {
+        "exact_complementarity": 6.032315800115723e-13,
+        "exact_slack": 1.884274721389363e-12,
+        "index": 25,
+        "label": "coarse-0",
+        "multiplier": 0.3201399313826074
+      }
+    ],
+    "represented_physical_domain_feasible": true,
+    "represented_reserve_kg": 159.9337131971999,
+    "restricted_box_support_correction": 1.0657704507087454e-12,
+    "restricted_stationarity_inf": 7.789285858750601e-12,
+    "tolerance": 1e-07
+  },
+  "forecast_checks": [
+    {
+      "block": 0,
+      "exact_affine_norm_inside_interval_with_residual_rounding_bound": true,
+      "exact_original_unscaled_affine_cap_feasible": true,
+      "fine_five_noise_or_coarse_positive_progress_proved": true,
+      "level": "fine",
+      "lower_bound_above_five_noise_physical_units": 0.008843722292915255,
+      "lower_bound_on_forecast_gain_physical_units": 17.64010967875778,
+      "reported_forecast_gain_physical_units": 17.64011263847351,
+      "reported_norm_matches_independent_float_evaluation": true,
+      "residual_rounding_l1_bound_gate_units": 5.755299400862549e-08,
+      "rounded_residual_norm_inside_adjacent_float_squared_interval": true
+    },
+    {
+      "block": 1,
+      "exact_affine_norm_inside_interval_with_residual_rounding_bound": true,
+      "exact_original_unscaled_affine_cap_feasible": true,
+      "fine_five_noise_or_coarse_positive_progress_proved": true,
+      "level": "fine",
+      "lower_bound_above_five_noise_physical_units": 0.4082330501518636,
+      "lower_bound_on_forecast_gain_physical_units": 0.40823718820561467,
+      "reported_forecast_gain_physical_units": 0.40823718820562066,
+      "reported_norm_matches_independent_float_evaluation": true,
+      "residual_rounding_l1_bound_gate_units": 1.6181365144211413e-12,
+      "rounded_residual_norm_inside_adjacent_float_squared_interval": true
+    },
+    {
+      "block": 0,
+      "exact_affine_norm_inside_interval_with_residual_rounding_bound": true,
+      "exact_original_unscaled_affine_cap_feasible": true,
+      "fine_five_noise_or_coarse_positive_progress_proved": true,
+      "level": "coarse",
+      "lower_bound_above_five_noise_physical_units": 0.016667518359154383,
+      "lower_bound_on_forecast_gain_physical_units": 17.64793347482402,
+      "reported_forecast_gain_physical_units": 17.64793634414673,
+      "reported_norm_matches_independent_float_evaluation": true,
+      "residual_rounding_l1_bound_gate_units": 4.851369187308082e-08,
+      "rounded_residual_norm_inside_adjacent_float_squared_interval": true
+    },
+    {
+      "block": 1,
+      "exact_affine_norm_inside_interval_with_residual_rounding_bound": true,
+      "exact_original_unscaled_affine_cap_feasible": true,
+      "fine_five_noise_or_coarse_positive_progress_proved": true,
+      "level": "coarse",
+      "lower_bound_above_five_noise_physical_units": 0.4082245847574299,
+      "lower_bound_on_forecast_gain_physical_units": 0.4082287228111809,
+      "reported_forecast_gain_physical_units": 0.40822872281118766,
+      "reported_norm_matches_independent_float_evaluation": true,
+      "residual_rounding_l1_bound_gate_units": 9.098898108577415e-12,
+      "rounded_residual_norm_inside_adjacent_float_squared_interval": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal/proposal.json",
+      "sha256": "66253816f3eb3db23e23ef9ae2d26ed759b15ed62c685490ff45e76fdd395fcb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/result.json",
+      "sha256": "2b00be83e887449b0ab200d0723fd916ff2880834e33c967e72d307f87d4045b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/result.json",
+      "sha256": "1bbdc8e6401d9a7dd4cea59466be1e5c950043f2b0ebcee286b03affc0027961"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/source-review-01/data/inventory.json",
+      "sha256": "fc5d800aca8e5c59c179e782b094b58edcdad1364df29ab86e6f8ab8f46fc244"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-independent-oracle-01/margin_review_02.py",
+      "sha256": "72f5f2178715b9524985f6bc57abb0d1d232f7d8fb7da9fc527267d8ebd900a1"
+    }
+  ],
+  "method": "Exact Fraction certificate reconstruction, independent float/rounding/ledger arithmetic, byte hashing and local document reads only. No project imports, optimizer, native, ODE, claims or canonical writes.",
+  "numerical_checks_passed": true,
+  "physical_progress_asserted": false,
+  "prior_overlap": "This reviewer authored the reused stdlib arithmetic helper and reviewed prior candidates/source interfaces, but did not author production changes, the actual saved proposal, handoff regression or successor scripts.",
+  "qualification_asserted": false,
+  "raw_solver_ledger": [
+    {
+      "maxiter": 64,
+      "nfev": 9,
+      "nit": 8,
+      "njev": 8,
+      "raw_file_is_exact_canonical_ledger_row": true,
+      "raw_jacobian_matches_independent_float_evaluation": true,
+      "raw_objective_matches_independent_float_evaluation": true,
+      "raw_return": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/cold-scoped-proposal-01/proposal/return-00000000.json",
+        "sha256": "fbc0de45e0a5ce3577114a4906d53151f7843a7620123d45c530a72185738776"
+      },
+      "status": 0,
+      "success": true,
+      "transform_maps_raw_coordinates_to_certified_offset": true,
+      "transform_maps_raw_coordinates_to_original_offset": true
+    }
+  ],
+  "retained_packet": {
+    "bytes": 103525009,
+    "manifest": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0464/evidence/retained-members.json",
+      "sha256": "a6456e0635ee67ee47e7455946c83a9c003c3023a4c0888c374a732b455af8ab"
+    },
+    "member_count": 315,
+    "mismatches": []
+  },
+  "schema": "ariadna-e47-independent-actual-proposal-review-v1"
+}

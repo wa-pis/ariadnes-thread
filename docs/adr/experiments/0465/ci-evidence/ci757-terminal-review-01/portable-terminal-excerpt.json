@@ -1,0 +1,121 @@
+{
+  "bytes": 8492270,
+  "sha256": "5c2c075251fb87797807e11959665853370d6cf2254b09e84280680a4d7d283a",
+  "lines": 22700,
+  "terminal_lines": [
+    [
+      623,
+      "2026-12-30T12:02:28.2073475Z remote_connect_timeout_secs: 9.15"
+    ],
+    [
+      625,
+      "2026-12-30T12:02:28.2073950Z remote_read_timeout_secs: 60.0"
+    ],
+    [
+      855,
+      "2026-12-30T12:02:29.0943480Z   \"remote_connect_timeout_secs\": 9.15,"
+    ],
+    [
+      857,
+      "2026-12-30T12:02:29.0944279Z   \"remote_read_timeout_secs\": 60.0,"
+    ],
+    [
+      1237,
+      "2026-12-30T12:02:52.6990441Z remote_connect_timeout_secs: 9.15"
+    ],
+    [
+      1239,
+      "2026-12-30T12:02:52.6990912Z remote_read_timeout_secs: 60.0"
+    ],
+    [
+      4055,
+      "2026-12-30T12:07:17.3593041Z tests/test_ci_performance.py::test_timeout_keeps_incomplete_pytest_events_and_stderr CI start: tests/test_ci_performance.py::test_timeout_keeps_incomplete_pytest_events_and_stderr "
+    ],
+    [
+      4063,
+      "2026-12-30T12:07:17.7120928Z tests/test_ci_performance.py::test_subprocess_timeout_is_recorded_and_propagated CI start: tests/test_ci_performance.py::test_subprocess_timeout_is_recorded_and_propagated "
+    ],
+    [
+      5259,
+      "2026-12-30T12:08:34.8897820Z tests/test_coupled_benchmark_run.py::test_timeout_preserves_failure_with_unknown_counters CI start: tests/test_coupled_benchmark_run.py::test_timeout_preserves_failure_with_unknown_counters "
+    ],
+    [
+      13881,
+      "2026-12-30T15:24:55.2247914Z tests/test_owner_endpoint_run.py::test_group_cleanup_recovers_only_a_verified_darwin_zombie_denial[wait-timeout] CI start: tests/test_owner_endpoint_run.py::test_group_cleanup_recovers_only_a_verified_darwin_zombie_denial[wait-timeout] "
+    ],
+    [
+      17722,
+      "2026-12-30T15:26:46.1097493Z tests/test_research_affine_closure_cli.py::test_cold_timeout_preserves_failure_and_stops_before_checker CI start: tests/test_research_affine_closure_cli.py::test_cold_timeout_preserves_failure_and_stops_before_checker "
+    ],
+    [
+      18474,
+      "2026-12-30T15:27:28.6684956Z tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[preparation-timeout-0] CI start: tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[preparation-timeout-0] "
+    ],
+    [
+      18476,
+      "2026-12-30T15:27:28.6786899Z tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[collection-timeout-1] CI start: tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[collection-timeout-1] "
+    ],
+    [
+      18480,
+      "2026-12-30T15:27:28.7000612Z tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[finalizer-timeout-3] CI start: tests/test_research_central_trial_native.py::test_shared_deadlines_retain_late_returns_and_never_retry[finalizer-timeout-3] "
+    ],
+    [
+      22633,
+      "2026-12-30T17:05:48.2990705Z ##[error]The action 'Run complete required lane' has timed out after 300 minutes."
+    ]
+  ],
+  "last_progress_lines": [
+    [
+      22617,
+      "2026-12-30T17:05:30.0599371Z PASSED [ 66%]"
+    ],
+    [
+      22619,
+      "2026-12-30T17:05:30.0699879Z PASSED [ 66%]"
+    ],
+    [
+      22621,
+      "2026-12-30T17:05:30.0800682Z PASSED [ 66%]"
+    ],
+    [
+      22623,
+      "2026-12-30T17:05:30.0900450Z PASSED [ 66%]"
+    ],
+    [
+      22625,
+      "2026-12-30T17:05:30.1004060Z PASSED [ 66%]"
+    ],
+    [
+      22627,
+      "2026-12-30T17:05:30.1118144Z PASSED [ 66%]"
+    ],
+    [
+      22629,
+      "2026-12-30T17:05:30.1224920Z PASSED [ 66%]"
+    ],
+    [
+      22631,
+      "2026-12-30T17:05:30.1336181Z PASSED [ 66%]"
+    ]
+  ],
+  "last_lines": [
+    "2026-12-30T17:06:47.6575433Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:",
+    "2026-12-30T17:06:47.6631816Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+    "2026-12-30T17:06:47.7201813Z Post job cleanup.",
+    "2026-12-30T17:06:47.8367851Z [command]/usr/bin/git version",
+    "2026-12-30T17:06:47.8438017Z git version 2.56.1",
+    "2026-12-30T17:06:47.8491347Z Temporarily overriding HOME='/home/runner/work/_temp/f3e231df-9967-4159-b365-a0c3fffb7747' before making global git config changes",
+    "2026-12-30T17:06:47.8492816Z Adding repository directory to the temporary git global config as a safe directory",
+    "2026-12-30T17:06:47.8499275Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ariadnes-thread/ariadnes-thread/tooling",
+    "2026-12-30T17:06:47.8641178Z [command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand",
+    "2026-12-30T17:06:47.8719582Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"",
+    "2026-12-30T17:06:47.9217470Z [command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader",
+    "2026-12-30T17:06:47.9289109Z [command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'http\\.https\\:\\/\\/github\\.com\\/\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\"",
+    "2026-12-30T17:06:47.9719500Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\.gitdir:",
+    "2026-12-30T17:06:47.9778562Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url",
+    "2026-12-30T17:06:48.0379968Z Cleaning up orphan processes",
+    "2026-12-30T17:06:48.0613501Z Terminate orphan process: pid (3728) (python)",
+    "2026-12-30T17:06:48.0645193Z Terminate orphan process: pid (3754) (python)",
+    "2026-12-30T17:06:48.1055545Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02, conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+  ]
+}

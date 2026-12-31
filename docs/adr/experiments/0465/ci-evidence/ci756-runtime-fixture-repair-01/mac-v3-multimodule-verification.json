@@ -1,0 +1,69 @@
+{
+  "actual_module_consumers": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry0",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry1"
+  ],
+  "actual_shared_current_runtime_template": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/ignition-qualified-template0"
+  ],
+  "canonical_writes": 0,
+  "hosted_CI_repair_claim": false,
+  "independent_consumer_files": [
+    {
+      "consumer_paths": [
+        "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry0/repo/src/space_nav/research_e47/native_entry.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry1/repo/src/space_nav/research_e47/native_entry.py"
+      ],
+      "distinct": true,
+      "inodes": [
+        116032130,
+        116032587
+      ],
+      "member": "src/space_nav/research_e47/native_entry.py"
+    },
+    {
+      "consumer_paths": [
+        "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry0/repo/fixture.json",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry1/repo/fixture.json"
+      ],
+      "distinct": true,
+      "inodes": [
+        116032097,
+        116032554
+      ],
+      "member": "fixture.json"
+    }
+  ],
+  "junit": {
+    "bytes": 3043,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/junit.xml",
+    "sha256": "0fc588562ee082b492cb9732b87b12b443c6b2f2523453b3dc55664440018071"
+  },
+  "native_propagations": 0,
+  "passed": 18,
+  "process": {
+    "bytes": 1578,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.process.json",
+    "sha256": "fd8c78b484b06dc2d435b4559501112898ec161126d48227b69f184488416621"
+  },
+  "runtime_equal": true,
+  "schema": "ariadna-e47-runtime-fixture-v3-actual-multimodule-verification-v1",
+  "shared_parent_immutable_session_teardown_passed": true,
+  "source_changes": {
+    "bytes": 1390,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/changed-files-v3.json",
+    "sha256": "70a69765abefd6be54abd493d9482666a95e3f00fb4af5950e4e09e03927bbb7"
+  },
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 446,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.stdout",
+    "sha256": "19a2f6d9ff7f0edfbf3a184148bb3de6f8c221b8629551481b11586d1680dd74"
+  },
+  "test_scope": "manufactured logical fixtures only; actual common entry/auditors, no native propagation or real authority",
+  "v2_full_cold_routes_are_separate_evidence": true
+}

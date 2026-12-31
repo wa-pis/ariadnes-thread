@@ -1,0 +1,163 @@
+{
+  "files_present": {
+    "after.json": true,
+    "before.json": true,
+    "cold-admission.json": true,
+    "live-admission.json": true,
+    "native-owner-terminal.json": true,
+    "owner-completion.json": true,
+    "release.json": true,
+    "result.json": true
+  },
+  "full_verdict": "pending terminal/raw/freeze/native verification; progress is not PASS",
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+    "sha256": "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+  },
+  "make_stdout_bytes": 18132,
+  "make_stdout_tail": "........................................ [ 96%]\n........................................................................ [ 97%]\n........................................................................ [ 97%]\n........................................................................ [ 98%]\n........................................................................ [ 98%]\n........................................................................ [ 99%]\n........................................................................ [ 99%]\n..........                                                               [100%]\n=================================== FAILURES ===================================\n______________ test_watchdog_is_active_before_first_request_read _______________\n\ntmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_watchdog_is_active_before0')\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x16e235820>\n\n    def test_watchdog_is_active_before_first_request_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:\n        def slow(*args: Any, **kwargs: Any) -> Any:\n            time.sleep(.2)\n            raise AssertionError('unreachable')\n        monkeypatch.setattr(trial, '_request', slow)\n        started = time.monotonic()\n        with pytest.raises(TimeoutError):\n            trial.run_episode(tmp_path/'absent', tmp_path/'out', limits={'total': .02})\n>       assert time.monotonic()-started < .15\nE       assert (120977.251116 - 120977.089244458) < 0.15\nE        +  where 120977.251116 = <built-in function monotonic>()\nE        +    where <built-in function monotonic> = time.monotonic\n\ntests/test_research_central_trial_cli.py:208: AssertionError\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_bezier_local_targeting.py:602: exact historical-environment check; enable with --run-archive\nSKIPPED [6] tests/test_bezier_local_targeting.py:621: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_corrected_inputs.py:42: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_corrected_inputs.py:221: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_corrected_integrator.py:197: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_earth_coast_study.py:171: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_fixed_gravity_inputs.py:300: exact historical-environment check; enable with --run-archive\nSKIPPED [4] tests/test_historical_ci_admission.py:377: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_moving_inputs.py:52: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_moving_inputs.py:222: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_native_epoch_workflow.py:270: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_native_epoch_workflow.py:278: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_native_terminal_workflow.py:179: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_native_terminal_workflow.py:453: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_research_checkpoint_contract.py:180: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_research_checkpoint_native.py:1024: exact historical-environment check; enable with --run-archive\nSKIPPED [1] tests/test_research_checkpoint_native.py:1029: exact historical-environment check; enable with --run-archive\nSKIPPED [28] tests/test_split_coast_study.py:51: exact historical-environment check; enable with --run-archive\nFAILED tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read\n1 failed, 12844 passed, 53 skipped, 532 deselected in 10199.59s (2:49:59)\n",
+  "observations": {
+    "controller": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          238326
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40297,
+        "ppid": 40296
+      },
+      "same_birth_alive": false
+    },
+    "make": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798662521,
+          969215
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/usr/bin/git",
+        "pid": 40373,
+        "ppid": 40304
+      },
+      "same_birth_alive": false
+    },
+    "native_owner": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          138451
+        ],
+        "coalitions": [
+          72469,
+          72470
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 40296,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "observer": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/supervisor/plan.json"
+        ],
+        "birth": [
+          1798662513,
+          403970
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40302,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "power": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "40302"
+        ],
+        "birth": [
+          1798662513,
+          522619
+        ],
+        "coalitions": [
+          72473,
+          72474
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 40307,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "worker": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/intent.json",
+          "a036a04c2b8bf591c799d7bb412ca66eb36750b07ab783800b27a696007d8fbe"
+        ],
+        "birth": [
+          1798662513,
+          508815
+        ],
+        "coalitions": [
+          72471,
+          72472
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 40304,
+        "ppid": 40302
+      },
+      "same_birth_alive": false
+    }
+  },
+  "time_ns": 1798674750838761000
+}

@@ -1,0 +1,15 @@
+# Final science owner delivery
+
+Final source8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334; tests6985e4d023a0bbd7263e452cd37ae8ad422e2810cada2a425fdba3e37015e0c3. Same final native ownerfbb19d42 and helper960573. Final snapshots are retained. Only the two assigned new canonical files were edited; maintained native_entry/owner/one_shot and184 production sources were untouched.
+
+Shared focused checks69 passed in2.83s, raw0/exit0/empty stderr. Ruff check/format receipts02 passed raw0. Independent guarded source/API review30 checks passed; its peer report lives separately at ../science-owner-independent-review-01.
+
+Artificial-diagnostics-02 passed raw0/exit0/empty stderr48.833517666s. Actual requester normal exit and attribution cleanup killed its one positive-control observer while all five controller/native/observer/worker/power identities retained35s progress across8 raw samples with pinned heartbeat bytes. Normal raw/status0/0; explicit bound cancel15/-15. Cold replay passed. Evidence diagnostic-evidence-02.json SHA d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38.
+
+Final actual read-only quiescence raw0/empty stderr proves14 exact births gone,5 owned launchd services absent at113/raw28928 and both own assertion PIDs absent. Failed01 requester is also gone.184-source mapping, permanent claim bytes and implementation pins match before/after. Zero scientific/native-entry evaluation, full Make, physical integrations or campaign claims occurred.
+
+Attempt01 failed before freeze/native owner launch because the strict project reader rejected compact native Requester JSON. Its raw failure and exact a19f81 source are preserved. Final reader uses established lifecycle JSON parsing with object validation; explicit canonical intent/scientific configuration checks remain. Earlier unit receipts remain iteration evidence, with source identity claimed only where supported by preserved pins/snapshots.
+
+The controller uses truthful science intent, live native-parent binding and exact maintained admission. A native-attributed temporary assertion precedes work release. Work has no payload deadline, restart or schedule. Bound cancel is checked before power/bootstrap/kick then forwarded explicitly, with raw cleanup receipts. Genuine scientific launch remains gated on fresh full/native Q for this same executable, exact184 source/runtime, root-pinned proposal/confirmation/preflight, existing release-gate CI validation and actual remote publication. Artificial evidence grants no scientific authority. Root owns actual full/science launches.
+
+The manifest lists all completed own-work raw/current/failed/unit/source/report members and excludes itself. Native app bundles, cache, bytecode and symlinks are excluded. Original proof descriptors remain absolute; copying does not relocate admission or replace excluded native/runtime dependencies. Peer review/dependency curation is separate. No canonical changes or native workloads occurred after root freeze.

@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+    "freeze",
+    "--mode",
+    "artificial",
+    "--installation",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-boundary-02/run",
+    "--label",
+    "org.ariadna.e47.scienceproof.boundary02",
+    "--requester-pid",
+    "36653"
+  ],
+  "cpu_s": 0.085262,
+  "maxrss_bytes": 37683200,
+  "pid": 36654,
+  "raw_wait_status": 0,
+  "registration": null,
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798662071635053000
+}

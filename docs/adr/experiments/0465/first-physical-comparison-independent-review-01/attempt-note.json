@@ -1,0 +1,34 @@
+{
+  "failed_01": {
+    "cause": "Reviewer assumed five-noise SI was 5 times already-rounded SI noise. Actual packet correctly preserves (5 times gate noise) times SI gate; one binary64 ulp differs for speed. No packet defect.",
+    "receipt": {
+      "bytes": 670,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review-01.process.json",
+      "sha256": "1b1f866aa7fa46b47ce9c3bd8b37c151c3351cec1ca09e80dd8e0a417c4bc324"
+    },
+    "source": {
+      "bytes": 17413,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review_saved.py",
+      "sha256": "1af259dc714913441bf861c797034528f0c2f5c9eefc000ebc48cb1092e912b3"
+    },
+    "source_and_raw_preserved": true
+  },
+  "project_imports_tests_science_native_and_canonical_writes": 0,
+  "schema": "ariadna-independent-review-attempt-note-v1",
+  "successful_02": {
+    "checks": 266,
+    "delta": "Only the five-noise arithmetic-association oracle was corrected to match the saved gate-domain convention. No tolerance relaxation or input change.",
+    "raw_wait_status": 0,
+    "receipt": {
+      "bytes": 672,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review-02.process.json",
+      "sha256": "040fd36f6af802e9bb42598a44200ddbc6618d14343ff5d7d7d9a16b1e0ee547"
+    },
+    "returncode": 0,
+    "source": {
+      "bytes": 17435,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/first-physical-comparison-independent-review-01/review_saved_02.py",
+      "sha256": "7ddfa5e49fad1bb96f6c6196cd6ab66276c0d904ec7ec34847bbf1c8fa99ea3d"
+    }
+  }
+}

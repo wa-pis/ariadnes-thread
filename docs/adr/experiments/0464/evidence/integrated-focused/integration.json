@@ -1,0 +1,40 @@
+{
+  "base_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "default_diagonal_test_uses_same_independent_exact_oracle": true,
+  "members": [
+    {
+      "before_sha256": "bdfbb697df6969a878a47d3df4b6d3231a1283c3878b5f9f2a1442ee18342ca7",
+      "bytes": 38215,
+      "input": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/src/space_nav/research_e47/optimization.py",
+      "path": "src/space_nav/research_e47/optimization.py",
+      "sha256": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f"
+    },
+    {
+      "before_sha256": "7ed40fda033ae1ce201a98ee7e16f75522187e960246dfa5f1bb8b6f53bb4378",
+      "bytes": 20031,
+      "input": "/Users/agrudin/ariadna/e47-implementation-20261229/ci755-scaling-rca-01/candidate/test_e47_optimization.py",
+      "path": "tests/test_e47_optimization.py",
+      "sha256": "8ed714192d49428df803f188e5df69aa8fec0be881dbbba7961337c063c22277"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 6430,
+      "input": "portable-regression-check-03 exact reviewed revision",
+      "path": "tests/test_e47_numerical_interior.py",
+      "sha256": "1633f7aaf5da001ac1b012ea2ccad609f344c61ff30b804461a50ec0c4cc0b2c"
+    },
+    {
+      "before_sha256": null,
+      "bytes": 13786,
+      "input": "exact saved numerical projection",
+      "path": "tests/fixtures/scoped01-numeric-input.json",
+      "sha256": "b151376e9e0088024fbd2276eab5fac9c2ce01cf644dbad8b4f041473e2bab5b"
+    }
+  ],
+  "new_full_qualification_required": true,
+  "production_changes": "One open-block solver cushion constant1e-10 to1e-12; every scientific gate/certificate/closed cushion unchanged.",
+  "schema": "ariadna-e47-combined-numerical-ci-integration-v1",
+  "scientific_dispatches": 0,
+  "source_count": 183,
+  "source_sha256": "db6cf45cfffca0cae4f5212e29da0a80c4437fbae56dd0c389f0955810794212"
+}

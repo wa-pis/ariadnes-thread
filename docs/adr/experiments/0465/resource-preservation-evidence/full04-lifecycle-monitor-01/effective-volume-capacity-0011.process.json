@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/bin/osascript",
+    "-l",
+    "JavaScript",
+    "-e",
+    "ObjC.import('Foundation'); var url=$.NSURL.fileURLWithPath('/Users/agrudin/ariadna'); var err=Ref(); var result={}; var items=[['total',$.NSURLVolumeTotalCapacityKey],['available',$.NSURLVolumeAvailableCapacityKey],['important',$.NSURLVolumeAvailableCapacityForImportantUsageKey],['opportunistic',$.NSURLVolumeAvailableCapacityForOpportunisticUsageKey]]; items.forEach(function(item){var value=Ref(); var ok=url.getResourceValueForKeyError(value,item[1],err); result[item[0]]={ok:!!ok,value:ok&&value[0]?ObjC.deepUnwrap(value[0]):null};}); JSON.stringify(result);"
+  ],
+  "cpu_s_host_recorder": 0.051424,
+  "elapsed_s": 0.06527045901748352,
+  "maxrss_bytes_host_recorder": 25575424,
+  "pid": 14265,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "394e874501a8760a282a4ebccf9090593d5383e75c661f967950e4076e23aa64"
+}

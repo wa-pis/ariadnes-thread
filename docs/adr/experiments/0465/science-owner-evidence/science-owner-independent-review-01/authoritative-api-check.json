@@ -1,0 +1,52 @@
+{
+  "OS_commands": 0,
+  "absolute_inputs_proposal_descriptor": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462/starting-validation-plan.json",
+    "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+  },
+  "actual_CI_verdict_executed": false,
+  "all_four_mandatory_CI_jobs_preserved": true,
+  "bound_signatures": {
+    "native_entry.authorize": "(repo: 'Path', path: 'Path', pin: 'str', boundary: 'Boundary', bundle: 'Record') -> 'tuple[Record, Record, Record, Record]'",
+    "native_entry.confirmation": "(repo: 'Path', raw: 'Record', pin: 'str', proposal_pin: 'str', *, standing_grant: 'Record | None' = None) -> 'Record'",
+    "native_entry.initial_action": "(q: 'Record') -> 'str'",
+    "owner.native_argv": "(value: 'Record', path: 'Path', plan_pin: 'str', confirmation_pin: 'str | None' = None) -> 'list[str]'",
+    "owner.pin": "(repo: 'Path', item: 'Record') -> 'Path'",
+    "owner.plan": "(value: 'Record') -> 'Record'",
+    "owner.qualification": "(repo: 'Path', item: 'Record', sources: 'Record') -> 'Record'",
+    "owner.validate_context": "(value: 'Record', path: 'Path', plan_pin: 'str', helper: 'Record', expected_runtime: 'Record', facts: 'Record', argv: 'list[str]', app: 'Record') -> 'Record'"
+  },
+  "candidate_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-independent-review-01/e47_science_owner.py",
+    "sha256": "409cb67b6fd38b58329c3600a68e4aaff499f6a8f8a3e122e6c206d4ab45b12c"
+  },
+  "claims_consumed": 0,
+  "current_CI_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+    "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+  },
+  "current_workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60",
+  "fresh_science_Q_positive_admission": "PENDING actual retained0465 Q/CI/publication; no substitution",
+  "historical_Q_app_mismatch_correctly_refused": true,
+  "launches": 0,
+  "only_workflow_constant_changed": true,
+  "original_CI_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-successor-preparation-01/correction-launch-02/hosted-ci-gate.py",
+    "sha256": "a8050d21521c1a9844514de4f6ad81286ed5206c7092eaf0d72b578e1fab5106"
+  },
+  "passed": true,
+  "physical_integrations": 0,
+  "real_Q_proposal_relative": {
+    "path": "docs/adr/experiments/0462/starting-validation-plan.json",
+    "sha256": "7a5f34d1796c7b906ed389aa405e761e111b657c95ba3f374beda32f6aa87fe7"
+  },
+  "real_historical_Q": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0463-scoped-response/run/qualification.json",
+    "sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b"
+  },
+  "relative_descriptor_resolves_through_owner_pin": true,
+  "schema": "ariadna-science-owner-independent-authoritative-api-check-v1",
+  "science_inputs_require_absolute_external_descriptors": true,
+  "scientific_imports": [],
+  "signals": 0
+}

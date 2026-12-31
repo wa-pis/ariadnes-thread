@@ -1,0 +1,466 @@
+{
+  "all_checks_passed": true,
+  "baseline": {
+    "accepted_physical_cutoff_reserve_kg": 159.93371319719733,
+    "active_axes": [
+      3,
+      4,
+      6
+    ],
+    "global_radius": 1.5,
+    "local_cap": 0.125,
+    "position_m": 8847136868.446993,
+    "speed_m_s": 15.090393837281411
+  },
+  "input_binding_checks": {
+    "countersign_event1_byte_digest_matches": true,
+    "countersign_initial_byte_digest_matches": true,
+    "event0_binds_initial_sha256": true,
+    "event0_model_is_admitted": true,
+    "event1_state_digest_binds_initial_with_event0_model": true,
+    "initial_model_is_not_admitted": true,
+    "new_center_matches_published": true,
+    "new_inputs_match_prior_independent_review_hashes": true,
+    "new_model_matches_published_operative_model": true,
+    "new_no_physical_integrations_or_claims": true,
+    "new_prior_review_gap_matches": true,
+    "new_radius_matches_published": true,
+    "new_source_digest_is_distinct_b3e": true,
+    "published_candidate_is_none": true,
+    "published_confirmed_is_false": true,
+    "published_t3_is_none": true
+  },
+  "limits": [
+    "The latest user message was truncated; no missing claim, requirement, or changed step-selection method is inferred.",
+    "The published solver point is feasible but uncertified; its successful raw optimizer status never made it an admitted correction.",
+    "The new proposal uses unpublished changed runtime source despite its JSON head field retaining the published checkpoint hash; it is not the original published proposal.",
+    "Forecasts concern the saved local affine model. Five-noise and column envelopes are empirical screens, not physical accuracy or curvature bounds.",
+    "A certified restricted local numerical point does not show full-seven-control optimality, physical rank, measured trajectory progress, or mission closure.",
+    "Full source/native Q, hosted CI, successor preflight and a new correction are outside this saved-data check."
+  ],
+  "method": "Stdlib byte hashes and read-only git show; independently derived float affine/normalized quadratic arithmetic and exact Fraction supporting-hyperplane bound. No project imports, helpers, tests, native calls, optimizer, physical integrations, or canonical writes.",
+  "new_unpublished_proposal": {
+    "action": "dispatch",
+    "admitted": true,
+    "all_checks_passed": true,
+    "box_support_stationarity_term": 1.0657704507087454e-12,
+    "certificate_passed": true,
+    "checks": {
+      "all_dual_nonnegative": true,
+      "all_prediction_float_words_match": true,
+      "analytic_reserve_matches": true,
+      "caps_match": true,
+      "certificate_pass_matches": true,
+      "complementarity_matches": true,
+      "constraint_gradients_float_arithmetic_match": true,
+      "constraints_float_arithmetic_match": true,
+      "exact_feasibility_matches": true,
+      "gap_fraction_matches": true,
+      "gap_rounding_matches": true,
+      "global_radius_unchanged": true,
+      "gradient_float_arithmetic_matches": true,
+      "inactive_offset_words_exact_zero": true,
+      "initial_norms_match": true,
+      "lower_bound_rounding_matches": true,
+      "objective_exact_rounding_matches": true,
+      "objective_float_arithmetic_matches": true,
+      "raw_solver_point_maps_to_selected_offset": true,
+      "represented_controls_match": true,
+      "represented_reserve_matches": true,
+      "scope_axes_and_cap_match": true,
+      "stationarity_matches": true
+    },
+    "classification": "certified-scoped-affine-proposal",
+    "complementarity_sum": 1.816245882188019e-09,
+    "forecasts": [
+      {
+        "block": 0,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          884713685.0806881,
+          884713685.0806882
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.008846682008645246,
+        "five_noise_physical_units": 17.631265956464865,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 17.640111446380615,
+        "gate_normalized_norm": 884713685.0806881,
+        "gate_unit": "10 m",
+        "level": "fine",
+        "reported_gain_physical_units": 17.64011263847351,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 1,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          146821.5664907579,
+          146821.56649075792
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.4082330501518696,
+        "five_noise_physical_units": 4.1380537510327885e-06,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 0.4082371882056177,
+        "gate_normalized_norm": 146821.5664907579,
+        "gate_unit": "0.0001 m/s",
+        "level": "fine",
+        "reported_gain_physical_units": 0.40823718820562066,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 0,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          884713685.0799057,
+          884713685.0799059
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.01667038768186302,
+        "five_noise_physical_units": 17.631265956464865,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 17.647935152053833,
+        "gate_normalized_norm": 884713685.0799057,
+        "gate_unit": "10 m",
+        "level": "coarse",
+        "reported_gain_physical_units": 17.64793634414673,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 1,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          146821.65114470222,
+          146821.65114470225
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.4082245847574366,
+        "five_noise_physical_units": 4.1380537510327885e-06,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 0.4082287228111847,
+        "gate_normalized_norm": 146821.65114470222,
+        "gate_unit": "0.0001 m/s",
+        "level": "coarse",
+        "reported_gain_physical_units": 0.40822872281118766,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      }
+    ],
+    "gap": 1.8173116526387276e-09,
+    "lower_bound": 0.9733131372508048,
+    "nonzero_dual_rows": [
+      {
+        "exact_constraint_as_float": -9.999109758196914e-13,
+        "index": 23,
+        "minus_lambda_g": 1.8156426506080073e-09,
+        "multiplier": 1815.8043010975132
+      },
+      {
+        "exact_constraint_as_float": -1.884274721389363e-12,
+        "index": 25,
+        "minus_lambda_g": 6.032315800115723e-13,
+        "multiplier": 0.3201399313826074
+      }
+    ],
+    "objective": 0.9733131390681166,
+    "offset_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7ee64b13ece85p-6",
+      "-0x1.0813c8947144dp-5",
+      "0x0.0p+0",
+      "-0x1.5a57d528e2587p-6"
+    ],
+    "offset_normalized": [
+      0.0,
+      0.0,
+      0.0,
+      0.02337033588237471,
+      -0.032235996015096725,
+      0.0,
+      -0.021139104999325944
+    ],
+    "point_scope": "solver-point",
+    "raw_solver_coordinate_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7ee64b13ece85p-3",
+      "-0x1.0813c8947144dp-2",
+      "0x0.0p+0",
+      "-0x1.5a57d528e2587p-3"
+    ],
+    "reason": null,
+    "tolerance": 1e-07
+  },
+  "prior_authorship": "None of the source, original reviews, or proposal artifacts.",
+  "published_commit": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+  "published_proposal": {
+    "action": "stop",
+    "admitted": false,
+    "all_checks_passed": true,
+    "box_support_stationarity_term": 1.0472659277091628e-11,
+    "certificate_passed": false,
+    "checks": {
+      "all_dual_nonnegative": true,
+      "all_prediction_float_words_match": true,
+      "analytic_reserve_matches": true,
+      "caps_match": true,
+      "certificate_pass_matches": true,
+      "complementarity_matches": true,
+      "constraint_gradients_float_arithmetic_match": true,
+      "constraints_float_arithmetic_match": true,
+      "exact_feasibility_matches": true,
+      "gap_fraction_matches": true,
+      "gap_rounding_matches": true,
+      "global_radius_unchanged": true,
+      "gradient_float_arithmetic_matches": true,
+      "inactive_offset_words_exact_zero": true,
+      "initial_norms_match": true,
+      "lower_bound_rounding_matches": true,
+      "objective_exact_rounding_matches": true,
+      "objective_float_arithmetic_matches": true,
+      "raw_solver_point_maps_to_selected_offset": true,
+      "represented_controls_match": true,
+      "represented_reserve_matches": true,
+      "scope_axes_and_cap_match": true,
+      "stationarity_matches": true
+    },
+    "classification": "numerical-error",
+    "complementarity_sum": 1.816131839294761e-07,
+    "forecasts": [
+      {
+        "block": 0,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          884713684.9931014,
+          884713684.9931015
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.8847130951251003,
+        "five_noise_physical_units": 17.631265956464865,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 18.515979051589966,
+        "gate_normalized_norm": 884713684.9931015,
+        "gate_unit": "10 m",
+        "level": "fine",
+        "reported_gain_physical_units": 18.515979051589966,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 1,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          146821.59439250175,
+          146821.59439250178
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.4082302599774808,
+        "five_noise_physical_units": 4.1380537510327885e-06,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 0.40823439803123185,
+        "gate_normalized_norm": 146821.59439250178,
+        "gate_unit": "0.0001 m/s",
+        "level": "fine",
+        "reported_gain_physical_units": 0.40823439803123185,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 0,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          884713684.9923195,
+          884713684.9923196
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.8925320324267361,
+        "five_noise_physical_units": 17.631265956464865,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 18.5237979888916,
+        "gate_normalized_norm": 884713684.9923196,
+        "gate_unit": "10 m",
+        "level": "coarse",
+        "reported_gain_physical_units": 18.5237979888916,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      },
+      {
+        "block": 1,
+        "exact_original_affine_cap_feasible": true,
+        "exact_unrounded_affine_norm_bracket_gate_units": [
+          146821.6790636384,
+          146821.67906363844
+        ],
+        "fine_gain_above_five_noise_physical_units": 0.4082217928638176,
+        "five_noise_physical_units": 4.1380537510327885e-06,
+        "gain_lower_bound_relative_to_saved_initial_norm_physical_units": 0.4082259309175657,
+        "gate_normalized_norm": 146821.6790636384,
+        "gate_unit": "0.0001 m/s",
+        "level": "coarse",
+        "reported_gain_physical_units": 0.40822593091756865,
+        "reported_norm_matches_float": true,
+        "reported_reduction_matches_float": true
+      }
+    ],
+    "gap": 1.816236565887532e-07,
+    "lower_bound": 0.9733131372408744,
+    "nonzero_dual_rows": [
+      {
+        "exact_constraint_as_float": -9.999995388133178e-11,
+        "index": 23,
+        "minus_lambda_g": 1.815230843764453e-07,
+        "multiplier": 1815.2316809251295
+      },
+      {
+        "exact_constraint_as_float": -1.008837847749753e-10,
+        "index": 25,
+        "minus_lambda_g": 9.009955303079514e-11,
+        "multiplier": 0.8931024270328998
+      }
+    ],
+    "objective": 0.973313318864531,
+    "offset_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7f08313762397p-6",
+      "-0x1.0813ad02bbed3p-5",
+      "0x0.0p+0",
+      "-0x1.5a6b49de486f1p-6"
+    ],
+    "offset_normalized": [
+      0.0,
+      0.0,
+      0.0,
+      0.023378418028673655,
+      -0.032235944663509784,
+      0.0,
+      -0.021143743645672456
+    ],
+    "point_scope": "solver-point",
+    "raw_solver_coordinate_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.7f08313762397p-3",
+      "-0x1.0813ad02bbed3p-2",
+      "0x0.0p+0",
+      "-0x1.5a6b49de486f1p-3"
+    ],
+    "reason": "uncertified-constrained-solution",
+    "tolerance": 1e-07
+  },
+  "reviewed_at_utc": "2026-12-30T16:29:57.807898+00:00",
+  "reviewer": "/root/published_step_check_v2",
+  "schema": "ariadna-independent-published-scoped-step-check-v1",
+  "stencil": {
+    "baseline_scaled_matches_saved": true,
+    "coarse_matrix": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        15429.41536064087,
+        -581.56711654663,
+        0.0,
+        42695.84835471938
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -5206.41338500956,
+        4097.05141601562,
+        0.0,
+        9760.910192870708
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -2186.261386108312,
+        -15204.13678894041,
+        0.0,
+        4848.718710326956
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -977397.939664404,
+        41264.897965520446,
+        0.0,
+        -1704832.2425828574
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        385804.24703541276,
+        -233969.53157769612,
+        0.0,
+        664208.0351531466
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        157220.2967279253,
+        942312.924771085,
+        0.0,
+        283099.8436610368
+      ]
+    ],
+    "fine_matrix": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        15429.519928742413,
+        -581.5705245971672,
+        0.0,
+        42696.393448641575
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -5206.453137207355,
+        4097.0788574218695,
+        0.0,
+        9760.885095215452
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -2186.278936767714,
+        -15204.246026611308,
+        0.0,
+        4848.715728760067
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        -977405.5847117295,
+        41265.18799515901,
+        0.0,
+        -1704856.270232664
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        385807.5838362232,
+        -233971.51485519283,
+        0.0,
+        664221.8164459727
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        157221.76108491406,
+        942321.12838882,
+        0.0,
+        283105.7468068371
+      ]
+    ],
+    "matrix_words_match_saved": true,
+    "row_count": 13
+  }
+}

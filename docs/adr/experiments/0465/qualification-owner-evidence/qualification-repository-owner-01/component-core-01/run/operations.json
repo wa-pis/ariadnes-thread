@@ -1,0 +1,686 @@
+{
+  "operations": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/job.plist"
+          ],
+          "birth": [
+            1798660219,
+            745382
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32644,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660219745313000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.app-quit-relaunch\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660219749555000
+    },
+    {
+      "argv": [
+        "/usr/bin/open",
+        "-n",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app",
+        "--args",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch",
+        "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660219753651000
+    },
+    {
+      "argv": [
+        "/usr/bin/open",
+        "-n",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/ArtificialClient.app",
+        "--args",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/app-quit-relaunch",
+        "-"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660220423642000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/job.plist"
+          ],
+          "birth": [
+            1798660221,
+            55462
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32654,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660221055346000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.duplicate-active = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-active/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.duplicate-active\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660221064838000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "-p",
+            "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+          ],
+          "birth": [
+            1798660221,
+            75316
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32656,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "32657\n",
+      "time_ns": 1798660221075190000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/job.plist"
+          ],
+          "birth": [
+            1798660221,
+            406413
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32660,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660221406275000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/duplicate-consumed/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.duplicate-consumed\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660221415500000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "-p",
+            "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+          ],
+          "birth": [
+            1798660221,
+            425453
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32662,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "32663\n",
+      "time_ns": 1798660221425364000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/job.plist"
+          ],
+          "birth": [
+            1798660221,
+            646489
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32666,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660221646265000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/explicit-cancel/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.explicit-cancel\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660221656110000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "-p",
+            "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+          ],
+          "birth": [
+            1798660221,
+            667398
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32668,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "32669\n",
+      "time_ns": 1798660221667187000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kill",
+        "SIGTERM",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660221832897000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.explicit-cancel\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660221896098000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/job.plist"
+          ],
+          "birth": [
+            1798660222,
+            116630
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32677,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660222116376000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.worker-death = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.worker-death\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660222130387000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "-p",
+            "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+          ],
+          "birth": [
+            1798660222,
+            143299
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32679,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "32680\n",
+      "time_ns": 1798660222143181000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.worker-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660222421554000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/job.plist"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "bootstrap",
+            "gui/501",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/job.plist"
+          ],
+          "birth": [
+            1798660222,
+            643438
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32762,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660222643262000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "gui/501/org.ariadna.e47.repositorycore01.observer-death = {\n\tactive count = 0\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/job.plist\n\ttype = LaunchAgent\n\tstate = not running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/observer-death/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositorycore01.observer-death\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 0\n\tlast exit code = (never exited)\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "time_ns": 1798660222655832000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kickstart",
+        "-p",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": {
+        "identity": {
+          "argv": [
+            "/bin/launchctl",
+            "kickstart",
+            "-p",
+            "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+          ],
+          "birth": [
+            1798660222,
+            672056
+          ],
+          "coalitions": [
+            71885,
+            71886
+          ],
+          "executable": "/bin/launchctl",
+          "pid": 32764,
+          "ppid": 32643
+        },
+        "responsible_pid": 32642
+      },
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "32765\n",
+      "time_ns": 1798660222671919000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "kill",
+        "SIGKILL",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": null,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "time_ns": 1798660222902486000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.observer-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660222915549000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223128340000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.observer-death"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.observer-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223136962000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223148667000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.worker-death"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.worker-death\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223159390000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223168794000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.explicit-cancel"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.explicit-cancel\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223178665000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223182640000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-consumed"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.duplicate-consumed\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223186531000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223190472000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.duplicate-active"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.duplicate-active\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223194293000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "bootout",
+        "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+      ],
+      "registration": null,
+      "returncode": 3,
+      "stderr": "Boot-out failed: 3: No such process\n",
+      "stdout": "",
+      "time_ns": 1798660223197969000
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.e47.repositorycore01.app-quit-relaunch"
+      ],
+      "registration": null,
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.e47.repositorycore01.app-quit-relaunch\" in domain for user gui: 501\n",
+      "stdout": "",
+      "time_ns": 1798660223201331000
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "operations": [
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.app_quit_relaunch"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.app_quit_relaunch\" in domain for user gui: 501\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.explicit_cancel"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.explicit_cancel\" in domain for user gui: 501\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.worker_death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.worker_death\" in domain for user gui: 501\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.observer_death"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.observer_death\" in domain for user gui: 501\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.active"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.active\" in domain for user gui: 501\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/launchctl",
+        "print",
+        "gui/501/org.ariadna.manufactured.consumed"
+      ],
+      "returncode": 113,
+      "stderr": "Bad request.\nCould not find service \"org.ariadna.manufactured.consumed\" in domain for user gui: 501\n",
+      "stdout": ""
+    }
+  ]
+}

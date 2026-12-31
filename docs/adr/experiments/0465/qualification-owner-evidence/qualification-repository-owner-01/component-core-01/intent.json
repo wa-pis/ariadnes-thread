@@ -1,0 +1,19 @@
+{
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01",
+  "pins": {
+    "controller": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-controller.py",
+      "sha256": "32a065811ea749b6ea83ae803885a44a68c840cb38d58960e8bfcef5d6550a5f"
+    },
+    "native_binary": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    "python": {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2"
+    }
+  },
+  "schema": "ariadna-finite-full-owner-intent-v1",
+  "scope": "fresh finite five-case maintained component proof, no science"
+}

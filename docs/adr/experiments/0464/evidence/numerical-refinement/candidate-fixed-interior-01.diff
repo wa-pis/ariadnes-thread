@@ -1,0 +1,11 @@
+--- current/optimization.py
++++ candidate-fixed-interior-01/optimization.py
+@@ -22,7 +22,7 @@
+ # Relative accuracy of the dimensionless convex objective, not a physical gate.
+ GAP_TOLERANCE = 1e-7
+ # Solve strictly inside the separately audited caps; protects boundary rounding.
+-SOLVER_INTERIOR = 1e-10
++SOLVER_INTERIOR = 1e-12
+ CLOSED_SOLVER_INTERIOR = 1e-8
+ SOLVER_OBJECTIVE_SCALE = 1.0
+ SOLVER_FTOL = 1e-16

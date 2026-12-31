@@ -1,0 +1,55 @@
+{
+  "actual_ci_report": {
+    "bytes": 10784,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-portable-failure-01/report-v2.json",
+    "sha256": "79c2c22fc082a5a4c2cb03bf638f9d20212d5f8e1887dcf415e0b8e60c5a6c39"
+  },
+  "all_389_lock_urls_equal": true,
+  "ci_python_binary_sha256": "20efff3e08c2b233b0e506f5ee4b85665aaba3c7ccb99ddbda89baeb519a8c5f",
+  "limits": [
+    "Local x86_64 package environment executes under emulation on the existing aarch64 Colima default VM.",
+    "Exact package URL/build lock matches; local Python installation binary hash is different from hosted CI. No byte-identical hosted runtime claim.",
+    "Local Linux6.8/glibc2.41 differs from hosted Ubuntu kernel/glibc. Tests bind their own actual local runtime before manufacturing hashes.",
+    "No Tudat/SPICE/NumPy/SciPy imports occurred in the metadata check. Subsequent isolated manufactured tests permit synthetic NumPy/SciPy only."
+  ],
+  "local_metadata": {
+    "bytes": 1919,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-runtime-facts-01.stdout",
+    "sha256": "a2ebd74ed363fcd27c985fe5b5f70812779d90015d322d23ab891a21494c9798"
+  },
+  "local_python_binary_sha256": "820cdd8cf64fb447b182f0a24649a61ede624660e01c74492af528d94faa99ab",
+  "packages": {
+    "numpy": {
+      "actual_ci": "numpy-1.26.4-py312heda63a1_0",
+      "equal_build": true,
+      "local_actual": "numpy-1.26.4-py312heda63a1_0"
+    },
+    "python": {
+      "actual_ci": "python-3.12.14-h5f976f7_3_cpython",
+      "equal_build": true,
+      "local_actual": "python-3.12.14-h5f976f7_3_cpython"
+    },
+    "scipy": {
+      "actual_ci": "scipy-1.17.1-py312h54fa4ab_1",
+      "equal_build": true,
+      "local_actual": "scipy-1.17.1-py312h54fa4ab_1"
+    },
+    "spiceypy": {
+      "actual_ci": "spiceypy-8.2.0-py312h0ec8046_1",
+      "equal_build": true,
+      "local_actual": "spiceypy-8.2.0-py312h0ec8046_1"
+    },
+    "tudat-resources": {
+      "actual_ci": "tudat-resources-2.4-h68c723b_5",
+      "equal_build": true,
+      "local_actual": "tudat-resources-2.4-h68c723b_5"
+    },
+    "tudatpy": {
+      "actual_ci": "tudatpy-1.0.0-py312h3558349_3",
+      "equal_build": true,
+      "local_actual": "tudatpy-1.0.0-py312h3558349_3"
+    }
+  },
+  "python_binary_identical_to_ci": false,
+  "schema": "ariadna-ci756-local-linux-runtime-comparison-v1"
+}

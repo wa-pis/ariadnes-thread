@@ -1,0 +1,59 @@
+{
+  "actual_native_boundary_store": true,
+  "actual_open_seed_review_reconstruction": true,
+  "actual_prepare_initial_action": true,
+  "canonical_writes": 0,
+  "claims": 0,
+  "cpu_s": 379.389257,
+  "elapsed_s": 400.60118800000055,
+  "forbidden_import_attempts": [],
+  "global_radius_hex": "0x1.8000000000000p+0",
+  "initial_action": "frozen-proposal",
+  "initial_model_admitted": true,
+  "initial_model_kind": "coordinate-observed",
+  "initial_state_unchanged": true,
+  "lineage": {
+    "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/checked-prefix.json",
+      "sha256": "7dad4b64e64b6cdb484b8f1ae9b325bf2be1607226763af2c62e95120a6dbcf2"
+    },
+    "seed": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/seed-review.json",
+      "sha256": "ceaa6f50299ea762deb6edd9234d6f138f2b799f31b96bd176c17888931e4298"
+    }
+  },
+  "local_cap": 0.125,
+  "maximum_resident_set_size_bytes": 1573208064,
+  "native_dispatches": 0,
+  "optimizer_calls": 0,
+  "passed": true,
+  "physical_validation": false,
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/proposal/proposal.json",
+    "sha256": "12691ff0f2b91025c97e95e15bc2e9b34e22593699a461eb3156d69126489565"
+  },
+  "proposal_admitted": true,
+  "qualification_authority": false,
+  "qualified": false,
+  "retained_execution_authorized": false,
+  "runtime_sha256": "981ee6a4b664c40522fcb9fce728e8b1e536a6d05fcf20af394454ba54d7a7d0",
+  "schema": "ariadna-e47-scoped-frozen-proposal-assembly-v1",
+  "scientific_imports": [],
+  "selected_axes": [
+    3,
+    4,
+    6
+  ],
+  "source_count": 184,
+  "source_runtime_unchanged": true,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "static_seed_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/result.json",
+    "sha256": "6ecc82a6cb5a1efcc012af8b48fb699041b77a9744c65641d6fcbe3e69f56679"
+  }
+}

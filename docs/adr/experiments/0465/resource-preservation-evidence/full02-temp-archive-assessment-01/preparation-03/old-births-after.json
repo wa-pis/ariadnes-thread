@@ -1,0 +1,91 @@
+{
+  "all_original_births_absent": true,
+  "rows": [
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798631850,
+        532718
+      ],
+      "pid": 7349,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798631850,
+        665293
+      ],
+      "pid": 7354,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798631858,
+        251452
+      ],
+      "pid": 7384,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798646840,
+        626502
+      ],
+      "pid": 68686,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798646841,
+        202238
+      ],
+      "pid": 68689,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798646842,
+        54286
+      ],
+      "pid": 68708,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth": [
+        1798631872,
+        137852
+      ],
+      "pid": 7460,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    }
+  ],
+  "scope": "proc_pidinfo exact seven known PIDs only; no signals or process enumeration",
+  "time_ns": 1798692618353039000
+}

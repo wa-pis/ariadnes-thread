@@ -1,0 +1,148 @@
+{
+  "identities": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+        "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "ENV=space-nav",
+        "check"
+      ],
+      "birth": [
+        1798662521,
+        969215
+      ],
+      "coalitions": [
+        72471,
+        72472
+      ],
+      "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/gnumake",
+      "pid": 40373,
+      "ppid": 40304
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+        "/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+        "run",
+        "--no-capture-output",
+        "-n",
+        "space-nav",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--offline"
+      ],
+      "birth": [
+        1798662524,
+        565178
+      ],
+      "coalitions": [
+        72471,
+        72472
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/bin/python3.14",
+      "pid": 40396,
+      "ppid": 40373
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpqct81gn9"
+      ],
+      "birth": [
+        1798662524,
+        819585
+      ],
+      "coalitions": [
+        72471,
+        72472
+      ],
+      "executable": "/bin/bash",
+      "pid": 40397,
+      "ppid": 40396
+    },
+    {
+      "argv": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "-ra",
+        "--offline"
+      ],
+      "birth": [
+        1798662525,
+        601231
+      ],
+      "coalitions": [
+        72471,
+        72472
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 40416,
+      "ppid": 40397
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/ignition-complete-cold0/cold_ignition.py",
+        "audit",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/ignition-complete-cold0/run",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/ignition-complete-cold0/repo",
+        "--ignition-rebaseline"
+      ],
+      "birth": [
+        1798667550,
+        489772
+      ],
+      "coalitions": [
+        72471,
+        72472
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 77987,
+      "ppid": 40416
+    }
+  ],
+  "initial_make": {
+    "argv": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "ENV=space-nav",
+      "check"
+    ],
+    "birth": [
+      1798662521,
+      969215
+    ],
+    "coalitions": [
+      72471,
+      72472
+    ],
+    "executable": "/usr/bin/git",
+    "pid": 40373,
+    "ppid": 40304
+  },
+  "ps_argv": [
+    "/bin/ps",
+    "-p",
+    "40373,40396,40397,40416,77987",
+    "-o",
+    "pid=,ppid=,etime=,time=,%cpu=,rss=,comm="
+  ],
+  "ps_returncode": 0,
+  "ps_stderr": "",
+  "ps_stdout": "40373 40304 01:26:09   0:00.01   0.0    704 /Applications/Xcode.app/Contents/Developer/usr/bin/make\n40396 40373 01:26:06   0:00.25   0.0  27280 /opt/homebrew/Caskroom/miniforge/base/bin/python\n40397 40396 01:26:06   0:00.01   0.0   1184 /bin/bash\n40416 40397 01:26:05  20:28.43   0.0 1048848 python\n77987 40416    02:20   2:19.74 100.0 307152 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python\n",
+  "same_birth_after": {
+    "40373": true,
+    "40396": true,
+    "40397": true,
+    "40416": true,
+    "77987": true
+  },
+  "scope": "Read-only scoped descendants of actual Full03 Make; no global PID enumeration or signals",
+  "time_ns": 1798667690371499000
+}

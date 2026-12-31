@@ -1,0 +1,87 @@
+[
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/run-full.py",
+    "bytes": 7008,
+    "sha256": "ba096043bfa81bcdbb0d8dc7f84b44ada4e7956e12d379d7b689b3760ab08cb8",
+    "relevant_lines": [
+      {
+        "line": 96,
+        "text": "           PYTEST_ADDOPTS='-o cache_dir=' + str(OUTPUT / 'pytest-cache'),"
+      },
+      {
+        "line": 97,
+        "text": "           PYTEST_DEBUG_TEMPROOT=str(OUTPUT / 'pytest'))"
+      },
+      {
+        "line": 101,
+        "text": "                             'PYTHONDONTWRITEBYTECODE', 'PYTEST_ADDOPTS', 'PYTEST_DEBUG_TEMPROOT')}})"
+      }
+    ]
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/retain-e47.py",
+    "bytes": 38745,
+    "sha256": "48879ade2d74db1f5e3f981d3e88081f1b5068f841669fbd08c99643067152d8",
+    "relevant_lines": [
+      {
+        "line": 228,
+        "text": "def fixture(full: Path, pattern: str, name: str, generation: Path | None = None) -> Path:"
+      },
+      {
+        "line": 283,
+        "text": "def retain_package(repo: Path, output: Path, data: Record) -> Record:"
+      },
+      {
+        "line": 527,
+        "text": "    fixed = fixture(full, 'test_frozen_ignition_clock_ori*', 'native-controls-pack.json')"
+      },
+      {
+        "line": 528,
+        "text": "    dynamic = fixture(full, 'test_dynamic_native_prefix_*', 'dynamic-native-controls-pack.json', fixed.parent)"
+      }
+    ]
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/make.stdout",
+    "bytes": 17151,
+    "sha256": "f9bf9ddcee420ed47ae5ef2119e6f849b6eb234f9eb44055a7e55897d82c83b1"
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/make.stderr",
+    "bytes": 37,
+    "sha256": "7340771113bb1a423606bd916c7dd31e118e4cfbce0c0fd593d412755b90eb9d"
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/observer-exit.json",
+    "bytes": 973,
+    "sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a"
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-interruption-01/root-observation-01.json",
+    "bytes": 1464,
+    "sha256": "1f1fee0576d4b337c48d26618fd97bab0dc58c8a8f023fe84b62f15c7521dfb7"
+  },
+  {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retain-e47.py",
+    "bytes": 45998,
+    "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24",
+    "relevant_lines": [
+      {
+        "line": 301,
+        "text": "def fixture(full: Path, pattern: str, name: str, generation: Path | None = None) -> Path:"
+      },
+      {
+        "line": 356,
+        "text": "def retain_package(repo: Path, output: Path, data: Record) -> Record:"
+      },
+      {
+        "line": 613,
+        "text": "    fixed = fixture(full, 'test_frozen_ignition_clock_ori*', 'native-controls-pack.json')"
+      },
+      {
+        "line": 614,
+        "text": "    dynamic = fixture(full, 'test_dynamic_native_prefix_*', 'dynamic-native-controls-pack.json', fixed.parent)"
+      }
+    ]
+  }
+]

@@ -1,0 +1,694 @@
+{
+  "all_checks_passed": true,
+  "case_count": 10,
+  "cases": [
+    {
+      "active_radius": 0.125,
+      "all_checks_passed": true,
+      "axes": [
+        3,
+        4,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "14344078115855781",
+          "9007199254740992"
+        ],
+        [
+          "25623380969890393",
+          "4503599627370496"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "3710758148192381",
+          "4194304"
+        ],
+        [
+          "2592509209683123",
+          "17179869184"
+        ]
+      ],
+      "radius": 1.5,
+      "scoped": true,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": true
+    },
+    {
+      "active_radius": 8.0,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "140737488355328"
+        ],
+        [
+          "5043149775955821437",
+          "9007199254740992"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 8.0,
+      "scoped": false,
+      "stage_count": 1,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 4.0,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "281474976710656"
+        ],
+        [
+          "5043149775955821437",
+          "18014398509481984"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 4.0,
+      "scoped": false,
+      "stage_count": 2,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 2.0,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "562949953421312"
+        ],
+        [
+          "5043149775955821437",
+          "36028797018963968"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 2.0,
+      "scoped": false,
+      "stage_count": 1,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 1.5,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "6533869645926696525",
+          "2251799813685248"
+        ],
+        [
+          "15129449327867464311",
+          "144115188075855872"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 1.5,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 1.0,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "1125899906842624"
+        ],
+        [
+          "5043149775955821437",
+          "72057594037927936"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 1.0,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 0.5,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "2251799813685248"
+        ],
+        [
+          "5043149775955821437",
+          "144115188075855872"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 0.5,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 0.03125,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "36028797018963968"
+        ],
+        [
+          "5043149775955821437",
+          "2305843009213693952"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 0.03125,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 0.0009765625,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "1152921504606846976"
+        ],
+        [
+          "5043149775955821437",
+          "73786976294838206464"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 0.0009765625,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    },
+    {
+      "active_radius": 0.00048828125,
+      "all_checks_passed": true,
+      "axes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "baseline_closed_blocks": [
+        false,
+        false
+      ],
+      "empirical_box_envelope_gate_units": [
+        [
+          "2177956548642232175",
+          "2305843009213693952"
+        ],
+        [
+          "5043149775955821437",
+          "147573952589676412928"
+        ]
+      ],
+      "original_progress_caps_gate_units": [
+        [
+          "1870396048482577",
+          "2097152"
+        ],
+        [
+          "2039400949815385",
+          "4294967296"
+        ]
+      ],
+      "radius": 0.00048828125,
+      "scoped": false,
+      "stage_count": 5,
+      "stages": [
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-0"
+        },
+        {
+          "additional_cones": 2,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "endpoint-1"
+        },
+        {
+          "additional_cones": 4,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "regret"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "position-polish"
+        },
+        {
+          "additional_cones": 6,
+          "all_operands_bound_to_saved_input": true,
+          "core_cap_count": 4,
+          "kind": "velocity-polish"
+        }
+      ],
+      "undefined_complement_fixed_in_box": false
+    }
+  ],
+  "driver_sha256": "7ad8c4188607ae35a49c54182a9779c0f108a21910b026e0ec9d160616008432",
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+      "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/new-default-scoped-proposal-03.json",
+      "sha256": "0515f9d314114aea482fe59296b1d180afc3d924f1d2001003f10b45e67e8b5a"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/measured-e46-new-default-comparison-03.json",
+      "sha256": "5d46fcd146c6ea188a5f7221793d39839d217b3337d1bf9d809bbdbda6284755"
+    }
+  ],
+  "no_project_or_third_party_imports": true,
+  "resources": {
+    "cpu_s": 0.08554500000000001,
+    "maximum_rss_native": 106708992,
+    "wall_s": 0.08699033300217707
+  },
+  "schema": "independent-saved-finite-model-conic-semantic-binding-v1",
+  "scope": "Saved finite affine response, original progress/domain/trust and empirical uncertainty. Cross terms and nonlinear physics remain unbounded.",
+  "stage_count": 39
+}

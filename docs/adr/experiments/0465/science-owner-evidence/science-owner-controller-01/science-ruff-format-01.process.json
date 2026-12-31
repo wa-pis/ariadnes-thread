@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+    "format",
+    "--check",
+    "scripts/e47_science_owner.py",
+    "tests/test_e47_science_owner.py"
+  ],
+  "cpu_s_host_recorder": 0.011694,
+  "elapsed_s": 0.011631916990154423,
+  "maxrss_bytes_host_recorder": 18219008,
+  "pid": 36387,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+}

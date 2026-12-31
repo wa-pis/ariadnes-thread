@@ -1,0 +1,164 @@
+[
+  {
+    "admitted": false,
+    "analytic_upper": 0.019999799274359784,
+    "beta": 0.31622776601683794,
+    "certificate": {
+      "complementarity_inf": 4.4990508404182886e-07,
+      "feasible": true,
+      "gap": 4.4990508426602355e-07,
+      "gap_fraction": [
+        "109252076457224903877344660722585769785707121863043137403869644025697140165735",
+        "242833611528216133864932738352939863330300854881517440156476551217363035650651062272"
+      ],
+      "lower_bound": 0.9050009032627817,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050013531678659,
+      "passed": false,
+      "primal_violation": 0.0,
+      "stationarity_inf": 2.197987481949783e-16,
+      "tolerance": 1e-07
+    },
+    "eps": 0.001,
+    "margin": 1e-10,
+    "nfev": 17,
+    "nit": 12,
+    "point": 0.019999699273897092,
+    "reason": "uncertified-constrained-solution"
+  },
+  {
+    "admitted": true,
+    "analytic_upper": 0.019999799274359784,
+    "beta": 0.31622776601683794,
+    "certificate": {
+      "complementarity_inf": 4.498604639435105e-09,
+      "feasible": true,
+      "gap": 4.498605744740196e-09,
+      "gap_fraction": [
+        "273103169959210576115135528531572411352706351825704117651682847314820433003",
+        "60708402882054033466233184588234965832575213720379360039119137804340758912662765568"
+      ],
+      "lower_bound": 0.9050009032651556,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050009077637614,
+      "passed": true,
+      "primal_violation": 0.0,
+      "stationarity_inf": 1.1278621059409024e-15,
+      "tolerance": 1e-07
+    },
+    "eps": 0.001,
+    "margin": 1e-12,
+    "nfev": 38,
+    "nit": 14,
+    "point": 0.01999979827444883,
+    "reason": null
+  },
+  {
+    "admitted": false,
+    "analytic_upper": 0.019999972723615648,
+    "beta": 0.1,
+    "certificate": {
+      "complementarity_inf": 4.499604118557037e-06,
+      "feasible": true,
+      "gap": 4.49960411910221e-06,
+      "gap_fraction": [
+        "559439420768679593298420315139763248691231096158257074546204258792770639228117591",
+        "124330809102446660538845562036705210025114037699336929360115994223289874253133343883264"
+      ],
+      "lower_bound": 0.9050001225055442,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050046221096634,
+      "passed": false,
+      "primal_violation": 0.0,
+      "stationarity_inf": 5.562987086098508e-16,
+      "tolerance": 1e-07
+    },
+    "eps": 0.0001,
+    "margin": 1e-10,
+    "nfev": 142,
+    "nit": 29,
+    "point": 0.019998972845069855,
+    "reason": "uncertified-constrained-solution"
+  },
+  {
+    "admitted": true,
+    "analytic_upper": 0.019999972723615648,
+    "beta": 0.1,
+    "certificate": {
+      "complementarity_inf": 4.4998352558203126e-08,
+      "feasible": true,
+      "gap": 4.499835348961794e-08,
+      "gap_fraction": [
+        "87416901525657852428876824916084512113569387599886302690624125763133646192599",
+        "1942668892225729070919461906823518906642406839052139521251812409738904285205208498176"
+      ],
+      "lower_bound": 0.9050001227429866,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050001677413401,
+      "passed": true,
+      "primal_violation": 0.0,
+      "stationarity_inf": 9.131518092501583e-16,
+      "tolerance": 1e-07
+    },
+    "eps": 0.0001,
+    "margin": 1e-12,
+    "nfev": 15,
+    "nit": 12,
+    "point": 0.0199999627237666,
+    "reason": null
+  },
+  {
+    "admitted": false,
+    "analytic_upper": 0.01999992523571844,
+    "beta": 0.03162277660168379,
+    "certificate": {
+      "complementarity_inf": 4.5047043255776644e-05,
+      "feasible": true,
+      "gap": 4.5047043257350905e-05,
+      "gap_fraction": [
+        "22402941343437408103698712174156804903817822618417506098585052058306082875775835439",
+        "497323236409786642155382248146820840100456150797347717440463976893159497012533375533056"
+      ],
+      "lower_bound": 0.9050003126413149,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050453596845722,
+      "passed": false,
+      "primal_violation": 0.0,
+      "stationarity_inf": 1.6063673004315324e-15,
+      "tolerance": 1e-07
+    },
+    "eps": 1e-05,
+    "margin": 1e-10,
+    "nfev": 39,
+    "nit": 17,
+    "point": 0.01998992032993305,
+    "reason": "uncertified-constrained-solution"
+  },
+  {
+    "admitted": false,
+    "analytic_upper": 0.01999992523571844,
+    "beta": 0.03162277660168379,
+    "certificate": {
+      "complementarity_inf": 4.499822928665645e-07,
+      "feasible": true,
+      "gap": 4.4998229348278974e-07,
+      "gap_fraction": [
+        "27973331315244929067039921284151688954612779003531096335224928580292303063448991",
+        "62165404551223330269422781018352605012557018849668464680057997111644937126566671941632"
+      ],
+      "lower_bound": 0.9050003364362338,
+      "method": "exact-rational-convex-box-lower-bound-v1",
+      "objective": 0.9050007864185273,
+      "passed": false,
+      "primal_violation": 0.0,
+      "stationarity_inf": 6.041425130990655e-16,
+      "tolerance": 1e-07
+    },
+    "eps": 1e-05,
+    "margin": 1e-12,
+    "nfev": 13,
+    "nit": 12,
+    "point": 0.019999825240028198,
+    "reason": "uncertified-constrained-solution"
+  }
+]

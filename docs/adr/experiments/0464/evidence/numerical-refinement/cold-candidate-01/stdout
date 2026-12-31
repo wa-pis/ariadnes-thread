@@ -1,0 +1,47 @@
+{
+  "admitted": true,
+  "artifact_valid": true,
+  "auditor_source": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-certificate-refinement-01/candidate-fixed-interior-01/src/space_nav/research_e47/optimization.py",
+  "auditor_source_sha256": "5f4a353a1f7922c6ece318711f57b7b7b7c07dd819ddb16543694a4fa247fc4f",
+  "authored_as_native": false,
+  "classification": "certified-scoped-affine-proposal",
+  "exact_certificate": {
+    "box_halfwidths_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3",
+      "0x1.0000000000000p-3",
+      "0x0.0p+0",
+      "0x1.0000000000000p-3"
+    ],
+    "complementarity_inf": 1.8156426506080073e-09,
+    "feasible": true,
+    "full_gradient_stationarity_inf": 7.789285858750601e-12,
+    "full_seven_control_optimality_claim": false,
+    "gap": 1.8173116526387276e-09,
+    "gap_fraction": [
+      "121304816570760197190681416248993429533837359987626991982589214048335166620678895047139",
+      "66749594872528440074844428317798503581334516323645399060845050244444366430645017188217565216768"
+    ],
+    "lower_bound": 0.9733131372508048,
+    "method": "exact-rational-convex-scoped-box-lower-bound-v1",
+    "objective": 0.9733131390681166,
+    "passed": true,
+    "primal_violation": 0.0,
+    "response_scope": {
+      "axes": [
+        3,
+        4,
+        6
+      ],
+      "kind": "coordinate",
+      "radius_cap_normalized": 0.125,
+      "unmeasured_columns": "undefined"
+    },
+    "stationarity_inf": 7.789285858750601e-12,
+    "tolerance": 1e-07
+  },
+  "physics_executed": false,
+  "scientific_imports": []
+}

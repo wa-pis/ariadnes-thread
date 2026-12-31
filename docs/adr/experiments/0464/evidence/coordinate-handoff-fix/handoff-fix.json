@@ -1,0 +1,11 @@
+{
+  "cause": "Legacy model projection removed scoped input provenance but retained a digest over complete original inputs. Preserve coordinate models byte-exact in an independent deepcopy.",
+  "gates_or_auditor_changed": false,
+  "handoff_regression_sha256": "9c0c807f4f23b1be88e4097dd76af6db804fa1e80b7a1a5d36d19e90246bf012",
+  "meaningful_red": "3failed5passed; all failures at evidence-bearing coordinate-observed handoff/projection.",
+  "old_failed_assembly_source_digest": "db6cf45cfffca0cae4f5212e29da0a80c4437fbae56dd0c389f0955810794212",
+  "schema": "ariadna-e47-scoped-provenance-handoff-fix-v1",
+  "seed_sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+  "source_count": 183,
+  "source_sha256": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e"
+}

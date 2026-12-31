@@ -1,0 +1,48 @@
+{
+  "all29_full_identities_equal_control02_after": true,
+  "all_original_seven_births_absent_before_after": true,
+  "allowed_provenance_change": "Only OS-assigned value change on replaced new inode; no provenance write/restore/removal/disable; all other xattrs/ACL/mode/mtime/flags exact and all unreplaced full identities exact.",
+  "current_29_pins": {
+    "bytes": 23306,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/current-29-pins.json",
+    "sha256": "2223497707a7a8abb80103c4ba589744572b04fcda94f54db475269a150eef1c"
+  },
+  "elapsed_monotonic_s": 8.679816458,
+  "fresh_control_target_is_previously_unreplaced": true,
+  "helper": {
+    "bytes": 16343,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+    "sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d"
+  },
+  "minimum_control_reclaim_bytes": 268435456,
+  "no_control_bulk_or_clone_execution": true,
+  "no_fixture_canonical_index_Q_raw_payload_writes": true,
+  "old_births_after": {
+    "bytes": 1954,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/old-births-after.json",
+    "sha256": "badece9ff05f7b234629a7796d2c6be3648d69df306e8bac5598477db8e5c9d6"
+  },
+  "old_births_before": {
+    "bytes": 1954,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/old-births-before.json",
+    "sha256": "6bbc6f9a6e48bcb8387358a5e68c720e019efbd1ff99ecdced9708cce045492f"
+  },
+  "outputs03_absent": true,
+  "plan": {
+    "bytes": 14198,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03.json",
+    "sha256": "2e7439f7e8b4cce182477c7614fcc713a2d052d0f881f8e895e3701b72e6b67d"
+  },
+  "plan_delta": {
+    "bytes": 7586,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-plan-03-vs02.diff",
+    "sha256": "691abddbacf9fde3d7991b8e596873ca90a30cf96f01b84db444291ee1384c67"
+  },
+  "protected_pins": {
+    "bytes": 2535,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/protected-current-pins.json",
+    "sha256": "1685b0a799186b703fea730440e95a0015294aa0fcb4f7fa741613e01abb7ea7"
+  },
+  "schema": "ariadna-full02-cow03-readonly-preparation-v1",
+  "time_ns": 1798692618353216000
+}

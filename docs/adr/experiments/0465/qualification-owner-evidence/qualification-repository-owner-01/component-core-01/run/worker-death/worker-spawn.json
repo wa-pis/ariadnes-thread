@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle/artificial_worker.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death-synthetic-registry",
+    "authority-worker-death"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/component-core-01/run/worker-death/plan.json"
+    ],
+    "birth": [
+      1798660222,
+      148134
+    ],
+    "coalitions": [
+      71899,
+      71900
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 32680,
+    "ppid": 1
+  },
+  "plan_sha256": "7e03dc1046a46e23d3bd5fcf9cd46bb1017946a67d8d3b444495567559485b47",
+  "time_ns": 1798660222260276000,
+  "worker_pid": 32693
+}

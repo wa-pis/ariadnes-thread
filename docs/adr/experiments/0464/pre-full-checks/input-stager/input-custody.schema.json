@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "properties": {
+    "actual_frozen_proposal_result": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^/",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "actual_static_result": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "pattern": "^/",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "files": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted-e47-seed.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "original": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256",
+            "original"
+          ],
+          "type": "object"
+        },
+        "checked-prefix.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "original": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256",
+            "original"
+          ],
+          "type": "object"
+        },
+        "proposal.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "original": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256",
+            "original"
+          ],
+          "type": "object"
+        },
+        "seed-review.json": {
+          "additionalProperties": false,
+          "properties": {
+            "bytes": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "original": {
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[0-9a-f]{64}$",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "type": "object"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "bytes",
+            "sha256",
+            "original"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "accepted-e47-seed.json",
+        "checked-prefix.json",
+        "seed-review.json",
+        "proposal.json"
+      ],
+      "type": "object"
+    },
+    "initial_action": {
+      "const": "frozen-proposal"
+    },
+    "schema": {
+      "const": "ariadna-e47-scoped-successor-input-custody-v1"
+    },
+    "source_digest": {
+      "const": "b3e90d2a19c9179734c18caf7e5549e17f4e85d2f55c127ea45d427735243b2e"
+    }
+  },
+  "required": [
+    "schema",
+    "source_digest",
+    "initial_action",
+    "actual_static_result",
+    "actual_frozen_proposal_result",
+    "files"
+  ],
+  "title": "Actual scoped successor input custody",
+  "type": "object"
+}

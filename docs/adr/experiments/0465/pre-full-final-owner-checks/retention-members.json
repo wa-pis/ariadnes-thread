@@ -1,0 +1,42 @@
+{
+  "bytes": 27269,
+  "file_count": 8,
+  "files": {
+    "members-final-04.json": {
+      "bytes": 11483,
+      "sha256": "bd0e4bedbbb3d28077c25daea995176dae38064ee49b6afe2aefcfb6a58f6b27"
+    },
+    "observation-scope-note-04.json": {
+      "bytes": 1001,
+      "sha256": "745656095d20c8347e7b12cbf4951f4bbc36240dc6ebf6447b96e4f21d73f194"
+    },
+    "owner-final-replay-04.json": {
+      "bytes": 2205,
+      "sha256": "163ee51af60fe8feaeec40e0021eadd603794da4a376fc214b94ca4db99c676f"
+    },
+    "owner-replay-04-process.process.json": {
+      "bytes": 651,
+      "sha256": "3fdb5e290b596637610112fd2b6e74b70eda51e8a1eb81bdda11f2752affbbfe"
+    },
+    "owner-replay-04-process.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "owner-replay-04-process.stdout": {
+      "bytes": 794,
+      "sha256": "e38ed4b4597ac37b7fb9ac9008b4e2774f725fc1d0c208e3b23373af030d26ce"
+    },
+    "replay-owner-04.py": {
+      "bytes": 5315,
+      "sha256": "97f428d23f928eccdb4de3bccc2d09ff62f9a561e4330f01cd0f3cdf709d92ef"
+    },
+    "result-04.json": {
+      "bytes": 5820,
+      "sha256": "6b33897cc98d9cb5879bfe6d0fac420de2b42aed6bbb31683a57a47ef270e108"
+    }
+  },
+  "note": "The preserved producer manifest lists its own then-empty bytes. This independent postcompletion inventory authenticates its final bytes and the selected supplement; original artifacts remain verbatim.",
+  "original_manifest_self_entry_is_not_a_completed_pin": true,
+  "schema": "ariadna-final-owner-pre-full-supplement-retention-v1",
+  "scope": "Actual final960/evidence04 replay of unchanged genuine source184 saved checks; no complete Q or science"
+}

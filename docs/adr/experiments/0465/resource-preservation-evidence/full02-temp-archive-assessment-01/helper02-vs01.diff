@@ -1,0 +1,174 @@
+--- clone-controls.py
++++ clone-controls-02.py
+@@ -21,6 +21,7 @@
+ EXPECTED = "7377d17ee94ebbb1b8b77b1192611891a1f3200fff93b1105ede877c8fd204ba"
+ SIZE = 558594219
+ WORK = Path(__file__).resolve().parent
++PROVENANCE = "com.apple.provenance"
+ 
+ 
+ def sha(path: Path) -> str:
+@@ -165,8 +166,77 @@
+ def same_identity(before: dict[str, Any], after: dict[str, Any]) -> bool:
+     return all(
+         before[key] == after[key]
+-        for key in ("dev", "ino", "ctime_ns", "size", "sha256", "preserved", "nlink")
+-    )
++        for key in (
++            "path",
++            "dev",
++            "ino",
++            "ctime_ns",
++            "birthtime_ns",
++            "size",
++            "sha256",
++            "preserved",
++            "nlink",
++            "blocks",
++        )
++    )
++
++
++def clone_metadata(value: dict[str, Any]) -> dict[str, Any]:
++    """Permit only the observed OS-assigned provenance value of a new inode."""
++    preserved = value["preserved"]
++    xattrs = preserved["xattrs_hex"]
++    return {
++        **preserved,
++        "xattrs_hex": {
++            name: data for name, data in xattrs.items() if name != PROVENANCE
++        },
++        "provenance_present": PROVENANCE in xattrs,
++    }
++
++
++def provenance_change(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
++    old = before["preserved"]["xattrs_hex"].get(PROVENANCE)
++    new = after["preserved"]["xattrs_hex"].get(PROVENANCE)
++    return {
++        "name": PROVENANCE,
++        "before_hex": old,
++        "after_hex": new,
++        "value_changed": old != new,
++        "allowed_only_for_replaced_new_inode": True,
++        "written_or_restored_by_helper": False,
++    }
++
++
++def verify_final_identity(
++    before: list[dict[str, Any]], after: list[dict[str, Any]], replaced: set[str]
++) -> list[dict[str, Any]]:
++    if (
++        not before
++        or not after
++        or before[0]["path"] in replaced
++        or not same_identity(before[0], after[0])
++    ):
++        raise RuntimeError("anchor full identity changed")
++    changes: list[dict[str, Any]] = []
++    for old, new in zip(before, after, strict=True):
++        if old["path"] != new["path"]:
++            raise RuntimeError("final operand order or pathname changed")
++        if old["path"] in replaced:
++            if (
++                clone_metadata(old) != clone_metadata(new)
++                or old["ino"] == new["ino"]
++                or old["dev"] != new["dev"]
++                or new["nlink"] != 1
++                or old["size"] != new["size"]
++                or old["sha256"] != new["sha256"]
++            ):
++                raise RuntimeError("replaced file exceeded the exact identity contract")
++            changes.append({"path": old["path"], **provenance_change(old, new)})
++        elif not same_identity(old, new):
++            raise RuntimeError("unreplaced file full identity changed")
++    if {change["path"] for change in changes} != replaced:
++        raise RuntimeError("unaccounted replacement")
++    return changes
+ 
+ 
+ def replace_one(
+@@ -191,7 +261,7 @@
+     copied = pin(temporary)
+     verify_payload(copied)
+     if (
+-        copied["preserved"] != before["preserved"]
++        clone_metadata(copied) != clone_metadata(before)
+         or copied["dev"] != before["dev"]
+         or copied["ino"] == before["ino"]
+     ):
+@@ -212,7 +282,11 @@
+         os.close(parent_fd)
+     after = pin(destination)
+     verify_payload(after)
+-    if after["preserved"] != before["preserved"] or after["ino"] != copied["ino"]:
++    if (
++        clone_metadata(after) != clone_metadata(before)
++        or after["preserved"] != copied["preserved"]
++        or after["ino"] != copied["ino"]
++    ):
+         raise RuntimeError("post-replacement verification failed")
+     result = {
+         "before": before,
+@@ -220,6 +294,8 @@
+         "free_bytes": free_bytes(),
+         "inode_change_expected": True,
+         "ctime_change_expected": True,
++        "birth_identity_change_allowed": True,
++        "provenance": provenance_change(before, after),
+     }
+     write(output / f"operation-{number:02d}-after.json", result)
+     return after
+@@ -270,6 +346,8 @@
+     plan = load_pinned(arguments.plan, arguments.plan_sha256)
+     if plan["helper_sha256"] != sha(Path(__file__)) or plan["root"] != str(ROOT):
+         raise ValueError("helper or root pin mismatch")
++    if plan["allowed_new_inode_xattr_value_change"] != PROVENANCE:
++        raise ValueError("unexpected metadata exception")
+     if arguments.output.parent.resolve() != WORK:
+         raise ValueError(
+             "output must be a fresh direct child of the reviewed work directory"
+@@ -297,7 +375,10 @@
+     values = [pin(path) for path in paths]
+     for value in values:
+         verify_payload(value)
+-    if len({json.dumps(value["preserved"], sort_keys=True) for value in values}) != 1:
++    if (
++        len({json.dumps(clone_metadata(value), sort_keys=True) for value in values})
++        != 1
++    ):
+         raise ValueError("metadata differs; do not normalize historical copies")
+     if (
+         len({value["dev"] for value in values}) != 1
+@@ -343,18 +424,14 @@
+     final = [pin(path) for path in paths]
+     for value in final:
+         verify_payload(value)
+-    if not same_identity(values[0], final[0]):
+-        raise RuntimeError("anchor changed")
+-    if any(
+-        old["preserved"] != new["preserved"]
+-        for old, new in zip(values, final, strict=True)
+-    ):
+-        raise RuntimeError("historical preserved metadata changed")
++    provenance_changes = verify_final_identity(
++        values, final, {item["path"] for item in results}
++    )
+     for protected in plan["protected_pins"]:
+         if sha(Path(protected["path"])) != protected["sha256"]:
+             raise RuntimeError("protected raw/support pin changed")
+     result = {
+-        "schema": "ariadna-full02-private-portable-cow-v1",
++        "schema": "ariadna-full02-private-portable-cow-v2",
+         "stage": arguments.stage,
+         "success": True,
+         "plan_sha256": arguments.plan_sha256,
+@@ -364,6 +441,8 @@
+         "reclaimed_bytes_observed": free_bytes() - before_free,
+         "replacements": len(results),
+         "after_pins": final,
++        "new_inode_provenance": provenance_changes,
++        "all_unreplaced_full_identity_unchanged": True,
+         "scope": "only listed old portable archive copies; no raw/live/source/Q mutation",
+     }
+     write(arguments.output / "result.json", result)

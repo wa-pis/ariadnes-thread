@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power/job.plist"
+  ],
+  "cpu_s": 0.0017679999999999998,
+  "maxrss_bytes": 1802240,
+  "pid": 37218,
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/power/job.plist"
+      ],
+      "birth": [
+        1798662118,
+        689827
+      ],
+      "coalitions": [
+        72353,
+        72354
+      ],
+      "executable": "/bin/launchctl",
+      "pid": 37218,
+      "ppid": 37215
+    },
+    "responsible_pid": 37214
+  },
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798662118692767000
+}

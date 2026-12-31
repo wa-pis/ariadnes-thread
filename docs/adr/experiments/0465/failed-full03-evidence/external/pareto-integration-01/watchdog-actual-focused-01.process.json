@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/watchdog-actual-focused-01",
+    "tests/test_research_central_trial_cli.py",
+    "tests/test_research_sensitivity_derived.py::test_limits_only_shorten_and_actual_outer_watchdog_prevents_audit",
+    "tests/test_research_sensitivity_derived.py::test_outer_watchdog_covers_blocking_grant_read_and_restores_timer",
+    "tests/test_research_sensitivity_derived.py::test_outer_watchdog_retains_claimed_source_read_timeout",
+    "tests/test_research_sensitivity_derived.py::test_phase_watchdog_interrupts_blocking_report_readback"
+  ],
+  "cpu_s_host_recorder": 9.67331,
+  "elapsed_s": 12.138784624999971,
+  "maxrss_bytes_host_recorder": 69697536,
+  "pid": 94050,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "a1ff370835d8d9164407f87501ef9d8a4f148e03ce7c19fb3ce47a777683cd53"
+}

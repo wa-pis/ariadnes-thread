@@ -1,0 +1,23 @@
+2026-12-31 03:18:54 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   InteractivePushServiceTask     1
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+   InternalPreventSleep           1
+Listed by owning process:
+   pid 346(powerd): [0x0001e4d5000d81ab] 00:00:00 InternalPreventSleep named: "com.apple.powermanagement.darkwakelinger"  
+	Assertion applied on Battery power also
+	Timeout will fire in 5 secs Action=TimeoutActionRelease
+   pid 376(timed): [0x0001e4d5000181ad] 00:00:00 NoIdleSleepAssertion named: "com.apple.timed.ntp"  
+	Timeout will fire in 110 secs Action=TimeoutActionTurnOff
+   pid 374(apsd): [0x0001e4d5001281ae] 00:00:00 InteractivePushServiceTask named: "com.apple.apsd-lastpowerassertionlinger"  
+	Timeout will fire in 1 secs Action=<unknown action>
+No kernel assertions.

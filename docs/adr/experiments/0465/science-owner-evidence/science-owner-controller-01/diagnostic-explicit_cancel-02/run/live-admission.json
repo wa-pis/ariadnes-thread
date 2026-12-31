@@ -1,0 +1,63 @@
+{
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+      "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+    ],
+    "birth": [
+      1798662118,
+      605398
+    ],
+    "coalitions": [
+      72353,
+      72354
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 37215,
+    "ppid": 37214
+  },
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+    "sha256": "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/run/intent.json",
+      "cca5a3dbdbce96943b7a1825e4dfb61a7e2d9a41f12080891e0c1c544d9481c2"
+    ],
+    "birth": [
+      1798662118,
+      524565
+    ],
+    "coalitions": [
+      72353,
+      72354
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 37214,
+    "ppid": 1
+  },
+  "requester": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-explicit_cancel-02/requester"
+    ],
+    "birth": [
+      1798662118,
+      242552
+    ],
+    "coalitions": [
+      72351,
+      72352
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-lifecycle-recovery-proof-01/Requester.app/Contents/MacOS/Origin",
+    "pid": 37210,
+    "ppid": 1
+  },
+  "time_ns": 1798662118680388000
+}

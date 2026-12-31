@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "--profile",
+    "default",
+    "ssh",
+    "--",
+    "sudo",
+    "nerdctl",
+    "exec",
+    "ariadna-ci756-linux-green-02",
+    "/out/conda-env/bin/python3.12",
+    "-IB",
+    "-c",
+    "import json,os,time;from pathlib import Path\np=Path('/proc/1/stat');raw=p.read_text();f=raw[raw.rfind(')')+2:].split();root=Path('/out/runs/linux-green-02');print(json.dumps({'scope':'known-container read-only observation, not owner or qualification proof','pid1_start_ticks':int(f[19]),'pid1_cpu_ticks':list(map(int,f[11:15])),'boot_id':Path('/proc/sys/kernel/random/boot_id').read_text().strip(),'monotonic_s':time.monotonic(),'unix_s':time.time(),'children':Path('/proc/1/task/1/children').read_text().strip(),'run_top_files':[{'name':x.name,'bytes':x.stat().st_size} for x in sorted(root.iterdir()) if x.is_file()]}))"
+  ],
+  "cpu_s_host_recorder": 0.16025899999999998,
+  "elapsed_s": 0.3652994169970043,
+  "maxrss_bytes_host_recorder": 56786944,
+  "pid": 99224,
+  "raw_wait_status": 256,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 1,
+  "stderr_sha256": "740f262b7fd36b09703c2e00bde1404ec3ac8940cc8e5e2d2268f064e45c4dc8",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

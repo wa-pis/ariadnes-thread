@@ -1,0 +1,2767 @@
+{
+  "bytes": 28874800,
+  "claims_consumed": 0,
+  "excluded_generated_bytecode": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-frontier-independent-study-01/__pycache__/study.cpython-312.pyc",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/published-step-independent-check-03/__pycache__/check.cpython-312.pyc"
+  ],
+  "file_count": 688,
+  "files": {
+    "pareto-frontier-independent-study-01/01-position-vs-speed.png": {
+      "bytes": 77086,
+      "sha256": "dce94f8edf1ef0a9235979f7fe315965c4c820ed6767ff7478268752d3dad281"
+    },
+    "pareto-frontier-independent-study-01/02-speed-maximum-zoom.png": {
+      "bytes": 75885,
+      "sha256": "e99d0f228f3d156a9696edfb1821b9e466eec02dc3ccf7bfb5c0a15f4303fc63"
+    },
+    "pareto-frontier-independent-study-01/03-original-point-and-normalized-front.png": {
+      "bytes": 118869,
+      "sha256": "56207ffc6d840b37a6d9e1fcc782b88430b28cfdf01c23317ba0726b38f69b4f"
+    },
+    "pareto-frontier-independent-study-01/04-fine-coarse-disagreement.png": {
+      "bytes": 80849,
+      "sha256": "afab9204a323d3a2d69e5116a52049bb0120e99a85a3efdd1d26055d2a40e0da"
+    },
+    "pareto-frontier-independent-study-01/05-trust-cap-sensitivity.png": {
+      "bytes": 92349,
+      "sha256": "9daf846edc87d1394003178ba23fa181965215e0ad193f162408ba6fd4e0f39f"
+    },
+    "pareto-frontier-independent-study-01/06-active-constraints-and-uncertainty.png": {
+      "bytes": 81447,
+      "sha256": "fa07b3e7e00ed3754dd5e348a846e14fbf1c202696f0d752c4875481cbcf9b1b"
+    },
+    "pareto-frontier-independent-study-01/algorithm-comparison-SI.csv": {
+      "bytes": 8833,
+      "sha256": "81e0ba8dff2b04ded30a26ea90c529b8cb07ea4aca7a3bed8a464b2403fb206e"
+    },
+    "pareto-frontier-independent-study-01/all-dual-returns.json": {
+      "bytes": 93974,
+      "sha256": "c654bd080ef0963c91adb0f362de25d4b1b520e178050acd0c3129747db96330"
+    },
+    "pareto-frontier-independent-study-01/all-numerical-returns.json": {
+      "bytes": 348626,
+      "sha256": "81aaea9505fc64bacdbae5eb295e6036d0809c2a24cf405428b30de7a32d2181"
+    },
+    "pareto-frontier-independent-study-01/artifact-sha256.json": {
+      "bytes": 8526,
+      "sha256": "b9165c4d86d0b4b8c64b70de703d78d8b7d20fee82cc13b75480804c98d426ea"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/01-position-vs-speed.png": {
+      "bytes": 72417,
+      "sha256": "06f8f8e8e99cb0c8430051ffe6ee987f792f4e8d34a24c0d543cdf68250bb021"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/02-speed-maximum-zoom.png": {
+      "bytes": 70833,
+      "sha256": "4fd27e776302b2c093350700c9dfbc13c0be48d3e313f268df2812997fbb4cf0"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/03-original-point-and-normalized-front.png": {
+      "bytes": 103186,
+      "sha256": "c542447004bd2491ac3bd1ba81c9583ee0c28e4f67efe304e957c147b67bc607"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/04-fine-coarse-disagreement.png": {
+      "bytes": 76108,
+      "sha256": "30073aaace6db542644c5ddcc03e007d43496f32d068f85aa0ad81037e9369ee"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/05-trust-cap-sensitivity.png": {
+      "bytes": 84648,
+      "sha256": "ff921158808708de1cab64b565471fdab6d09ef7092d00a36b848f29806fb7e3"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/06-active-constraints-and-uncertainty.png": {
+      "bytes": 76184,
+      "sha256": "7bd58e41ea9f1726b631539d27e4bc0b13610a185638a916acb5f997e20b262f"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/all-dual-returns.json": {
+      "bytes": 26737,
+      "sha256": "66ba4a23479b1b0c0625ca61b290e9dea21ff6bf81688384cb45ddcfbf3dc275"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/all-numerical-returns.json": {
+      "bytes": 107510,
+      "sha256": "4ecb1e5a6cd7e935862b128fc5b3df85b35c9a4047ecb5ad2ad16fbd83a2e031"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/frontier-SI.csv": {
+      "bytes": 9504,
+      "sha256": "68fc4ea8f52a6903605eca751c9506617d7b5a136a5ba9e3fe3b9435bec9d505"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/interpolation-certificates.json": {
+      "bytes": 47655,
+      "sha256": "0994dc8a573d107d950463b578d688539f37af33c0035309a2a1023f8c85400f"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/pins.json": {
+      "bytes": 6722,
+      "sha256": "1292d0b0a94ad8d306d3bc8ddf6b0d19945ce820085322f6391d7405bfb50216"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/report.json": {
+      "bytes": 638592,
+      "sha256": "95aa03a5fcc98f9dcdff950602ff1576718ae2a5eb8567019436b6e7d89edeeb"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/status.json": {
+      "bytes": 141,
+      "sha256": "6dc9339d61ba2fa2b287e0f0c21a555e1dfd4be1805c286736f7b6fb2cfc7137"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/stderr.log": {
+      "bytes": 63,
+      "sha256": "cace1071573ef725e762e8856427937617c8c67e5d0784c45c0e854e56a803a8"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/stdout.log": {
+      "bytes": 2207,
+      "sha256": "156a13cf4d4fb38f02e467ca85ebe74612a42a5e130cea91a614c5760d5bc81c"
+    },
+    "pareto-frontier-independent-study-01/attempt-01/study.py": {
+      "bytes": 34517,
+      "sha256": "cc94be0464320a29ba8299fac73ffaaccaab7da95e3816178726133e7c41ce86"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/01-position-vs-speed.png": {
+      "bytes": 72417,
+      "sha256": "06f8f8e8e99cb0c8430051ffe6ee987f792f4e8d34a24c0d543cdf68250bb021"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/02-speed-maximum-zoom.png": {
+      "bytes": 70833,
+      "sha256": "4fd27e776302b2c093350700c9dfbc13c0be48d3e313f268df2812997fbb4cf0"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/03-original-point-and-normalized-front.png": {
+      "bytes": 103186,
+      "sha256": "c542447004bd2491ac3bd1ba81c9583ee0c28e4f67efe304e957c147b67bc607"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/04-fine-coarse-disagreement.png": {
+      "bytes": 76108,
+      "sha256": "30073aaace6db542644c5ddcc03e007d43496f32d068f85aa0ad81037e9369ee"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/05-trust-cap-sensitivity.png": {
+      "bytes": 84648,
+      "sha256": "ff921158808708de1cab64b565471fdab6d09ef7092d00a36b848f29806fb7e3"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/06-active-constraints-and-uncertainty.png": {
+      "bytes": 76184,
+      "sha256": "7bd58e41ea9f1726b631539d27e4bc0b13610a185638a916acb5f997e20b262f"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/all-dual-returns.json": {
+      "bytes": 44963,
+      "sha256": "bcb8794080021d42f5193555d217cce2cf55486e172f1edc52049f89321d60d8"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/all-numerical-returns.json": {
+      "bytes": 171099,
+      "sha256": "aa9bd93bbb6169fbc724ddd6ee4f377d5942bb0daf0b53abbb3348a9c6121bf1"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/compare_measured_e46.py": {
+      "bytes": 5587,
+      "sha256": "9a31fcaba3871602e4a061d03d4286c8701961bf1ab297727585e8779eae216f"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/frontier-SI.csv": {
+      "bytes": 9504,
+      "sha256": "68fc4ea8f52a6903605eca751c9506617d7b5a136a5ba9e3fe3b9435bec9d505"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/interpolation-certificates.json": {
+      "bytes": 47655,
+      "sha256": "0994dc8a573d107d950463b578d688539f37af33c0035309a2a1023f8c85400f"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/measured-e46-legacy-comparison-01.json": {
+      "bytes": 308513,
+      "sha256": "982d13f7cb047ee19d79bfbe0822c6eb9330ca21f24a72b409ab4359d6f5d438"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/measured-e46-legacy-comparison-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/measured-e46-legacy-comparison-01.stdout": {
+      "bytes": 179,
+      "sha256": "a14f98846abc54bdb11287482bdb14232659239fe7aff91a3444416ca6927d38"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/pins.json": {
+      "bytes": 6722,
+      "sha256": "4b8d5dac20ae5e8ef0098c83c09efff8966fd7d6b3a6339e1af16afb71803818"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/report.json": {
+      "bytes": 657563,
+      "sha256": "002a6d57e302912f170408cfc6046674b6aa70a6d1ee2ce1774fd4d5800f658b"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/status.json": {
+      "bytes": 156,
+      "sha256": "c5795909b26b73a980d40287629e3862e6a1e3e5b57b13ea45ced02aa3d11298"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/stdout.log": {
+      "bytes": 2199,
+      "sha256": "92f8f95f37a93d8d8c986a74a12a0ed429b36692ea74295c4c8080f728007b8b"
+    },
+    "pareto-frontier-independent-study-01/attempt-02/study.py": {
+      "bytes": 36972,
+      "sha256": "c1123c6279cabac6c9850a78e84058652ddf050b2837f44a3f71a0b3f5ab1aa3"
+    },
+    "pareto-frontier-independent-study-01/audit_first_e46_proposal.py": {
+      "bytes": 1450,
+      "sha256": "00d524adecd08cfc4c9353c14f983d0258e43782b70becea54616608cd56d85c"
+    },
+    "pareto-frontier-independent-study-01/audit_new_conic-attempt-01.py": {
+      "bytes": 9589,
+      "sha256": "474fcf34d13b090344edec8ecb860a1f56bb0bfce0748e3d1b7866e3b115ce84"
+    },
+    "pareto-frontier-independent-study-01/audit_new_conic.py": {
+      "bytes": 9747,
+      "sha256": "a6c21f36ce79c380a5f764483911158fa3c6af3c9699ce701c61b701b6669500"
+    },
+    "pareto-frontier-independent-study-01/audit_original_comparison.py": {
+      "bytes": 5747,
+      "sha256": "54ee25acfb88ee6d3be32b2820e2f2779f4245834e1aec1d3a084b023ea1b16e"
+    },
+    "pareto-frontier-independent-study-01/audit_saved_input_binding.py": {
+      "bytes": 13762,
+      "sha256": "7ad8c4188607ae35a49c54182a9779c0f108a21910b026e0ec9d160616008432"
+    },
+    "pareto-frontier-independent-study-01/compare_measured_e46.py": {
+      "bytes": 5587,
+      "sha256": "9a31fcaba3871602e4a061d03d4286c8701961bf1ab297727585e8779eae216f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/snapshot-pins.json": {
+      "bytes": 21039,
+      "sha256": "d089630d9524e08e6cbdf30c4fd4ae349b7d2c0bad5aea5ab4d0decd2ae84a15"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/__init__.py": {
+      "bytes": 1252,
+      "sha256": "56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/__main__.py": {
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_coupled_benchmark.py": {
+      "bytes": 16918,
+      "sha256": "22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_coupled_benchmark_oracle.py": {
+      "bytes": 19366,
+      "sha256": "0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_coupled_benchmark_run.py": {
+      "bytes": 15346,
+      "sha256": "216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_coupled_bridge.py": {
+      "bytes": 24801,
+      "sha256": "95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_import_probe.py": {
+      "bytes": 13657,
+      "sha256": "ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_import_probe_audit.py": {
+      "bytes": 8536,
+      "sha256": "2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_native_arc_conformance.py": {
+      "bytes": 26863,
+      "sha256": "f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_native_arc_oracle.py": {
+      "bytes": 21525,
+      "sha256": "6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_oem_audit.py": {
+      "bytes": 8067,
+      "sha256": "a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_completed_audit.py": {
+      "bytes": 12363,
+      "sha256": "3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_completed_probe.py": {
+      "bytes": 11443,
+      "sha256": "64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_endpoint_audit.py": {
+      "bytes": 14638,
+      "sha256": "409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_endpoint_fixture.py": {
+      "bytes": 17390,
+      "sha256": "48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_endpoint_run.py": {
+      "bytes": 18758,
+      "sha256": "f6f00921bd6058691b6ed9d73547159a8ad73493c605769dcc8467443997ecc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_setup_audit.py": {
+      "bytes": 11542,
+      "sha256": "91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_owner_setup_probe.py": {
+      "bytes": 21853,
+      "sha256": "1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_realized_clock_packet.py": {
+      "bytes": 19238,
+      "sha256": "0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/_realized_clock_run.py": {
+      "bytes": 7659,
+      "sha256": "383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/bezier_local_targeting.py": {
+      "bytes": 28999,
+      "sha256": "88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/bounded_local_targeting.py": {
+      "bytes": 25400,
+      "sha256": "f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/cli.py": {
+      "bytes": 11065,
+      "sha256": "435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/coast_diagnostic.py": {
+      "bytes": 23116,
+      "sha256": "eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/ephemeris.py": {
+      "bytes": 13124,
+      "sha256": "70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/errors.py": {
+      "bytes": 847,
+      "sha256": "ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/explorer.py": {
+      "bytes": 4165,
+      "sha256": "0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/explorer_help.py": {
+      "bytes": 10302,
+      "sha256": "1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/explorer_ui.py": {
+      "bytes": 23470,
+      "sha256": "14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/local_burn.py": {
+      "bytes": 19200,
+      "sha256": "2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/local_targeting.py": {
+      "bytes": 27532,
+      "sha256": "8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/lunar_departure.py": {
+      "bytes": 9510,
+      "sha256": "7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/models.py": {
+      "bytes": 33772,
+      "sha256": "2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research.py": {
+      "bytes": 29090,
+      "sha256": "e8d829d7b1ee0bf3084c9f294fee1fa94c87469a2f27c836bf5d39a433769e51"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_response.py": {
+      "bytes": 10268,
+      "sha256": "dcf24b1f0fd003cae9f44ee9bfb23d6a646cf209e08a0fbb9be3bfbbacf42d8f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_response_audit.py": {
+      "bytes": 12866,
+      "sha256": "f1bb9e2911f06bbc907cf679bec20c39b90c539a2e51be44f49b57d1632ecc08"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_response_cli.py": {
+      "bytes": 32402,
+      "sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_trial.py": {
+      "bytes": 16512,
+      "sha256": "54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_trial_audit.py": {
+      "bytes": 26642,
+      "sha256": "a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_trial_cli.py": {
+      "bytes": 25056,
+      "sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_central_trial_native.py": {
+      "bytes": 14837,
+      "sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_columns.py": {
+      "bytes": 5462,
+      "sha256": "c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_continuous_audit.py": {
+      "bytes": 48908,
+      "sha256": "bc0ff57dc3717413618465689ce97341986674f1ecb1e3f31cb99edbf2f85410"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_continuous_cli.py": {
+      "bytes": 15500,
+      "sha256": "b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_continuous_shooting.py": {
+      "bytes": 25156,
+      "sha256": "12010121f6a3448b78c15308e35e6e3101f129d680c63fe2fb0a402ab948acbe"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_correction.py": {
+      "bytes": 7032,
+      "sha256": "fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_allowance/__init__.py": {
+      "bytes": 65,
+      "sha256": "9411e0a3a72965b0676911ae9822234be4daaa04f1119b211452aeb5b598baad"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_allowance/__main__.py": {
+      "bytes": 4896,
+      "sha256": "333bec0ee17ac803c5d94e2d81819d38117d6a7ef60cd4cea484f721ba51da5a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_allowance/auditor.py": {
+      "bytes": 6566,
+      "sha256": "2a8982746e3c82a55d331e794eb2b5cba84f521c3fe7b20df3e06c6665362323"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_allowance/evidence.py": {
+      "bytes": 12390,
+      "sha256": "ff1652ea580b83160706a5d0ea9af401eb461b78c7aafbdbf58ea9ee70976f75"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_allowance/producer.py": {
+      "bytes": 2708,
+      "sha256": "e228d70ee0e724b1d74db9f92a01c4c73c12cfb8b9e651b3af38c0592a400295"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/__init__.py": {
+      "bytes": 78,
+      "sha256": "ba8a69f7d8f8031e07f75a0149b149286979726a21e8adaaeb68210f238cacaa"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/__main__.py": {
+      "bytes": 153,
+      "sha256": "6410562cc19ca84b1bc0975d6ccf4ebb5df9122327855948a7f9c287389b8d63"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/audit.py": {
+      "bytes": 14846,
+      "sha256": "150a92d32f0915fff80463b15138dba4d06cc3a60101fc83d5814ec9f1670cac"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/entry.py": {
+      "bytes": 20409,
+      "sha256": "3a4174d4446196600cff3eb6d9e460809d05d290cbc728dd25c6b90d82d0c0cd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/math.py": {
+      "bytes": 9933,
+      "sha256": "20d2c6fabe3da3289980a19938c05bd5e92afbffc17606056e26415919f3655d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_grid/time.py": {
+      "bytes": 10559,
+      "sha256": "f3f3abc6ce720f88b8ca896f7b9f21b618ecac2588be1f56f4f3ec8adbb437b5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_refinement/__init__.py": {
+      "bytes": 82,
+      "sha256": "b990501077b95b1801c8cdad052331a1f712fed18037bb45f62ee169892d8a0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_refinement/__main__.py": {
+      "bytes": 3422,
+      "sha256": "328136cdf86746651d8174043e4d461f62d0d6fc10c37b9b574e9028cd13a9f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_refinement/auditor.py": {
+      "bytes": 7447,
+      "sha256": "fc45839497064a6f212bdaa5fab1089a20d86d7ca4032e15ac5fba2c0f3d16e1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_refinement/evidence.py": {
+      "bytes": 16003,
+      "sha256": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_departure_refinement/producer.py": {
+      "bytes": 5242,
+      "sha256": "d083c3d138d583c34546900fb80b8fc7c439e29f7b241c058d64af45b54d67f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/__init__.py": {
+      "bytes": 82,
+      "sha256": "2e83dfff33b280c4951d879bbdb0eb576d21cdf18f1222a61bd61c5221dc0b6e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/__main__.py": {
+      "bytes": 8891,
+      "sha256": "5565c9bb6990484b4a86963b7e6df9c39a9141fe12c23e833b6042960f1c1050"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/audit.py": {
+      "bytes": 11421,
+      "sha256": "0c1ab0481498051a91974a38add38b534da09124ace2ba2d6c53e989a33bf715"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/campaign.py": {
+      "bytes": 14753,
+      "sha256": "77f065a92924745ff335ef2c8101edfd2f4a7da3e51e1ba2eff3319d5b32259c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/evidence.py": {
+      "bytes": 19321,
+      "sha256": "608c9b4b13d1e24cae71cb4edc5e6ac3f1a758167ec4881d3b27d1f04a702e49"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/ledger_checker.py": {
+      "bytes": 18362,
+      "sha256": "e86beb158db41a1e069862573a1650eeb4c183bc35bd7e1760663f4a1d2e0b52"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/native.py": {
+      "bytes": 751,
+      "sha256": "e465257057d2a57d6ead96fa0b87487913cde9d4837991d73166b2f950d49712"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw.py": {
+      "bytes": 11287,
+      "sha256": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_archive.py": {
+      "bytes": 11106,
+      "sha256": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_audit_math.py": {
+      "bytes": 9431,
+      "sha256": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_diagnostic.py": {
+      "bytes": 9408,
+      "sha256": "5dd03e13d38795050b724b04056beceb8baa58ca55aee1c1e5fbe2413b97fe55"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_refusal_audit.py": {
+      "bytes": 11122,
+      "sha256": "fc6b64a1bf5b4d7cdaf8f793902dc2af1a0af5feeab45b77d818fcfeab0178ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_refusal_capture.py": {
+      "bytes": 7034,
+      "sha256": "40765fa4948643ab7fc41cbe043f52543890ca89205eb6193cc4d18a998744a2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_refusal_contract.py": {
+      "bytes": 6082,
+      "sha256": "4b8874b573904d031798d73c0c97e68efe57f1ce63530263b311925928ac7bf9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_stability.py": {
+      "bytes": 3521,
+      "sha256": "7dff50b02fa19fd7df2d2ba2c709d7ac2b064547ce7bc7cfb546158465653871"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_stability_audit.py": {
+      "bytes": 6327,
+      "sha256": "7a247771c784690204eec88be9918233ec59486077b7a14993263ced9e270a99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_stability_cases.py": {
+      "bytes": 4009,
+      "sha256": "34d46356f7f6592d8f999c26c8f8c7ecd7f058a57bcf128640018cc5d6b1a230"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e31/tnw_stability_compare.py": {
+      "bytes": 7180,
+      "sha256": "af205a54ab84b5f06f255538ca58f78e6a819287db919d166cca4b77f4dea836"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/__init__.py": {
+      "bytes": 81,
+      "sha256": "a58d5f9445bbea5dc71793c34c5b12c304e16fc8fb1efcb22369925d45663fdf"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/__main__.py": {
+      "bytes": 6279,
+      "sha256": "f4ccd95fbe68334dcab198fd016940b983f6370268b7aecfd388a0abf413bf96"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/admission.py": {
+      "bytes": 19120,
+      "sha256": "6b440581652f8465158e2a24e632f96790a4ea415f788b93e7d017a7f5919635"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/audit.py": {
+      "bytes": 27058,
+      "sha256": "7fe814ae97e9e0c005a2732cd8d6704ec3af7bc8b3965f00e28ef91dd6c55e85"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/native.py": {
+      "bytes": 8127,
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/tnw_audit.py": {
+      "bytes": 11679,
+      "sha256": "97ec08893dcd20107b1609dc339addf085bfbaddd32b10c9db3c817ac8d7db40"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/tnw_capture.py": {
+      "bytes": 20033,
+      "sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e33/trial.py": {
+      "bytes": 6738,
+      "sha256": "75154e13e2d3e2cef5aae6d2dbd1b4f7701de90b2448f24a5f45021012993980"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e36/__init__.py": {
+      "bytes": 65,
+      "sha256": "d02b7c4b3d78763efaea19d945e046369090b3a98af92f09310069c7c3935193"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e36/__main__.py": {
+      "bytes": 15326,
+      "sha256": "bad41cff536b7148def2dbf0c224862f94cb144486b859e0ec4ee81a336f3560"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e36/audit.py": {
+      "bytes": 14822,
+      "sha256": "8cd058785c1ea01c8ffca3553a9767399769ec630b990e171798e682a5ea617f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e36/trial.py": {
+      "bytes": 14696,
+      "sha256": "c4a90e9748c80d7eef96a7cde421de989d563b12f7c1c81c2dc0a17c45315a6f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/__init__.py": {
+      "bytes": 56,
+      "sha256": "541efc9f002674573745644ee014fdf75d1d9741f16613e7506b66601b3ceef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/__main__.py": {
+      "bytes": 10921,
+      "sha256": "ffb10990430ded02edc25778c336dab2fa84302bf5ffa474519ad410ecb13941"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/flight.py": {
+      "bytes": 25927,
+      "sha256": "140791a32d78ccfd97e8edf88be1a5702d9097bb3867a8b6c8445e80e81cf269"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/inputs.py": {
+      "bytes": 5687,
+      "sha256": "165239d566d4da25b53c3f713799d91b563e344391f646184f8f2159b49a51f6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/report.py": {
+      "bytes": 5786,
+      "sha256": "0f72bc881aaabe210fab3ffee64b900847c4c3f9ec7fb6f91645f6305be8f1e5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e37/verify.py": {
+      "bytes": 13689,
+      "sha256": "4262a2e2024a3ca7ceab9d82ba211ec26ff72e86a830d9db5dc1e29dc344cbff"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e38/__init__.py": {
+      "bytes": 73,
+      "sha256": "c1a79b82cfa618bdf39d067e65c0c51b3bb59b6d8d648aa02e2accc11223737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e38/__main__.py": {
+      "bytes": 11731,
+      "sha256": "d878267712618535333a2da19b417b7a928f9a20be4825593a8a0f5da614256b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e38/evidence.py": {
+      "bytes": 15622,
+      "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e38/flight.py": {
+      "bytes": 6713,
+      "sha256": "3218044f578d6ce528ff13d8e131dabee38c91f5b4dab5065182bfa31026a063"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e39/__init__.py": {
+      "bytes": 49,
+      "sha256": "a795997f886397c83f6913b55e6245321fd50bf096bde11aa1d4652425f6dd9e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e39/__main__.py": {
+      "bytes": 99,
+      "sha256": "00992f691ccf345de3e8908ec78038e0b90ec84db3acaa17f4130ee27a6f1b8c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e39/screen.py": {
+      "bytes": 27510,
+      "sha256": "677a0ec986295b611ea616a0ec9b12474a318b5ab82be18686ba158a06b1d806"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e40/__init__.py": {
+      "bytes": 49,
+      "sha256": "1ba22f13b4597922e9904c0d373b4df0d37d4456fcec7acc7fb13c7185641254"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e40/__main__.py": {
+      "bytes": 12104,
+      "sha256": "364cd59df58447c1151bb6a7a8351f4b4e9cba389a31d4004da9b12581837163"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e40/anchor.py": {
+      "bytes": 6353,
+      "sha256": "96aa6d1c5e939e4f79461fde8c16e8b6ad1038b437923c6935159e25b8a2027c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e40/branch.py": {
+      "bytes": 9435,
+      "sha256": "4bb947f6f97887a5acf7035ebd2629de2351b9f884e57af93793f143e208d45a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e40/response.py": {
+      "bytes": 8434,
+      "sha256": "c4267052ba0c819bd65865d06c122e6232258ecb5ee5c069e9f6e7655058c774"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/__init__.py": {
+      "bytes": 73,
+      "sha256": "1aec254377ae3d28a8de15ad4d62cc359d7cc1f57dcce9ee84c0b18551a5a384"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/__main__.py": {
+      "bytes": 15201,
+      "sha256": "05fe666116bfe2cb6b9d0d48ee80625ff16552dc195ae4bd01611eb8b7cda2f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/anchor.py": {
+      "bytes": 10700,
+      "sha256": "46718158f9e0b1880cae910305c667dc5b3962b2f0f80644630f858c5525a4c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/branch.py": {
+      "bytes": 19658,
+      "sha256": "4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/campaign.py": {
+      "bytes": 27516,
+      "sha256": "8bca9c63cc9f76c0256ef5f397a48b7ce872cfa1d6b9367470c16f6cc6059c2c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/continuation.py": {
+      "bytes": 35376,
+      "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/continuation_entry.py": {
+      "bytes": 22390,
+      "sha256": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/continuation_model.py": {
+      "bytes": 15572,
+      "sha256": "6f7361df799b587ee25f2d117672d4b97a7fba324ff854afe23e09639b83a928"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/continuation_recovery.py": {
+      "bytes": 7103,
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/continuation_store.py": {
+      "bytes": 39745,
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/numerics.py": {
+      "bytes": 34582,
+      "sha256": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e41/storage.py": {
+      "bytes": 11853,
+      "sha256": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/__init__.py": {
+      "bytes": 70,
+      "sha256": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/__main__.py": {
+      "bytes": 6978,
+      "sha256": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/model.py": {
+      "bytes": 27681,
+      "sha256": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40816,
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/one_shot.py": {
+      "bytes": 4949,
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/optimization.py": {
+      "bytes": 39528,
+      "sha256": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/owner.py": {
+      "bytes": 22118,
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/parent_check.py": {
+      "bytes": 16748,
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/policy.py": {
+      "bytes": 6704,
+      "sha256": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/seed.py": {
+      "bytes": 19269,
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/trust.py": {
+      "bytes": 4274,
+      "sha256": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_e47/validation.py": {
+      "bytes": 13663,
+      "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_experiment.py": {
+      "bytes": 6217,
+      "sha256": "4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_export.py": {
+      "bytes": 17995,
+      "sha256": "4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_closure.py": {
+      "bytes": 40077,
+      "sha256": "0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_closure_audit.py": {
+      "bytes": 58615,
+      "sha256": "44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_closure_cli.py": {
+      "bytes": 74361,
+      "sha256": "1d5be20824783547d410cdde1659c6e296ecfbd9f4458d0cc3c539b256c1ba97"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/__init__.py": {
+      "bytes": 225,
+      "sha256": "1a1791175091f04794c953f2077019b12c95f9e46a115dcc14b7dc2afab70eb5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/__main__.py": {
+      "bytes": 14493,
+      "sha256": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/audit.py": {
+      "bytes": 31063,
+      "sha256": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/capture.py": {
+      "bytes": 22830,
+      "sha256": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/continuation_inventory.py": {
+      "bytes": 2555,
+      "sha256": "6c4e6440ac117cfcd2d8b2c039ea05195b0c7fa2e3c634c768f77641dd0736fc"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/continuation_qualification.py": {
+      "bytes": 12473,
+      "sha256": "edfd10095c48130d374ec86a71a13978725757674f6801cc38e584a97835f797"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_audit.py": {
+      "bytes": 48454,
+      "sha256": "effb7a847b3ef69244d0b6dd563e3f49d12c4930e32bd68748b3efc7b5d0d365"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_budget.py": {
+      "bytes": 7842,
+      "sha256": "40ad83927bb09c7aeb221cd345ef3a82733b3122dadaa96c3182f5adad60210b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_contract.py": {
+      "bytes": 28208,
+      "sha256": "28fdc945018ede82a454ad4760fd2c3a892f28f992ec7b80e9843f7bcbf998c0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_controls_audit.py": {
+      "bytes": 26772,
+      "sha256": "4eb4071d45ebbf877649f75f2b429b159e8fdb3b424253fcea20f80a67da387d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_entry.py": {
+      "bytes": 16006,
+      "sha256": "7c45757214eaebcf671305709571d2a4267ad0201a5165324f2f8d5a8958e70e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_flight.py": {
+      "bytes": 17271,
+      "sha256": "181b3fd79398d2681056e84b0781e5b7ccbdbc656cdaed1c9fe864b910ad737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_qualification.py": {
+      "bytes": 5790,
+      "sha256": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ignition_workflow.py": {
+      "bytes": 16799,
+      "sha256": "20f0ca39dafea6de0ff7a249a7789415614d60e55dee9939b3c73738d6628cbd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/inputs.py": {
+      "bytes": 15881,
+      "sha256": "5c5dc0373dce286d15c56d68dfbfe75a52b9ee0112d9b2a40b0ab60253fafba7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ladder_arithmetic.py": {
+      "bytes": 11660,
+      "sha256": "69b645241a30269c48483fcbc473b32b404cba4ce7cecc3fd2a0bb1a32a72227"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ladder_contract.py": {
+      "bytes": 14610,
+      "sha256": "102307e0867623924263d11565c38c03535c27e87a38cc3d4568b2abd127d683"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ladder_controls_audit.py": {
+      "bytes": 27569,
+      "sha256": "c02c809bcacfe359b9c20ee0bafd9802e41fecb7ad3e09c489f3fca4395b729c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ladder_entry.py": {
+      "bytes": 23240,
+      "sha256": "c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/ladder_workflow.py": {
+      "bytes": 33388,
+      "sha256": "82cd6a3c5bc02275422d253cc636ba7cc5d3ec496fa888372aad0a23dfb56096"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/terminal.py": {
+      "bytes": 19613,
+      "sha256": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/terminal_audit.py": {
+      "bytes": 47795,
+      "sha256": "e6e47225ed441d5771b3c5dc6e9c0ce5978735ea4a8047deef0d364c61deac74"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_native_epoch/workflow.py": {
+      "bytes": 19410,
+      "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_orbit_audit.py": {
+      "bytes": 114869,
+      "sha256": "3ef78c4e62748e45ac0158bb55652e45e8d5fac21de3754e8b815001d4d4e356"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_orbit_campaign.py": {
+      "bytes": 13854,
+      "sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_orbit_cli.py": {
+      "bytes": 67102,
+      "sha256": "0f95c709d322f30156df05146e7792c3744c29ae18f862c309480f02bf87a769"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_orbit_closure.py": {
+      "bytes": 79488,
+      "sha256": "261279182cad0391665c50697aa111a00cf1ac37cf4d0c9e6b6acc82fb8f3b25"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_orbit_goal.py": {
+      "bytes": 13141,
+      "sha256": "432d0c5ab56532285926af6f7f623e79b8d3a00b0f64f9999036c5195e40626f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_precision_audit.py": {
+      "bytes": 130272,
+      "sha256": "34bd2f57688f567bfce6ac0e290acff7cd16109ed0fae7c45e392b63bf0d7130"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_precision_campaign.py": {
+      "bytes": 99279,
+      "sha256": "d5e27c1afdced34f1352a814e47aac3af4d348fc075f6da93baaeca8f35e04d5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_precision_profiles.py": {
+      "bytes": 4597,
+      "sha256": "cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_propagation.py": {
+      "bytes": 55308,
+      "sha256": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_response.py": {
+      "bytes": 4396,
+      "sha256": "533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity.py": {
+      "bytes": 20611,
+      "sha256": "af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_archive.py": {
+      "bytes": 6114,
+      "sha256": "a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_audit.py": {
+      "bytes": 19218,
+      "sha256": "1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_cli.py": {
+      "bytes": 24354,
+      "sha256": "226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_derived.py": {
+      "bytes": 20382,
+      "sha256": "e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_lineage.py": {
+      "bytes": 6991,
+      "sha256": "6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/research_sensitivity_native.py": {
+      "bytes": 36425,
+      "sha256": "64bc655f32fda3fee5647d44621538f034b7cdb073ff7f26ddfb4f728bf44454"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/scenario.py": {
+      "bytes": 14587,
+      "sha256": "2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/targeting_experiment.py": {
+      "bytes": 51186,
+      "sha256": "4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/trajectory.py": {
+      "bytes": 132288,
+      "sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-01/src/space_nav/transfer.py": {
+      "bytes": 20815,
+      "sha256": "92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/snapshot-pins.json": {
+      "bytes": 43107,
+      "sha256": "5e9dc4cff738b50d6ed298560f0a982d41019c444719419f3441c96b07ed816f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/__init__.py": {
+      "bytes": 1252,
+      "sha256": "56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/__main__.py": {
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_coupled_benchmark.py": {
+      "bytes": 16918,
+      "sha256": "22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_coupled_benchmark_oracle.py": {
+      "bytes": 19366,
+      "sha256": "0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_coupled_benchmark_run.py": {
+      "bytes": 15346,
+      "sha256": "216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_coupled_bridge.py": {
+      "bytes": 24801,
+      "sha256": "95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_import_probe.py": {
+      "bytes": 13657,
+      "sha256": "ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_import_probe_audit.py": {
+      "bytes": 8536,
+      "sha256": "2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_native_arc_conformance.py": {
+      "bytes": 26863,
+      "sha256": "f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_native_arc_oracle.py": {
+      "bytes": 21525,
+      "sha256": "6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_oem_audit.py": {
+      "bytes": 8067,
+      "sha256": "a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_completed_audit.py": {
+      "bytes": 12363,
+      "sha256": "3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_completed_probe.py": {
+      "bytes": 11443,
+      "sha256": "64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_endpoint_audit.py": {
+      "bytes": 14638,
+      "sha256": "409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_endpoint_fixture.py": {
+      "bytes": 17390,
+      "sha256": "48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_endpoint_run.py": {
+      "bytes": 18758,
+      "sha256": "f6f00921bd6058691b6ed9d73547159a8ad73493c605769dcc8467443997ecc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_setup_audit.py": {
+      "bytes": 11542,
+      "sha256": "91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_owner_setup_probe.py": {
+      "bytes": 21853,
+      "sha256": "1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_realized_clock_packet.py": {
+      "bytes": 19238,
+      "sha256": "0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/_realized_clock_run.py": {
+      "bytes": 7659,
+      "sha256": "383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/bezier_local_targeting.py": {
+      "bytes": 28999,
+      "sha256": "88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/bounded_local_targeting.py": {
+      "bytes": 25400,
+      "sha256": "f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/cli.py": {
+      "bytes": 11065,
+      "sha256": "435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/coast_diagnostic.py": {
+      "bytes": 23116,
+      "sha256": "eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/ephemeris.py": {
+      "bytes": 13124,
+      "sha256": "70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/errors.py": {
+      "bytes": 847,
+      "sha256": "ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/explorer.py": {
+      "bytes": 4165,
+      "sha256": "0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/explorer_help.py": {
+      "bytes": 10302,
+      "sha256": "1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/explorer_ui.py": {
+      "bytes": 23470,
+      "sha256": "14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/local_burn.py": {
+      "bytes": 19200,
+      "sha256": "2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/local_targeting.py": {
+      "bytes": 27532,
+      "sha256": "8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/lunar_departure.py": {
+      "bytes": 9510,
+      "sha256": "7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/models.py": {
+      "bytes": 33772,
+      "sha256": "2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research.py": {
+      "bytes": 29090,
+      "sha256": "e8d829d7b1ee0bf3084c9f294fee1fa94c87469a2f27c836bf5d39a433769e51"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_response.py": {
+      "bytes": 10268,
+      "sha256": "dcf24b1f0fd003cae9f44ee9bfb23d6a646cf209e08a0fbb9be3bfbbacf42d8f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_response_audit.py": {
+      "bytes": 12866,
+      "sha256": "f1bb9e2911f06bbc907cf679bec20c39b90c539a2e51be44f49b57d1632ecc08"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_response_cli.py": {
+      "bytes": 32402,
+      "sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_trial.py": {
+      "bytes": 16512,
+      "sha256": "54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_trial_audit.py": {
+      "bytes": 26642,
+      "sha256": "a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_trial_cli.py": {
+      "bytes": 25056,
+      "sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_central_trial_native.py": {
+      "bytes": 14837,
+      "sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_columns.py": {
+      "bytes": 5462,
+      "sha256": "c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_continuous_audit.py": {
+      "bytes": 48908,
+      "sha256": "bc0ff57dc3717413618465689ce97341986674f1ecb1e3f31cb99edbf2f85410"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_continuous_cli.py": {
+      "bytes": 15500,
+      "sha256": "b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_continuous_shooting.py": {
+      "bytes": 25156,
+      "sha256": "12010121f6a3448b78c15308e35e6e3101f129d680c63fe2fb0a402ab948acbe"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_correction.py": {
+      "bytes": 7032,
+      "sha256": "fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_allowance/__init__.py": {
+      "bytes": 65,
+      "sha256": "9411e0a3a72965b0676911ae9822234be4daaa04f1119b211452aeb5b598baad"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_allowance/__main__.py": {
+      "bytes": 4896,
+      "sha256": "333bec0ee17ac803c5d94e2d81819d38117d6a7ef60cd4cea484f721ba51da5a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_allowance/auditor.py": {
+      "bytes": 6566,
+      "sha256": "2a8982746e3c82a55d331e794eb2b5cba84f521c3fe7b20df3e06c6665362323"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_allowance/evidence.py": {
+      "bytes": 12390,
+      "sha256": "ff1652ea580b83160706a5d0ea9af401eb461b78c7aafbdbf58ea9ee70976f75"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_allowance/producer.py": {
+      "bytes": 2708,
+      "sha256": "e228d70ee0e724b1d74db9f92a01c4c73c12cfb8b9e651b3af38c0592a400295"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/__init__.py": {
+      "bytes": 78,
+      "sha256": "ba8a69f7d8f8031e07f75a0149b149286979726a21e8adaaeb68210f238cacaa"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/__main__.py": {
+      "bytes": 153,
+      "sha256": "6410562cc19ca84b1bc0975d6ccf4ebb5df9122327855948a7f9c287389b8d63"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/audit.py": {
+      "bytes": 14846,
+      "sha256": "150a92d32f0915fff80463b15138dba4d06cc3a60101fc83d5814ec9f1670cac"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/entry.py": {
+      "bytes": 20409,
+      "sha256": "3a4174d4446196600cff3eb6d9e460809d05d290cbc728dd25c6b90d82d0c0cd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/math.py": {
+      "bytes": 9933,
+      "sha256": "20d2c6fabe3da3289980a19938c05bd5e92afbffc17606056e26415919f3655d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_grid/time.py": {
+      "bytes": 10559,
+      "sha256": "f3f3abc6ce720f88b8ca896f7b9f21b618ecac2588be1f56f4f3ec8adbb437b5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_refinement/__init__.py": {
+      "bytes": 82,
+      "sha256": "b990501077b95b1801c8cdad052331a1f712fed18037bb45f62ee169892d8a0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_refinement/__main__.py": {
+      "bytes": 3422,
+      "sha256": "328136cdf86746651d8174043e4d461f62d0d6fc10c37b9b574e9028cd13a9f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_refinement/auditor.py": {
+      "bytes": 7447,
+      "sha256": "fc45839497064a6f212bdaa5fab1089a20d86d7ca4032e15ac5fba2c0f3d16e1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_refinement/evidence.py": {
+      "bytes": 16003,
+      "sha256": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_departure_refinement/producer.py": {
+      "bytes": 5242,
+      "sha256": "d083c3d138d583c34546900fb80b8fc7c439e29f7b241c058d64af45b54d67f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/__init__.py": {
+      "bytes": 82,
+      "sha256": "2e83dfff33b280c4951d879bbdb0eb576d21cdf18f1222a61bd61c5221dc0b6e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/__main__.py": {
+      "bytes": 8891,
+      "sha256": "5565c9bb6990484b4a86963b7e6df9c39a9141fe12c23e833b6042960f1c1050"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/audit.py": {
+      "bytes": 11421,
+      "sha256": "0c1ab0481498051a91974a38add38b534da09124ace2ba2d6c53e989a33bf715"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/campaign.py": {
+      "bytes": 14753,
+      "sha256": "77f065a92924745ff335ef2c8101edfd2f4a7da3e51e1ba2eff3319d5b32259c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/evidence.py": {
+      "bytes": 19321,
+      "sha256": "608c9b4b13d1e24cae71cb4edc5e6ac3f1a758167ec4881d3b27d1f04a702e49"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/ledger_checker.py": {
+      "bytes": 18362,
+      "sha256": "e86beb158db41a1e069862573a1650eeb4c183bc35bd7e1760663f4a1d2e0b52"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/native.py": {
+      "bytes": 751,
+      "sha256": "e465257057d2a57d6ead96fa0b87487913cde9d4837991d73166b2f950d49712"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw.py": {
+      "bytes": 11287,
+      "sha256": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_archive.py": {
+      "bytes": 11106,
+      "sha256": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_audit_math.py": {
+      "bytes": 9431,
+      "sha256": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_diagnostic.py": {
+      "bytes": 9408,
+      "sha256": "5dd03e13d38795050b724b04056beceb8baa58ca55aee1c1e5fbe2413b97fe55"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_refusal_audit.py": {
+      "bytes": 11122,
+      "sha256": "fc6b64a1bf5b4d7cdaf8f793902dc2af1a0af5feeab45b77d818fcfeab0178ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_refusal_capture.py": {
+      "bytes": 7034,
+      "sha256": "40765fa4948643ab7fc41cbe043f52543890ca89205eb6193cc4d18a998744a2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_refusal_contract.py": {
+      "bytes": 6082,
+      "sha256": "4b8874b573904d031798d73c0c97e68efe57f1ce63530263b311925928ac7bf9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_stability.py": {
+      "bytes": 3521,
+      "sha256": "7dff50b02fa19fd7df2d2ba2c709d7ac2b064547ce7bc7cfb546158465653871"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_stability_audit.py": {
+      "bytes": 6327,
+      "sha256": "7a247771c784690204eec88be9918233ec59486077b7a14993263ced9e270a99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_stability_cases.py": {
+      "bytes": 4009,
+      "sha256": "34d46356f7f6592d8f999c26c8f8c7ecd7f058a57bcf128640018cc5d6b1a230"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e31/tnw_stability_compare.py": {
+      "bytes": 7180,
+      "sha256": "af205a54ab84b5f06f255538ca58f78e6a819287db919d166cca4b77f4dea836"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/__init__.py": {
+      "bytes": 81,
+      "sha256": "a58d5f9445bbea5dc71793c34c5b12c304e16fc8fb1efcb22369925d45663fdf"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/__main__.py": {
+      "bytes": 6279,
+      "sha256": "f4ccd95fbe68334dcab198fd016940b983f6370268b7aecfd388a0abf413bf96"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/admission.py": {
+      "bytes": 19120,
+      "sha256": "6b440581652f8465158e2a24e632f96790a4ea415f788b93e7d017a7f5919635"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/audit.py": {
+      "bytes": 27058,
+      "sha256": "7fe814ae97e9e0c005a2732cd8d6704ec3af7bc8b3965f00e28ef91dd6c55e85"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/native.py": {
+      "bytes": 8127,
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/tnw_audit.py": {
+      "bytes": 11679,
+      "sha256": "97ec08893dcd20107b1609dc339addf085bfbaddd32b10c9db3c817ac8d7db40"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/tnw_capture.py": {
+      "bytes": 20033,
+      "sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e33/trial.py": {
+      "bytes": 6738,
+      "sha256": "75154e13e2d3e2cef5aae6d2dbd1b4f7701de90b2448f24a5f45021012993980"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e36/__init__.py": {
+      "bytes": 65,
+      "sha256": "d02b7c4b3d78763efaea19d945e046369090b3a98af92f09310069c7c3935193"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e36/__main__.py": {
+      "bytes": 15326,
+      "sha256": "bad41cff536b7148def2dbf0c224862f94cb144486b859e0ec4ee81a336f3560"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e36/audit.py": {
+      "bytes": 14822,
+      "sha256": "8cd058785c1ea01c8ffca3553a9767399769ec630b990e171798e682a5ea617f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e36/trial.py": {
+      "bytes": 14696,
+      "sha256": "c4a90e9748c80d7eef96a7cde421de989d563b12f7c1c81c2dc0a17c45315a6f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/__init__.py": {
+      "bytes": 56,
+      "sha256": "541efc9f002674573745644ee014fdf75d1d9741f16613e7506b66601b3ceef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/__main__.py": {
+      "bytes": 10921,
+      "sha256": "ffb10990430ded02edc25778c336dab2fa84302bf5ffa474519ad410ecb13941"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/flight.py": {
+      "bytes": 25927,
+      "sha256": "140791a32d78ccfd97e8edf88be1a5702d9097bb3867a8b6c8445e80e81cf269"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/inputs.py": {
+      "bytes": 5687,
+      "sha256": "165239d566d4da25b53c3f713799d91b563e344391f646184f8f2159b49a51f6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/report.py": {
+      "bytes": 5786,
+      "sha256": "0f72bc881aaabe210fab3ffee64b900847c4c3f9ec7fb6f91645f6305be8f1e5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e37/verify.py": {
+      "bytes": 13689,
+      "sha256": "4262a2e2024a3ca7ceab9d82ba211ec26ff72e86a830d9db5dc1e29dc344cbff"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e38/__init__.py": {
+      "bytes": 73,
+      "sha256": "c1a79b82cfa618bdf39d067e65c0c51b3bb59b6d8d648aa02e2accc11223737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e38/__main__.py": {
+      "bytes": 11731,
+      "sha256": "d878267712618535333a2da19b417b7a928f9a20be4825593a8a0f5da614256b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e38/evidence.py": {
+      "bytes": 15622,
+      "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e38/flight.py": {
+      "bytes": 6713,
+      "sha256": "3218044f578d6ce528ff13d8e131dabee38c91f5b4dab5065182bfa31026a063"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e39/__init__.py": {
+      "bytes": 49,
+      "sha256": "a795997f886397c83f6913b55e6245321fd50bf096bde11aa1d4652425f6dd9e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e39/__main__.py": {
+      "bytes": 99,
+      "sha256": "00992f691ccf345de3e8908ec78038e0b90ec84db3acaa17f4130ee27a6f1b8c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e39/screen.py": {
+      "bytes": 27510,
+      "sha256": "677a0ec986295b611ea616a0ec9b12474a318b5ab82be18686ba158a06b1d806"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e40/__init__.py": {
+      "bytes": 49,
+      "sha256": "1ba22f13b4597922e9904c0d373b4df0d37d4456fcec7acc7fb13c7185641254"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e40/__main__.py": {
+      "bytes": 12104,
+      "sha256": "364cd59df58447c1151bb6a7a8351f4b4e9cba389a31d4004da9b12581837163"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e40/anchor.py": {
+      "bytes": 6353,
+      "sha256": "96aa6d1c5e939e4f79461fde8c16e8b6ad1038b437923c6935159e25b8a2027c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e40/branch.py": {
+      "bytes": 9435,
+      "sha256": "4bb947f6f97887a5acf7035ebd2629de2351b9f884e57af93793f143e208d45a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e40/response.py": {
+      "bytes": 8434,
+      "sha256": "c4267052ba0c819bd65865d06c122e6232258ecb5ee5c069e9f6e7655058c774"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/__init__.py": {
+      "bytes": 73,
+      "sha256": "1aec254377ae3d28a8de15ad4d62cc359d7cc1f57dcce9ee84c0b18551a5a384"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/__main__.py": {
+      "bytes": 15201,
+      "sha256": "05fe666116bfe2cb6b9d0d48ee80625ff16552dc195ae4bd01611eb8b7cda2f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/anchor.py": {
+      "bytes": 10700,
+      "sha256": "46718158f9e0b1880cae910305c667dc5b3962b2f0f80644630f858c5525a4c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/branch.py": {
+      "bytes": 19658,
+      "sha256": "4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/campaign.py": {
+      "bytes": 27516,
+      "sha256": "8bca9c63cc9f76c0256ef5f397a48b7ce872cfa1d6b9367470c16f6cc6059c2c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/continuation.py": {
+      "bytes": 35376,
+      "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/continuation_entry.py": {
+      "bytes": 22390,
+      "sha256": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/continuation_model.py": {
+      "bytes": 15572,
+      "sha256": "6f7361df799b587ee25f2d117672d4b97a7fba324ff854afe23e09639b83a928"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/continuation_recovery.py": {
+      "bytes": 7103,
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/continuation_store.py": {
+      "bytes": 39745,
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/numerics.py": {
+      "bytes": 34582,
+      "sha256": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e41/storage.py": {
+      "bytes": 11853,
+      "sha256": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/__init__.py": {
+      "bytes": 70,
+      "sha256": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/__main__.py": {
+      "bytes": 6978,
+      "sha256": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/model.py": {
+      "bytes": 27681,
+      "sha256": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40816,
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/one_shot.py": {
+      "bytes": 4949,
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/optimization.py": {
+      "bytes": 39528,
+      "sha256": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/owner.py": {
+      "bytes": 22118,
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/parent_check.py": {
+      "bytes": 16748,
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/pareto.py": {
+      "bytes": 32702,
+      "sha256": "40371c819f5f7989f90f116922411e84832d56e0e45e566f49fcbe73ef53c2b5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/policy.py": {
+      "bytes": 6704,
+      "sha256": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/seed.py": {
+      "bytes": 19269,
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/trust.py": {
+      "bytes": 4274,
+      "sha256": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_e47/validation.py": {
+      "bytes": 13663,
+      "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_experiment.py": {
+      "bytes": 6217,
+      "sha256": "4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_export.py": {
+      "bytes": 17995,
+      "sha256": "4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_closure.py": {
+      "bytes": 40077,
+      "sha256": "0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_closure_audit.py": {
+      "bytes": 58615,
+      "sha256": "44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_closure_cli.py": {
+      "bytes": 74361,
+      "sha256": "1d5be20824783547d410cdde1659c6e296ecfbd9f4458d0cc3c539b256c1ba97"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/__init__.py": {
+      "bytes": 225,
+      "sha256": "1a1791175091f04794c953f2077019b12c95f9e46a115dcc14b7dc2afab70eb5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/__main__.py": {
+      "bytes": 14493,
+      "sha256": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/audit.py": {
+      "bytes": 31063,
+      "sha256": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/capture.py": {
+      "bytes": 22830,
+      "sha256": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/continuation_inventory.py": {
+      "bytes": 2555,
+      "sha256": "6c4e6440ac117cfcd2d8b2c039ea05195b0c7fa2e3c634c768f77641dd0736fc"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/continuation_qualification.py": {
+      "bytes": 12473,
+      "sha256": "edfd10095c48130d374ec86a71a13978725757674f6801cc38e584a97835f797"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_audit.py": {
+      "bytes": 48454,
+      "sha256": "effb7a847b3ef69244d0b6dd563e3f49d12c4930e32bd68748b3efc7b5d0d365"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_budget.py": {
+      "bytes": 7842,
+      "sha256": "40ad83927bb09c7aeb221cd345ef3a82733b3122dadaa96c3182f5adad60210b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_contract.py": {
+      "bytes": 28208,
+      "sha256": "28fdc945018ede82a454ad4760fd2c3a892f28f992ec7b80e9843f7bcbf998c0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_controls_audit.py": {
+      "bytes": 26772,
+      "sha256": "4eb4071d45ebbf877649f75f2b429b159e8fdb3b424253fcea20f80a67da387d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_entry.py": {
+      "bytes": 16006,
+      "sha256": "7c45757214eaebcf671305709571d2a4267ad0201a5165324f2f8d5a8958e70e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_flight.py": {
+      "bytes": 17271,
+      "sha256": "181b3fd79398d2681056e84b0781e5b7ccbdbc656cdaed1c9fe864b910ad737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_qualification.py": {
+      "bytes": 5790,
+      "sha256": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ignition_workflow.py": {
+      "bytes": 16799,
+      "sha256": "20f0ca39dafea6de0ff7a249a7789415614d60e55dee9939b3c73738d6628cbd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/inputs.py": {
+      "bytes": 15881,
+      "sha256": "5c5dc0373dce286d15c56d68dfbfe75a52b9ee0112d9b2a40b0ab60253fafba7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ladder_arithmetic.py": {
+      "bytes": 11660,
+      "sha256": "69b645241a30269c48483fcbc473b32b404cba4ce7cecc3fd2a0bb1a32a72227"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ladder_contract.py": {
+      "bytes": 14610,
+      "sha256": "102307e0867623924263d11565c38c03535c27e87a38cc3d4568b2abd127d683"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ladder_controls_audit.py": {
+      "bytes": 27569,
+      "sha256": "c02c809bcacfe359b9c20ee0bafd9802e41fecb7ad3e09c489f3fca4395b729c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ladder_entry.py": {
+      "bytes": 23240,
+      "sha256": "c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/ladder_workflow.py": {
+      "bytes": 33388,
+      "sha256": "82cd6a3c5bc02275422d253cc636ba7cc5d3ec496fa888372aad0a23dfb56096"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/terminal.py": {
+      "bytes": 19613,
+      "sha256": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/terminal_audit.py": {
+      "bytes": 47795,
+      "sha256": "e6e47225ed441d5771b3c5dc6e9c0ce5978735ea4a8047deef0d364c61deac74"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_native_epoch/workflow.py": {
+      "bytes": 19410,
+      "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_orbit_audit.py": {
+      "bytes": 114869,
+      "sha256": "3ef78c4e62748e45ac0158bb55652e45e8d5fac21de3754e8b815001d4d4e356"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_orbit_campaign.py": {
+      "bytes": 13854,
+      "sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_orbit_cli.py": {
+      "bytes": 67102,
+      "sha256": "0f95c709d322f30156df05146e7792c3744c29ae18f862c309480f02bf87a769"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_orbit_closure.py": {
+      "bytes": 79488,
+      "sha256": "261279182cad0391665c50697aa111a00cf1ac37cf4d0c9e6b6acc82fb8f3b25"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_orbit_goal.py": {
+      "bytes": 13141,
+      "sha256": "432d0c5ab56532285926af6f7f623e79b8d3a00b0f64f9999036c5195e40626f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_precision_audit.py": {
+      "bytes": 130272,
+      "sha256": "34bd2f57688f567bfce6ac0e290acff7cd16109ed0fae7c45e392b63bf0d7130"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_precision_campaign.py": {
+      "bytes": 99279,
+      "sha256": "d5e27c1afdced34f1352a814e47aac3af4d348fc075f6da93baaeca8f35e04d5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_precision_profiles.py": {
+      "bytes": 4597,
+      "sha256": "cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_propagation.py": {
+      "bytes": 55308,
+      "sha256": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_response.py": {
+      "bytes": 4396,
+      "sha256": "533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity.py": {
+      "bytes": 20611,
+      "sha256": "af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_archive.py": {
+      "bytes": 6114,
+      "sha256": "a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_audit.py": {
+      "bytes": 19218,
+      "sha256": "1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_cli.py": {
+      "bytes": 24354,
+      "sha256": "226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_derived.py": {
+      "bytes": 20382,
+      "sha256": "e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_lineage.py": {
+      "bytes": 6991,
+      "sha256": "6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/research_sensitivity_native.py": {
+      "bytes": 36425,
+      "sha256": "64bc655f32fda3fee5647d44621538f034b7cdb073ff7f26ddfb4f728bf44454"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/scenario.py": {
+      "bytes": 14587,
+      "sha256": "2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/targeting_experiment.py": {
+      "bytes": 51186,
+      "sha256": "4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/trajectory.py": {
+      "bytes": 132288,
+      "sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-02/src/space_nav/transfer.py": {
+      "bytes": 20815,
+      "sha256": "92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/snapshot-pins.json": {
+      "bytes": 43143,
+      "sha256": "db6bc978c4a1c8ae7afc36a3bc5eff6271eb089e86f67013366cedf4ce3528f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/__init__.py": {
+      "bytes": 1252,
+      "sha256": "56af2f12a1b4ea3cf1b65201c560b1dff44cb786e9e81d2735c0430b8daa0174"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/__main__.py": {
+      "bytes": 48,
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_coupled_benchmark.py": {
+      "bytes": 16918,
+      "sha256": "22a58d0457a5c0aeaca9ee6bc00aa50c07ec666bcdb643f2b74dd5eea0151b0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_coupled_benchmark_oracle.py": {
+      "bytes": 19366,
+      "sha256": "0118227170ddfe2c816266a948cc618c6f665d8dfbe74fe8e59315b15a919f45"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_coupled_benchmark_run.py": {
+      "bytes": 15346,
+      "sha256": "216ccd347c5a8025d24a54ffb55ab97a2267461907cb3e6ebae2a3e2b23e408d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_coupled_bridge.py": {
+      "bytes": 24801,
+      "sha256": "95b1efda14fa407a83630474b70ac633214ea114a2533220e6fb86d7f41765c6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_import_probe.py": {
+      "bytes": 13657,
+      "sha256": "ffcc586d948ea7aa05036faada10910fccf28721deadaf7a2e7d7bb00b912a61"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_import_probe_audit.py": {
+      "bytes": 8536,
+      "sha256": "2ce1f87b7575ddf03a733e15a45e59dc0403fb4e06c5f47db4e30ba8443f3d82"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_native_arc_conformance.py": {
+      "bytes": 26863,
+      "sha256": "f144877186bab451a13378af22cf2f0ec528afb6fd3ed81abb009c7e999b8169"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_native_arc_oracle.py": {
+      "bytes": 21525,
+      "sha256": "6d039c9e0e29969c3541dc0c5dc73f7e8bd569a471931b4e347c3114ae277568"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_oem_audit.py": {
+      "bytes": 8067,
+      "sha256": "a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_completed_audit.py": {
+      "bytes": 12363,
+      "sha256": "3213558068c7ddf0b55b215cd22aee9729878700066665c07781d2739fcd3bd0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_completed_probe.py": {
+      "bytes": 11443,
+      "sha256": "64d5460c922bd4153b78e7771da2f8166b74a14251f9eb9693070de211993ac0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_endpoint_audit.py": {
+      "bytes": 14638,
+      "sha256": "409c629c27efabccd96a6f0da85942b51f0a8bd79d2c943f5da09d9138f94eba"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_endpoint_fixture.py": {
+      "bytes": 17390,
+      "sha256": "48c33d3388d9d780312da25666fae9726c53576d46eefd285ef97d20232c5ee0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_endpoint_run.py": {
+      "bytes": 18758,
+      "sha256": "f6f00921bd6058691b6ed9d73547159a8ad73493c605769dcc8467443997ecc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_setup_audit.py": {
+      "bytes": 11542,
+      "sha256": "91f81ffa4dc37d05ed586a4871cc89a575e380cb4f577de71e128eecb53bffe3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_owner_setup_probe.py": {
+      "bytes": 21853,
+      "sha256": "1d0e1d05d66b0fbbd91fa6c943772e2b62362c94620840df9c3a9100f4e0295b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_realized_clock_packet.py": {
+      "bytes": 19238,
+      "sha256": "0937a152c1cc7d7c29975fe6613e514e9a1fbab121fbede090b7ea6eb7c8a25f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/_realized_clock_run.py": {
+      "bytes": 7659,
+      "sha256": "383debb54bedad8d8b6efb3b518d7ac11eb9956f11f140e7da7b7de36c74d59c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/bezier_local_targeting.py": {
+      "bytes": 28999,
+      "sha256": "88621f68d2efee4d4f456617dd3b169964a813fd6fc713c7143b2cda01d6bd7f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/bounded_local_targeting.py": {
+      "bytes": 25400,
+      "sha256": "f528e9668d8dfa59afab5717f8b75559a16f7967e849500fff2014d32d53faa1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/cli.py": {
+      "bytes": 11065,
+      "sha256": "435b3788835cec0a40be65ff5b1057ef49eb3975a405be7ac91f76c83fbd2c5b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/coast_diagnostic.py": {
+      "bytes": 23116,
+      "sha256": "eef6551783af3df0cefae2b039d3f5541fb1aaf452c59e67e5edbc8a25439ff5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/ephemeris.py": {
+      "bytes": 13124,
+      "sha256": "70535eb56881ffbc197903e53b675716128ea4630fb4d377bcf63b1a5d56bfea"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/errors.py": {
+      "bytes": 847,
+      "sha256": "ac5dc35b2953346e0f7b53973761b844e5a1572cfc753d5563975932e7feb5a7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/explorer.py": {
+      "bytes": 4165,
+      "sha256": "0e151f806a8467adc11f88aa86b9721330e20c140c89d7583fbdfbf74b3b81b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/explorer_help.py": {
+      "bytes": 10302,
+      "sha256": "1ffc03c954a5e15c4f5641937b4189548fc7b2471e1d6352f34c4d86354ea5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/explorer_ui.py": {
+      "bytes": 23470,
+      "sha256": "14da24cdb5802ebcb3cc775a31ef0b6da1af229a6aa887e7946258095906eb0b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/local_burn.py": {
+      "bytes": 19200,
+      "sha256": "2ccc39a486bb71f0b9ae4e0c75c4453a440f76611967b278df25e7abec31bd01"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/local_targeting.py": {
+      "bytes": 27532,
+      "sha256": "8c8b596800b4fd310dd5fe66e0a792147b0e46dd82cde9541440bc7973aa5cc7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/lunar_departure.py": {
+      "bytes": 9510,
+      "sha256": "7f17240c063ad72eed484e2f2d75547b701751e7da70b8f499cd7d35a7b6dffb"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/models.py": {
+      "bytes": 33772,
+      "sha256": "2a6817fa0f26b1275264af1a20af798464c651ba1142114f27402ea8441123f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research.py": {
+      "bytes": 29090,
+      "sha256": "e8d829d7b1ee0bf3084c9f294fee1fa94c87469a2f27c836bf5d39a433769e51"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_response.py": {
+      "bytes": 10268,
+      "sha256": "dcf24b1f0fd003cae9f44ee9bfb23d6a646cf209e08a0fbb9be3bfbbacf42d8f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_response_audit.py": {
+      "bytes": 12866,
+      "sha256": "f1bb9e2911f06bbc907cf679bec20c39b90c539a2e51be44f49b57d1632ecc08"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_response_cli.py": {
+      "bytes": 32402,
+      "sha256": "1ae06c72da727f86dc24ec68aea653901e350b24211751dd9a23d5df7d1d7e53"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_trial.py": {
+      "bytes": 16512,
+      "sha256": "54f7e586f8732d90108ec31687c83fe981208ad52fed4fb66a28749383c2d002"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_trial_audit.py": {
+      "bytes": 26642,
+      "sha256": "a0269f7b48e77237182a78bf69929c18eed38764c842405f8058561193e0703e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_trial_cli.py": {
+      "bytes": 25056,
+      "sha256": "105697d8aeba9ba969c8b97219101ef9b7379f67f0b58cfa553b2fe5f31fce3d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_central_trial_native.py": {
+      "bytes": 14837,
+      "sha256": "17040c4f31a168c8187ed3232d396c9b35cc7ce2866c46a423f682165c7d7b43"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_columns.py": {
+      "bytes": 5462,
+      "sha256": "c012e3485d708dd7e593030ce3ba7e2b73d72815320d5147fe703f05d2480530"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_continuous_audit.py": {
+      "bytes": 48908,
+      "sha256": "bc0ff57dc3717413618465689ce97341986674f1ecb1e3f31cb99edbf2f85410"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_continuous_cli.py": {
+      "bytes": 15500,
+      "sha256": "b6314e014e9f633c22e1344d980009a06f2bda7bfb77d4947dc600506632d385"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_continuous_shooting.py": {
+      "bytes": 25156,
+      "sha256": "12010121f6a3448b78c15308e35e6e3101f129d680c63fe2fb0a402ab948acbe"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_correction.py": {
+      "bytes": 7032,
+      "sha256": "fbd502e1818f632ea9574fc2548331a3567f25e509f0df4132343a1e1cbca1b1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_allowance/__init__.py": {
+      "bytes": 65,
+      "sha256": "9411e0a3a72965b0676911ae9822234be4daaa04f1119b211452aeb5b598baad"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_allowance/__main__.py": {
+      "bytes": 4896,
+      "sha256": "333bec0ee17ac803c5d94e2d81819d38117d6a7ef60cd4cea484f721ba51da5a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_allowance/auditor.py": {
+      "bytes": 6566,
+      "sha256": "2a8982746e3c82a55d331e794eb2b5cba84f521c3fe7b20df3e06c6665362323"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_allowance/evidence.py": {
+      "bytes": 12390,
+      "sha256": "ff1652ea580b83160706a5d0ea9af401eb461b78c7aafbdbf58ea9ee70976f75"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_allowance/producer.py": {
+      "bytes": 2708,
+      "sha256": "e228d70ee0e724b1d74db9f92a01c4c73c12cfb8b9e651b3af38c0592a400295"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/__init__.py": {
+      "bytes": 78,
+      "sha256": "ba8a69f7d8f8031e07f75a0149b149286979726a21e8adaaeb68210f238cacaa"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/__main__.py": {
+      "bytes": 153,
+      "sha256": "6410562cc19ca84b1bc0975d6ccf4ebb5df9122327855948a7f9c287389b8d63"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/audit.py": {
+      "bytes": 14846,
+      "sha256": "150a92d32f0915fff80463b15138dba4d06cc3a60101fc83d5814ec9f1670cac"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/entry.py": {
+      "bytes": 20409,
+      "sha256": "3a4174d4446196600cff3eb6d9e460809d05d290cbc728dd25c6b90d82d0c0cd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/math.py": {
+      "bytes": 9933,
+      "sha256": "20d2c6fabe3da3289980a19938c05bd5e92afbffc17606056e26415919f3655d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_grid/time.py": {
+      "bytes": 10559,
+      "sha256": "f3f3abc6ce720f88b8ca896f7b9f21b618ecac2588be1f56f4f3ec8adbb437b5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_refinement/__init__.py": {
+      "bytes": 82,
+      "sha256": "b990501077b95b1801c8cdad052331a1f712fed18037bb45f62ee169892d8a0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_refinement/__main__.py": {
+      "bytes": 3422,
+      "sha256": "328136cdf86746651d8174043e4d461f62d0d6fc10c37b9b574e9028cd13a9f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_refinement/auditor.py": {
+      "bytes": 7447,
+      "sha256": "fc45839497064a6f212bdaa5fab1089a20d86d7ca4032e15ac5fba2c0f3d16e1"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_refinement/evidence.py": {
+      "bytes": 16003,
+      "sha256": "92d1923f4e430cd8a36cc3b8fecda29a873cef86f0c4e04afcb7792a430e95f4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_departure_refinement/producer.py": {
+      "bytes": 5242,
+      "sha256": "d083c3d138d583c34546900fb80b8fc7c439e29f7b241c058d64af45b54d67f3"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/__init__.py": {
+      "bytes": 82,
+      "sha256": "2e83dfff33b280c4951d879bbdb0eb576d21cdf18f1222a61bd61c5221dc0b6e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/__main__.py": {
+      "bytes": 8891,
+      "sha256": "5565c9bb6990484b4a86963b7e6df9c39a9141fe12c23e833b6042960f1c1050"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/audit.py": {
+      "bytes": 11421,
+      "sha256": "0c1ab0481498051a91974a38add38b534da09124ace2ba2d6c53e989a33bf715"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/campaign.py": {
+      "bytes": 14753,
+      "sha256": "77f065a92924745ff335ef2c8101edfd2f4a7da3e51e1ba2eff3319d5b32259c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/evidence.py": {
+      "bytes": 19321,
+      "sha256": "608c9b4b13d1e24cae71cb4edc5e6ac3f1a758167ec4881d3b27d1f04a702e49"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/ledger_checker.py": {
+      "bytes": 18362,
+      "sha256": "e86beb158db41a1e069862573a1650eeb4c183bc35bd7e1760663f4a1d2e0b52"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/native.py": {
+      "bytes": 751,
+      "sha256": "e465257057d2a57d6ead96fa0b87487913cde9d4837991d73166b2f950d49712"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw.py": {
+      "bytes": 11287,
+      "sha256": "6bfeba3c797dee42e5c837a12f2eaa066e156cb00f5320af375fb74e5443e97b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_archive.py": {
+      "bytes": 11106,
+      "sha256": "e44bfc1abc8697b0770ea9869ff21a0fa9ce1de24e8fc2cae5d6cc181a2d4378"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_audit_math.py": {
+      "bytes": 9431,
+      "sha256": "2ebda0fba6c609e0462e89222bf5671b967ad6c49a5c0c46e326bad7345d80f9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_diagnostic.py": {
+      "bytes": 9408,
+      "sha256": "5dd03e13d38795050b724b04056beceb8baa58ca55aee1c1e5fbe2413b97fe55"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_refusal_audit.py": {
+      "bytes": 11122,
+      "sha256": "fc6b64a1bf5b4d7cdaf8f793902dc2af1a0af5feeab45b77d818fcfeab0178ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_refusal_capture.py": {
+      "bytes": 7034,
+      "sha256": "40765fa4948643ab7fc41cbe043f52543890ca89205eb6193cc4d18a998744a2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_refusal_contract.py": {
+      "bytes": 6082,
+      "sha256": "4b8874b573904d031798d73c0c97e68efe57f1ce63530263b311925928ac7bf9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_stability.py": {
+      "bytes": 3521,
+      "sha256": "7dff50b02fa19fd7df2d2ba2c709d7ac2b064547ce7bc7cfb546158465653871"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_stability_audit.py": {
+      "bytes": 6327,
+      "sha256": "7a247771c784690204eec88be9918233ec59486077b7a14993263ced9e270a99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_stability_cases.py": {
+      "bytes": 4009,
+      "sha256": "34d46356f7f6592d8f999c26c8f8c7ecd7f058a57bcf128640018cc5d6b1a230"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e31/tnw_stability_compare.py": {
+      "bytes": 7180,
+      "sha256": "af205a54ab84b5f06f255538ca58f78e6a819287db919d166cca4b77f4dea836"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/__init__.py": {
+      "bytes": 81,
+      "sha256": "a58d5f9445bbea5dc71793c34c5b12c304e16fc8fb1efcb22369925d45663fdf"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/__main__.py": {
+      "bytes": 6279,
+      "sha256": "f4ccd95fbe68334dcab198fd016940b983f6370268b7aecfd388a0abf413bf96"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/admission.py": {
+      "bytes": 19120,
+      "sha256": "6b440581652f8465158e2a24e632f96790a4ea415f788b93e7d017a7f5919635"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/audit.py": {
+      "bytes": 27058,
+      "sha256": "7fe814ae97e9e0c005a2732cd8d6704ec3af7bc8b3965f00e28ef91dd6c55e85"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/native.py": {
+      "bytes": 8127,
+      "sha256": "258013071c33fa50addef63dcef4ffcbc22460478bd37382429ba327ede939f7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/tnw_audit.py": {
+      "bytes": 11679,
+      "sha256": "97ec08893dcd20107b1609dc339addf085bfbaddd32b10c9db3c817ac8d7db40"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/tnw_capture.py": {
+      "bytes": 20033,
+      "sha256": "f64e177304048d0c7e5ac78800309ffefd372a87dbe93fe08b4a45892c695912"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e33/trial.py": {
+      "bytes": 6738,
+      "sha256": "75154e13e2d3e2cef5aae6d2dbd1b4f7701de90b2448f24a5f45021012993980"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e36/__init__.py": {
+      "bytes": 65,
+      "sha256": "d02b7c4b3d78763efaea19d945e046369090b3a98af92f09310069c7c3935193"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e36/__main__.py": {
+      "bytes": 15326,
+      "sha256": "bad41cff536b7148def2dbf0c224862f94cb144486b859e0ec4ee81a336f3560"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e36/audit.py": {
+      "bytes": 14822,
+      "sha256": "8cd058785c1ea01c8ffca3553a9767399769ec630b990e171798e682a5ea617f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e36/trial.py": {
+      "bytes": 14696,
+      "sha256": "c4a90e9748c80d7eef96a7cde421de989d563b12f7c1c81c2dc0a17c45315a6f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/__init__.py": {
+      "bytes": 56,
+      "sha256": "541efc9f002674573745644ee014fdf75d1d9741f16613e7506b66601b3ceef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/__main__.py": {
+      "bytes": 10921,
+      "sha256": "ffb10990430ded02edc25778c336dab2fa84302bf5ffa474519ad410ecb13941"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/flight.py": {
+      "bytes": 25927,
+      "sha256": "140791a32d78ccfd97e8edf88be1a5702d9097bb3867a8b6c8445e80e81cf269"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/inputs.py": {
+      "bytes": 5687,
+      "sha256": "165239d566d4da25b53c3f713799d91b563e344391f646184f8f2159b49a51f6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/report.py": {
+      "bytes": 5786,
+      "sha256": "0f72bc881aaabe210fab3ffee64b900847c4c3f9ec7fb6f91645f6305be8f1e5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e37/verify.py": {
+      "bytes": 13689,
+      "sha256": "4262a2e2024a3ca7ceab9d82ba211ec26ff72e86a830d9db5dc1e29dc344cbff"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e38/__init__.py": {
+      "bytes": 73,
+      "sha256": "c1a79b82cfa618bdf39d067e65c0c51b3bb59b6d8d648aa02e2accc11223737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e38/__main__.py": {
+      "bytes": 11731,
+      "sha256": "d878267712618535333a2da19b417b7a928f9a20be4825593a8a0f5da614256b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e38/evidence.py": {
+      "bytes": 15622,
+      "sha256": "2f46738f4396d62138ff5bd11b6fe696db3a83a68a3fe418d0b81f6e3ed9b4e6"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e38/flight.py": {
+      "bytes": 6713,
+      "sha256": "3218044f578d6ce528ff13d8e131dabee38c91f5b4dab5065182bfa31026a063"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e39/__init__.py": {
+      "bytes": 49,
+      "sha256": "a795997f886397c83f6913b55e6245321fd50bf096bde11aa1d4652425f6dd9e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e39/__main__.py": {
+      "bytes": 99,
+      "sha256": "00992f691ccf345de3e8908ec78038e0b90ec84db3acaa17f4130ee27a6f1b8c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e39/screen.py": {
+      "bytes": 27510,
+      "sha256": "677a0ec986295b611ea616a0ec9b12474a318b5ab82be18686ba158a06b1d806"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e40/__init__.py": {
+      "bytes": 49,
+      "sha256": "1ba22f13b4597922e9904c0d373b4df0d37d4456fcec7acc7fb13c7185641254"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e40/__main__.py": {
+      "bytes": 12104,
+      "sha256": "364cd59df58447c1151bb6a7a8351f4b4e9cba389a31d4004da9b12581837163"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e40/anchor.py": {
+      "bytes": 6353,
+      "sha256": "96aa6d1c5e939e4f79461fde8c16e8b6ad1038b437923c6935159e25b8a2027c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e40/branch.py": {
+      "bytes": 9435,
+      "sha256": "4bb947f6f97887a5acf7035ebd2629de2351b9f884e57af93793f143e208d45a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e40/response.py": {
+      "bytes": 8434,
+      "sha256": "c4267052ba0c819bd65865d06c122e6232258ecb5ee5c069e9f6e7655058c774"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/__init__.py": {
+      "bytes": 73,
+      "sha256": "1aec254377ae3d28a8de15ad4d62cc359d7cc1f57dcce9ee84c0b18551a5a384"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/__main__.py": {
+      "bytes": 15201,
+      "sha256": "05fe666116bfe2cb6b9d0d48ee80625ff16552dc195ae4bd01611eb8b7cda2f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/anchor.py": {
+      "bytes": 10700,
+      "sha256": "46718158f9e0b1880cae910305c667dc5b3962b2f0f80644630f858c5525a4c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/branch.py": {
+      "bytes": 19658,
+      "sha256": "4d79403bfdc981a077c346773a419fc53ac602c8f525aba4c931cd8fc7c511c5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/campaign.py": {
+      "bytes": 27516,
+      "sha256": "8bca9c63cc9f76c0256ef5f397a48b7ce872cfa1d6b9367470c16f6cc6059c2c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation.py": {
+      "bytes": 35376,
+      "sha256": "748cf0442f1844c6cd43e13f3812edd2bef771f34c195efc1232aa699e8bc4ed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation_entry.py": {
+      "bytes": 22390,
+      "sha256": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation_model.py": {
+      "bytes": 15572,
+      "sha256": "6f7361df799b587ee25f2d117672d4b97a7fba324ff854afe23e09639b83a928"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation_recovery.py": {
+      "bytes": 7103,
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/continuation_store.py": {
+      "bytes": 39745,
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/numerics.py": {
+      "bytes": 34582,
+      "sha256": "35c317a5a72a53f49fc9d3d8930a7f06bd8785a4f085b3dac99ae2fe21dec45c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e41/storage.py": {
+      "bytes": 11853,
+      "sha256": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/__init__.py": {
+      "bytes": 70,
+      "sha256": "47f4232197326f30c75093591b50fada4ef8639c43825503e76b5497b276cbed"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/__main__.py": {
+      "bytes": 6978,
+      "sha256": "1f5509745d69dadfca7489e40fd4cbb7ff286a6ae51a8f706b39107945f40855"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/model.py": {
+      "bytes": 27681,
+      "sha256": "b4ea08a3c43fb3ff932c00caaf1d2573709b04ea979618226823160be04ef672"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/native_entry.py": {
+      "bytes": 40816,
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/one_shot.py": {
+      "bytes": 4949,
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/optimization.py": {
+      "bytes": 39528,
+      "sha256": "04400250a7e242dc2e846168d96d634958be67d61e074c2e24fd98d9a8cb02c7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/owner.py": {
+      "bytes": 22118,
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/parent_check.py": {
+      "bytes": 16748,
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/pareto.py": {
+      "bytes": 34869,
+      "sha256": "79b668bf1c251f876881c4adad90b44a198ac8be5a64d8383c079d9af83631d2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/policy.py": {
+      "bytes": 6704,
+      "sha256": "1e8ce8acb0344f8dcf6d0f5bc2f6a1643813b33d8b262dbe3eb0a09efbdf4e29"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/seed.py": {
+      "bytes": 19269,
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/trust.py": {
+      "bytes": 4274,
+      "sha256": "98e4d043583ad71f443aa840892534f91b187da6785ed7880585307147aed9f8"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_e47/validation.py": {
+      "bytes": 13663,
+      "sha256": "cb64f4d62d6187f1906044eb385311ed902a2fa485acff3f361b9fa0eaf5d935"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_experiment.py": {
+      "bytes": 6217,
+      "sha256": "4c37dc5d90c25ee45b49192b00b4d38e2ff1e1cad1fa675e70d73173fe5e859a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_export.py": {
+      "bytes": 17995,
+      "sha256": "4c4001539f4169de7e32c833ded8eb5fc9a9e22e007e86391b6a73d117470eb2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_closure.py": {
+      "bytes": 40077,
+      "sha256": "0484220730efcd5c936e823bb2b64bbaf27d7dfde8856baf7a0efc32fa54a2d9"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_closure_audit.py": {
+      "bytes": 58615,
+      "sha256": "44deff1bff44d39b1a5ecfac81649109bd35a8fcedd44ee13a71c96fd086c5b2"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_closure_cli.py": {
+      "bytes": 74361,
+      "sha256": "1d5be20824783547d410cdde1659c6e296ecfbd9f4458d0cc3c539b256c1ba97"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/__init__.py": {
+      "bytes": 225,
+      "sha256": "1a1791175091f04794c953f2077019b12c95f9e46a115dcc14b7dc2afab70eb5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/__main__.py": {
+      "bytes": 14493,
+      "sha256": "95319072891d68668932744b68350033d625efb5d354e2b5870d7f4185f0220d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/audit.py": {
+      "bytes": 31063,
+      "sha256": "e32025f5842f0db045b4b3462c2bea63494f8a9859d18f28cd7387407141ad1d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/capture.py": {
+      "bytes": 22830,
+      "sha256": "81b8262984d5694c742bad9e0af778f7c6684b86fb662f51c8f2144930f5943a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/continuation_inventory.py": {
+      "bytes": 2555,
+      "sha256": "6c4e6440ac117cfcd2d8b2c039ea05195b0c7fa2e3c634c768f77641dd0736fc"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/continuation_qualification.py": {
+      "bytes": 12473,
+      "sha256": "edfd10095c48130d374ec86a71a13978725757674f6801cc38e584a97835f797"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_audit.py": {
+      "bytes": 48454,
+      "sha256": "effb7a847b3ef69244d0b6dd563e3f49d12c4930e32bd68748b3efc7b5d0d365"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_budget.py": {
+      "bytes": 7842,
+      "sha256": "40ad83927bb09c7aeb221cd345ef3a82733b3122dadaa96c3182f5adad60210b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_contract.py": {
+      "bytes": 28208,
+      "sha256": "28fdc945018ede82a454ad4760fd2c3a892f28f992ec7b80e9843f7bcbf998c0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_controls_audit.py": {
+      "bytes": 26772,
+      "sha256": "4eb4071d45ebbf877649f75f2b429b159e8fdb3b424253fcea20f80a67da387d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_entry.py": {
+      "bytes": 16006,
+      "sha256": "7c45757214eaebcf671305709571d2a4267ad0201a5165324f2f8d5a8958e70e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_flight.py": {
+      "bytes": 17271,
+      "sha256": "181b3fd79398d2681056e84b0781e5b7ccbdbc656cdaed1c9fe864b910ad737e"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_qualification.py": {
+      "bytes": 5790,
+      "sha256": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ignition_workflow.py": {
+      "bytes": 16799,
+      "sha256": "20f0ca39dafea6de0ff7a249a7789415614d60e55dee9939b3c73738d6628cbd"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/inputs.py": {
+      "bytes": 15881,
+      "sha256": "5c5dc0373dce286d15c56d68dfbfe75a52b9ee0112d9b2a40b0ab60253fafba7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ladder_arithmetic.py": {
+      "bytes": 11660,
+      "sha256": "69b645241a30269c48483fcbc473b32b404cba4ce7cecc3fd2a0bb1a32a72227"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ladder_contract.py": {
+      "bytes": 14610,
+      "sha256": "102307e0867623924263d11565c38c03535c27e87a38cc3d4568b2abd127d683"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ladder_controls_audit.py": {
+      "bytes": 27569,
+      "sha256": "c02c809bcacfe359b9c20ee0bafd9802e41fecb7ad3e09c489f3fca4395b729c"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ladder_entry.py": {
+      "bytes": 23240,
+      "sha256": "c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/ladder_workflow.py": {
+      "bytes": 33388,
+      "sha256": "82cd6a3c5bc02275422d253cc636ba7cc5d3ec496fa888372aad0a23dfb56096"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/terminal.py": {
+      "bytes": 19613,
+      "sha256": "2aa624fdca9e0886410b3932ae98fb8917d3f439e112c9b02f8dec23c9b175c4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/terminal_audit.py": {
+      "bytes": 47795,
+      "sha256": "e6e47225ed441d5771b3c5dc6e9c0ce5978735ea4a8047deef0d364c61deac74"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_native_epoch/workflow.py": {
+      "bytes": 19410,
+      "sha256": "32f76d589994036ee22aeb589c984821aacf717759693f0956e5a5636aa75cc0"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_orbit_audit.py": {
+      "bytes": 114869,
+      "sha256": "3ef78c4e62748e45ac0158bb55652e45e8d5fac21de3754e8b815001d4d4e356"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_orbit_campaign.py": {
+      "bytes": 13854,
+      "sha256": "ef00be0ffff2d290d9eba9eb490cca5009d67e62f964d4b9ba6e2696b02b9dc4"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_orbit_cli.py": {
+      "bytes": 67102,
+      "sha256": "0f95c709d322f30156df05146e7792c3744c29ae18f862c309480f02bf87a769"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_orbit_closure.py": {
+      "bytes": 79488,
+      "sha256": "261279182cad0391665c50697aa111a00cf1ac37cf4d0c9e6b6acc82fb8f3b25"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_orbit_goal.py": {
+      "bytes": 13141,
+      "sha256": "432d0c5ab56532285926af6f7f623e79b8d3a00b0f64f9999036c5195e40626f"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_precision_audit.py": {
+      "bytes": 130272,
+      "sha256": "34bd2f57688f567bfce6ac0e290acff7cd16109ed0fae7c45e392b63bf0d7130"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_precision_campaign.py": {
+      "bytes": 99279,
+      "sha256": "d5e27c1afdced34f1352a814e47aac3af4d348fc075f6da93baaeca8f35e04d5"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_precision_profiles.py": {
+      "bytes": 4597,
+      "sha256": "cbbd2dea6ea813f57781663fdf52ed9ce1c352e0a01c38206bc2c781049be140"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_propagation.py": {
+      "bytes": 55308,
+      "sha256": "0b72c01464a3aa24eba768d47509d666337eb7195301bc7abf341d9a73f63f47"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_response.py": {
+      "bytes": 4396,
+      "sha256": "533e735b99cbc3ca18181b84d3808a4e6c6a990f802a094ec4960166e211cc69"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity.py": {
+      "bytes": 20611,
+      "sha256": "af8cc12cf3ae86abc757d72f30c6381edd5c3f4f046745a864e8a2b9a9fa402b"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_archive.py": {
+      "bytes": 6114,
+      "sha256": "a1d74386fcfb9733c3a11e35e72e51d620f7aca8bb471647f2ebc535937a7968"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_audit.py": {
+      "bytes": 19218,
+      "sha256": "1b8218c6e0ec95f5fa38cf49584a95cfd2cf175d4aa203c4276cc70bfa4e968d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_cli.py": {
+      "bytes": 24354,
+      "sha256": "226c0b0d20753098a47e5754692da220d540eb574d28472f43bc68e64d4aaf84"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_derived.py": {
+      "bytes": 20382,
+      "sha256": "e3f26563f5191d68d7b9d2dc5c0c4548e1e53887d10bb8f3dda7f2cfd7b50be7"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_lineage.py": {
+      "bytes": 6991,
+      "sha256": "6131c711bf17619de7e623399833f5081f9bbf76178124b31018bada958a1f54"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/research_sensitivity_native.py": {
+      "bytes": 36425,
+      "sha256": "64bc655f32fda3fee5647d44621538f034b7cdb073ff7f26ddfb4f728bf44454"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/scenario.py": {
+      "bytes": 14587,
+      "sha256": "2564e84a756aabde9a3d387ebb6b2d9cbf845ff54fceff5215ff6a3d8397f16d"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/targeting_experiment.py": {
+      "bytes": 51186,
+      "sha256": "4e7bd91c3e2a0afdbf172fd8313a6ef159a4316c8909653063d41dd727340e99"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/trajectory.py": {
+      "bytes": 132288,
+      "sha256": "485a03da76665c9e511b3bc345fc5a640b08e3862ace878af32dcfa1e93cb61a"
+    },
+    "pareto-frontier-independent-study-01/e46-source-snapshot-03/src/space_nav/transfer.py": {
+      "bytes": 20815,
+      "sha256": "92ca8779a6d2077750c4953260c26b20be3395579d72ed27bca24faa37be0cdb"
+    },
+    "pareto-frontier-independent-study-01/extend_new_default.py": {
+      "bytes": 7537,
+      "sha256": "c5f9a7466ee85481cd006a6a8cddbc15b2cdabc047031fa4d7438b2c252a1cd2"
+    },
+    "pareto-frontier-independent-study-01/extension-attempt-01/extend_new_default.py": {
+      "bytes": 7337,
+      "sha256": "64a611a63b2844d4773255fa7415a6804f900f61d0ddb8db851f5fb21edeefa1"
+    },
+    "pareto-frontier-independent-study-01/extension-attempt-01/failure.json": {
+      "bytes": 368,
+      "sha256": "5d62f0f5b8375da8f33a8ba52fb27c72d6b66da9489b0703351fb8d0a9a6c72f"
+    },
+    "pareto-frontier-independent-study-01/extension-attempt-01/new-default-independent-extension.stderr": {
+      "bytes": 1205,
+      "sha256": "4049c711689518e19eefed67e1f567f4aa2280ac9d0524ba15fb795d6c105e40"
+    },
+    "pareto-frontier-independent-study-01/extension-attempt-01/new-default-independent-extension.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/extension-attempt-02-all-returns.json": {
+      "bytes": 7655,
+      "sha256": "a4bd4344b9f5930153c6b9545273330429638da52952b315472618f1c48525aa"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/01-position-vs-speed.png": {
+      "bytes": 72414,
+      "sha256": "b76a3ffa78ba2edc8a1bc20775b4a95afaaabc573353dd31de9a6c7e188030e6"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/02-speed-maximum-zoom.png": {
+      "bytes": 70833,
+      "sha256": "4fd27e776302b2c093350700c9dfbc13c0be48d3e313f268df2812997fbb4cf0"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/03-original-point-and-normalized-front.png": {
+      "bytes": 103158,
+      "sha256": "19d464659faf8e6476c596f3e4f3bcc84adcf44e179b1ec956d2cc8325196457"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/04-fine-coarse-disagreement.png": {
+      "bytes": 76108,
+      "sha256": "30073aaace6db542644c5ddcc03e007d43496f32d068f85aa0ad81037e9369ee"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/05-trust-cap-sensitivity.png": {
+      "bytes": 87289,
+      "sha256": "fdf1a3c335e973d342e4b4c54f29a89368a177d380ceb8fa1a7cc343ad89cb12"
+    },
+    "pareto-frontier-independent-study-01/figures-before-new-default/06-active-constraints-and-uncertainty.png": {
+      "bytes": 76172,
+      "sha256": "79f466315740bfcb2f77b8873a72c1b884707482d02703d151ac16ce2ca52102"
+    },
+    "pareto-frontier-independent-study-01/figures-new-default-receipt.json": {
+      "bytes": 898,
+      "sha256": "75fcb542ffe726841ae6d29a5ac886a837aa4facb71d82bd0a9994aac04ca63e"
+    },
+    "pareto-frontier-independent-study-01/figures-new-default.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/figures-new-default.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/figures_new_default.py": {
+      "bytes": 6649,
+      "sha256": "5d30a12a1c076194529f58a8886181204278c802042489ebbcf210c2d8aad8c0"
+    },
+    "pareto-frontier-independent-study-01/fixed-box-selector-sensitivity.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/fixed-box-selector-sensitivity.stdout": {
+      "bytes": 1704,
+      "sha256": "b940295d21ea0f5f1b673f959881a0b921a4bcaee595184883d61ccb334e8457"
+    },
+    "pareto-frontier-independent-study-01/fixed-box-sensitivity-all-endpoint-returns.json": {
+      "bytes": 20609,
+      "sha256": "cb73074c30caa1d065e1109ebef1b7ef01c15026fdc547e9d39ade58acfc55b2"
+    },
+    "pareto-frontier-independent-study-01/fixed_box_selector_sensitivity.py": {
+      "bytes": 8703,
+      "sha256": "04c1321de911a1941b122989aea25d1eb72fe29e1e8736586c107b8ffc9e9aaa"
+    },
+    "pareto-frontier-independent-study-01/frontier-SI.csv": {
+      "bytes": 9504,
+      "sha256": "68fc4ea8f52a6903605eca751c9506617d7b5a136a5ba9e3fe3b9435bec9d505"
+    },
+    "pareto-frontier-independent-study-01/independent-fixed-box-selector-sensitivity.json": {
+      "bytes": 106591,
+      "sha256": "ce89595ef04b40e55cbb39b777ab1b0949576b3a284eda86e5ab49e3c54c2e0e"
+    },
+    "pareto-frontier-independent-study-01/independent-selector-oracles.json": {
+      "bytes": 74557,
+      "sha256": "049db0167501bc9cd55352e4ed6ab14f4b22704ac9f24bf76b8116ea5d99c220"
+    },
+    "pareto-frontier-independent-study-01/interpolation-certificates.json": {
+      "bytes": 187448,
+      "sha256": "8968c4347533098ec6024f4dfa2c741cf261991d3cc4a845b2913dc977931c47"
+    },
+    "pareto-frontier-independent-study-01/matplotlib-cache/fontlist-v390.json": {
+      "bytes": 158235,
+      "sha256": "f95877322fecb295fcb7f500126fc1c6fdd33a3f2e8002589f2e04df03c3110c"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-legacy-comparison-01.json": {
+      "bytes": 308513,
+      "sha256": "982d13f7cb047ee19d79bfbe0822c6eb9330ca21f24a72b409ab4359d6f5d438"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-legacy-comparison-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-legacy-comparison-01.stdout": {
+      "bytes": 179,
+      "sha256": "a14f98846abc54bdb11287482bdb14232659239fe7aff91a3444416ca6927d38"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-01.json": {
+      "bytes": 4410316,
+      "sha256": "119421e18b8161428653d6e0499786bb713857d8d7a10b9b716f70a0288e2260"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-01.stdout": {
+      "bytes": 189,
+      "sha256": "6b75a1033319b72947c836c7c77d0c09517e0305ebb7a75f2873e980b680f9c6"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-02.stderr": {
+      "bytes": 1721,
+      "sha256": "70b4179e3928a7fbb2c77cd34deb1b9d73d512688e1661cd28364358a5bd394f"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-02.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-03.json": {
+      "bytes": 3772009,
+      "sha256": "5d46fcd146c6ea188a5f7221793d39839d217b3337d1bf9d809bbdbda6284755"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/measured-e46-new-default-comparison-03.stdout": {
+      "bytes": 178,
+      "sha256": "36aaf4de651a0e1f29eb64cf3f8b05ac8bab5be4673d9dd73e4b05e21deb7238"
+    },
+    "pareto-frontier-independent-study-01/new-conic-independent-fraction-audit-01.json": {
+      "bytes": 731382,
+      "sha256": "38c0650c7dfaf5dcd35ea0b3b646ef7c129a46186d37f8cd216b68f1da52f219"
+    },
+    "pareto-frontier-independent-study-01/new-conic-independent-fraction-audit-02.json": {
+      "bytes": 731368,
+      "sha256": "20308f052d4ac6b9302ea818b9165e1cdd6f67632398ac18e1068f2b9deba3c2"
+    },
+    "pareto-frontier-independent-study-01/new-conic-independent-fraction-audit-notes.json": {
+      "bytes": 2110,
+      "sha256": "f967cd05a3ad5fd9a8e1319aca20d21126fa8718f50a0c705dfa592e786046fd"
+    },
+    "pareto-frontier-independent-study-01/new-conic-saved-input-binding-audit-01.json": {
+      "bytes": 16234,
+      "sha256": "df08c1bba727fe6f96003f355da5b7f6afb08543c77d613dd25efccc65753b76"
+    },
+    "pareto-frontier-independent-study-01/new-default-independent-extension.json": {
+      "bytes": 68813,
+      "sha256": "5a35c6c1567f588648060952de75095ce1bdbf2dec00451c80862e4441cfb6cd"
+    },
+    "pareto-frontier-independent-study-01/new-default-independent-extension.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/new-default-independent-extension.stdout": {
+      "bytes": 4432,
+      "sha256": "37ed1e3d8e29af35674a35598bfc3e5c8eb729884ef28ddd2e7766f00585dc3a"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-check-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-check-03.stdout": {
+      "bytes": 640,
+      "sha256": "c79f58838dee9281bfaf4ed7b786f4caf4649df464778a11059c7269f2db8c95"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-check-receipt-03.json": {
+      "bytes": 640,
+      "sha256": "2f35a9f4b42430fc64e45a370c86fe587f58a605896e3c774ff0223c32b37d07"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-proposal-01.json": {
+      "bytes": 535990,
+      "sha256": "fdad9d40a102b76aa0169c9a26104e550ad447a4f456d2b5547db1d943d796a2"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-proposal-03.json": {
+      "bytes": 447133,
+      "sha256": "0515f9d314114aea482fe59296b1d180afc3d924f1d2001003f10b45e67e8b5a"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-01.stdout": {
+      "bytes": 765,
+      "sha256": "5361b92850c070c7a7818813533f771e311a0d1a1e3f3000100593b80806bd44"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-02.stderr": {
+      "bytes": 1696,
+      "sha256": "8f93e990edb872dd98b5dd0029c2dfe5fbc91797854ab48f7f67aa4ae9450d49"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-02.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-03.stdout": {
+      "bytes": 642,
+      "sha256": "b0212caf99916ed266d1e999601470866c6bc4c98ed886255ee1cf9a4870e588"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-receipt-01.json": {
+      "bytes": 765,
+      "sha256": "10987b11c5ff216976f8041af1096ed3f1aeec42bdad336fa9e4eb75a7d9c241"
+    },
+    "pareto-frontier-independent-study-01/new-default-scoped-propose-receipt-03.json": {
+      "bytes": 642,
+      "sha256": "5f9bd023fc22a5258809dbdfc68c9e542eb51b5c4999ee7032ea5997e0d6f04f"
+    },
+    "pareto-frontier-independent-study-01/pins.json": {
+      "bytes": 6722,
+      "sha256": "f148b112b51f778c7981500252ea87e14dfb402ee6afbc871b3dc49fd1215d3f"
+    },
+    "pareto-frontier-independent-study-01/report.json": {
+      "bytes": 1840093,
+      "sha256": "23bced0e3a0ed161caded7b368ca8813bd363914995c29c6760f6b465a2687ba"
+    },
+    "pareto-frontier-independent-study-01/report.md": {
+      "bytes": 24272,
+      "sha256": "c5f5eab2dc729b4eda041bfa0502822a641204928e5f5000f11bd3aef3848fb3"
+    },
+    "pareto-frontier-independent-study-01/retained-first-e46-center-proposal-independent-audit.json": {
+      "bytes": 20214,
+      "sha256": "2317accfc35f6757b174739811b344b73a9fb09e02becb2ae3b340d1f207ae41"
+    },
+    "pareto-frontier-independent-study-01/retained-first-e46-center-proposal-independent-audit.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/retained-first-e46-center-proposal-independent-audit.stdout": {
+      "bytes": 402,
+      "sha256": "a42be17129c65d7862299948fc5cdc34ef2a664050de043f5af811c58c78858d"
+    },
+    "pareto-frontier-independent-study-01/retained-original-comparison-independent-audit.json": {
+      "bytes": 6593,
+      "sha256": "e7ad95e4feb3c1fc8353bcb68bb8edfb337a8ec8d019c4570d47d3fff042d248"
+    },
+    "pareto-frontier-independent-study-01/run_scoped_default.py": {
+      "bytes": 3505,
+      "sha256": "208383a12383c646b172a36fcc77232bfe8518b5ad06ba382271b88cb2a718f7"
+    },
+    "pareto-frontier-independent-study-01/selector-oracle.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/selector-oracle.stdout": {
+      "bytes": 3836,
+      "sha256": "537af4e890ca59365cfd638bf9a2b5332ef6a6bf90d7bcd2a931ee5e92693ce2"
+    },
+    "pareto-frontier-independent-study-01/selector_oracle.py": {
+      "bytes": 7731,
+      "sha256": "6d7cedd156b7d1b5dffb81ec9172c6f35be31e5e47f561a763fc3d1f03ce9b0c"
+    },
+    "pareto-frontier-independent-study-01/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/stdout.log": {
+      "bytes": 2368,
+      "sha256": "f32694c97363be0d3805c1dda02031b32182da0ed59b94fdfd6ed675f9b6386d"
+    },
+    "pareto-frontier-independent-study-01/study-delivery-manifest.json": {
+      "bytes": 92093,
+      "sha256": "bf0daff70c65b7b1731e4abf8a004e3616cd17c411278c870eda3fca56de9ba5"
+    },
+    "pareto-frontier-independent-study-01/study.py": {
+      "bytes": 37503,
+      "sha256": "80963a70a9fde890e58e71d4789ea1a0341f5baedbcf7cdf24c47b54b96d4230"
+    },
+    "pareto-frontier-independent-study-01/write-report.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/write-report.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/write-si-comparison.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/write-si-comparison.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pareto-frontier-independent-study-01/write_report.py": {
+      "bytes": 27983,
+      "sha256": "6a6b25a84b74b9e977e21a5557c03cb6c74371e5fe9c682cfd91c17ccd96a78e"
+    },
+    "pareto-frontier-independent-study-01/write_si_comparison.py": {
+      "bytes": 2965,
+      "sha256": "aa25cbcad33dbac08f14515d74e42cad3174febe5cbb7f048587264ee3a1393c"
+    },
+    "published-step-independent-check-03/certificates.json": {
+      "bytes": 18031,
+      "sha256": "c78dca8b6bceccc4c123495350dbab0fefb7353363cb0e7a69e2eaaa93b6cb83"
+    },
+    "published-step-independent-check-03/check.py": {
+      "bytes": 26029,
+      "sha256": "d26193a96b1678f0bfbc45a3e98b8e005a1ae7947b361bcee8353b2bf3d1de45"
+    },
+    "published-step-independent-check-03/pins.json": {
+      "bytes": 5301,
+      "sha256": "1bd471432796b9a63176c149d125adf7bb5ffa686efb94ed9cf72e0cbfbc9879"
+    },
+    "published-step-independent-check-03/report.json": {
+      "bytes": 50856,
+      "sha256": "a1038505f3281ce04fd1ef9bb4488ae0eb40e171916b9d5cca2829c6296e2490"
+    },
+    "published-step-independent-check-03/report.md": {
+      "bytes": 9171,
+      "sha256": "23667c7dcc721daa2205c84c087978a08a8b2ef295184ace7a894eeda77a2431"
+    }
+  },
+  "original_delivery_manifest_sha256": "bf0daff70c65b7b1731e4abf8a004e3616cd17c411278c870eda3fca56de9ba5",
+  "physical_integrations": 0,
+  "schema": "ariadna-independent-pareto-study-retention-v1",
+  "scope": "Saved affine study and rejected snapshots, not current full source qualification or physical improvement"
+}

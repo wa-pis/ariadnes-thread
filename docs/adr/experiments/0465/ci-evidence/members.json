@@ -1,0 +1,600 @@
+{
+  "bytes": 9783298,
+  "file_count": 148,
+  "files": {
+    "ci756-runtime-fixture-repair-01/amend-publication-readiness-02.py": {
+      "bytes": 2718,
+      "sha256": "8ad943e56ab890f695eb9a40ee4706dc202e1d2f35b4dbd7633bcf6b5cbfb006"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/conftest.py": {
+      "bytes": 15749,
+      "sha256": "f5092c4395892835afb489658718cdaf1a044167d89b18d23491232083de4bde"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/ignition_entry_data.py": {
+      "bytes": 25064,
+      "sha256": "3b8849314d97a7fb875eebdf71efac4067f1c6edbb4269742542f582939a46fb"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/test_e47_native_entry.py": {
+      "bytes": 24802,
+      "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/test_e47_validation_entry.py": {
+      "bytes": 25325,
+      "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/test_immutable_test_template.py": {
+      "bytes": 6489,
+      "sha256": "d37fc1e2f8b6ab04ea5762bd562a6d1c855f9a2b688dc3cc2bf381db12df6cee"
+    },
+    "ci756-runtime-fixture-repair-01/baseline/tests/test_native_ignition_entry.py": {
+      "bytes": 24175,
+      "sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/conftest.py": {
+      "bytes": 16472,
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/ignition_entry_data.py": {
+      "bytes": 25267,
+      "sha256": "b116332656f3ce3d536f23024e70ad84a09829e519efe1b118efeee566de59d9"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/test_e47_native_entry.py": {
+      "bytes": 24829,
+      "sha256": "df5ec543b10c8100dfe302c672f476e0b39ad0a61ea164467c5769843366f65e"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/test_e47_validation_entry.py": {
+      "bytes": 28208,
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/test_immutable_test_template.py": {
+      "bytes": 7143,
+      "sha256": "6ce717d174509dc167d8b7afb79c9ccd9b7e70ff7d1e746506d4e4e12f17242a"
+    },
+    "ci756-runtime-fixture-repair-01/candidate-v3/tests/test_native_ignition_entry.py": {
+      "bytes": 24256,
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    "ci756-runtime-fixture-repair-01/candidate/tests/ignition_entry_data.py": {
+      "bytes": 25267,
+      "sha256": "b116332656f3ce3d536f23024e70ad84a09829e519efe1b118efeee566de59d9"
+    },
+    "ci756-runtime-fixture-repair-01/candidate/tests/test_e47_native_entry.py": {
+      "bytes": 25176,
+      "sha256": "f2d3d42dec94fa268de76933814b916e62551b9a9ca48b8ff718f20c1df25126"
+    },
+    "ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py": {
+      "bytes": 28208,
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    },
+    "ci756-runtime-fixture-repair-01/candidate/tests/test_native_ignition_entry.py": {
+      "bytes": 24256,
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    "ci756-runtime-fixture-repair-01/changed-files-v2.json": {
+      "bytes": 934,
+      "sha256": "9958eba40d8bad20d68a49760152aa03fe17c932ab48f11d158652ef37ab4db4"
+    },
+    "ci756-runtime-fixture-repair-01/changed-files-v3.json": {
+      "bytes": 1390,
+      "sha256": "70a69765abefd6be54abd493d9482666a95e3f00fb4af5950e4e09e03927bbb7"
+    },
+    "ci756-runtime-fixture-repair-01/changed-files.json": {
+      "bytes": 934,
+      "sha256": "8ac2a4df1fc2b33bdac0d54e57cfd0f103409101fe9e032ceee926b0e953689f"
+    },
+    "ci756-runtime-fixture-repair-01/changes-v2.patch": {
+      "bytes": 7613,
+      "sha256": "6bba4539a135e0afe10110f0c5ed257f2e1815f0ab67e349791737735d235c54"
+    },
+    "ci756-runtime-fixture-repair-01/changes-v3.patch": {
+      "bytes": 9856,
+      "sha256": "e0c16fc642cf781dcfdc6e326a13d1849247048efd997a5293cc831bcfc27450"
+    },
+    "ci756-runtime-fixture-repair-01/changes.patch": {
+      "bytes": 7565,
+      "sha256": "02a1d76035729f9f343750d37f589282f2b0e8ff5fe2b6610b1b8bbb19c8631f"
+    },
+    "ci756-runtime-fixture-repair-01/colima-profiles-before.process.json": {
+      "bytes": 507,
+      "sha256": "907630072d2f214b58e54a1644bf8ef985434bb5d58abae222c44cee9488c8ed"
+    },
+    "ci756-runtime-fixture-repair-01/colima-profiles-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/colima-profiles-before.stdout": {
+      "bytes": 330,
+      "sha256": "ee489bf9fa96717f6b6e0ce73afb9794258c040a2d9c7d40a44e47cbe5261aa3"
+    },
+    "ci756-runtime-fixture-repair-01/colima-start-01.process.json": {
+      "bytes": 601,
+      "sha256": "4e84dab2e035492ac565e26f6ad96dbeccc0d91698ee44ce339b52cdc0601365"
+    },
+    "ci756-runtime-fixture-repair-01/colima-start-01.stderr": {
+      "bytes": 431,
+      "sha256": "0a590d94a271f6d8014cb8ca800cc8fa6fda085b94b2f674c47838701ef4586f"
+    },
+    "ci756-runtime-fixture-repair-01/colima-start-01.stdout": {
+      "bytes": 4011,
+      "sha256": "ebbd02f6f6ddfafaaec6549b3423719793ae76febe34cae5b7c495721de7f736"
+    },
+    "ci756-runtime-fixture-repair-01/linux-editable-install-01.process.json": {
+      "bytes": 1043,
+      "sha256": "a9be40ca1ca481dcc794a3936f9e7878f5054257fb385d074110becfc7eac62e"
+    },
+    "ci756-runtime-fixture-repair-01/linux-editable-install-01.stderr": {
+      "bytes": 364,
+      "sha256": "abd6f7249a473f07f501069dde0fe2436ada294e0816606ef6d35309752ff944"
+    },
+    "ci756-runtime-fixture-repair-01/linux-editable-install-01.stdout": {
+      "bytes": 903,
+      "sha256": "6e710a1754885ef6b45e83a0c42ac8b1c7db95ca0c01f812a2a09585b7f77ce2"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-01.process.json": {
+      "bytes": 1812,
+      "sha256": "89b6b0af729fe2ab2eaf51f5666b69383659477199939f2eb49242de69ed3a85"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-01.stderr": {
+      "bytes": 65,
+      "sha256": "68b0b175dd71017b602bd4dbc9013f340a8416f809c1e25ee272e0c99dd610f1"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-01.stdout": {
+      "bytes": 31239,
+      "sha256": "2504009da3d468cc89e8b0692cc2c9a7627e6f0e11b7d9aa8601b7e0f76dbba1"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-identity-observation-02.process.json": {
+      "bytes": 891,
+      "sha256": "8fc305d839fa14145d8c857b88b01941248ed5f86a399f5d195f4ff5e2fa6405"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-identity-observation-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-identity-observation-02.stdout": {
+      "bytes": 827,
+      "sha256": "f109133b10190d2992d7faafcd7349b1b79911d58018be9e7ba2dc45b03d1d30"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-01.process.json": {
+      "bytes": 1441,
+      "sha256": "08332d503d92c640a7aa6d02e68195aef02261b6ea2818fc723ca1f52e8accb1"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-01.stderr": {
+      "bytes": 234,
+      "sha256": "c0435851c8d2d437cfc15bea3926bd62f65584c216de1a8dd8d7f37d77778bc3"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-01.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-03.process.json": {
+      "bytes": 2282,
+      "sha256": "0f7915bdddcfe83c495c97516ce30aa2534e576a536c5edf6c68764e5ebc40cb"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-green-02-progress-observation-03.stdout": {
+      "bytes": 1211,
+      "sha256": "ecd533170e8988589999fe60be01db7e2dc7a3c3aa1e0b0bb6bce9f31c970005"
+    },
+    "ci756-runtime-fixture-repair-01/linux-harness-correction-01.json": {
+      "bytes": 22232,
+      "sha256": "798a6f18f3d37518a4d3cf0bd0c32b016da94756af4e25b39ec05d6671f8adab"
+    },
+    "ci756-runtime-fixture-repair-01/linux-image-inspect-01.process.json": {
+      "bytes": 627,
+      "sha256": "6e64a5811a01aae0e85805af99b7dcbfa4ec53ae982a6c9e65b23709c27babb9"
+    },
+    "ci756-runtime-fixture-repair-01/linux-image-inspect-01.stderr": {
+      "bytes": 697,
+      "sha256": "8160ac41d8da86e2cc91dec9f06b21a2603ec52bb3a9257dc1fc11cb351eded1"
+    },
+    "ci756-runtime-fixture-repair-01/linux-image-inspect-01.stdout": {
+      "bytes": 677,
+      "sha256": "1d774b1e37bbe1e7f1014407eed5cd1a4807a8f307d702a994c46482dc6452f4"
+    },
+    "ci756-runtime-fixture-repair-01/linux-install-01.process.json": {
+      "bytes": 1173,
+      "sha256": "772e3e4a21ccb6e95d858faa317e26402c7b1e789b572440da4c43a252c5f1ff"
+    },
+    "ci756-runtime-fixture-repair-01/linux-install-01.stderr": {
+      "bytes": 99300,
+      "sha256": "894944e7e9824e7ef84c7130571d4b3c298a6153b68d16a91ee4218b56e0aa09"
+    },
+    "ci756-runtime-fixture-repair-01/linux-install-01.stdout": {
+      "bytes": 71787,
+      "sha256": "37bbac616410fdc63ea418eeb75dd660f129d7dd0c851614277280307a5fc640"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-01.process.json": {
+      "bytes": 1464,
+      "sha256": "27423b32423b83320d922280432e8271f1a02ed28cbd14a092adf54347596d04"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-01.stderr": {
+      "bytes": 65,
+      "sha256": "2d6927ad215b23f5c14e6b0ab383d7d4526dcf74df8e39f5c562d5e36f71f86a"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-01.stdout": {
+      "bytes": 22193,
+      "sha256": "bd1c91e2b5b6401a559341fd0b12fbe57910d5af1257454c7e348e9fb2860c07"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-identity-observation-02.process.json": {
+      "bytes": 878,
+      "sha256": "481ce9706c943040d12fe36a8417eebf5f40a67e5376a2036e4ff556e8f8db61"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-identity-observation-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-identity-observation-02.stdout": {
+      "bytes": 505,
+      "sha256": "c8bd898c06710510068443574c571a050414450474e54773cf617de4ac21cb17"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-01.process.json": {
+      "bytes": 1437,
+      "sha256": "8e318e2c148f04b96ed55312183e350bc080773dd97a088fb702e99979cfbe4d"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-01.stderr": {
+      "bytes": 234,
+      "sha256": "ddc737f4c7542a9196a10c9ce4fbd52a8c4f31c9ae0a4487bb1a184300f7255c"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-01.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-03.process.json": {
+      "bytes": 1963,
+      "sha256": "2d4fe14a1bf34b20a656f1096ce5a7d4a0889410395ca987efcfa42269d6b7e9"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-03.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02-progress-observation-03.stdout": {
+      "bytes": 891,
+      "sha256": "54c63f625a0bb043d16d6f56df91b90da049f29c0a653e48d4c0612355e41477"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02.process.json": {
+      "bytes": 1464,
+      "sha256": "37bd800fe2ec4461d6b48c6600d77100a200be3eadc37d019a96e2cd2ddd6c7e"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02.stderr": {
+      "bytes": 65,
+      "sha256": "5be7c84fdd11232ea49f267065555c2baa2a198db23fb82d7ba34e7f79a2bb34"
+    },
+    "ci756-runtime-fixture-repair-01/linux-red-02.stdout": {
+      "bytes": 13361,
+      "sha256": "fb705e357fdc7bea2a67a6ebcd26d5ad01574e7a119e2896e23821d4f0d740e1"
+    },
+    "ci756-runtime-fixture-repair-01/linux-root/ci-linux-64.explicit": {
+      "bytes": 32668,
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    "ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-01/junit.xml": {
+      "bytes": 35954,
+      "sha256": "53968af2107f70f1c4380e3f29070f5f4f9094c0b19b91898671b033791c7b7f"
+    },
+    "ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-01/junit.xml": {
+      "bytes": 25222,
+      "sha256": "06c1fc4b467bbf113e4326128e39f113ca760bdaa57c88e55b2e539484d2a6f3"
+    },
+    "ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/junit.xml": {
+      "bytes": 16887,
+      "sha256": "f996ac14215b0c33527f0581a975dee07865d536607e9ea2724fa89bf5334be3"
+    },
+    "ci756-runtime-fixture-repair-01/linux-root/runs/linux-v3-small-01/junit.xml": {
+      "bytes": 2118,
+      "sha256": "cef78762050b13cb9b9b5142da6f62bdd90b9687e03455b91c0a100076625290"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-before.json": {
+      "bytes": 1058,
+      "sha256": "a2d137bf86a5f7736f1cda0c8f82cbd9ddf7627e8033f2ceb2086d0cb05405ed"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-comparison.json": {
+      "bytes": 2376,
+      "sha256": "b268db312376a3f2a0c574ac9eb9de9143c170f61417e501cb65832dd9f8ec93"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-facts-01.process.json": {
+      "bytes": 1065,
+      "sha256": "46d8557e34bac009d86ff34f4c5581c858afc4c4563f759c7d9da8cd40dfd311"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-facts-01.stderr": {
+      "bytes": 101,
+      "sha256": "64b45d79b50181e04b9443e73c7178f1dfa1cb039efb6d05060af933553f4c30"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-facts-01.stdout": {
+      "bytes": 1919,
+      "sha256": "a2ebd74ed363fcd27c985fe5b5f70812779d90015d322d23ab891a21494c9798"
+    },
+    "ci756-runtime-fixture-repair-01/linux-runtime-facts.py": {
+      "bytes": 1563,
+      "sha256": "44367c022c2f38efc497b9cc5d28a9c6303c2435aaa74a7c3d50d9811873fc4e"
+    },
+    "ci756-runtime-fixture-repair-01/linux-test-command-plans-v2.json": {
+      "bytes": 4081,
+      "sha256": "4b66219711bfe2569e4f7bf104003cda934cf639e04dd778520cf1a4e2cef9d6"
+    },
+    "ci756-runtime-fixture-repair-01/linux-test-command-plans.json": {
+      "bytes": 3957,
+      "sha256": "aba441245ca0038bb51b561bf3e148ab35ea8eaac22accf7cd7d2e7de1930b88"
+    },
+    "ci756-runtime-fixture-repair-01/linux-v3-small-01.process.json": {
+      "bytes": 1394,
+      "sha256": "fea85f7864b147b8baf0cb860cacb2ea450abbc19a9dca3eb6220d57f18b865b"
+    },
+    "ci756-runtime-fixture-repair-01/linux-v3-small-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/linux-v3-small-01.stdout": {
+      "bytes": 284,
+      "sha256": "1198ee364dca9e566e983a81107cf171216ecb0297d52183033d43dc8781e291"
+    },
+    "ci756-runtime-fixture-repair-01/linux-v3-small-command-plan-01.json": {
+      "bytes": 1467,
+      "sha256": "10cf659347bd88ab9263a9bcd93c8e7490d44ed89f2cd9f4f4d618841cbdee7d"
+    },
+    "ci756-runtime-fixture-repair-01/mac-green-01.process.json": {
+      "bytes": 1422,
+      "sha256": "05b3c8e1116bf2e6f69b0bf0a83176e33994724cf716789ded4c9bd87762e86f"
+    },
+    "ci756-runtime-fixture-repair-01/mac-green-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/mac-green-01.stdout": {
+      "bytes": 434,
+      "sha256": "9868fbb74d2dba0a249764d1a434e7050ce227e85f20afe47e1bb8e146378620"
+    },
+    "ci756-runtime-fixture-repair-01/mac-legacy-neighbors-01.process.json": {
+      "bytes": 1001,
+      "sha256": "9dcb14c9ac045ac83261a8a183f0980dab44d5606cfd0bfbe9fae153e2e5da67"
+    },
+    "ci756-runtime-fixture-repair-01/mac-legacy-neighbors-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/mac-legacy-neighbors-01.stdout": {
+      "bytes": 444,
+      "sha256": "b072e68adc2e098cf2c76c5099d0f8efe005f6d37312272511a511861ac39dc7"
+    },
+    "ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.process.json": {
+      "bytes": 1578,
+      "sha256": "fd8c78b484b06dc2d435b4559501112898ec161126d48227b69f184488416621"
+    },
+    "ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.stdout": {
+      "bytes": 446,
+      "sha256": "19a2f6d9ff7f0edfbf3a184148bb3de6f8c221b8629551481b11586d1680dd74"
+    },
+    "ci756-runtime-fixture-repair-01/mac-v3-multimodule-verification.json": {
+      "bytes": 3329,
+      "sha256": "279e8c72fbcfc2bc7a2e9309bd165a2fc77fc79fe5410d8594cbbd64e618e8ff"
+    },
+    "ci756-runtime-fixture-repair-01/preparation.json": {
+      "bytes": 169201,
+      "sha256": "40ff98e0ceca36a98475350ea93f1d747b48761a383bd84a49c9fe54e35f4baa"
+    },
+    "ci756-runtime-fixture-repair-01/prepare-publication-readiness-01.py": {
+      "bytes": 8732,
+      "sha256": "fd7b1fc461b47027d6232ac9e575e091771cd53c1d1437149b46a7c3a4c92ab3"
+    },
+    "ci756-runtime-fixture-repair-01/production-and-guard-before.json": {
+      "bytes": 21992,
+      "sha256": "3ef2f5b87804f0e660b3d6f85522485e711602ec681e7fcf75f80afbbf9c8001"
+    },
+    "ci756-runtime-fixture-repair-01/publication-readiness-01.json": {
+      "bytes": 10244,
+      "sha256": "d6ce4764f11ff3d1e36b906af95ff9b586e51463f11b9a33a5592f8269cd6533"
+    },
+    "ci756-runtime-fixture-repair-01/publication-readiness-02.json": {
+      "bytes": 10772,
+      "sha256": "cdc02c3e4c5cc9eaad915b45ee6e032245d6f2d53c07a9fba5212bff837e30b5"
+    },
+    "ci756-runtime-fixture-repair-01/publication-readiness-build-01.process.json": {
+      "bytes": 579,
+      "sha256": "72097b9543aeb1af23200139c5de3469967be045fc137b8a0653a667b0c8a74a"
+    },
+    "ci756-runtime-fixture-repair-01/publication-readiness-build-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/publication-readiness-build-01.stdout": {
+      "bytes": 497,
+      "sha256": "5c04922f9fb81799aac88e976e05a2293feb5f1d6f163a3ca40254e59ebd4942"
+    },
+    "ci756-runtime-fixture-repair-01/record-command.py": {
+      "bytes": 1330,
+      "sha256": "5035b7b6dbd29c34694122c143a001caf6e6af669842d6c1f4ab5976eff6d8b6"
+    },
+    "ci756-runtime-fixture-repair-01/root-amendment-review-02.json": {
+      "bytes": 915,
+      "sha256": "18a4cd2fe3ed34b147f49e6708d62a1a016df3fdd156d2d86b9d9e88832a69ca"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-01.process.json": {
+      "bytes": 1094,
+      "sha256": "986b1b8cc7dc074ef2c21e1bbb0dae1adea24c820e55a89c078864ee861f889e"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-01.stdout": {
+      "bytes": 1869,
+      "sha256": "cb8d1cb692c43aa08ece58b2e87fa6e2df9eec0b323f1636159c3d03be7657d1"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-02.process.json": {
+      "bytes": 1080,
+      "sha256": "69fe201afceef636b03b727900a1ca71ee608de41a55174d1288fe8ebd0ebb75"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-02.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-02.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-v3-01.process.json": {
+      "bytes": 856,
+      "sha256": "00a6da40e4f68072474ca2efc57ad51e1b8a99cec442b0e593ab8243880a365f"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-v3-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci756-runtime-fixture-repair-01/ruff-v3-01.stdout": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ci756-runtime-fixture-repair-01/run-focused.py": {
+      "bytes": 1192,
+      "sha256": "846a2a5fb4bdf1a19f46e52edb469cd46a23468ab08dfe4843869bf8c1737f52"
+    },
+    "ci756-runtime-fixture-repair-01/runs/mac-green-01/junit.xml": {
+      "bytes": 1392,
+      "sha256": "22aef02a83f5453d33d4b40a2add89772c4f1dffaf93f37ddba0afcd435c1b89"
+    },
+    "ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/junit.xml": {
+      "bytes": 548,
+      "sha256": "f8931ad0f77cef6ca1fb2c7abae5172e8ef917de329204152b0550bb273b238a"
+    },
+    "ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/junit.xml": {
+      "bytes": 3043,
+      "sha256": "0fc588562ee082b492cb9732b87b12b443c6b2f2523453b3dc55664440018071"
+    },
+    "ci756-runtime-fixture-repair-01/safe-evidence-members-01.json": {
+      "bytes": 19258,
+      "sha256": "f2eb6e666af8101d9b1349adf61153f96adb1e9511f9b61a7f5fafa9f60b44b3"
+    },
+    "ci756-runtime-fixture-repair-01/safe-evidence-members-02.json": {
+      "bytes": 20670,
+      "sha256": "e82bffd686cda6cd30edca590e366596a822c1a2a553e40713874cf81464ef06"
+    },
+    "ci756-runtime-fixture-repair-01/v3-proof-command-plans.json": {
+      "bytes": 3356,
+      "sha256": "3ab306677fa1017e729addc9adf4597b5f93ada516bd006c1aa18aea329e49b4"
+    },
+    "ci756-runtime-fixture-repair-01/v3-static-contract.json": {
+      "bytes": 1287,
+      "sha256": "dd74ef46c015db2c957676fbfd5da35683223b67024b0a2b028d9229c0fe42df"
+    },
+    "ci756-runtime-fixture-repair-01/versions/lint-01-test_e47_validation_entry.py": {
+      "bytes": 28160,
+      "sha256": "06db0a50ee6a6c348ea4125a871c63edbb916d7b9351a3c4731f44b0dccce0d6"
+    },
+    "ci757-terminal-review-01/jobs_tool_result.json": {
+      "bytes": 33080,
+      "sha256": "a7f1940fd73d6354e0ee56c5ba4eaf79ad1f5e0b5576dfb1f32ef2a405a85b83"
+    },
+    "ci757-terminal-review-01/portable-log-download-01.process.json": {
+      "bytes": 586,
+      "sha256": "77513a5dc010fb853d56404760e674eb4bb88d5da1ed774e61fc86bed9c0316a"
+    },
+    "ci757-terminal-review-01/portable-log-download-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci757-terminal-review-01/portable-log-download-01.stdout": {
+      "bytes": 8492270,
+      "sha256": "5c2c075251fb87797807e11959665853370d6cf2254b09e84280680a4d7d283a"
+    },
+    "ci757-terminal-review-01/portable-terminal-excerpt.json": {
+      "bytes": 6460,
+      "sha256": "d8bea67ea39fb58a10909b7bf4e6330f0d512f2bdcab3a1d330d24c8ad41ae25"
+    },
+    "ci757-terminal-review-01/recorded_monotonic_ns.json": {
+      "bytes": 16,
+      "sha256": "78fe33a889545d5ef1537b4b0e9417950aac22305dbcc050c856e4c9c14799a3"
+    },
+    "ci757-terminal-review-01/recorded_unix_ns.json": {
+      "bytes": 20,
+      "sha256": "883631a443464f5625bbae58eb55d68455081962fbeb7426872bfe674d90d2bc"
+    },
+    "ci757-terminal-review-01/report.json": {
+      "bytes": 2016,
+      "sha256": "63a257c9da32641df42a17d0155e925c375e5e0643bacbd564a7915b361f7981"
+    },
+    "ci757-terminal-review-01/run_tool_result.json": {
+      "bytes": 26561,
+      "sha256": "8d40fe8156a60b14e90726cb0e35c96a113bf549510bf328404a786265695e82"
+    },
+    "ci757-terminal-review-01/start-interval-observation.json": {
+      "bytes": 5149,
+      "sha256": "35c2c1c857dcebefea83cc498aea1048fb4e781b3ba9c366fb4e777a19651b4f"
+    },
+    "ci757-timeout-independent-review-01/analysis-reproduction-01.process.json": {
+      "bytes": 783,
+      "sha256": "4c936cd73628f85690ab7d47c44a6c84f6cfdcf64f6505f0b4c6ec74e6964640"
+    },
+    "ci757-timeout-independent-review-01/analysis-reproduction-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci757-timeout-independent-review-01/analysis-reproduction-01.stdout": {
+      "bytes": 692,
+      "sha256": "0381dec09a06a66b561285423437248393810e09a9d8c216bf842250724faaab"
+    },
+    "ci757-timeout-independent-review-01/analysis-reproduction-result-01.json": {
+      "bytes": 692,
+      "sha256": "6d6ad99a54c3241792fff64cfa592709f4204f466c8be099592d7ecdc35a8d3a"
+    },
+    "ci757-timeout-independent-review-01/analyze.py": {
+      "bytes": 2276,
+      "sha256": "083e24409eacfaa0888b456dc650fcd81acfbd2dbbac314cd4ecf9102d7c51d8"
+    },
+    "ci757-timeout-independent-review-01/candidate/.github/workflows/ci.yml": {
+      "bytes": 10429,
+      "sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+    },
+    "ci757-timeout-independent-review-01/candidate/tests/test_ci_observability.py": {
+      "bytes": 53454,
+      "sha256": "0c8e668f2e372ea0d550cd5919470ab3382840ddd6c9f60070578181ec155447"
+    },
+    "ci757-timeout-independent-review-01/deadline-headroom-v1.patch": {
+      "bytes": 1337,
+      "sha256": "ad622f840f57cd5110392202b479ec5731a414bf286b37cb593dc472d5d616c2"
+    },
+    "ci757-timeout-independent-review-01/focused-01.process.json": {
+      "bytes": 762,
+      "sha256": "ed13577cd8d07f0ed70e7b312a12f1fadcf9fc92abdc173938510dd919a7a740"
+    },
+    "ci757-timeout-independent-review-01/focused-01.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ci757-timeout-independent-review-01/focused-01.stdout": {
+      "bytes": 743,
+      "sha256": "522c0bb1e017a9737838fa149c1d300e3737a4745227e38f4a6b881477f493cf"
+    },
+    "ci757-timeout-independent-review-01/historical-tail-comparison-v2.json": {
+      "bytes": 1343,
+      "sha256": "f697c9220b6afe927218f67c7f75b0c93676f041ef9aed752e7522587d8870e8"
+    },
+    "ci757-timeout-independent-review-01/historical-tail-comparison.json": {
+      "bytes": 4122,
+      "sha256": "67cc4e8179dd4dbd41bbd71ccbed8057192ab25c0f674e3ea06c6a1ecab4c7b2"
+    },
+    "ci757-timeout-independent-review-01/module-start-intervals.json": {
+      "bytes": 15196,
+      "sha256": "e194e492db3238f1eb0e2cee74e8ea76e2de9db1637dec102854b8fc8b3adad3"
+    },
+    "ci757-timeout-independent-review-01/parsed-workflow-check.json": {
+      "bytes": 319,
+      "sha256": "5a45a126a65d2d7554233d7dbda9d707164d65ef10fa3aeaea527d080b8f2487"
+    },
+    "ci757-timeout-independent-review-01/proposal-pins.json": {
+      "bytes": 447,
+      "sha256": "6d92b167244f72ee3df78ee62851425df383bf4502c679ec554a187bf464f8ef"
+    },
+    "ci757-timeout-independent-review-01/report.md": {
+      "bytes": 4771,
+      "sha256": "0c564d33cb28de9bc7950f23618b0fe58a3909dc7fe14a674d1cf6942a19df74"
+    }
+  },
+  "schema": "ariadna-integrated-ci-repair-evidence-retention-v1",
+  "scope": "Earlier bounded fixture checks, terminal failed CI757 and prospective operational headroom; final integrated hosted CI pending"
+}

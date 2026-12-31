@@ -1,0 +1,36 @@
+{
+  "candidate_allocated_bytes": 16199286784,
+  "candidate_allocated_gib": 15.086761474609375,
+  "candidate_count": 29,
+  "clone_support_evidence": "libc clonefile symbol present; local clonefile(2) documents independent subsequent writes; actual volume clone support remains for tiny control; diskutil read failed because DiskManagement framework unavailable",
+  "compression_or_reclaim_not_yet_proved": true,
+  "content_evidence": "three earlier exact copies hashed to7377d17e...; full29 hashes deliberately mandatory in inspect before any clone/replacement",
+  "df_available_gib": 48.4466552734375,
+  "df_available_kib": 50800000,
+  "excluded_symlink_alias_count": 10,
+  "fresh_outputs_absent": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/inspect-01",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/control-01",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/bulk-01"
+  ],
+  "full02_pytest0_allocated_kib": 40732388,
+  "full02_pytest3_preserved_allocated_kib": 5152140,
+  "full02_pytest_cache_preserved_allocated_kib": 3984,
+  "helper_sha256": "177c30eb07efb1ad243897c63f7af8574493f9d34ffb8ec4c0a462c86916ed01",
+  "limitations": [
+    "st_blocks/du do not establish unique APFS physical extents; only actual before/after available bytes establish recovery",
+    "APFS snapshots or other allocation can reduce apparent reclaimed space; bulk refuses an inconclusive one-file control below256MiB",
+    "only root-reviewed fixed29 historical inactive copies may change; copied file identity is explicitly different even though path, bytes and listed metadata remain identical",
+    "a failed clone/check preserves its exact temporary operand and raw receipts; do not silently retry or expand the path set"
+  ],
+  "maximum_candidate_allocated_saving_bytes": 15640690688,
+  "maximum_candidate_allocated_saving_gib": 14.5665283203125,
+  "metadata_evidence": "all29 real files have mode0644 uid501 gid20 same nanosecond mtime flags0 and xattr-name set; actual xattr bytes and ACLs are verified across all29 by inspect",
+  "plan_sha256": "aacfbeb4f8f26bd0cc040a808b255da8ca0ea70b337c98401edea6a176eaf688",
+  "potential_available_after_gib": 63.01318359375,
+  "prepared_time_ns": 1798678153011950000,
+  "proposal": "replace28 exact duplicate portable fixture archive copies by CoW clones from the unchanged29th anchor after fresh full29-payload verification and a root-reviewed one-file control",
+  "read_only_assessment": true,
+  "retainer_scope": "Both retainer implementations select the named live fixture packs from their supplied full/pytest root, not arbitrary portable repo/controls.tar.gz copies. Actual Full02 dynamic-native-controls-pack.json exists; the interrupted frozen fixture pack descriptor is absent, while its entire partial raw pytest-3 tree stays untouched. Future Full04 retainer uses fresh Full04 operands. Historical Full02 remains interrupted, never Q/fullPASS.",
+  "schema": "ariadna-full02-temp-resource-assessment-v1"
+}

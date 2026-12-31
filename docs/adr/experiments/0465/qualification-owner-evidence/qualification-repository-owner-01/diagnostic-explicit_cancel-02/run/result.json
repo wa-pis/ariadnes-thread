@@ -1,0 +1,29 @@
+{
+  "cancelled_signals": [
+    15
+  ],
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/synthetic-work.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-02/run"
+  ],
+  "cpu_system_s": 0.00626,
+  "cpu_user_s": 0.014140999999999999,
+  "diagnostic_lifecycle_frozen": true,
+  "elapsed_s": 6.647466458991403,
+  "exit_code": -15,
+  "frozen_checkout": true,
+  "intent_sha256": "db17bb54dd56ea6a537e9105484aae00c17bb949aa9fb162365c785b0c7a7d2d",
+  "log_sha256": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "maxrss_bytes": 14237696,
+  "mode": "diagnostic",
+  "raw_wait_status": 15,
+  "schema": "ariadna-full-qualification-work-result-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "success": false
+}

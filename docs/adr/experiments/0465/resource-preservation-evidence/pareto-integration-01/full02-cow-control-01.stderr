@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls.py", line 379, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls.py", line 330, in main
+    results.append(replace_one(paths[0], values[1], arguments.output, 1))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls.py", line 198, in replace_one
+    raise RuntimeError(
+RuntimeError: cloned metadata or independent inode mismatch; original retained

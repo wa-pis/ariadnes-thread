@@ -1,0 +1,68 @@
+{
+  "cancelled": true,
+  "cleanup": {
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.unit.work"
+  },
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+    ],
+    "birth": [
+      21,
+      0
+    ],
+    "coalitions": [
+      401,
+      402
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 201,
+    "ppid": 200
+  },
+  "final_same_identities": {
+    "power": false
+  },
+  "intent_sha256": "16955c5ea600ef2f6871d9bb8813db6f2bf540d75c631920e369aafa115c88b2",
+  "known": {
+    "power": {
+      "argv": [
+        "manufactured-caffeinate"
+      ],
+      "birth": [
+        22,
+        0
+      ],
+      "coalitions": [
+        601,
+        602
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 300,
+      "ppid": 1
+    }
+  },
+  "native_owner": {
+    "argv": [
+      "manufactured-native"
+    ],
+    "birth": [
+      20,
+      0
+    ],
+    "coalitions": [
+      401,
+      402
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 200,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "power_cleanup": {
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.unit.power"
+  },
+  "success": false,
+  "worker_started": false
+}

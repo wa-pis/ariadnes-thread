@@ -1,0 +1,24 @@
+2026-12-30 23:57:20 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   1
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   InternalPreventDisplaySleep    1
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 34113(caffeinate): [0x0001b6770001a247] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of Process ID 34108
+	Created for PID: 34108. 
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 346(powerd): [0x0001a94700019eb9] 00:56:16 PreventUserIdleSystemSleep named: "Powerd - Prevent sleep while display is on"  
+   pid 346(powerd): [0x0001aec00010826b] 00:02:49 InternalPreventDisplaySleep named: "com.apple.powermanagement.delayDisplayOff"  
+	Timeout will fire in 131 secs Action=TimeoutActionTurnOff
+   pid 403(WindowServer): [0x0001a77400099c54] 00:02:42 UserIsActive named: "com.apple.iohideventsystem.queue.tickle serviceID:100000d2c service:AppleHIDKeyboardEventDriverV2 product:Apple Internal Keyboard / Trackpad eventType:3"  
+	Timeout will fire in 438 secs Action=TimeoutActionRelease
+No kernel assertions.

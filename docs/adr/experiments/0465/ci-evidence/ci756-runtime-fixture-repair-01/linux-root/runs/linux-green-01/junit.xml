@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="2" skipped="0" tests="7" time="47.220" timestamp="2026-12-30T12:31:49.728364+00:00" hostname="d2065efb0526"><testcase classname="tests.test_e47_validation_entry" name="test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]" time="18.355"><error message="failed on setup with &quot;AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[coverage-expansion]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-green-01/pytest/test_persisted_recursive_store0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+&gt;       original, _ = request.getfixturevalue("native_fixture")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1128: in execute
+    result = ihook.pytest_fixture_setup(fixturedef=self, request=request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/pluggy/_caller.py:197: in __call__
+    return self._hookexec(
+/out/conda-env/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec
+    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/pluggy/_execution.py:64: in run_old_style_hookwrapper
+    return result.get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/pluggy/_execution.py:49: in run_old_style_hookwrapper
+    res = yield
+          ^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/setuponly.py:36: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]" time="0.010"><error message="failed on setup with &quot;AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_persisted_recursive_store_reopens_without_regenerating_any_parent_receipt[terminal-confirmation]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-green-01/pytest/test_persisted_recursive_store1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+&gt;       original, _ = request.getfixturevalue("native_fixture")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1108: in execute
+    raise exc.with_traceback(exc_tb)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]" time="0.010"><error message="failed on setup with &quot;AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[coverage-expansion]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-green-01/pytest/test_actual_cold_persisted_cov0')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+&gt;       original, _ = request.getfixturevalue("native_fixture")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1108: in execute
+    raise exc.with_traceback(exc_tb)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]" time="0.010"><error message="failed on setup with &quot;AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode&quot;">request = &lt;SubRequest 'persisted_fixture' for &lt;Function test_actual_cold_persisted_coverage_and_deferred_terminal_all_entry_modes[terminal-confirmation]&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-green-01/pytest/test_actual_cold_persisted_cov1')
+
+    @pytest.fixture(params=["coverage-expansion", "terminal-confirmation"])
+    def persisted_fixture(request: pytest.FixtureRequest, tmp_path: Path) -&gt; tuple[Path, Path, Record]:
+&gt;       original, _ = request.getfixturevalue("native_fixture")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1108: in execute
+    raise exc.with_traceback(exc_tb)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</error></testcase><testcase classname="tests.test_e47_validation_entry" name="test_supplied_manufactured_runtime_is_copied_before_resource_hashes" time="10.985" /><testcase classname="tests.test_e47_validation_entry" name="test_manufactured_native_stack_binds_current_runtime_before_qualification" time="0.003"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode">request = &lt;FixtureRequest for &lt;Function test_manufactured_native_stack_binds_current_runtime_before_qualification&gt;&gt;
+
+    def test_manufactured_native_stack_binds_current_runtime_before_qualification(
+            request: pytest.FixtureRequest) -&gt; None:
+&gt;       repo, _ = request.getfixturevalue("native_fixture")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:495: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1108: in execute
+    raise exc.with_traceback(exc_tb)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</failure></testcase><testcase classname="tests.test_e47_validation_entry" name="test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry" time="0.009"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py&quot;, line 10, in &lt;module&gt;&#10;      from test_native_ignition_entry import IgnitionBoundary&#10;    File &quot;/source/tests/test_native_ignition_entry.py&quot;, line 20, in &lt;module&gt;&#10;      from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256&#10;  ModuleNotFoundError: No module named 'space_nav'&#10;  &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode">request = &lt;FixtureRequest for &lt;Function test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry&gt;&gt;
+tmp_path = PosixPath('/out/runs/linux-green-01/pytest/test_fully_rehashed_wrong_runt0')
+
+    def test_fully_rehashed_wrong_runtime_is_refused_by_actual_entry(
+            request: pytest.FixtureRequest, tmp_path: Path) -&gt; None:
+&gt;       original, wrapper = request.getfixturevalue("native_fixture")
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_e47_validation_entry.py:510: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:549: in getfixturevalue
+    fixturedef = self._get_active_fixturedef(argname)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:640: in _get_active_fixturedef
+    fixturedef.execute(request=subrequest)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1108: in execute
+    raise exc.with_traceback(exc_tb)
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:1196: in pytest_fixture_setup
+    result = call_fixture_func(fixturefunc, request, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/out/conda-env/lib/python3.12/site-packages/_pytest/fixtures.py:930: in call_fixture_func
+    fixture_result = fixturefunc(**kwargs)
+                     ^^^^^^^^^^^^^^^^^^^^^
+tests/test_e47_native_entry.py:225: in native_fixture
+    with immutable_template(build_ignition_template(tmp_path_factory, runtime=runtime)) as template:
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path_factory = TempPathFactory(_given_basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _trace=&lt;pluggy._tracing.TagTracerSub object at 0x400428e930&gt;, _basetemp=PosixPath('/out/runs/linux-green-01/pytest'), _retention_count=3, _retention_policy='all')
+
+    def build_ignition_template(tmp_path_factory: pytest.TempPathFactory, *,
+                                runtime: CaseData | None = None) -&gt; Path:
+        """Construct and independently audit the full immutable artificial parent."""
+        temporary = tmp_path_factory.mktemp("ignition-qualified-template")
+        repo = temporary/"repo"
+        shutil.copytree(REPO/"src", repo/"src", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        for name in COLLECTORS:
+            destination = repo/name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO/name, destination)
+        bundle, raw_bridge = synthetic_bundle(temporary, runtime=runtime)
+        source_paths = sorted(str(path.relative_to(repo)) for path in (repo/"src").rglob("*.py"))
+        sources = {name: file_sha256(repo/name) for name in source_paths}
+        previous = {name: pin for name, pin in sources.items() if not Path(name).name.startswith("ignition_")}
+        base = bundle["original_base"]
+        base["manifest"]["sources"] = previous
+        base["seed"]["resources"]["source_sha256"] = digest(previous)
+        base["seed"]["resources_sha256"] = digest(base["seed"]["resources"])
+        base["saved"]["original"] = deepcopy(base["seed"])
+        bundle["prior_E44_qualification"] = {"inputs": {"sources": previous}, "terminal_bridge": raw_bridge}
+        bundle["fixture"] = "success"
+        put(repo/"fixture.json", {"bundle": bundle, "runtime": base["manifest"]["runtime"],
+            "archive_sha256": base["seed"]["archive_sha256"], "source_paths": source_paths})
+        entry = entry_at(repo, temporary/"entry")
+        path = temporary/"inventory.json"
+        process = entry.invoke("inventory", path)
+&gt;       assert process.returncode == 0, process.stderr.decode()
+E       AssertionError: Traceback (most recent call last):
+E           File "/out/runs/linux-green-01/pytest/ignition-qualified-template0/entry/cold_ignition.py", line 10, in &lt;module&gt;
+E             from test_native_ignition_entry import IgnitionBoundary
+E           File "/source/tests/test_native_ignition_entry.py", line 20, in &lt;module&gt;
+E             from space_nav.research_e31.tnw_refusal_contract import encode, file_sha256
+E         ModuleNotFoundError: No module named 'space_nav'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/out/conda-env/bin/python3.12', '-IB', '/out/runs/linux-green-01/pytest/ignition-qualified-tem...av.research_e31.tnw_refusal_contract import encode, file_sha256\nModuleNotFoundError: No module named \'space_nav\'\n').returncode
+
+tests/test_native_ignition_entry.py:166: AssertionError</failure></testcase></testsuite></testsuites>

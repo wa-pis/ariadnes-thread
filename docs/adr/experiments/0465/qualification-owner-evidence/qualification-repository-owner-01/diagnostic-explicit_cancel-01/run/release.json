@@ -1,0 +1,78 @@
+{
+  "admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/live-admission.json",
+    "sha256": "33a90801cb505d5e54aaa1963dabdb85f2a81b0cb1f5700427dd7e939d838c3d"
+  },
+  "identities": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/supervisor/plan.json"
+      ],
+      "birth": [
+        1798659944,
+        246170
+      ],
+      "coalitions": [
+        71769,
+        71770
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 31409,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "31409"
+      ],
+      "birth": [
+        1798659944,
+        365492
+      ],
+      "coalitions": [
+        71771,
+        71772
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 31414,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/intent.json",
+        "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375"
+      ],
+      "birth": [
+        1798659944,
+        335458
+      ],
+      "coalitions": [
+        71769,
+        71770
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 31411,
+      "ppid": 31409
+    }
+  },
+  "intent_sha256": "20fe6e7a398b333cc4529f475a2e5d0db508db3b1dbbc93a89eaa4e282cb2375",
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/supervisor/plan.json",
+    "sha256": "4a50512d363c4b43f036eddd716c09e4afbaf0ad5a6bc15a1801d7a42587693e"
+  },
+  "power_assertions": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-explicit_cancel-01/run/power-assertions-start.stdout",
+    "sha256": "7a82e0c970367bf54b0c61ccabf8fc5f8604fd31ce1784141857d529d8cb3a64"
+  },
+  "schema": "ariadna-finite-owner-work-release-v1",
+  "time_ns": 1798659944448386000
+}

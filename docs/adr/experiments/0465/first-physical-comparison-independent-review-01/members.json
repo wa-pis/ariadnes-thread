@@ -1,0 +1,66 @@
+{
+  "exclusions": [
+    "members.json (self)",
+    "delivery.json (final descriptor)"
+  ],
+  "member_count": 11,
+  "members": [
+    {
+      "bytes": 1705,
+      "path": "attempt-note.json",
+      "sha256": "2d02938664660b1f798fe17178124496ba27e2e0d73001bbc6482df3341fb303"
+    },
+    {
+      "bytes": 40494,
+      "path": "report.json",
+      "sha256": "faad928c27f49f2ed2f2c73d277091d2b2b4a360bfafcd256680cfdb26c0634e"
+    },
+    {
+      "bytes": 2524,
+      "path": "report.md",
+      "sha256": "ec4ef50033130c04a96e99064d9b4c3da9314c85d1097526c4fe2854759b89aa"
+    },
+    {
+      "bytes": 670,
+      "path": "review-01.process.json",
+      "sha256": "1b1f866aa7fa46b47ce9c3bd8b37c151c3351cec1ca09e80dd8e0a417c4bc324"
+    },
+    {
+      "bytes": 639,
+      "path": "review-01.stderr",
+      "sha256": "d29099f64586436323164836f4312431cfa6779ae94847ae8377ea9eec409166"
+    },
+    {
+      "bytes": 0,
+      "path": "review-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 672,
+      "path": "review-02.process.json",
+      "sha256": "040fd36f6af802e9bb42598a44200ddbc6618d14343ff5d7d7d9a16b1e0ee547"
+    },
+    {
+      "bytes": 0,
+      "path": "review-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 337,
+      "path": "review-02.stdout",
+      "sha256": "841f26a266fddf9687cc37d69edf771a71786aef4c4a7a6b0274362ca965b0b5"
+    },
+    {
+      "bytes": 17413,
+      "path": "review_saved.py",
+      "sha256": "1af259dc714913441bf861c797034528f0c2f5c9eefc000ebc48cb1092e912b3"
+    },
+    {
+      "bytes": 17435,
+      "path": "review_saved_02.py",
+      "sha256": "7ddfa5e49fad1bb96f6c6196cd6ab66276c0d904ec7ec34847bbf1c8fa99ea3d"
+    }
+  ],
+  "schema": "ariadna-independent-saved-review-members-v1",
+  "total_bytes": 81889
+}

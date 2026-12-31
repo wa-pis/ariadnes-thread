@@ -1,0 +1,55 @@
+{
+  "cancelled": true,
+  "cleanup": {
+    "print_after": 113
+  },
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+    ],
+    "birth": [
+      21,
+      0
+    ],
+    "coalitions": [
+      401,
+      402
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 201,
+    "ppid": 200
+  },
+  "failure": {
+    "message": "cancelled before worker start",
+    "type": "ValueError"
+  },
+  "final_same_identities": {
+    "power": false
+  },
+  "intent_sha256": "da289a5b929c7c149ad7f516eaef84963167bbdb89e0b1bd71a08c6497c196c3",
+  "mode": "artificial",
+  "native_owner": {
+    "argv": [
+      "manufactured-native"
+    ],
+    "birth": [
+      20,
+      0
+    ],
+    "coalitions": [
+      401,
+      402
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 200,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "power_cleanup": {
+    "print_after": 113
+  },
+  "scientific_authority": false,
+  "success": false,
+  "success_scope": "owned-process-completion-only",
+  "worker_started": false
+}

@@ -1,0 +1,18 @@
+{
+  "canonical_writes": 0,
+  "failure": "model.audit reconstruction failed after seed._model_projection removed inputs.provenance.evidence while coordinate-observed reference.observed_sha256 still bound complete inputs.",
+  "final_source_digest": "pending-root-source-stability",
+  "fresh_full_started": false,
+  "genuine_saved_seed_assembly": {
+    "elapsed_monotonic_s": 204.29271479199815,
+    "maximum_rss_bytes": 1616953344,
+    "raw_wait_status": 256,
+    "returncode": 1,
+    "wait4_cpu_s": 195.825804
+  },
+  "pending_remedy": "Preserve complete coordinate model/provenance through handoff; retain historical legacy projection and all audit predicates. Add meaningful regression before newsource/static/full qualification.",
+  "prior_evidence_manifest_sha256": "456aff290581c2bc4dcddb95565bbef8369a3108fcb0fa444c1d12f685690d66",
+  "prior_focused_tests_passed": 60,
+  "prior_generation_sources_sha256": "db6cf45cfffca0cae4f5212e29da0a80c4437fbae56dd0c389f0955810794212",
+  "schema": "ariadna-e47-pre-full-scope-change-v1"
+}

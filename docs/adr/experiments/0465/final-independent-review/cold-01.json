@@ -1,0 +1,208 @@
+{
+  "all_replayed_identically": true,
+  "canonical_writes": 0,
+  "case_count": 28,
+  "cases": [
+    {
+      "admitted": true,
+      "method": "current-scoped-new-E47-default",
+      "radius": 1.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "E46-balance-blocks",
+      "radius": 8.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 8.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 8.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "E46-balance-blocks",
+      "radius": 4.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 4.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 4.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "E46-balance-blocks",
+      "radius": 2.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 2.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": false,
+      "method": "new-E47-default",
+      "radius": 2.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "E46-balance-blocks",
+      "radius": 1.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 1.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 1.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "E46-balance-blocks",
+      "radius": 1.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 1.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 1.0,
+      "replay_identical": true
+    },
+    {
+      "admitted": false,
+      "method": "E46-balance-blocks",
+      "radius": 0.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 0.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 0.5,
+      "replay_identical": true
+    },
+    {
+      "admitted": false,
+      "method": "E46-balance-blocks",
+      "radius": 0.03125,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 0.03125,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 0.03125,
+      "replay_identical": true
+    },
+    {
+      "admitted": false,
+      "method": "E46-balance-blocks",
+      "radius": 0.0009765625,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 0.0009765625,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 0.0009765625,
+      "replay_identical": true
+    },
+    {
+      "admitted": false,
+      "method": "E46-balance-blocks",
+      "radius": 0.00048828125,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "repaired-E47-legacy",
+      "radius": 0.00048828125,
+      "replay_identical": true
+    },
+    {
+      "admitted": true,
+      "method": "new-E47-default",
+      "radius": 0.00048828125,
+      "replay_identical": true
+    }
+  ],
+  "claims_consumed": 0,
+  "driver_sha256": "5da78a5fc3d809bd62f31fdf4f4965aabc1e55e0b00ec4b7aebb3e305e9ee9ea",
+  "forbidden_import_attempts": [],
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/actual-seed-assembly-02/accepted-e47-seed.json",
+      "sha256": "e136e60df326ec6342a4a52335c5e1b837aba7ddd0cd211ca515845cede176e1"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/final-scoped-proposal-01.json",
+      "sha256": "a7302b361dd95e2dc32685319d2b34e7f3c36e496fcf61439128b3a8b3ca829e"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/final-historical-01.json",
+      "sha256": "99c460475d532420a69a65b6406b19592cb7f2f15b3ae38588a0f3aa690af368"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0460/observed-e46.json",
+      "sha256": "88288ba6d7719e9d6db0c2e7c1e45521ed645328caf4de90c3325d7b8e4f6b63"
+    }
+  ],
+  "pareto_sha256": "16121405c38a08252261e64b740b917ae709fb473b8fea32f505c2aa574c7d61",
+  "physical_integrations": 0,
+  "resources": {
+    "cpu_s": 1.099243,
+    "maxrss_native": 147456000,
+    "wall_s": 1.1199251670041122
+  },
+  "schema": "independent-final-frozen-cold-replay-v1",
+  "source_count": 184,
+  "source_inventory_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "source_snapshot": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-numerical-repair-01/snapshot-07",
+  "sources_unchanged": true
+}

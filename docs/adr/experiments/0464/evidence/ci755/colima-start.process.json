@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/colima",
+    "start",
+    "--profile",
+    "default",
+    "--activate=false",
+    "--save-config=false",
+    "--ssh-config=false"
+  ],
+  "config_sha256_after": "1374ea24f1a46c5a99e1deb91dd8657a3b9ec7962224cadffebb6b27b1af2489",
+  "cpu_s": 1.5200209999999998,
+  "docker_context_after": "colima-pg17-three-servers",
+  "elapsed_s": 11.07726733299205,
+  "maxrss_bytes": 57229312,
+  "raw_wait_status": 0,
+  "returncode": 0
+}

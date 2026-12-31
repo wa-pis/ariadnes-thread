@@ -1,0 +1,17 @@
+{
+  "method": "E47",
+  "radius": 1.5,
+  "checks": {
+    "fine_norm_words": true,
+    "fine_reduction_words": true,
+    "coarse_norm_words": true,
+    "coarse_reduction_words": true,
+    "exact_gap_fraction": true,
+    "exact_lower_rounding": true,
+    "exact_objective_rounding": true,
+    "exact_feasibility": true,
+    "nonnegative_dual": true,
+    "unchanged_gap_test": true
+  },
+  "passed": true
+}

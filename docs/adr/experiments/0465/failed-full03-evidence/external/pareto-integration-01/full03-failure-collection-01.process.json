@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "--collect-only",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--offline"
+  ],
+  "cpu_s_host_recorder": 2.84248,
+  "elapsed_s": 3.085790833007195,
+  "maxrss_bytes_host_recorder": 292257792,
+  "pid": 87517,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "cb1f7b2b64066cbf1ecd6642377ab4016e11baccb6caad301c8d951b1f0a4e84"
+}

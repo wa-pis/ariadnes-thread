@@ -1,0 +1,48 @@
+{
+  "current_source_pins": {
+    "scripts/e47_qualification_owner.py": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+    "scripts/e47_science_owner.py": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334",
+    "tests/test_e47_science_owner.py": "6985e4d023a0bbd7263e452cd37ae8ad422e2810cada2a425fdba3e37015e0c3"
+  },
+  "gate": {
+    "configuration": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retention-config.final.json",
+      "sha256": "30859c3e284b1180bcef4d863bf930abac7274f137f83e692ffc6753750d4de5"
+    },
+    "qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "retainer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/retain-e47.py",
+      "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24"
+    },
+    "retainer_process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.process.json",
+      "sha256": "0e81ff16a892d895c03da817ab2e35bd79526b69d993fdb79f0e4e1d60926745"
+    },
+    "retainer_raw_wait_status": 0,
+    "retainer_returncode": 0,
+    "source184_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-02/retainer-process.stdout",
+      "sha256": "e81ae1728c83a12d54adcb3fa927725ab7608721b8fe81e5769f30a6bd8c2621"
+    }
+  },
+  "helper": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-retention-preparation-02/retain-science-owner-evidence.py",
+    "sha256": "00382ef40ec750459711ff4309f06850a5958f6cfabf877239acae88f6a914ca"
+  },
+  "physical_integrations": 0,
+  "proposal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-retention-preparation-02/retention-proposal.json",
+    "sha256": "491755160b1ad45c9f763e3fb8e9d0a8b2867025326df63fc34f933de5d03e7d"
+  },
+  "schema": "ariadna-science-owner-retention-admission-v1",
+  "scientific_claims": 0,
+  "scope": "Exact text evidence retained after actual successful retainer; no scientific authority."
+}

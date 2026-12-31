@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/openspec",
+    "validate",
+    "--all",
+    "--strict"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "recorder_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,os,subprocess,sys,time\nout=Path(sys.argv[1]); name=sys.argv[2]; argv=json.loads(sys.argv[3])\nassert out.is_absolute() and not out.exists() and name in (\"result.json\",\"stdout\")\nout.mkdir(parents=True)\ndef pin(p):\n return {\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()}\ndef save(p,v):\n with p.open(\"xb\") as f:\n  f.write((json.dumps(v,sort_keys=True,indent=2,allow_nan=False)+\"\\n\").encode()); f.flush(); os.fsync(f.fileno())\nstarted={\"argv\":argv,\"cwd\":\"/Users/agrudin/dev/my/ariadna\",\"recorder_argv\":sys.orig_argv,\"started_unix_ns\":time.time_ns()}\nsave(out/\"started.json\",started)\nbegin=time.monotonic()\nwith (out/name).open(\"xb\") as so,(out/\"stderr\").open(\"xb\") as se:\n child=subprocess.Popen(argv,cwd=started[\"cwd\"],stdin=subprocess.DEVNULL,stdout=so,stderr=se,env=dict(os.environ,PYTHONDONTWRITEBYTECODE=\"1\",GIT_OPTIONAL_LOCKS=\"0\"))\n save(out/\"spawn.json\",{\"pid\":child.pid,\"argv\":argv})\n _,raw,usage=os.wait4(child.pid,0); rc=os.waitstatus_to_exitcode(raw); child.returncode=rc\n for f in (so,se): f.flush(); os.fsync(f.fileno())\nreceipt={\"schema\":\"ariadna-e47-auxiliary-actual-process-v1\",\"argv\":argv,\"cwd\":started[\"cwd\"],\"pid\":child.pid,\"returncode\":rc,\"raw_wait_status\":raw,\"elapsed_s\":time.monotonic()-begin,\"elapsed_clock\":\"monotonic\",\"ended_unix_ns\":time.time_ns(),\"cpu_user_s\":usage.ru_utime,\"cpu_system_s\":usage.ru_stime,\"cpu_s\":usage.ru_utime+usage.ru_stime,\"maximum_resident_set_size_raw\":usage.ru_maxrss,\"maximum_resident_set_size_raw_unit\":\"bytes\" if sys.platform==\"darwin\" else \"unknown\",\"resource_scope\":\"Actual OS wait4 for this child; not an independent process-tree sum or awake UTC duration.\",\"started\":pin(out/\"started.json\"),\"stdout\":pin(out/name),\"stderr\":pin(out/\"stderr\")}\nsave(out/\"process.json\",receipt)\nprint(json.dumps({\"process\":pin(out/\"process.json\"),\"returncode\":rc,\"raw_wait_status\":raw,\"elapsed_s\":receipt[\"elapsed_s\"],\"cpu_s\":receipt[\"cpu_s\"],\"stdout\":receipt[\"stdout\"],\"stderr\":receipt[\"stderr\"]},sort_keys=True))\nraise SystemExit(rc if rc>=0 else 128-rc)\n",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/scoped-numerical-ci-integration-01/strict-02",
+    "stdout",
+    "[\"/opt/homebrew/bin/openspec\",\"validate\",\"--all\",\"--strict\"]"
+  ],
+  "started_unix_ns": 1798630278900908000
+}

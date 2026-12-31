@@ -1,0 +1,185 @@
+{
+  "context": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "worker",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+      "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+    ],
+    "facts": {
+      "app": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+          "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+        ],
+        "birth": [
+          1798660580,
+          726552
+        ],
+        "coalitions": [
+          72055,
+          72056
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 33718,
+        "ppid": 1
+      },
+      "app_executable_sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326",
+      "job_plist": {
+        "AbandonProcessGroup": false,
+        "KeepAlive": false,
+        "Label": "org.ariadna.e47.repositoryproof.boundary04.work",
+        "LaunchOnlyOnce": true,
+        "ProcessType": "Standard",
+        "ProgramArguments": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+        ],
+        "RunAtLoad": false,
+        "StandardErrorPath": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stderr",
+        "StandardOutPath": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stdout",
+        "WorkingDirectory": "/Users/agrudin/dev/my/ariadna"
+      },
+      "job_print": "gui/501/org.ariadna.e47.repositoryproof.boundary04.work = {\n\tactive count = 1\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/job.plist\n\ttype = LaunchAgent\n\tstate = running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/dev/my/ariadna\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 1\n\tpid = 33736\n\timmediate reason = non-ipc demand\n\tforks = 2\n\texecs = 1\n\tinitialized = 1\n\ttrampolined = 1\n\tstarted suspended = 0\n\tproxy started suspended = 0\n\tchecked allocations = 0 (queried = 1)\n\tchecked allocations reason = no host\n\tchecked allocations flags = 0x0\n\tlast exit code = (never exited)\n\n\tresource coalition = {\n\t\tID = 72057\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tjetsam coalition = {\n\t\tID = 72058\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+      "observer_started": {
+        "argv": [
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+        ],
+        "helper_sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15",
+        "identity": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I",
+            "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+          ],
+          "birth": [
+            1798660580,
+            870706
+          ],
+          "coalitions": [
+            72057,
+            72058
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 33736,
+          "ppid": 1
+        },
+        "launchctl_print": "gui/501/org.ariadna.e47.repositoryproof.boundary04.work = {\n\tactive count = 1\n\tpath = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/job.plist\n\ttype = LaunchAgent\n\tstate = running\n\n\tprogram = /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\targuments = {\n\t\t/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\n\t\t-I\n\t\t/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py\n\t\t/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json\n\t}\n\n\tworking directory = /Users/agrudin/dev/my/ariadna\n\n\tstdout path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stdout\n\tstderr path = /Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/observer.stderr\n\tinherited environment = {\n\t\tSSH_AUTH_SOCK => /var/run/com.apple.launchd.NiVFaJ85Re/Listeners\n\t}\n\n\tdefault environment = {\n\t\tPATH => /usr/bin:/bin:/usr/sbin:/sbin\n\t}\n\n\tenvironment = {\n\t\tOSLogRateLimit => 64\n\t\tXPC_SERVICE_NAME => org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tdomain = gui/501 [100020]\n\tasid = 100020\n\tminimum runtime = 10\n\texit timeout = 5\n\truns = 1\n\tpid = 33736\n\timmediate reason = non-ipc demand\n\tforks = 1\n\texecs = 1\n\tinitialized = 1\n\ttrampolined = 1\n\tstarted suspended = 0\n\tproxy started suspended = 0\n\tchecked allocations = 0 (queried = 1)\n\tchecked allocations reason = no host\n\tchecked allocations flags = 0x0\n\tlast exit code = (never exited)\n\n\tresource coalition = {\n\t\tID = 72057\n\t\ttype = resource\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tjetsam coalition = {\n\t\tID = 72058\n\t\ttype = jetsam\n\t\tstate = active\n\t\tactive count = 1\n\t\tname = org.ariadna.e47.repositoryproof.boundary04.work\n\t}\n\n\tspawn type = daemon (3)\n\tjetsam priority = 40\n\tjetsam memory limit (active) = (unlimited)\n\tjetsam memory limit (inactive) = (unlimited)\n\tjetsamproperties category = daemon\n\tjetsam thread limit = 32\n\tcpumon = default\n\tsanitizer flags = 0x0\n\n\tproperties = launch only once | inferred program\n}\n",
+        "launchctl_target": "gui/501/org.ariadna.e47.repositoryproof.boundary04.work",
+        "monotonic_ns": 112188863043666,
+        "plan_sha256": "e7a58da6c9ffe271708345e13dce84c7d1b804b5054d08e310ebdd17963e8e11",
+        "schema": "ariadna-manual-one-shot-plan-v1",
+        "time_ns": 1798660580943991000
+      },
+      "parent": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json"
+        ],
+        "birth": [
+          1798660580,
+          870706
+        ],
+        "coalitions": [
+          72057,
+          72058
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33736,
+        "ppid": 1
+      },
+      "runtime": {
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "executable_sha256": "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+        "machine": "arm64",
+        "python": [
+          3,
+          12,
+          14
+        ],
+        "release": "27.2.0",
+        "system": "Darwin",
+        "uid": 501,
+        "version": "Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041"
+      },
+      "self": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+          "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+        ],
+        "birth": [
+          1798660580,
+          944857
+        ],
+        "coalitions": [
+          72057,
+          72058
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 33744,
+        "ppid": 33736
+      }
+    },
+    "helper": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "sha256": "4377f14cd96f3c063137270c3b67726a0cc7330125b4f038f19c5a9927cc8f15"
+    },
+    "plan": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+        "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+      ],
+      "cwd": "/Users/agrudin/dev/my/ariadna",
+      "interactive_app_identity": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/intent.json",
+          "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825"
+        ],
+        "birth": [
+          1798660580,
+          726552
+        ],
+        "coalitions": [
+          72055,
+          72056
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 33718,
+        "ppid": 1
+      },
+      "label": "org.ariadna.e47.repositoryproof.boundary04.work",
+      "output": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor",
+      "proposal_sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+      "qualification_sha256": "c387ab31736de84fc4b66f95f554f4139055c3edc649baab6777897cc636909c",
+      "schema": "ariadna-manual-one-shot-plan-v1",
+      "uid": 501
+    },
+    "plan_path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/supervisor/plan.json",
+    "plan_sha256": "e7a58da6c9ffe271708345e13dce84c7d1b804b5054d08e310ebdd17963e8e11",
+    "schema": "ariadna-e47-observed-lifecycle-context-v1"
+  },
+  "intent_sha256": "072f5d70da77e31031bcdbf0ca8806b6395f64f23e8964e9c00ac769f3bab825",
+  "release": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-boundary-04/run/release.json",
+    "sha256": "5d0156f4339af7f461d462e79eeca4257fc030da6f1b7738983f23fb1d1d6cbd"
+  },
+  "time_ns": 1798660581159164000
+}
