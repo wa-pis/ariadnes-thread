@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/review-02.py", line 569, in <module>
+    review(arguments)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/review-02.py", line 172, in review
+    bindings = read(BINDINGS)
+               ^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/review-02.py", line 99, in read
+    need(type(value) is dict and (not canonical or encode(value) == raw), 'JSON encoding differs ' + str(path))
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/review-02.py", line 47, in need
+    raise ValueError(message)
+ValueError: JSON encoding differs /Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/actual-bindings.json

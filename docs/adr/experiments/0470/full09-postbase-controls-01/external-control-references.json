@@ -1,0 +1,30 @@
+{
+  "actual_derived_candidate_or_q": null,
+  "actual_publication_or_ci_admission": null,
+  "canonical_base_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-base-qualification.json",
+    "sha256": "166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273"
+  },
+  "canonical_or_index_writes": false,
+  "existing_retained_passive_roots": [
+    "docs/adr/experiments/0470-test-lifecycle/cleanup-leaf-operations-01",
+    "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01",
+    "docs/adr/experiments/0470-test-lifecycle/full09-added-metadata-01"
+  ],
+  "failed_base01_and_base02_remain_failures": true,
+  "new_runtime_tests_reviews_scans_or_network": false,
+  "original_large_copy_journals_not_selected": [
+    {
+      "bytes": 380814,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-cleanup-retention-copy-actual-01/journal.jsonl",
+      "sha256": "95253f73aa43424144a9bdc5438f9d96d892e2cecdbda78ec3688e622809ff2a"
+    },
+    {
+      "bytes": 115900,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-small-evidence-copy-actual-02/journal.jsonl",
+      "sha256": "6325b4740e252bce303c7a79711473a0bae7a9413d3aaa6bf955c48d086d177f"
+    }
+  ],
+  "retainer_additional_evidence_contract": "The existing retainer adds DATA + slash + target, where DATA is docs/adr/experiments/0470. Targets below are relative to that DATA; they do not overwrite the earlier 0470-test-lifecycle packets.",
+  "schema": "ariadna-postbase-external-control-references-v1"
+}

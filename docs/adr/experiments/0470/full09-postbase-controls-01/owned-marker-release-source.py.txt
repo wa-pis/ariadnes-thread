@@ -1,0 +1,116 @@
+"""Release only this generation's exact owned marker after genuine base raw0."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import stat
+import time
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+FULL = W / 'numerical-ci-qualification-20270101-09'
+CONFIG = W / 'postfull-retention-readiness-09/retention-config.final.json'
+CAPTURE = W / 'postfull-retention-readiness-09/retainer-process-03'
+OUT = W / 'full09-index-freeze-release-actual-01'
+Q = R / 'docs/adr/experiments/0470-base-qualification.json'
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_bytes())
+
+
+def identity(info: os.stat_result) -> dict:
+    return {key: getattr(info, 'st_' + key) for key in (
+        'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'size', 'mtime_ns', 'ctime_ns')}
+
+
+def put(path: Path, value: dict) -> None:
+    with path.open('x') as stream:
+        json.dump(value, stream, indent=2, sort_keys=True)
+        stream.write('\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def main() -> None:
+    process_path = CAPTURE.with_suffix('.process.json')
+    process = load(process_path)
+    expected = ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12',
+                '-IB', str(FULL / 'retain-e47.py'), str(CONFIG)]
+    assert process['argv'] == expected
+    assert type(process['raw_wait_status']) is int and process['raw_wait_status'] == 0
+    assert type(process['returncode']) is int and process['returncode'] == 0
+    assert sha((FULL / 'retain-e47.py').read_bytes()) == '078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77'
+    assert sha(CONFIG.read_bytes()) == '00fd61bfc60994a02938f7d18ac912c207b9176198d7a41485d9a553fe8602d9'
+    stdout = CAPTURE.with_suffix('.stdout').read_bytes()
+    stderr = CAPTURE.with_suffix('.stderr').read_bytes()
+    assert sha(stdout) == process['stdout_sha256']
+    assert sha(stderr) == process['stderr_sha256'] and stderr == b''
+    saved = json.loads(stdout)
+    assert saved['qualification'] == str(Q) and saved['sha256'] == sha(Q.read_bytes())
+    assert saved['same_generation_native_packages'] is True
+    assert saved['saved_receipt_replayed'] is True and saved['source_count'] == 184
+    assert saved['claims_consumed'] == 0 and saved['scientific_imports'] == 0
+    assert saved['retained_mission_dispatch'] is False
+    result = load(FULL / 'result.json')
+    assert result['success'] is True and result['frozen_checkout'] is True
+    assert (FULL / 'before.json').read_bytes() == (FULL / 'after.json').read_bytes()
+    receipt = load(W / 'full09-index-freeze-protection-actual-01/receipt.json')
+    assert receipt['acquired'] is True and receipt['marker']['generation'] == str(FULL)
+    git_dir = R / '.git'
+    assert git_dir.resolve() == git_dir and not git_dir.is_symlink()
+    directory = os.open(git_dir, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    lock_fd = os.open('index.lock', os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
+    try:
+        def guarded() -> None:
+            current = os.fstat(lock_fd)
+            assert stat.S_ISREG(current.st_mode)
+            assert identity(current) == receipt['lock_identity']
+            assert identity(os.stat('index.lock', dir_fd=directory, follow_symlinks=False)) == receipt['lock_identity']
+            os.lseek(lock_fd, 0, os.SEEK_SET)
+            marker_bytes = os.read(lock_fd, receipt['lock_identity']['size'] + 1)
+            assert sha(marker_bytes) == receipt['lock_sha256']
+            assert json.loads(marker_bytes) == receipt['marker']
+            assert identity((git_dir / 'index').lstat()) == receipt['index_identity']
+            assert sha((git_dir / 'index').read_bytes()) == receipt['index_sha256']
+            assert sha(Path(receipt['before_raw_index_backup']).read_bytes()) == receipt['index_sha256']
+
+        guarded()
+        OUT.mkdir()
+        intent = {'schema': 'ariadna-owned-index-freeze-release-intent-v1',
+                  'time_ns': time.time_ns(), 'lock_identity': receipt['lock_identity'],
+                  'lock_sha256': receipt['lock_sha256'], 'base_process': str(process_path),
+                  'base_process_sha256': sha(process_path.read_bytes()),
+                  'base_qualification_sha256': sha(Q.read_bytes()),
+                  'last_frozen_gate_proof': 'unchanged078a producer naturally returned raw0',
+                  'only_exact_owned_marker': True, 'automatic_retry': False}
+        put(OUT / 'intent.json', intent)
+        output_fd = os.open(OUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(output_fd)
+            guarded()
+            os.unlink('index.lock', dir_fd=directory)
+            os.fsync(directory)
+            assert not (git_dir / 'index.lock').exists()
+            assert sha((git_dir / 'index').read_bytes()) == receipt['index_sha256']
+            answer = {'schema': 'ariadna-owned-index-freeze-release-result-v1',
+                      'released': True, 'time_ns': time.time_ns(),
+                      'intent_sha256': sha((OUT / 'intent.json').read_bytes()),
+                      'base_process_raw_wait_status': 0, 'foreign_locks_removed': 0,
+                      'index_bytes_unchanged': True, 'cooperative_freeze_released': True}
+            put(OUT / 'result.json', answer)
+            os.fsync(output_fd)
+        finally:
+            os.close(output_fd)
+        print(json.dumps(answer, sort_keys=True))
+    finally:
+        os.close(lock_fd)
+        os.close(directory)
+
+
+if __name__ == '__main__':
+    main()

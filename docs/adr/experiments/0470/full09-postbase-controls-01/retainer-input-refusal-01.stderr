@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/retain-0470.py", line 820, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/retain-0470.py", line 612, in main
+    add(pin(item["source"]), DATA + "/" + name)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/retain-0470.py", line 534, in add
+    need(
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/retain-0470.py", line 88, in need
+    raise ValueError(message)
+ValueError: external immutable source/exclusive destination required

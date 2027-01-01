@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "10",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-current-02/scan-projects.py"
+  ],
+  "cpu_s_host_recorder": 108.584794,
+  "elapsed_s": 242.17796341702342,
+  "maxrss_bytes_host_recorder": 42123264,
+  "pid": 42198,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "1ae2ce53f6c4a3265acd385e7e4a21d827a2b5594337d0d9ae68b92a856b30dc",
+  "stdout_sha256": "1b74f11c322f3c53979429b907bfbb88a655aa45000798da169d36097ee5b0fa"
+}

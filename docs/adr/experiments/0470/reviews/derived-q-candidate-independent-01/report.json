@@ -1,0 +1,222 @@
+{
+  "actions": {
+    "canonical_writes": 0,
+    "claims_written": 0,
+    "native_calls": 0,
+    "project_api_reruns": 0,
+    "project_imports": 0,
+    "scientific_dispatches": 0,
+    "tests": 0
+  },
+  "actual_producer_resources": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/produce-derived-selection.py",
+      "produce",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/producer.inputs.actual-02.json",
+      "41c581d8697755d249ef86d19ecda711f822ba9c19f3a9fe64036a5e8e37ce92"
+    ],
+    "cpu_s_host_recorder": 1810.623965,
+    "elapsed_s": 1962.8733146669983,
+    "maxrss_bytes_host_recorder": 2425159680,
+    "pid": 55009,
+    "raw_wait_status": 0,
+    "resource_scope": "direct host child; excludes virtual-machine process resources",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "all64_outer_owner_bytes_rehashed": true,
+  "candidate_members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/members.json",
+    "sha256": "b732b8f329e8c52df1e26ce830f49a660e9aefba61477b69ad82fd9f1af386ab"
+  },
+  "candidate_qualification": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/candidate-qualification.json",
+    "sha256": "d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760"
+  },
+  "counts": {
+    "candidate_files": 27,
+    "current_active_files": 3054,
+    "current_files": 19706,
+    "custody_checkpoints": 10,
+    "document_changes": 1347,
+    "historical_active_files_unchanged": 3041,
+    "native_parts": 16,
+    "outer_owner_files": 64,
+    "parent_files": 52807,
+    "permanent_claims": 5
+  },
+  "elapsed_monotonic_s": 25.21892845799448,
+  "final_q_cold_admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/final-q-cold-admission.json",
+    "sha256": "5b9637c650edab73a72ae931496bf017b6880ae8b8a994b69da70804807e0ed6"
+  },
+  "fresh_accepted_state_sha256": "7c23cbc7913fda69622bd332c5f7cd5ff25f544999d6092a2029d29d0e7c92c0",
+  "fresh_initial_state_sha256": "72aa416bb1d385fbb7c01e1f6e58db39e947405828135515f7734ab160c291bd",
+  "fresh_seed": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/accepted-e47-seed.json",
+    "sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4"
+  },
+  "fresh_starting_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/starting-plan.json",
+    "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+  },
+  "full05_root": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09",
+  "genuine_prepared_base": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/genuine-prepared-base.json",
+    "sha256": "d99aee7bd2c870c4bae8b0aabf600d77a0aeca41f2541e2f2d34907004e01da5"
+  },
+  "historical_replay_resources": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/produce-derived-selection.py",
+      "historical-worker",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/producer.inputs.actual-02.json",
+      "41c581d8697755d249ef86d19ecda711f822ba9c19f3a9fe64036a5e8e37ce92"
+    ],
+    "cpu_s_direct_child": 0.753479,
+    "elapsed_s": 1.0233214999898337,
+    "pid": 55038,
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inherited_qualified_snapshot": {
+    "path": "docs/adr/experiments/0470-qualification/full/before.json",
+    "sha256": "3b11f24edb47884dafc2c8c2ca66c560f0e8a333eede42b3b11847349d98226b"
+  },
+  "inherited_test_evidence": {
+    "path": "docs/adr/experiments/0470-qualification/suite-summary.json",
+    "sha256": "8a18ccc3bcc73b31343af592523baa497346b0d2e01f1ea05cbdff80225f281d"
+  },
+  "limits": [
+    "Stdlib authentication of actual successful pinned source/process/bytes and recorded common-action admission; no expensive maintained API/admission/native replay was repeated.",
+    "The new producer has ten identical custody snapshots: the original nine plus after-original-parent-receipt; no missing extra receipt is silently ignored.",
+    "Local x authenticates qualification preparation only. Remote ancestry and actual captured fresh query are verified from saved evidence; this auditor does not perform a new network query or grant publication authority.",
+    "Genuine preparation imports and SPICE resource queries are real work; saved-only/import-free claims are not applied to that producer stage. SPICE query count remains unavailable; trajectory dispatch is not inferred from CPU.",
+    "Historical full/suite/native/lifecycle evidence remains explicitly historical; complete post-retention tree is not equated to its frozen full snapshot.",
+    "No scope/rank/derivative/closure/scientific-success claim follows merely from the selected all7 plan; actual future measurements remain required.",
+    "Review does not retain/publish Q, pass future hosted CI/preflight, consume a claim or authorize resumption/native launch. Durable absolute dependencies remain at their original paths."
+  ],
+  "local_checkpoint_is_launch_authority": false,
+  "local_qualification_checkpoint": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/local-checkpoint.json",
+    "sha256": "224bb5d5e6acb509ba96cd1ce91ad138a8db9ee39a813d5626cd4e96d024650b"
+  },
+  "native_parts": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-000",
+      "sha256": "8994b03eb05c8265488946a4b70003f4817d79fceefbbba36b0df20ed345d902"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-001",
+      "sha256": "bc6359c84d2ed5086e11f3e2172f4c257ce6fe73181cb90115fd61f0f3536751"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-002",
+      "sha256": "b55f4bb3657fe8168e24a0f616f1063e96a41276cef23ed115de843bf45ccb78"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-003",
+      "sha256": "0b8437ab3c2c9dac74088f6cd7357adab20cc894a0d386aa59362958b4aa9132"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-004",
+      "sha256": "64f3311b19cf42de26dff3dc7ec636d90950920c6bc1c1238595c2ce70d6f6f4"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-005",
+      "sha256": "c9f9b952f08aa255ced7b376f731502027e73627efc4dd86c83a277cd6b3f8cf"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-006",
+      "sha256": "ab3cc2f8edb3e3e00ee31ab52e12fd1853aac6f0dcf428085388e47dc1bed5b6"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-007",
+      "sha256": "0be0eec06d98003ca162f9c48013736efdf89cdf4a22fb6cbfd3c419754d612d"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-008",
+      "sha256": "6c3b0242ed0c7defc9ec3bbb8d4e0043a04ee3e911fa8270cc66ac73d033cb2e"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-009",
+      "sha256": "da381a05ae59955f7e07cc0cecc39d96dabe07e859aeb039f05b6b00ede28169"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-010",
+      "sha256": "e0faf858bad56827a7ad9e177a99f89c60d0d9286044d02b5b8759ee75ba7eb6"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-011",
+      "sha256": "fd4a5d58507dd47925ce54b51706f13d10938cbb2c2143bd4d6f92dbd925a0fc"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-012",
+      "sha256": "691d4f84e96175712c597eaf98e6dc655653d048a151f4ebe3b22c26e6d01803"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-013",
+      "sha256": "b5683c0ade73f8d7eefff17072d424f4aad0e2b0d6350684c73e699d3cd26dfa"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/native-controls/controls.tar.gz.part-014",
+      "sha256": "60a2ff7a449c9c00908f873f7c5974cb444ab8f60655b48bd21f274e292b04e7"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification/dynamic-native-controls/controls.tar.gz.part-000",
+      "sha256": "0567ea03aeeae616b45d3c506b446a0e0d55f669e67822bf7348734978d0a924"
+    }
+  ],
+  "new_candidate_claim_absent": true,
+  "original_config": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/producer.inputs.actual-02.json",
+    "sha256": "41c581d8697755d249ef86d19ecda711f822ba9c19f3a9fe64036a5e8e37ce92"
+  },
+  "original_outer_owner_map": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/outer-owner-files.json",
+    "sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d"
+  },
+  "original_parent_published_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+  "passed": true,
+  "pre_retention_head": "c9549a788b7a8d6449d18b1f3eddd9ed310fd91f",
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/produce-derived-selection.py",
+    "sha256": "b9f9ba64ebf2702b75a206d90a195ff062298fcb088564273f3e3eedc87499d1"
+  },
+  "producer_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-actual-bound-producer-independent-review-01/report.json",
+    "sha256": "a789dc0ba6877572dd46f5ff0edae1e0366989e9bc7e352884933dc57c03fa2e"
+  },
+  "qualification_scope": "unchanged184-full09-local-accepted-pareto-all7",
+  "raw_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-producer-command-01.process.json",
+      "sha256": "b4604b8d54d5910c52e05cc8831d254e2766373d7b2b203ae9f9b256264b28ba"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-producer-command-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-producer-command-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "review_bindings": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/actual-bindings.json",
+    "sha256": "e4cd10cfca3b99840d9e83526d8c2e9bc860ea88d69eb240655b0760ea67f367"
+  },
+  "schema": "ariadna-e47-actual-derived-q-independent-custody-review-v1",
+  "scientific_imports_recorded_by_producer": [
+    "numpy",
+    "spiceypy",
+    "tudatpy"
+  ],
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

@@ -1,0 +1,116 @@
+"""Retain the fixed small incident/index selections after base0 and own release."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import sys
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+HELPER = W / 'full09-cleanup-retention-copy-helper-preparation-01/copy-selected-retention-02.py'
+EXPECTED = 'db6ecff3b4c685a5c814020a00676828308da81516b34392fdce0d04b8003887'
+ROOT = 'docs/adr/experiments/0470-test-lifecycle/'
+OUT = W / 'full09-small-evidence-copy-actual-02'
+
+
+def main() -> None:
+    assert hashlib.sha256(HELPER.read_bytes()).hexdigest() == EXPECTED
+    spec = importlib.util.spec_from_file_location('small_copy_primitives', HELPER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    gate_path = Path(sys.argv[1])
+    gate = module.base_gate(gate_path, sys.argv[2])
+    release_path = W / 'full09-index-freeze-release-actual-01/result.json'
+    release = json.loads(module.read_regular(release_path))
+    assert release['released'] is True and release['index_bytes_unchanged'] is True
+    raw_release = json.loads(module.read_regular(W / 'full09-index-freeze-release-command-01.process.json'))
+    assert raw_release['returncode'] == raw_release['raw_wait_status'] == 0
+    assert module.missing(R / '.git/index.lock')
+    preparations = [
+        (W / 'full09-index-freeze-passive-retention-preparation-01/selection.json',
+         '0e8a27bd3caf4933df6dff63e0a8556181e739605029c685386fd9d8e4448fe3', 'members',
+         ROOT + 'full09-index-freeze-01'),
+        (W / 'full09-added-metadata-retention-preparation-01/selection.json',
+         '52ed7eff7e86cfad51dd35b7f222e1df030a716194eb6054230ee246ac063ee4', 'entries',
+         ROOT + 'full09-added-metadata-01'),
+        (W / 'full09-added-metadata-retention-preparation-01/supplement-01.json',
+         '64665417f61817a21c5daea42e0603978f2399d75b4ab2cb59421dac0b23c945', 'entries',
+         ROOT + 'full09-added-metadata-01'),
+    ]
+    verified = []
+    controls = []
+    roots = set()
+    for path, digest, key, root in preparations:
+        data = module.read_regular(path)
+        assert hashlib.sha256(data).hexdigest() == digest
+        selection = json.loads(data)
+        controls.append(module.descriptor(path, data))
+        roots.add(root)
+        for row in selection[key]:
+            name = module.relative(row['target'])
+            if not name.startswith(ROOT):
+                name = root + '/' + name
+            assert name.startswith(root + '/') and not name.endswith('.py')
+            source = row['source']
+            data = module.pinned(source)
+            assert Path(source['path']).is_relative_to(W)
+            verified.append((name, source, data, root))
+    assert len(verified) == 187 and len({row[0] for row in verified}) == 187
+    assert sum(len(row[2]) for row in verified) == 769549
+    assert all(module.missing(R / root) for root in roots)
+    module.new_directory(OUT)
+    journal_path = OUT / 'journal.jsonl'
+    journal = os.open(journal_path, module.WRITE_FLAGS | os.O_APPEND, 0o644)
+    output_fd = os.open(OUT, module.DIR_FLAGS)
+    os.fsync(output_fd)
+    copied = []
+    maps = []
+
+    def event(value: dict) -> None:
+        module.write_all(journal, (json.dumps(value, sort_keys=True) + '\n').encode())
+        os.fsync(journal)
+
+    try:
+        event({'event': 'all-fixed-small-inputs-verified', 'files': len(verified),
+               'bytes': 769549, 'controls': controls, 'base_gate': gate,
+               'owned_release': module.descriptor(release_path, module.read_regular(release_path))})
+        for root in sorted(roots):
+            event({'event': 'before-exclusive-root', 'root': root})
+            module.new_directory(R / root)
+        for name, source, data, root in verified:
+            event({'event': 'before-exclusive-copy', 'target': name, 'source': source})
+            actual = module.exclusive(R / name, data, R / root)
+            copied.append({'source': source, 'retained': {
+                **actual, 'path': name}})
+            event({'event': 'copied-and-verified', 'target': name, 'sha256': actual['sha256']})
+        for root in sorted(roots):
+            rows = [row for row in copied if row['retained']['path'].startswith(root + '/')]
+            value = {'schema': 'ariadna-full09-small-passive-retention-map-v1',
+                     'members': rows, 'selection_controls': controls,
+                     'new_qualification_or_science_authority': False,
+                     'base_gate': gate, 'excludes_own_selfhash': True}
+            maps.append(module.exclusive(R / root / 'retention-map.json', module.encode(value), R / root))
+        for name, source, data, root in verified:
+            assert module.read_regular(R / name) == data
+        result = {'schema': 'ariadna-full09-small-passive-copy-result-v1',
+                  'success': True, 'copied_files': len(copied), 'copied_bytes': 769549,
+                  'maps': maps, 'scientific_payloads_copied': 0,
+                  'new_qualification_or_science_authority': False, 'automatic_retry': False}
+        module.exclusive(OUT / 'result.json', module.encode(result), OUT)
+        event({'event': 'complete', 'copied_files': len(copied)})
+        print(json.dumps(result, sort_keys=True))
+    except BaseException as error:
+        failure = {'schema': 'ariadna-full09-small-passive-copy-result-v1',
+                   'success': False, 'copied_files': len(copied), 'maps': maps,
+                   'error': repr(error), 'partial_targets_preserved': True,
+                   'automatic_retry': False}
+        module.exclusive(OUT / 'failure.json', module.encode(failure), OUT)
+        raise
+    finally:
+        os.close(journal)
+        os.close(output_fd)
+
+
+if __name__ == '__main__':
+    main()

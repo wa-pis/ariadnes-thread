@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/build-document-map.py", line 229, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/build-document-map.py", line 165, in main
+    need(base_members['schema'] == 'ariadna-e47-qualification-retention-members-v1'
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-postfull-actual-binding-01/build-document-map.py", line 44, in need
+    raise ValueError(message)
+ValueError: actual base retained file fingerprints differ

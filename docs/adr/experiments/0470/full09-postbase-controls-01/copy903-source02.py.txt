@@ -1,0 +1,330 @@
+"""Copy only the pinned compact cleanup packet after actual Full09 base retention.
+
+Default mode verifies all inputs and missing targets without canonical writes.
+An interrupted execute run is a recorded partial attempt, never a retry recipe.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import sys
+import time
+from typing import Any
+
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+TARGET_RELATIVE = 'docs/adr/experiments/0470-test-lifecycle/cleanup-leaf-operations-01'
+TARGET = REPO / TARGET_RELATIVE
+HERE = WORK / 'full09-cleanup-retention-copy-helper-preparation-01'
+PLAN = HERE / 'copy-plan.json'
+PLAN_SHA256 = '6985e6d2a4d64afc80cf36ad94e501b9c58209936f7f54736c988e9320fca4c6'
+FULL = WORK / 'numerical-ci-qualification-20270101-09'
+RETAINER = FULL / 'retain-e47.py'
+RETAINER_SHA256 = '078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77'
+CONFIG = WORK / 'postfull-retention-readiness-09/retention-config.final.json'
+BASE_Q = REPO / 'docs/adr/experiments/0470-base-qualification.json'
+EXPECTED_ARGV = [
+    '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12',
+    '-IB', str(RETAINER), str(CONFIG),
+]
+ATTACHMENT = Path('/Users/agrudin/.codex/attachments/c587a950-67d8-41d9-879c-8b14719cf005/Pasted text.txt')
+DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+READ_FLAGS = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC
+WRITE_FLAGS = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+Record = dict[str, Any]
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def absolute(text: str) -> Path:
+    require(isinstance(text, str), 'path must be text')
+    path = Path(text)
+    require(path.is_absolute() and path.as_posix() == text, 'path must be normalized absolute')
+    require('..' not in path.parts and '.' not in path.parts, 'path traversal refused')
+    return path
+
+
+def relative(text: str) -> str:
+    require(isinstance(text, str) and '\\' not in text, 'invalid relative path')
+    path = PurePosixPath(text)
+    require(bool(path.parts) and not path.is_absolute() and path.as_posix() == text,
+            'target must be normalized relative')
+    require(not any(part in {'.', '..'} for part in path.parts), 'target traversal refused')
+    return text
+
+
+def parent_fd(path: Path, create_below: Path | None = None) -> tuple[int, str]:
+    """Walk every existing component through a no-follow directory descriptor."""
+    path = absolute(str(path))
+    fd = os.open('/', DIR_FLAGS)
+    current = Path('/')
+    try:
+        for component in path.parts[1:-1]:
+            current /= component
+            try:
+                next_fd = os.open(component, DIR_FLAGS, dir_fd=fd)
+            except FileNotFoundError:
+                require(create_below is not None and current.is_relative_to(create_below),
+                        'missing parent outside the exact new output scope')
+                os.mkdir(component, 0o755, dir_fd=fd)
+                os.fsync(fd)
+                next_fd = os.open(component, DIR_FLAGS, dir_fd=fd)
+            os.close(fd)
+            fd = next_fd
+        return fd, path.name
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def metadata(info: os.stat_result) -> tuple[int, int, int, int, int]:
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+def read_regular(path: Path, expected_bytes: int | None = None) -> bytes:
+    fd_parent, leaf = parent_fd(path)
+    try:
+        fd = os.open(leaf, READ_FLAGS, dir_fd=fd_parent)
+    finally:
+        os.close(fd_parent)
+    try:
+        before = os.fstat(fd)
+        require(stat.S_ISREG(before.st_mode), 'only regular files are admitted')
+        require(expected_bytes is None or before.st_size == expected_bytes,
+                'pinned size differs before content reading')
+        chunks = []
+        while block := os.read(fd, 1024 * 1024):
+            chunks.append(block)
+        require(metadata(before) == metadata(os.fstat(fd)), 'source changed while reading')
+        return b''.join(chunks)
+    finally:
+        os.close(fd)
+
+
+def descriptor(path: Path, data: bytes) -> Record:
+    return {'path': str(path), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def pinned(item: Record, expected_path: Path | None = None) -> bytes:
+    require(isinstance(item, dict) and set(item) == {'path', 'bytes', 'sha256'},
+            'an actual exact three-field descriptor is required')
+    path = absolute(item['path'])
+    require(expected_path is None or path == expected_path, 'unexpected pinned operand')
+    require(type(item['bytes']) is int and item['bytes'] >= 0, 'invalid byte count')
+    require(isinstance(item['sha256'], str) and len(item['sha256']) == 64,
+            'actual SHA256 is required')
+    data = read_regular(path, item['bytes'])
+    require(descriptor(path, data) == item, 'pinned bytes differ: ' + str(path))
+    return data
+
+
+def missing(path: Path) -> bool:
+    try:
+        fd, leaf = parent_fd(path)
+    except FileNotFoundError:
+        return True
+    try:
+        try:
+            os.stat(leaf, dir_fd=fd, follow_symlinks=False)
+            return False
+        except FileNotFoundError:
+            return True
+    finally:
+        os.close(fd)
+
+
+def write_all(fd: int, data: bytes) -> None:
+    remaining = memoryview(data)
+    while remaining:
+        count = os.write(fd, remaining)
+        require(count > 0, 'short write made no progress')
+        remaining = remaining[count:]
+
+
+def exclusive(path: Path, data: bytes, create_below: Path) -> Record:
+    fd_parent, leaf = parent_fd(path, create_below)
+    try:
+        fd = os.open(leaf, WRITE_FLAGS, 0o644, dir_fd=fd_parent)
+        try:
+            write_all(fd, data)
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        os.fsync(fd_parent)
+    finally:
+        os.close(fd_parent)
+    actual = read_regular(path, len(data))
+    require(actual == data, 'actual destination bytes differ')
+    return descriptor(path, actual)
+
+
+def encode(value: Any) -> bytes:
+    return (json.dumps(value, indent=2, sort_keys=True) + '\n').encode()
+
+
+def new_directory(path: Path) -> None:
+    fd_parent, leaf = parent_fd(path)
+    try:
+        os.mkdir(leaf, 0o755, dir_fd=fd_parent)
+        os.fsync(fd_parent)
+    finally:
+        os.close(fd_parent)
+
+
+def load_plan() -> Record:
+    data = read_regular(PLAN)
+    require(hashlib.sha256(data).hexdigest() == PLAN_SHA256, 'copy plan source pin differs')
+    plan = json.loads(data)
+    require(plan['schema'] == 'ariadna-full08-cleanup-exclusive-copy-plan-v1', 'wrong copy plan')
+    require(plan['canonical_target_root'] == TARGET_RELATIVE, 'wrong canonical namespace')
+    require(plan['payload_count'] == 895 and plan['control_count'] == 8 and
+            len(plan['members']) == 903, 'fixed selected scope differs')
+    targets = []
+    for member in plan['members']:
+        source = absolute(member['source']['path'])
+        require(source.is_relative_to(WORK) or source == ATTACHMENT,
+                'source outside WORK or the one explicit user attachment')
+        name = relative(member['target'])
+        require(name != 'retention-map.json' and not name.endswith('.py'),
+                'map self-entry or executable canonical source refused')
+        targets.append(name)
+    require(len(set(targets)) == 903, 'duplicate destination')
+    require(not any(a != b and b.startswith(a + '/') for a in targets for b in targets),
+            'file/directory destination overlap')
+    return plan
+
+
+def base_gate(path: Path, sha256: str) -> Record:
+    require(path.is_relative_to(WORK), 'gate must be an external WORK file')
+    data = read_regular(path)
+    require(hashlib.sha256(data).hexdigest() == sha256, 'actual gate pin differs')
+    gate = json.loads(data)
+    require(gate['schema'] == 'ariadna-full09-cleanup-copy-after-base-gate-v1', 'wrong gate')
+    require(gate['expected_base_retainer_argv'] == EXPECTED_ARGV, 'gate argv differs')
+    require(isinstance(gate['base_retainer_process'], dict),
+            'an actual base-retainer receipt descriptor is required')
+    require(absolute(gate['base_retainer_process']['path']).is_relative_to(WORK),
+            'base process receipt must be an external WORK original')
+    process = json.loads(pinned(gate['base_retainer_process']))
+    require(process['argv'] == EXPECTED_ARGV and process['raw_wait_status'] == 0 and
+            process['returncode'] == 0, 'genuine exact Full09 retainer raw0 required')
+    config = json.loads(pinned(gate['base_configuration'], CONFIG))
+    require(config['schema'] == 'ariadna-e47-continuous-retention-config-v1' and
+            config['ready_for_retention'] is True and
+            config['root_make_exit_and_frozen_verdict_confirmed'] is True and
+            config['pending_external_inputs'] == [], 'final base configuration required')
+    require(config['repo'] == str(REPO) and config['full'] == str(FULL) and
+            config['output_relative'] == 'docs/adr/experiments/0470-qualification' and
+            config['qualification_relative'] == 'docs/adr/experiments/0470-base-qualification.json',
+            'wrong base qualification generation')
+    require(config['retainer'] == {'path': str(RETAINER), 'sha256': RETAINER_SHA256},
+            'final configuration retainer pin differs')
+    require(hashlib.sha256(read_regular(RETAINER)).hexdigest() == RETAINER_SHA256,
+            'actual Full09 retainer source differs')
+    qualification = json.loads(pinned(gate['base_qualification'], BASE_Q))
+    require(qualification['schema'] == 'ariadna-e47-continuous-qualification-v1' and
+            qualification['qualification_only'] is True and
+            qualification['retained_executed'] is False, 'actual base Q is required')
+    require(qualification['test_evidence']['path'] ==
+            'docs/adr/experiments/0470-qualification/suite-summary.json',
+            'actual base Q retained package differs')
+    return gate
+
+
+def run(args: argparse.Namespace) -> None:
+    output = absolute(str(args.output))
+    require(output.parent == WORK and output.name.startswith('full09-cleanup-retention-copy-'),
+            'fresh observation must be a dedicated direct WORK child')
+    plan = load_plan()
+    gate = base_gate(absolute(str(args.gate)), args.gate_sha256)
+    require(missing(TARGET), 'canonical namespace already exists; no overwrite or retry')
+    require(missing(output), 'observation already exists; use a distinct reviewed attempt')
+    verified = [(member, pinned(member['source'])) for member in plan['members']]
+    new_directory(output)
+    journal_path = output / 'journal.jsonl'
+    fd_parent, leaf = parent_fd(journal_path)
+    try:
+        journal = os.open(leaf, WRITE_FLAGS | os.O_APPEND, 0o644, dir_fd=fd_parent)
+        os.fsync(fd_parent)
+    finally:
+        os.close(fd_parent)
+    copied: list[Record] = []
+    current: str | None = None
+    map_descriptor: Record | None = None
+
+    def event(value: Record) -> None:
+        write_all(journal, (json.dumps(value, sort_keys=True) + '\n').encode())
+        os.fsync(journal)
+
+    try:
+        event({'event': 'verified-before-action', 'execute': args.execute,
+               'count': len(verified), 'plan_sha256': PLAN_SHA256,
+               'base_gate': descriptor(absolute(str(args.gate)), read_regular(args.gate))})
+        if args.execute:
+            event({'event': 'before-exclusive-namespace-create', 'path': str(TARGET)})
+            new_directory(TARGET)
+            for member, data in verified:
+                current = member['target']
+                target = TARGET / current
+                event({'event': 'before-exclusive-copy', 'target': current,
+                       'bytes': len(data), 'sha256': member['source']['sha256']})
+                actual = exclusive(target, data, TARGET)
+                copied.append({'source': member['source'], 'retained': {
+                    'path': target.relative_to(REPO).as_posix(),
+                    'bytes': actual['bytes'], 'sha256': actual['sha256']},
+                    'role': member['role']})
+                event({'event': 'copied-and-verified', 'target': current,
+                       'sha256': actual['sha256'], 'bytes': actual['bytes']})
+            current = 'retention-map.json'
+            retention = {'schema': 'ariadna-cleanup-leaf-selected-retention-map-v1',
+                         'base_gate': gate, 'members': copied, 'count': len(copied),
+                         'source_plan_sha256': PLAN_SHA256,
+                         'excludes_own_selfhash_and_external_copy_result': True,
+                         'new_qualification_or_science_authority': False}
+            event({'event': 'before-exclusive-map', 'count': len(copied)})
+            map_descriptor = exclusive(TARGET / current, encode(retention), TARGET)
+            for member, data in verified:
+                require(read_regular(TARGET / member['target']) == data,
+                        'final retained pathname differs')
+            event({'event': 'map-and-final-pathnames-verified', 'map': map_descriptor})
+        result = {'schema': 'ariadna-full09-cleanup-exclusive-copy-result-v1',
+                  'success': True, 'execute': args.execute, 'copied_count': len(copied),
+                  'would_copy_count': len(verified), 'current_operation': None,
+                  'map': map_descriptor, 'finished_time_ns': time.time_ns(),
+                  'qualification_or_science_authority': False, 'automatic_retry': False}
+        exclusive(output / 'result.json', encode(result), output)
+    except BaseException as error:
+        result = {'schema': 'ariadna-full09-cleanup-exclusive-copy-result-v1',
+                  'success': False, 'execute': args.execute, 'copied_count': len(copied),
+                  'current_operation': current, 'map': map_descriptor,
+                  'error_type': type(error).__name__, 'error': str(error),
+                  'partial_targets_preserved': True, 'automatic_retry': False}
+        try:
+            exclusive(output / 'result.json', encode(result), output)
+        except BaseException as recording_error:
+            print('Unable to record final result: ' + repr(recording_error), file=sys.stderr)
+        raise
+    finally:
+        os.close(journal)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gate', required=True, type=Path)
+    parser.add_argument('--gate-sha256', required=True)
+    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--execute', action='store_true')
+    run(parser.parse_args())
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,24 @@
+from pathlib import Path
+import hashlib,json,os
+R=Path('/Users/agrudin/dev/my/ariadna');W=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+B=R/'docs/adr/experiments/0470-qualification';T=R/'docs/adr/experiments/0470-test-lifecycle/full09-publication-profile-01'
+def h(b):return hashlib.sha256(b).hexdigest()
+def d(p):b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':h(b)}
+def put(p,v):
+ with p.open('x') as out:json.dump(v,out,indent=2,sort_keys=True);out.write('\n');out.flush();os.fsync(out.fileno())
+original=B/'members.json';raw=original.read_bytes();assert h(raw)=='c618499bdcbb7e66dd9b230bd30ad62df3070fb4e74c3b4e79475e0aea2b43a7'
+m=json.loads(raw);assert m['schema']=='ariadna-e47-qualification-retention-members-v1' and len(m['files'])==242
+q=R/'docs/adr/experiments/0470-base-qualification.json';assert h(q.read_bytes())=='166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273';assert b'.DS_Store' not in q.read_bytes()
+name='full/.DS_Store';expected={'bytes':6148,'sha256':'20dddc4e1d493aeff64d560772822913ca6ff7268c2537598a4ac39e08a11fe9'};assert m['files'][name]==expected
+source=W/'numerical-ci-qualification-20270101-09/.DS_Store';cache=B/name;before=[p.lstat() for p in [source,cache]]
+a=source.read_bytes();b=cache.read_bytes();assert a==b and len(a)==expected['bytes'] and h(a)==expected['sha256'] and a[4:8]==b'Bud1'
+for p,s in zip([source,cache],before):
+ t=p.lstat();assert (s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)==(t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns) and not p.is_symlink()
+files={k:v for k,v in m['files'].items() if k!=name};assert len(files)==241 and set(m['files'])-set(files)=={name}
+proof={'schema':'ariadna-full09-publication-metadata-projection-v1','original_members':d(original),'original_member_count':242,'publication_member_count':241,'omitted_only':{'relative_path':name,**expected,'original_external_source':d(source),'local_retained_copy':str(cache),'type':'macOS Bud1 .DS_Store catalog cache','ignored_by':'.gitignore line7 .DS_Store'},'qualified_q':d(q),'original_manifest_and_cache_bytes_preserved':True,'scientific_or_runtime_inputs_omitted':0,'scientific_source_or_test_changes':0,'qualification_rerun':False,'original_complete_package_claim_for_git':False,'scope':'Publication catalog only; original242 local retention record remains immutable and physically intact. All241 remaining file fingerprints are unchanged. Git publication does not include this ignored OS metadata cache.'}
+projection={'schema':m['schema'],'files':files,'publication_projection':proof}
+assert not T.exists();T.mkdir();put(T/'members.json',projection);put(T/'projection.json',proof)
+fd=os.open(T,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(fd);os.close(fd)
+fd=os.open(T.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW);os.fsync(fd);os.close(fd)
+assert original.read_bytes()==raw and source.read_bytes()==a and cache.read_bytes()==b
+print(json.dumps({'publication_members':d(T/'members.json'),'proof':d(T/'projection.json'),'original_qualification_unchanged':True,'original_members_unchanged':True},indent=2))

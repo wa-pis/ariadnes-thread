@@ -1,0 +1,28 @@
+{
+  "absolute_external_dependencies_preserved": true,
+  "candidate_qualification": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/candidate-qualification.json",
+    "sha256": "d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760"
+  },
+  "candidate_validated": true,
+  "canonical_retention_authorized": false,
+  "canonical_retention_performed": false,
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "cold_admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full09-selection-q-actual-01/final-q-cold-admission.json",
+    "sha256": "5b9637c650edab73a72ae931496bf017b6880ae8b8a994b69da70804807e0ed6"
+  },
+  "intended_qualification_relative": "docs/adr/experiments/0470-qualification.json",
+  "native_collections": 0,
+  "new_claim_availability_authoritative_only_at_run": true,
+  "required_next_steps": [
+    "independent actual-data candidate review",
+    "explicit canonical retention with unchanged durable absolute descriptors or reviewed rebasing/replay",
+    "final publication and exact-head hosted CI",
+    "genuine new maintained preflight",
+    "fresh science-owner inputs/intent/native plan/confirmation and ordinary claim admission"
+  ],
+  "schema": "ariadna-e47-derived-selection-candidate-result-v1",
+  "trajectory_arc_dispatches_by_producer": 0
+}

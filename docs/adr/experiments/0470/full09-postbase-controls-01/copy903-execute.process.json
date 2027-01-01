@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full09-cleanup-retention-copy-helper-preparation-01/copy-selected-retention-02.py",
+    "--gate",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full09-cleanup-retention-copy-helper-preparation-01/gate.actual-01.json",
+    "--gate-sha256",
+    "9c25facda577df4a3a49b31e1d1931821e33fb6a52e050ff90ab14b801ad58f6",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full09-cleanup-retention-copy-actual-01",
+    "--execute"
+  ],
+  "cpu_s_host_recorder": 0.560113,
+  "elapsed_s": 0.5901890840032138,
+  "maxrss_bytes_host_recorder": 35127296,
+  "pid": 48993,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

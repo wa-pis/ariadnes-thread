@@ -1,0 +1,26 @@
+{
+  "base_configuration": {
+    "bytes": 41090,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json",
+    "sha256": "00fd61bfc60994a02938f7d18ac912c207b9176198d7a41485d9a553fe8602d9"
+  },
+  "base_qualification": {
+    "bytes": 892496,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-base-qualification.json",
+    "sha256": "166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273"
+  },
+  "base_retainer_process": {
+    "bytes": 767,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-03.process.json",
+    "sha256": "327a0bcca13bc48541f90d0fa307c5afe6056615167341c27376c8f876d4165e"
+  },
+  "expected_base_retainer_argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json"
+  ],
+  "pending_only": false,
+  "schema": "ariadna-full09-cleanup-copy-after-base-gate-v1",
+  "source_readiness_does_not_authorize_copy": true
+}
