@@ -1,0 +1,59 @@
+{
+  "schema": "ariadna-e47-full06-postfull-prose-proposal-v1",
+  "authority": "external proposal only; parent applies after base-retainer raw0 and LAST frozen gate",
+  "canonical_writes": false,
+  "index_writes": false,
+  "executed_tests_or_project_imports": false,
+  "observed_actual_run": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+  "evidence_basis": "Parent-provided actual Full06 process, owner, snapshots and maintained audit; this task reads only the five document sources.",
+  "future_base_q_sha": null,
+  "future_derived_q_sha": null,
+  "future_local_x": null,
+  "future_local_y": null,
+  "all_seven_hosted_ci": "pending",
+  "fresh_scientific_preflight": "pending",
+  "all_seven_science": "pending",
+  "task_e47_7h_complete": false,
+  "files": [
+    {
+      "path": "CURRENT_STATE.md",
+      "before_sha256": "06e59dedfb670f6c31e8dc3643a5d43bd0cfdbc10184fc14d45b03199e8596e5",
+      "before_bytes": 5590,
+      "proposed_sha256": "d374a6d13cd6848280a61f36668bc480b599276f3b4b976acdc07a13d9e86066",
+      "proposed_bytes": 6016,
+      "proposed_lines": 23
+    },
+    {
+      "path": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+      "before_sha256": "99d51fd76d80f18d286df3c676b79f98f698019829f8dbb3fa6f81ea31ead75a",
+      "before_bytes": 7125,
+      "proposed_sha256": "4290fe38b64cc62d1f15f99b25fac7b7ecbe50bda5e3ce7630972b68853ef2f0",
+      "proposed_bytes": 7870,
+      "proposed_lines": 120
+    },
+    {
+      "path": "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+      "before_sha256": "3ed8c9f85540bafc32c3ca120f0441e38e4083e094a08700d036d9ea2b5b3200",
+      "before_bytes": 8299,
+      "proposed_sha256": "6192080b27cd3e1a477ee8ec9d25ac2ef0cfe8609a046d2a4f2a37236fce44c0",
+      "proposed_bytes": 9398,
+      "proposed_lines": 102
+    },
+    {
+      "path": "docs/adr/README.md",
+      "before_sha256": "e9b291e13b42858b29db1f85ab3029fe35dd4dff8c39f59a4fb6be9e3593019e",
+      "before_bytes": 97673,
+      "proposed_sha256": "132740bf54daf6b6f8556dda5605368734e00f9688e5acc8fdfd6dea1e8ffae1",
+      "proposed_bytes": 97744,
+      "proposed_lines": 627
+    },
+    {
+      "path": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "before_sha256": "76f002939cb61dcc1a9b10fc9fd78be3be07af062c958bda376968a4b88e54d0",
+      "before_bytes": 167833,
+      "proposed_sha256": "e2bb0ca7d6bbe293908faf3af6cc0af66b1df9b52218685482aa34402846f166",
+      "proposed_bytes": 168277,
+      "proposed_lines": 585
+    }
+  ]
+}

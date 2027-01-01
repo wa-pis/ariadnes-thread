@@ -114,7 +114,9 @@ def test_reject_corrupt_or_unsupported_profile(old: bytes, new: bytes) -> None:
 
 
 @pytest.mark.parametrize("payload", [b"", PAYLOAD[:-1], PAYLOAD[:500], PAYLOAD+b"META_START\n",
-    PAYLOAD+b"\xff\n", b"X"*2_000_001, PAYLOAD.replace(b"ARIADNA", b"A"*1025)])
+    PAYLOAD+b"\xff\n", b"X"*2_000_001, PAYLOAD.replace(b"ARIADNA", b"A"*1025)], ids=[
+        "empty", "missing-final-lf", "truncated-prefix", "extra-meta-start",
+        "non-ascii", "over-file-limit", "overlong-originator"])
 def test_file_limits_and_truncation(payload: bytes) -> None:
     with pytest.raises(ValueError):
         reader.read_bytes(payload)

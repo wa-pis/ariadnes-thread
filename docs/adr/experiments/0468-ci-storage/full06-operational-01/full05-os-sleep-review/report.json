@@ -1,0 +1,88 @@
+{
+  "actual_OS_log_findings": {
+    "entries_returned": 347,
+    "large_clock_correction_evidence_in_returned_timed_messages": false,
+    "observation_gap_minus_OS_sleep_s": "30.305845",
+    "recorded_timed_adjustment_s": [
+      "0.002437472"
+    ],
+    "selected_events": {
+      "bytes": 2246,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-observation-gap-independent-review-01/selected-os-events.json",
+      "sha256": "1eb568fa6bde77dd994b599e528b3f9cb845db609bdec39760307e6e6d908f5a"
+    },
+    "sleep_entry_label": "Entering Sleep state due to 'Maintenance Sleep'",
+    "system_sleep": "2027-01-01 03:33:56.925485+0400",
+    "system_sleep_to_wake_s": "1045.344588",
+    "system_wake": "2027-01-01 03:51:22.270073+0400",
+    "timezone": "Europe/Samara",
+    "wake_label": "DarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance",
+    "window_local": [
+      "2027-01-01 03:31:29+0400",
+      "2027-01-01 03:53:25+0400"
+    ]
+  },
+  "conclusion": "This Full05 window has its own direct kernel/powerd SystemSleep/Wake evidence.1045.344588s of recorded sleep lies inside the1075.650433s gap; the remaining30.305845s is not attributed from PID-only samples.",
+  "evidence_review_completed": true,
+  "historical_gap_independently_queried": true,
+  "input_pins": {
+    "bytes": 1521,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-observation-gap-independent-review-01/input-pins.json",
+    "sha256": "86cd792b9cfc1a68ca2143efa45267c230af15a944a38b9b67628a7cc72de9c3"
+  },
+  "limits": [
+    "The result is based on one separately timed historical query, not transferred from the Full06 gap.",
+    "Maintenance Sleep and rtc/Maintenance wake are recorded OS labels; why the existing idle assertion did not prevent that transition is not established by these lines.",
+    "The filtered retained log query and one small timed adjustment do not prove an exhaustive absence of all clock activity.",
+    "This gap review does not change the failed Full05 suite outcome or issue qualification/scientific authority.",
+    "No tests, project/native APIs, new processes for scientific work, signals, settings or canonical writes occurred."
+  ],
+  "observation_window": {
+    "advisory_child_after": {
+      "cpu": "0:24.52",
+      "etime": "17:50",
+      "phase": "audit",
+      "pid": 31126,
+      "ppid": 19263
+    },
+    "advisory_child_before": {
+      "cpu": "2:45.10",
+      "etime": "02:46",
+      "phase": "run",
+      "pid": 31038,
+      "ppid": 19263
+    },
+    "delta_s": "1075.650433",
+    "first_time_ns": 1798760009056831000,
+    "first_utc": "2026-12-31T23:33:29.056831+00:00",
+    "last_time_ns": 1798761084707264000,
+    "last_utc": "2026-12-31T23:51:24.707264+00:00",
+    "same_child_CPU_delta": null,
+    "same_six_core_births_alive_at_both_samples": true,
+    "saved_stdout_tail_unchanged": true,
+    "stdout_bytes_unchanged": 4926,
+    "stdout_full_byte_hash_saved_in_these_observations": false,
+    "why_no_child_delta": "Different PIDs/phases; no CPU subtraction or inferred per-interval total is valid from these two rows."
+  },
+  "queries_executed": 1,
+  "raw_OS_query": {
+    "process": {
+      "bytes": 1028,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-observation-gap-independent-review-01/os-power-clock-window-01.process.json",
+      "sha256": "32c94d7ce913e00db277ff94aebe53b916ffcc55d3d7ccbf1c82971b3a44e985"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-observation-gap-independent-review-01/os-power-clock-window-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 408185,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-observation-gap-independent-review-01/os-power-clock-window-01.stdout",
+      "sha256": "c69faba4278e426ead6db5989f286b0999d270a3b032fb0b8c36790c58417ba4"
+    }
+  },
+  "schema": "ariadna-full05-historical-observation-gap-independent-review-v1",
+  "scientific_or_qualification_success_claimed": false,
+  "underlying_reason_sleep_was_allowed_despite_idle_assertion": "unknown"
+}

@@ -1,0 +1,139 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/derived-full05-selection-q-auditor-preparation-01/review-03.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-preparation-01/review.py
+@@ -17,13 +17,13 @@
+ 
+ BASE = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+ REPO = Path('/Users/agrudin/dev/my/ariadna')
+-CANDIDATE = BASE / 'derived-full05-selection-q-actual-01'
++CANDIDATE = BASE / 'derived-full06-selection-q-actual-01'
+ BINDINGS = Path(__file__).parent / 'actual-bindings.json'
+ CONFIG = CONFIG_SHA = CAPTURE = HEAD = None
+-FULL05 = BASE / 'numerical-ci-qualification-20261231-05'
+-PRODUCER_SHA = 'b1cbf215ac017c58b0782cf497e440ff8a0e9339273f20dd636834b014aac7d1'
+-PRODUCER_REVIEW_SHA = '5d99cb400c09d5785b713147ae788dd34e92c579529329e39306f772194e44b6'
+-SCOPE = 'unchanged184-full05-local-accepted-pareto-all7'
++FULL06 = BASE / 'numerical-ci-qualification-20261231-06'
++PRODUCER_SHA = '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5'
++PRODUCER_REVIEW_SHA = '9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1'
++SCOPE = 'unchanged184-full06-local-accepted-pareto-all7'
+ BASE_Q = 'docs/adr/experiments/0467-base-qualification.json'
+ PYTHON = Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+ OWNER = Path('/Users/agrudin/ariadna/e47-science-20261230/pareto-01')
+@@ -184,12 +184,12 @@
+     process_path = CAPTURE.with_suffix('.process.json')
+     need(sha(process_path) == args.process_sha256, 'root actual production process SHA differs')
+     config = read(CONFIG)
+-    need(sha(CONFIG) == CONFIG_SHA and config['output'] == str(CANDIDATE), 'actual root-bound Full05 producer config differs')
++    need(sha(CONFIG) == CONFIG_SHA and config['output'] == str(CANDIDATE), 'actual root-bound Full06 producer config differs')
+     producer = pin(config['producer'])
+     need(config['producer']['sha256'] == PRODUCER_SHA and producer ==
+-         BASE / 'derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py', 'producer b1cb differs')
+-    need(config['producer_review'] == {'path': str(BASE / 'derived-full05-selection-q-producer-independent-review-01/report.json'),
+-                                     'sha256': PRODUCER_REVIEW_SHA}, 'producer review5d99 differs')
++         BASE / 'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py', 'producer 718d differs')
++    need(config['producer_review'] == {'path': str(BASE / 'derived-full06-selection-q-producer-independent-review-01/report.json'),
++                                     'sha256': PRODUCER_REVIEW_SHA}, 'producer review9250 differs')
+     producer_tree = ast.parse(producer.read_bytes())
+     expected_fresh = next(ast.literal_eval(n.value) for n in producer_tree.body if isinstance(n, ast.Assign)
+                           and any(isinstance(t, ast.Name) and t.id == 'FRESH' for t in n.targets))
+@@ -241,12 +241,12 @@
+     counts['custody_checkpoints'] = len(snapshots)
+     q = read(qpath)
+     oldq = read(pin(historical['qualification']))
+-    need(historical['full_root'] == str(FULL05) and historical['qualification']['path'] == str(REPO / BASE_Q)
+-         and historical['retainer']['path'] == str(FULL05 / 'retain-e47.py')
++    need(historical['full_root'] == str(FULL06) and historical['qualification']['path'] == str(REPO / BASE_Q)
++         and historical['retainer']['path'] == str(FULL06 / 'retain-e47.py')
+          and historical['retainer']['sha256'] == 'af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0',
+-         'genuine new Full05 base required; old Full04/0465/0466 forbidden')
+-    need(sha(FULL05 / 'intent.json') == 'ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2',
+-         'actual frozen Full05 intent differs')
++         'genuine new Full06 base required; old Full04/0465/0466 forbidden')
++    need(sha(FULL06 / 'intent.json') == '4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5',
++         'actual frozen Full06 intent differs')
+     need(before['parent_q'] == fresh['qualification'] and fresh['published_head'] == PARENT_HEAD
+          and fresh['qualification']['sha256'] == '8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40',
+          'original published parent remains distinct')
+@@ -312,7 +312,7 @@
+     full_before, full_after, full_result = (read(full / name) for name in ('before.json', 'after.json', 'result.json'))
+     need((full / 'before.json').read_bytes() == (full / 'after.json').read_bytes()
+          and full_before == full_after and full_result['raw_wait_status'] == full_result['exit_code'] == 0
+-         and full_result['frozen_checkout'] is True, 'actual frozen Full05 raw success differs')
++         and full_result['frozen_checkout'] is True, 'actual frozen Full06 raw success differs')
+     make = ['make', 'CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'ENV=space-nav', 'check']
+     need(full_result['success'] is True and full_result['mode'] == 'full'
+          and full_result['cancelled_signals'] == [] and full_result['source_count'] == 184
+@@ -320,7 +320,7 @@
+          and full_result['command'] == read(full / 'workload-start.json')['argv'] == make
+          and full_before['files']['.github/workflows/ci.yml']['sha256'] ==
+          '4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae',
+-         'actual Full05 workload/source/new workflow binding differs')
++         'actual Full06 workload/source/new workflow binding differs')
+     retainer_config = read(pin(historical['retainer_configuration']))
+     nested_pins(retainer_config)
+     need(retainer_config['schema'] == 'ariadna-e47-continuous-retention-config-v1'
+@@ -329,24 +329,24 @@
+          and retainer_config['ready_for_retention'] is retainer_config['root_make_exit_and_frozen_verdict_confirmed'] is True
+          and retainer_config['pending_external_inputs'] == []
+          and retainer_config['qualification_relative'] == BASE_Q,
+-         'actual successful Full05 base-retainer config differs')
++         'actual successful Full06 base-retainer config differs')
+     test_evidence = read(pin(q['test_evidence']))
+     need(test_evidence['full_result'] == full_result and test_evidence['frozen_base_head'] == full_before['head']
+          and test_evidence['same_pytest_generation'] is True
+          and read(pin(q['qualified_worktree_snapshot'])) == full_before, 'extra suite/snapshot fields differ from original actual full')
+     fixed, dynamic = (safe(Path(test_evidence[key])) for key in ('fixed_fixture', 'dynamic_fixture'))
+-    need(fixed.is_relative_to(FULL05 / 'pytest') and fixed.parent.parent.parent == FULL05 / 'pytest'
++    need(fixed.is_relative_to(FULL06 / 'pytest') and fixed.parent.parent.parent == FULL06 / 'pytest'
+          and dynamic.parent == fixed.parent and fixed.name.startswith('test_frozen_ignition_clock_ori')
+          and dynamic.name.startswith('test_dynamic_native_prefix_')
+          and test_evidence['retained_mission_dispatch'] is test_evidence['native_collection_repeated'] is False,
+-         'actual Full05 same-generation native fixtures required')
++         'actual Full06 same-generation native fixtures required')
+     for folder, prefix in ((fixed, 'native-controls'), (dynamic, 'dynamic-native-controls')):
+         native_pack = read(folder / (prefix + '-pack.json'))
+         need(len(native_pack['parts']) == 1, 'genuine original native fixture archive required')
+         for part in native_pack['parts']:
+             path = folder / part['path']
+             need(sha(path) == part['sha256'] and path.stat().st_size == part['bytes'],
+-                 'original Full05 fixture archive differs')
++                 'original Full06 fixture archive differs')
+     for side in ('stdout', 'stderr'):
+         need(sha(full / ('make.' + side)) == full_result['log_sha256'][side], 'historical raw Make stream differs')
+     summaries = re.findall(r'^\d+ passed[^\n]* in \d+(?:\.\d+)?s(?: \([^\n]+\))?$', (full / 'make.stdout').read_text(), re.MULTILINE)
+@@ -364,7 +364,7 @@
+             need(path.stat().st_size == item['bytes'], 'native part byte size differs')
+             native_parts.append(desc(path))
+     counts['native_parts'] = len(native_parts)
+-    need(len(native_parts) == 16, 'actual new Full05 native16 parts required')
++    need(len(native_parts) == 16, 'actual new Full06 native16 parts required')
+     retainer = historical['retainer_capture']
+     capture(pin(retainer['process']), pin(retainer['stdout']), pin(retainer['stderr']),
+             [str(PYTHON), '-IB', historical['retainer']['path'], historical['retainer_configuration']['path']])
+@@ -375,7 +375,7 @@
+          and retainer_stdout['claims_consumed'] == retainer_stdout['scientific_imports'] == 0
+          and retainer_stdout['retained_mission_dispatch'] is False
+          and retainer_stdout['same_generation_native_packages'] is retainer_stdout['saved_receipt_replayed'] is True,
+-         'actual Full05 retainer baseQ/same-generation saved-receipt binding differs')
++         'actual Full06 retainer baseQ/same-generation saved-receipt binding differs')
+     historical_raw = capture(CANDIDATE / 'historical-worker.process.json', CANDIDATE / 'historical-worker.stdout',
+                              CANDIDATE / 'historical-worker.stderr',
+                              [str(PYTHON), '-IB', str(producer), 'historical-worker', str(CONFIG), CONFIG_SHA])
+@@ -393,7 +393,7 @@
+     need(doc_review['schema'] == 'ariadna-e47-derived-document-changes-review-v1'
+          and doc_review['reviewed'] is doc_review['passed'] is doc_review['no_preexisting_data_or_retained_evidence_changed'] is True
+          and doc_review['document_changes_sha256'] == digest(config['document_changes'])
+-         and doc_review['source_full_before'] == desc(full / 'before.json'), 'actual Full05-before document review map binding differs')
++         and doc_review['source_full_before'] == desc(full / 'before.json'), 'actual Full06-before document review map binding differs')
+     for name, change in config['document_changes'].items():
+         need(change['previous'] == expected_current.get(name), 'declared previous historical bytes differ')
+         if name in full_before['files']:
+@@ -527,7 +527,7 @@
+               'raw_capture': {key: desc(CAPTURE.with_suffix(suffix)) for key, suffix in (('process', '.process.json'), ('stdout', '.stdout'), ('stderr', '.stderr'))},
+               'counts': counts, 'source_sha256': SOURCE_SHA, 'pre_retention_head': before['head'],
+               'qualification_scope': SCOPE, 'original_parent_published_head': PARENT_HEAD,
+-              'full05_root': str(FULL05), 'local_checkpoint_is_launch_authority': False,
++              'full05_root': str(FULL06), 'local_checkpoint_is_launch_authority': False,
+               'fresh_initial_state_sha256': digest(initial), 'fresh_accepted_state_sha256': digest(prefix['last_state']),
+               'fresh_seed': fresh['seed'], 'fresh_starting_plan': fresh['starting_plan'],
+               'final_q_cold_admission': desc(cold_path), 'genuine_prepared_base': desc(prepared_path),

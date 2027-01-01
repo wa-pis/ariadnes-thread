@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/bin/launchctl",
+    "bootstrap",
+    "gui/501",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/power/job.plist"
+  ],
+  "cpu_s": 0.00186,
+  "maxrss_bytes": 1802240,
+  "pid": 19173,
+  "raw_wait_status": 0,
+  "registration": {
+    "identity": {
+      "argv": [
+        "/bin/launchctl",
+        "bootstrap",
+        "gui/501",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/power/job.plist"
+      ],
+      "birth": [
+        1798753317,
+        216989
+      ],
+      "coalitions": [
+        96186,
+        96187
+      ],
+      "executable": "/bin/launchctl",
+      "pid": 19173,
+      "ppid": 19165
+    },
+    "responsible_pid": 19164
+  },
+  "registration_error": null,
+  "returncode": 0,
+  "time_ns": 1798753317220164000
+}

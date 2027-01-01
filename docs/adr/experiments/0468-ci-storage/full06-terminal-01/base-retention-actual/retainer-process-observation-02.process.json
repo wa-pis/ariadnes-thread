@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "65511,65512",
+    "-o",
+    "pid,ppid,etime,time,%cpu,rss,state,comm"
+  ],
+  "cpu_s_host_recorder": 0.004735,
+  "elapsed_s": 0.0067167499801144,
+  "maxrss_bytes_host_recorder": 2015232,
+  "pid": 66433,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3f0c590101ed2f76a9cc09d95070725744110baff5e9446fcb87eca37228e2c"
+}

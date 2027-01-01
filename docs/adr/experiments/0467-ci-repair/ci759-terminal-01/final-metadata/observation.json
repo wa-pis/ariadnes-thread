@@ -1,0 +1,131 @@
+{
+  "all_four_job_names_observed": true,
+  "expected_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "jobs": [
+    {
+      "completed_at": "2026-12-31T15:43:14Z",
+      "conclusion": "success",
+      "id": 164067880349,
+      "name": "live regression",
+      "required_step_success_pending": [],
+      "started_at": "2026-12-31T15:19:41Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-31T15:25:09Z",
+      "conclusion": "success",
+      "id": 164067880779,
+      "name": "Python quality",
+      "required_step_success_pending": [],
+      "started_at": "2026-12-31T15:19:42Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-31T21:16:23Z",
+      "conclusion": "failure",
+      "id": 164067880874,
+      "name": "portable regression",
+      "required_step_success_pending": [
+        "Run complete required lane",
+        "Verify mandatory completion and reports"
+      ],
+      "started_at": "2026-12-31T15:19:42Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-31T21:16:29Z",
+      "conclusion": "failure",
+      "id": 164235628483,
+      "name": "Python quality and scientific tests",
+      "required_step_success_pending": [
+        "Require explicit success of every mandatory job"
+      ],
+      "started_at": "2026-12-31T21:16:26Z",
+      "status": "completed"
+    }
+  ],
+  "jobs_metadata": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/jobs.stdout",
+      "sha256": "1b0ae8a0822068bba16208461b6588087810b3655734d2eb54118681cb87e548"
+    }
+  ],
+  "mandatory_job_names": [
+    "Python quality",
+    "portable regression",
+    "live regression",
+    "Python quality and scientific tests"
+  ],
+  "observed_end_time_ns": 1798751796723277000,
+  "observed_nonsuccess_jobs": [
+    "portable regression",
+    "Python quality and scientific tests"
+  ],
+  "observed_start_time_ns": 1798751794786974000,
+  "observer": {
+    "bytes": 9649,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observe.py",
+    "sha256": "cc65e37d611dfeaea47200d7ccd16b34cd980150e0cbd45ff469f194b9669ef9"
+  },
+  "repository": "wa-pis/ariadnes-thread",
+  "requests": {
+    "jobs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/jobs.stdout",
+        "sha256": "1b0ae8a0822068bba16208461b6588087810b3655734d2eb54118681cb87e548"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/52989392437/attempts/1/jobs?per_page=100&page=1",
+      "process": {
+        "bytes": 751,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/jobs.process.json",
+        "sha256": "3b34da44ccc7456b30ae290ae7d9f30279312279f651020e8c13f17cfe0f2620"
+      }
+    },
+    "run": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/run.stdout",
+        "sha256": "cb0eb96e8f27c74f1667b12d2ab115213d6afcfe3ea0338a5d6c29114db8440c"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/52989392437",
+      "process": {
+        "bytes": 715,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/run.process.json",
+        "sha256": "237f4d306ae404087d0fe1723f996c2f18db2bf9f2d81552ab82710258343e56"
+      }
+    },
+    "runs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/runs.stdout",
+        "sha256": "901336d0e443b86fbbadd3300207a12c904ce46c39af05b0ec8d8cf5a4d8e980"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/workflows/ci.yml/runs?branch=dev&event=push&head_sha=0b47656641fd924956f07073c8f34a38424b8657&per_page=100&page=1",
+      "process": {
+        "bytes": 812,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/runs.process.json",
+        "sha256": "1ae1c31a64f12bf7a6c4fdedd42703e50fff92347609af0182448951e3b3926c"
+      }
+    }
+  },
+  "root_review_issued": false,
+  "root_verdict_issued": false,
+  "run_attempt": 1,
+  "run_conclusion": "failure",
+  "run_id": 52989392437,
+  "run_metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/exact-head-hosted-ci-monitor-0466-01/observation-0247/run.stdout",
+    "sha256": "cb0eb96e8f27c74f1667b12d2ab115213d6afcfe3ea0338a5d6c29114db8440c"
+  },
+  "run_status": "completed",
+  "schema": "ariadna-e47-read-only-ci-observation-v1",
+  "scientific_execution_authorized": false,
+  "sequence": 247,
+  "status": "observed-job-or-run-nonsuccess",
+  "terminal": true,
+  "validator": {
+    "bytes": 8053,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+    "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+  },
+  "workflow_id": 352026617,
+  "workflow_path": ".github/workflows/ci.yml"
+}

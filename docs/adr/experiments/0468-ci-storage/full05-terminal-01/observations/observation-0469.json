@@ -1,0 +1,163 @@
+{
+  "files_present": {
+    "after.json": true,
+    "before.json": true,
+    "cold-admission.json": true,
+    "live-admission.json": true,
+    "native-owner-terminal.json": true,
+    "owner-completion.json": true,
+    "release.json": true,
+    "result.json": true
+  },
+  "full_verdict": "pending terminal/raw/freeze/native verification; progress is not PASS",
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+    "sha256": "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+  },
+  "make_stdout_bytes": 569657,
+  "make_stdout_tail": "rch_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[factory]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[source]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[audit]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[claim]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[parent]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[stdout]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[context]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[caller]\nERROR tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[caller-status]\nERROR tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[first-baseline]\nERROR tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[partial]\nERROR tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[final-resources]\nERROR tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[import]\nERROR tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[None]\nERROR tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[central-slsqp-interior-two-block-v1]\nERROR tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read\nERROR tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]\nERROR tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[proposal-audit]\nERROR tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[native]\nERROR tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[result-audit]\nERROR tests/test_research_central_trial_cli.py::test_caps_cannot_be_extended\nERROR tests/test_research_central_trial_cli.py::test_returned_raw_artifact_survives_late_source_veto\nERROR tests/test_research_central_trial_cli.py::test_factory_import_is_lazy_inside_collect_preparation\nERROR tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[None]\nERROR tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[False]\nERROR tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[unrecognized]\nERROR tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[unknown3]\nERROR tests/test_research_central_trial_cli.py::test_authenticated_method_reaches_bundle_and_frozen_proposal\nFAILED tests/test_research_affine_closure_cli.py::test_reidentified_external_e26_schema_is_refused[finalized]\nFAILED tests/test_research_affine_closure_cli.py::test_reidentified_external_e26_schema_is_refused[outer]\nFAILED tests/test_research_affine_closure_cli.py::test_reidentified_external_e26_schema_is_refused[preflight]\nFAILED tests/test_research_affine_closure_cli.py::test_cold_timeout_preserves_failure_and_stops_before_checker\nFAILED tests/test_research_affine_closure_cli.py::test_unsafe_zip_member_metadata_is_refused[traversal]\nFAILED tests/test_research_affine_closure_cli.py::test_unsafe_zip_member_metadata_is_refused[absolute]\nFAILED tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[cancellation]\nFAILED tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[hash]\n8 failed, 12801 passed, 53 skipped, 532 deselected, 72 errors in 14445.60s (4:00:45)\n",
+  "observations": {
+    "controller": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "supervise",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+          "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+        ],
+        "birth": [
+          1798753316,
+          943946
+        ],
+        "coalitions": [
+          96186,
+          96187
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 19165,
+        "ppid": 19164
+      },
+      "same_birth_alive": false
+    },
+    "make": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "make",
+          "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+          "ENV=space-nav",
+          "check"
+        ],
+        "birth": [
+          1798753327,
+          57618
+        ],
+        "coalitions": [
+          96188,
+          96189
+        ],
+        "executable": "/usr/bin/make",
+        "pid": 19221,
+        "ppid": 19172
+      },
+      "same_birth_alive": false
+    },
+    "native_owner": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+          "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+        ],
+        "birth": [
+          1798753316,
+          853860
+        ],
+        "coalitions": [
+          96186,
+          96187
+        ],
+        "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+        "pid": 19164,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "observer": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-I",
+          "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/plan.json"
+        ],
+        "birth": [
+          1798753317,
+          95507
+        ],
+        "coalitions": [
+          96188,
+          96189
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 19170,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "power": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/usr/bin/caffeinate",
+          "-i",
+          "-w",
+          "19170"
+        ],
+        "birth": [
+          1798753317,
+          223172
+        ],
+        "coalitions": [
+          96190,
+          96191
+        ],
+        "executable": "/usr/bin/caffeinate",
+        "pid": 19175,
+        "ppid": 1
+      },
+      "same_birth_alive": false
+    },
+    "worker": {
+      "current": null,
+      "expected": {
+        "argv": [
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "-IB",
+          "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+          "worker",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+          "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+        ],
+        "birth": [
+          1798753317,
+          200404
+        ],
+        "coalitions": [
+          96188,
+          96189
+        ],
+        "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "pid": 19172,
+        "ppid": 19170
+      },
+      "same_birth_alive": false
+    }
+  },
+  "time_ns": 1798768853956209000
+}

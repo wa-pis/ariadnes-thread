@@ -1,0 +1,107 @@
+{
+  "actual_raw": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/rebind-03-process.process.json",
+    "sha256": "c2b30596905493cc336464e3be47c39fd3547a8d81e1b734b58e787986afed2c"
+  },
+  "all359_scheduling_weight_entries_unchanged": true,
+  "all4_lane_input_pins": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/all.after",
+      "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+      "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/portable.after",
+      "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+      "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    }
+  ],
+  "all51_added_from_original_CI758_preserved": true,
+  "canonical_writes": false,
+  "collection_not_repeated": true,
+  "counts": {
+    "all": 13481,
+    "archive": 53,
+    "live": 532,
+    "portable": 12949
+  },
+  "external_weights": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/reviewed-weights-03.json",
+    "sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200"
+  },
+  "incremental_count": 15,
+  "incremental_nodes": [
+    "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
+    "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
+    "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
+  ],
+  "limits": [
+    "Relative recorded scripts/ci_runner.py argv is explicitly bound to pinned current repository runner source; the original recorder does not serialize its cwd.",
+    "Original previous weights are retained at an immutable external snapshot, avoiding a stale canonical descriptor after adoption.",
+    "Collection establishes inventory only; actual hostedCI and full qualification outcomes are not inferred."
+  ],
+  "original_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/original-rebind-02.py",
+    "sha256": "4e376cca5e4b7c4f0d160e66abd3460ca1801cd447a692e93a564b0c20c737ce"
+  },
+  "other_top_level_cost_policy_reference_fields_unchanged": true,
+  "passed": true,
+  "previous_provenance_nested_exactly": true,
+  "previous_weights": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/prior-reviewed-weights.json",
+    "sha256": "ba5b79243e03276ac1eb3d383ce34fb3d2d16713417a795a688ea0a2f1806f3f"
+  },
+  "scope": "Actual external baseline rebinding, preserving CI758 and previous12934 whole inventory; no CI/execution authority.",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/rebind-portable-baseline-03.py",
+    "sha256": "91eeb387fe777d7e8c4456680d8d496c9b47c5a0febf2ee525a1825744072568"
+  },
+  "unchanged_scheduling_sources": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+      "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_shard_evidence.py",
+      "sha256": "8805c9b2ea227ee17cd37b95be73639bc6826432aea183f666985539a8027ed1"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 7396575031849,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 03:33:55.083013+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "Entering Sleep state due to 'Maintenance Sleep'",
+    "machTimestamp": 7396575468996,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 03:33:55.101227+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Sleep",
+    "machTimestamp": 7396619251190,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 03:33:56.925485+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Wake",
+    "machTimestamp": 7421707521297,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 03:51:22.270073+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "DarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance",
+    "machTimestamp": 7421712554392,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 03:51:22.479785+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 7421712671440,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 03:51:22.484662+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System sleep prevented by kPMCPUAssertion",
+    "machTimestamp": 7421712672366,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 03:51:22.484701+0400"
+  }
+]

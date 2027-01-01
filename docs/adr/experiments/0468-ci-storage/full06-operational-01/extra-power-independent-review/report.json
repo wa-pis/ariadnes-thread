@@ -1,0 +1,164 @@
+{
+  "actor_exact_argv_and_recorder_parent_match": true,
+  "actor_kernel_birth": [
+    1798775864,
+    432791
+  ],
+  "actual_extra_actor_exit": "pending; no success or cleanup exit inferred from a live process",
+  "actual_extra_actor_terminal_receipt_present": false,
+  "actual_readonly_check_passed": true,
+  "canonical_writes": 0,
+  "extra_actor_app_coalition_independence_claimed": false,
+  "input_pins": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-power-start.py": {
+      "bytes": 2073,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-power-start.py",
+      "sha256": "e152f82df30d1cf6210ce2ec1493daa952f423f8e90b6e1a6b4526fe675e01ed"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.process.json": {
+      "bytes": 512,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.process.json",
+      "sha256": "f7e41c7bebb48c8f820de449ab314d4648d31ef51d39652fff3054a54398a45c"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.stdout": {
+      "bytes": 1156,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.stdout",
+      "sha256": "1b0ce75a5c0bb7d47b320be93581d64d43811947034837d05a473654cc377640"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/batt.stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/batt.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/batt.stdout": {
+      "bytes": 107,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/batt.stdout",
+      "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/start.json": {
+      "bytes": 928,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/start.json",
+      "sha256": "07ff056982678935391354d318248b9085c1afff09503182c6e17cb58d05ab28"
+    },
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py": {
+      "bytes": 49894,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py": {
+      "bytes": 22118,
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    }
+  },
+  "limits": [
+    "Only the already-started extra actor/recorder/watched observer/original idle actor were queried through the maintained process identity reader.",
+    "Extra actor is a temporary auxiliary assertion, not a new qualified native owner or proof of app coalition independence.",
+    "The actual -w natural exit remains pending; root must collect its original recorder terminal receipt after the watched observer exits.",
+    "Source184/index full freeze proof remains the existing maintained proof; no redundant full inventory/native payload reread was performed.",
+    "The reason Maintenance Sleep was previously allowed remains unknown; this actual admission proves assertion state and process identity, not that every future forced sleep is prevented."
+  ],
+  "maintained_identities": {
+    "46628": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/supervisor/plan.json"
+      ],
+      "birth": [
+        1798771547,
+        610622
+      ],
+      "coalitions": [
+        98740,
+        98741
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 46628,
+      "ppid": 1
+    },
+    "46633": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "46628"
+      ],
+      "birth": [
+        1798771547,
+        731180
+      ],
+      "coalitions": [
+        98742,
+        98743
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 46633,
+      "ppid": 1
+    },
+    "53257": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertion",
+        "/usr/bin/caffeinate",
+        "-s",
+        "-w",
+        "46628"
+      ],
+      "birth": [
+        1798775864,
+        331469
+      ],
+      "coalitions": [
+        18427,
+        69648
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 53257,
+      "ppid": 83206
+    },
+    "53260": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-s",
+        "-w",
+        "46628"
+      ],
+      "birth": [
+        1798775864,
+        432791
+      ],
+      "coalitions": [
+        18427,
+        69648
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 53260,
+      "ppid": 53257
+    }
+  },
+  "observed_time_ns": 1798776014445844000,
+  "original_idle_identity_unchanged": true,
+  "poststart_pmset": {
+    "PreventSystemSleep": 1,
+    "PreventUserIdleSystemSleep": 1,
+    "both_on_behalf_of": 46628,
+    "extra_actor": 53260,
+    "original_idle_actor": 46633
+  },
+  "schema": "ariadna-full06-extra-system-sleep-assertion-independent-actual-review-v1",
+  "scientific_import_attempts": [],
+  "scientific_native_or_qualification_actions": 0,
+  "second_actor_started": false,
+  "self_ending_by_existing_PID_w": true,
+  "signals_or_settings_changes": 0,
+  "watched_exact_birth_matches_start_guard": true
+}

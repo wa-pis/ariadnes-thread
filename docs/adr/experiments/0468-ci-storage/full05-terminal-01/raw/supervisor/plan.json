@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+    "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+  ],
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "interactive_app_identity": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+      "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+    ],
+    "birth": [
+      1798753316,
+      853860
+    ],
+    "coalitions": [
+      96186,
+      96187
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 19164,
+    "ppid": 1
+  },
+  "label": "org.ariadna.e47.paretoqualification05.work",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor",
+  "proposal_sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+  "qualification_sha256": "7159991ac6e229cd05a6c3f048c3dfd281aa57ec7613cfd550b5f2a73aae7d0f",
+  "schema": "ariadna-manual-one-shot-plan-v1",
+  "uid": 501
+}

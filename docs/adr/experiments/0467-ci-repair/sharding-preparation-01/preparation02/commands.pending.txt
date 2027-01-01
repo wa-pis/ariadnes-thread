@@ -1,0 +1,15 @@
+Root owns integration, qualification, publication, CI and science. Future values remain UNFILLED.
+
+1. Review/apply held7-file sharding patch596da064 and separate IDs-only patchde3dc407. Both preserve all existing test inputs; future actual inventories establish coverage.
+
+2. Genuine maintained four-inventory collection (ordinary script mode is necessary for sibling ci_common imports):
+PY -IB WORK/hosted-ci-status-20261230-01/record-command.py FRESH_PREFIX PY -B REPO/scripts/ci_runner.py collect --output ABSOLUTE_FRESH_COLLECTION_DIR
+
+3. Root reviews exact JSON object of seven old OEM IDs to seven new IDs and its SHA. Old parameter order stays unchanged; new labels are empty, missing-final-lf, truncated-prefix, extra-meta-start, non-ascii, over-file-limit, overlong-originator.
+
+4. Emit exclusive external rebound weights:
+PY -IB WORK/ci-portable-sharding-preparation-02/rebind-portable-baseline-02.py --new ABSOLUTE_FRESH_COLLECTION_DIR --bijection ROOT_REVIEWED_MAP.json --bijection-sha256 UNFILLED --weights REPO/scripts/ci_portable_shard_weights.json --weights-sha256 UNFILLED --collection-process FRESH_PREFIX.process.json --collection-process-sha256 UNFILLED --output ABSENT_EXTERNAL_REBOUND_WEIGHTS.json
+
+5. Root reviews/copies exact resulting weights before Full05 freeze. Rebinding preserves all original nodes through exact OEM bijection, unchanged live/archive, and observed phase weights; only genuinely collected new shard infrastructure tests may extend coverage. No future node count is guessed. Original563c rebinder is preserved; revised4e376 rebinder requires actual -B CLI.
+
+6. Fresh full source/auxiliary/workflow qualification, new publication and seven genuine hosted CI jobs remain required. Prospective validator9d59 is bound to workflow4255118e; current four-job validator is unchanged. Root must explicitly bind future science materializer/admission to reviewed new validator/qualification. No successful future full/CI, preflight or launch is asserted by this packet.

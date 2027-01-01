@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-independent-source-review-01/check-02.py", line 158, in <module>
+    need(raw['argv'][-1] == str(P / 'prepare.py'), 'actual prepare source argv')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-independent-source-review-01/check-02.py", line 18, in need
+    raise ValueError(label)
+ValueError: actual prepare source argv

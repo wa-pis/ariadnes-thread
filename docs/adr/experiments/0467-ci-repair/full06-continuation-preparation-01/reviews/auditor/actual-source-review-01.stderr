@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-independent-source-review-01/check.py", line 101, in <module>
+    need(template == {'schema': 'ariadna-full05-candidate-auditor-actual-bindings-v1', 'after_actual_producer_terminal': False,
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-independent-source-review-01/check.py", line 18, in need
+    raise ValueError(label)
+ValueError: all future bindings null/false

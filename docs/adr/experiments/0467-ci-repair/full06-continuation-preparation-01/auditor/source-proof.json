@@ -1,0 +1,130 @@
+{
+  "all14_nonreview_functions_ast_identical": [
+    "need",
+    "encode",
+    "digest",
+    "safe",
+    "sha",
+    "desc",
+    "pin",
+    "read",
+    "mapped",
+    "namespace",
+    "capture",
+    "nested_pins",
+    "active",
+    "binding_contract"
+  ],
+  "diff": {
+    "bytes": 11157,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-preparation-01/source-vs-a10.diff",
+    "sha256": "6430ba4ce63039d0b811fecc874fc380c1ea2c8f9611d53ea3dc8c27b763be12"
+  },
+  "exact_reverse_bytes_equal_a10": true,
+  "four_CLI_flags_and_main_ast_exact": true,
+  "legacy_report_key_full05_root_preserved_for_schema_compatibility_binds_actual_FULL06_value": true,
+  "nested_pins_checks_unchanged": true,
+  "no_auditor_main_or_actual_producer_candidate_run": true,
+  "no_canonical_write_or_actual_binding_created": true,
+  "original": {
+    "bytes": 39629,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full05-selection-q-auditor-preparation-01/review-03.py",
+    "sha256": "a10ef74a969acb74ce5a64168ead1f9d745eda45601221736feaa40b8c295f79"
+  },
+  "original0465_parent_6f_FRESH_and_source184_unmodified": true,
+  "original13_helpers_and_binding_contract_unchanged": true,
+  "producer": {
+    "bytes": 54521,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "producer_review": {
+    "bytes": 18776,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-independent-review-01/report.json",
+    "sha256": "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1"
+  },
+  "report_and_binding_schema_literals_unchanged": [
+    "ariadna-e47-actual-derived-q-independent-custody-review-v1",
+    "ariadna-full05-candidate-auditor-actual-bindings-v1"
+  ],
+  "schema": "ariadna-full06-auditor-minimal-source-rebinding-v1",
+  "source": {
+    "bytes": 39629,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-preparation-01/review.py",
+    "sha256": "cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b"
+  },
+  "substitutions": [
+    {
+      "after": "derived-full06-selection-q-actual-01",
+      "before": "derived-full05-selection-q-actual-01",
+      "occurrences": 1
+    },
+    {
+      "after": "numerical-ci-qualification-20261231-06",
+      "before": "numerical-ci-qualification-20261231-05",
+      "occurrences": 1
+    },
+    {
+      "after": "FULL06",
+      "before": "FULL05",
+      "occurrences": 7
+    },
+    {
+      "after": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5",
+      "before": "b1cbf215ac017c58b0782cf497e440ff8a0e9339273f20dd636834b014aac7d1",
+      "occurrences": 1
+    },
+    {
+      "after": "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1",
+      "before": "5d99cb400c09d5785b713147ae788dd34e92c579529329e39306f772194e44b6",
+      "occurrences": 1
+    },
+    {
+      "after": "unchanged184-full06-local-accepted-pareto-all7",
+      "before": "unchanged184-full05-local-accepted-pareto-all7",
+      "occurrences": 1
+    },
+    {
+      "after": "derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "before": "derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "occurrences": 1
+    },
+    {
+      "after": "derived-full06-selection-q-producer-independent-review-01/report.json",
+      "before": "derived-full05-selection-q-producer-independent-review-01/report.json",
+      "occurrences": 1
+    },
+    {
+      "after": "producer 718d differs",
+      "before": "producer b1cb differs",
+      "occurrences": 1
+    },
+    {
+      "after": "producer review9250 differs",
+      "before": "producer review5d99 differs",
+      "occurrences": 1
+    },
+    {
+      "after": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5",
+      "before": "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2",
+      "occurrences": 1
+    },
+    {
+      "after": "Full06",
+      "before": "Full05",
+      "occurrences": 11
+    }
+  ],
+  "ten_exact_checkpoints": [
+    "after-complete-scope",
+    "after-final-receipt",
+    "after-genuine-preparation",
+    "after-historical",
+    "after-inherited-receipt",
+    "after-original-parent-receipt",
+    "after-parent-check",
+    "after-parent-owner",
+    "after-seed-and-selection",
+    "before-candidate-write"
+  ]
+}

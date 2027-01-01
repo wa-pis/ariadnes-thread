@@ -1,0 +1,220 @@
+{
+  "actual_observation": {
+    "bytes": 11697,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0001.json",
+    "sha256": "e7bd545b9a321c7f76c818af7ed9794a2ba964df77cd3ebd55a02c1cbd7151bd"
+  },
+  "canonical_head_status_matches_first_actual_before": true,
+  "check_count": 52,
+  "checks": [
+    "exact Full06 actual intent",
+    "new Full06 label/output/mode",
+    "finite actual Make qualification without scientific authority",
+    "exact source184 fingerprint",
+    "actual before expected/intent sources equal",
+    "fresh read-only source184 equality",
+    "exact workflow425",
+    "actual retaineraf36",
+    "actual implementation pin: controller",
+    "actual implementation pin: helper",
+    "actual implementation pin: identity_module",
+    "actual implementation pin: native_binary",
+    "actual implementation pin: native_info",
+    "actual implementation pin: native_signature",
+    "actual implementation pin: native_source",
+    "actual implementation pin: python",
+    "actual implementation pin: synthetic",
+    "cold/live/worker/release exact actual intent",
+    "actual cold/live implementation equality",
+    "cold actual source admission",
+    "actual requester83075 exact saved birth",
+    "cold/live/before owner runtime exact",
+    "current stdlib host runtime matches actual intent",
+    "actual scientific runtime snapshots/python pin equal without scientific imports",
+    "actual release nested pin: admission",
+    "actual release nested pin: plan",
+    "actual release nested pin: power_assertions",
+    "actual worker release pin",
+    "actual worker admitted identity",
+    "actual native app admitted identity",
+    "actual unchanged full Make command",
+    "actual bootstrap/kickstart raw: work-bootstrap",
+    "actual bootstrap/kickstart raw: work-kickstart",
+    "actual bootstrap/kickstart raw: power-bootstrap",
+    "actual bootstrap/kickstart raw: power-kickstart",
+    "exact BSD kernel identity layout",
+    "fresh same exact kernel birth alive: observer",
+    "saved observation exact expected birth: observer",
+    "fresh same exact kernel birth alive: power",
+    "saved observation exact expected birth: power",
+    "fresh same exact kernel birth alive: worker",
+    "saved observation exact expected birth: worker",
+    "fresh same exact kernel birth alive: native_owner",
+    "saved observation exact expected birth: native_owner",
+    "fresh same exact kernel birth alive: controller",
+    "saved observation exact expected birth: controller",
+    "fresh same exact kernel birth alive: make",
+    "saved observation exact expected birth: make",
+    "fresh same exact kernel birth alive: requester",
+    "actual fresh observer-scoped power assertion",
+    "fresh canonical HEAD/status match actual first snapshot",
+    "actual Make has progress with empty stderr at sample"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/pmset",
+        "-g",
+        "assertions"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/fresh-power.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1059,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/fresh-power.stdout",
+        "sha256": "c0c5f24744154dffb3081f10ea3caeffb08f142f97a88e150e3bc7daeffdf36b"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-C",
+        "/Users/agrudin/dev/my/ariadna",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/canonical-status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 85550,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/canonical-status.stdout",
+        "sha256": "dd9c83ae994a11bde236fa57fb4d9f71b8255e989bf2a1fc0e2097bac50d83dc"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-C",
+        "/Users/agrudin/dev/my/ariadna",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/canonical-head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/canonical-head.stdout",
+        "sha256": "9624424106b4f6325afd9574ff503653accb166aabcf3a942fb950a80474867b"
+      }
+    }
+  ],
+  "first_actual_before": {
+    "bytes": 8900799,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  },
+  "first_actual_before_file_count": 16657,
+  "fresh_births": {
+    "bytes": 1516,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/fresh-exact-births.json",
+    "sha256": "98bfd29ddad057aa22271bbd5c91e076532efc5c8a935a21fdae52267b80db4a"
+  },
+  "latest_saved_progress": {
+    "ENOSPC_text_occurrences": 0,
+    "errno28_text_occurrences": 0,
+    "failure_error_markers": 0,
+    "last_reported_percent": 7,
+    "no_space_text_occurrences": 0,
+    "progress_lines": 15,
+    "pytest_marker_counts": {
+      ".": 1028,
+      "E": 0,
+      "F": 0,
+      "X": 0,
+      "f": 0,
+      "s": 7,
+      "x": 0
+    },
+    "scope": "Only full lines made of pytest progress symbols are counted; traceback letters are excluded. This is observation, not a suite verdict.",
+    "stdout_snapshot_bytes": 1391,
+    "stdout_snapshot_sha256": "ead02284e6375a9a3b0e3dba5b6723461e4f78dee56ebea8e902a3440936c00a"
+  },
+  "limitations": [
+    "This checks actual startup and current liveness; successful full terminal, final checkout equality, cleanup, retainer and qualification remain pending.",
+    "Source184 and small pinned files were rehashed; all16000+ canonical payloads were not reread.",
+    "Make launch can exec Xcode gnumake in the same recorded kernel birth; argv/executable transitions are preserved in saved observations."
+  ],
+  "make_progress_sample": {
+    "bytes": 2344,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-actual-start-independent-review-01/make-progress-sample.stdout",
+    "sha256": "3461bd2a8a6e9c96e5a8b9301b4986791c1cc1ae5e1dc572f246f849f708374b"
+  },
+  "no_canonical_write_signal_or_process_enumeration": true,
+  "no_project_native_import_or_instrumentation": true,
+  "passed": true,
+  "pins": [
+    {
+      "bytes": 26922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+      "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+    },
+    {
+      "bytes": 3391,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/cold-admission.json",
+      "sha256": "f35fd392c4a43ed7f018d4866a5e179560fcd418f706c5a99134a9cfc1d1cd35"
+    },
+    {
+      "bytes": 4537,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/live-admission.json",
+      "sha256": "3e5373926f6fbfcba2da58a1dcc3935faa12793a3663fc5e0e4b69ae49eb2c43"
+    },
+    {
+      "bytes": 2485,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/release.json",
+      "sha256": "46ec5b19d3bdacb2aa032fb6a5923a29c2aae4ccd2e38605a6fc684f4ae85171"
+    },
+    {
+      "bytes": 12568,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/worker-admission.json",
+      "sha256": "6111160560b4294cf93aa6a6419afc90b946d4f93afef45db80cd5725924b948"
+    },
+    {
+      "bytes": 510,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/workload-start.json",
+      "sha256": "f4dccb86991b31b5b186dca096864f34f6a09e79e9a5098262fa6246af56709e"
+    },
+    {
+      "bytes": 8900799,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+      "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+    },
+    {
+      "bytes": 2650,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/support-inputs.json",
+      "sha256": "e211f368cf302cfdf4494c2ec6d0a29050d58ccc2b5fb37e85fece2360175d25"
+    },
+    {
+      "bytes": 902,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/power-assertions-start.stdout",
+      "sha256": "8b19131193b5567351b40bbadfb612daa41d9c71eaa1f19a175daff07bf1a4f0"
+    }
+  ],
+  "schema": "ariadna-full06-independent-actual-start-review-v1",
+  "start_only_not_full_verdict": true,
+  "time_ns": 1798771707183140000
+}

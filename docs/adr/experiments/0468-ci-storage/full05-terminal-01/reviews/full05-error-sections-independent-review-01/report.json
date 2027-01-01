@@ -1,0 +1,887 @@
+{
+  "actions": {
+    "api_calls": 0,
+    "canonical_writes": 0,
+    "claims": 0,
+    "existing_file_changes": 0,
+    "fixture_directory_walks": 0,
+    "large_fixture_payload_reads": 0,
+    "new_external_reports": 1,
+    "project_imports_or_calls": 0,
+    "restart_or_release": 0,
+    "tests": 0
+  },
+  "counts": {
+    "by_test_file": {
+      "tests/test_research_affine_closure_cli.py": 5,
+      "tests/test_research_campaign_production_lock.py": 2,
+      "tests/test_research_central_response_cli.py": 34,
+      "tests/test_research_central_trial_cli.py": 31
+    },
+    "direct_errno28_or_enospc_in_error_sections": 0,
+    "error_sections": 72,
+    "independent_assertion_errors_in_error_sections": 0,
+    "session_fixture_failure_tracebacks": 0,
+    "setup_errors": 72,
+    "teardown_errors": 0,
+    "tmp_path_numbered_directory_failures": 72,
+    "unique_error_nodeids": 72
+  },
+  "error_node_map": [
+    {
+      "mkdir_attempt_line": 286,
+      "nodeid": "tests/test_research_affine_closure_cli.py::test_unsafe_zip_member_metadata_is_refused[backslash]",
+      "section_first_line": 185,
+      "section_last_line": 299,
+      "summary_line": 9041,
+      "swallowing_except_line": 287,
+      "terminal_frame_line": 299,
+      "terminal_oserror_line": 297,
+      "tmp_path_fixture_line": 264
+    },
+    {
+      "mkdir_attempt_line": 401,
+      "nodeid": "tests/test_research_affine_closure_cli.py::test_unsafe_zip_member_metadata_is_refused[duplicate]",
+      "section_first_line": 300,
+      "section_last_line": 414,
+      "summary_line": 9042,
+      "swallowing_except_line": 402,
+      "terminal_frame_line": 414,
+      "terminal_oserror_line": 412,
+      "tmp_path_fixture_line": 379
+    },
+    {
+      "mkdir_attempt_line": 516,
+      "nodeid": "tests/test_research_affine_closure_cli.py::test_unsafe_zip_member_metadata_is_refused[symlink]",
+      "section_first_line": 415,
+      "section_last_line": 529,
+      "summary_line": 9043,
+      "swallowing_except_line": 517,
+      "terminal_frame_line": 529,
+      "terminal_oserror_line": 527,
+      "tmp_path_fixture_line": 494
+    },
+    {
+      "mkdir_attempt_line": 631,
+      "nodeid": "tests/test_research_affine_closure_cli.py::test_selected_member_decompression_cap_is_checked_before_read",
+      "section_first_line": 530,
+      "section_last_line": 644,
+      "summary_line": 9044,
+      "swallowing_except_line": 632,
+      "terminal_frame_line": 644,
+      "terminal_oserror_line": 642,
+      "tmp_path_fixture_line": 609
+    },
+    {
+      "mkdir_attempt_line": 746,
+      "nodeid": "tests/test_research_affine_closure_cli.py::test_parent_watchdog_covers_saved_request_read_and_preserves_signal_state",
+      "section_first_line": 645,
+      "section_last_line": 759,
+      "summary_line": 9045,
+      "swallowing_except_line": 747,
+      "terminal_frame_line": 759,
+      "terminal_oserror_line": 757,
+      "tmp_path_fixture_line": 724
+    },
+    {
+      "mkdir_attempt_line": 861,
+      "nodeid": "tests/test_research_campaign_production_lock.py::test_actual_shared_directory_conflicts_across_tmpdir_and_releases",
+      "section_first_line": 760,
+      "section_last_line": 874,
+      "summary_line": 9046,
+      "swallowing_except_line": 862,
+      "terminal_frame_line": 874,
+      "terminal_oserror_line": 872,
+      "tmp_path_fixture_line": 839
+    },
+    {
+      "mkdir_attempt_line": 976,
+      "nodeid": "tests/test_research_campaign_production_lock.py::test_actual_shared_directory_refuses_symlink_and_preserves_target",
+      "section_first_line": 875,
+      "section_last_line": 989,
+      "summary_line": 9047,
+      "swallowing_except_line": 977,
+      "terminal_frame_line": 989,
+      "terminal_oserror_line": 987,
+      "tmp_path_fixture_line": 954
+    },
+    {
+      "mkdir_attempt_line": 1091,
+      "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[affine]",
+      "section_first_line": 990,
+      "section_last_line": 1104,
+      "summary_line": 9048,
+      "swallowing_except_line": 1092,
+      "terminal_frame_line": 1104,
+      "terminal_oserror_line": 1102,
+      "tmp_path_fixture_line": 1069
+    },
+    {
+      "mkdir_attempt_line": 1206,
+      "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[zero]",
+      "section_first_line": 1105,
+      "section_last_line": 1219,
+      "summary_line": 9049,
+      "swallowing_except_line": 1207,
+      "terminal_frame_line": 1219,
+      "terminal_oserror_line": 1217,
+      "tmp_path_fixture_line": 1184
+    },
+    {
+      "mkdir_attempt_line": 1321,
+      "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_producer_and_auditor_accept_full_artificial_archives[quadratic]",
+      "section_first_line": 1220,
+      "section_last_line": 1334,
+      "summary_line": 9050,
+      "swallowing_except_line": 1322,
+      "terminal_frame_line": 1334,
+      "terminal_oserror_line": 1332,
+      "tmp_path_fixture_line": 1299
+    },
+    {
+      "mkdir_attempt_line": 1436,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[manifest]",
+      "section_first_line": 1335,
+      "section_last_line": 1449,
+      "summary_line": 9051,
+      "swallowing_except_line": 1437,
+      "terminal_frame_line": 1449,
+      "terminal_oserror_line": 1447,
+      "tmp_path_fixture_line": 1414
+    },
+    {
+      "mkdir_attempt_line": 1551,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[derived-report]",
+      "section_first_line": 1450,
+      "section_last_line": 1564,
+      "summary_line": 9052,
+      "swallowing_except_line": 1552,
+      "terminal_frame_line": 1564,
+      "terminal_oserror_line": 1562,
+      "tmp_path_fixture_line": 1529
+    },
+    {
+      "mkdir_attempt_line": 1666,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[derived-raw]",
+      "section_first_line": 1565,
+      "section_last_line": 1679,
+      "summary_line": 9053,
+      "swallowing_except_line": 1667,
+      "terminal_frame_line": 1679,
+      "terminal_oserror_line": 1677,
+      "tmp_path_fixture_line": 1644
+    },
+    {
+      "mkdir_attempt_line": 1781,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[context]",
+      "section_first_line": 1680,
+      "section_last_line": 1794,
+      "summary_line": 9054,
+      "swallowing_except_line": 1782,
+      "terminal_frame_line": 1794,
+      "terminal_oserror_line": 1792,
+      "tmp_path_fixture_line": 1759
+    },
+    {
+      "mkdir_attempt_line": 1896,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[delta]",
+      "section_first_line": 1795,
+      "section_last_line": 1909,
+      "summary_line": 9055,
+      "swallowing_except_line": 1897,
+      "terminal_frame_line": 1909,
+      "terminal_oserror_line": 1907,
+      "tmp_path_fixture_line": 1874
+    },
+    {
+      "mkdir_attempt_line": 2011,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[controls]",
+      "section_first_line": 1910,
+      "section_last_line": 2024,
+      "summary_line": 9056,
+      "swallowing_except_line": 2012,
+      "terminal_frame_line": 2024,
+      "terminal_oserror_line": 2022,
+      "tmp_path_fixture_line": 1989
+    },
+    {
+      "mkdir_attempt_line": 2126,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[source]",
+      "section_first_line": 2025,
+      "section_last_line": 2139,
+      "summary_line": 9057,
+      "swallowing_except_line": 2127,
+      "terminal_frame_line": 2139,
+      "terminal_oserror_line": 2137,
+      "tmp_path_fixture_line": 2104
+    },
+    {
+      "mkdir_attempt_line": 2241,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[alias]",
+      "section_first_line": 2140,
+      "section_last_line": 2254,
+      "summary_line": 9058,
+      "swallowing_except_line": 2242,
+      "terminal_frame_line": 2254,
+      "terminal_oserror_line": 2252,
+      "tmp_path_fixture_line": 2219
+    },
+    {
+      "mkdir_attempt_line": 2356,
+      "nodeid": "tests/test_research_central_response_cli.py::test_admission_rejects_reidentified_corruption_before_prediction[receipt]",
+      "section_first_line": 2255,
+      "section_last_line": 2369,
+      "summary_line": 9059,
+      "swallowing_except_line": 2357,
+      "terminal_frame_line": 2369,
+      "terminal_oserror_line": 2367,
+      "tmp_path_fixture_line": 2334
+    },
+    {
+      "mkdir_attempt_line": 2471,
+      "nodeid": "tests/test_research_central_response_cli.py::test_output_pin_and_consumed_claim_prevent_replay",
+      "section_first_line": 2370,
+      "section_last_line": 2484,
+      "summary_line": 9060,
+      "swallowing_except_line": 2472,
+      "terminal_frame_line": 2484,
+      "terminal_oserror_line": 2482,
+      "tmp_path_fixture_line": 2449
+    },
+    {
+      "mkdir_attempt_line": 2586,
+      "nodeid": "tests/test_research_central_response_cli.py::test_cold_auditor_does_not_import_producer_or_native_modules",
+      "section_first_line": 2485,
+      "section_last_line": 2599,
+      "summary_line": 9061,
+      "swallowing_except_line": 2587,
+      "terminal_frame_line": 2599,
+      "terminal_oserror_line": 2597,
+      "tmp_path_fixture_line": 2564
+    },
+    {
+      "mkdir_attempt_line": 2701,
+      "nodeid": "tests/test_research_central_response_cli.py::test_cold_auditor_refuses_modified_report_and_retains_failure",
+      "section_first_line": 2600,
+      "section_last_line": 2714,
+      "summary_line": 9062,
+      "swallowing_except_line": 2702,
+      "terminal_frame_line": 2714,
+      "terminal_oserror_line": 2712,
+      "tmp_path_fixture_line": 2679
+    },
+    {
+      "mkdir_attempt_line": 2816,
+      "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_run_preserves_both_process_and_evidence_outcomes",
+      "section_first_line": 2715,
+      "section_last_line": 2829,
+      "summary_line": 9063,
+      "swallowing_except_line": 2817,
+      "terminal_frame_line": 2829,
+      "terminal_oserror_line": 2827,
+      "tmp_path_fixture_line": 2794
+    },
+    {
+      "mkdir_attempt_line": 2931,
+      "nodeid": "tests/test_research_central_response_cli.py::test_actual_cold_run_stops_after_failed_producer",
+      "section_first_line": 2830,
+      "section_last_line": 2944,
+      "summary_line": 9064,
+      "swallowing_except_line": 2932,
+      "terminal_frame_line": 2944,
+      "terminal_oserror_line": 2942,
+      "tmp_path_fixture_line": 2909
+    },
+    {
+      "mkdir_attempt_line": 3046,
+      "nodeid": "tests/test_research_central_response_cli.py::test_existing_other_output_is_refused_before_any_claim",
+      "section_first_line": 2945,
+      "section_last_line": 3059,
+      "summary_line": 9065,
+      "swallowing_except_line": 3047,
+      "terminal_frame_line": 3059,
+      "terminal_oserror_line": 3057,
+      "tmp_path_fixture_line": 3024
+    },
+    {
+      "mkdir_attempt_line": 3161,
+      "nodeid": "tests/test_research_central_response_cli.py::test_invalid_phase_is_refused_before_claim",
+      "section_first_line": 3060,
+      "section_last_line": 3174,
+      "summary_line": 9066,
+      "swallowing_except_line": 3162,
+      "terminal_frame_line": 3174,
+      "terminal_oserror_line": 3172,
+      "tmp_path_fixture_line": 3139
+    },
+    {
+      "mkdir_attempt_line": 3276,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[schema-wrong]",
+      "section_first_line": 3175,
+      "section_last_line": 3289,
+      "summary_line": 9067,
+      "swallowing_except_line": 3277,
+      "terminal_frame_line": 3289,
+      "terminal_oserror_line": 3287,
+      "tmp_path_fixture_line": 3254
+    },
+    {
+      "mkdir_attempt_line": 3391,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[phase-audit]",
+      "section_first_line": 3290,
+      "section_last_line": 3404,
+      "summary_line": 9068,
+      "swallowing_except_line": 3392,
+      "terminal_frame_line": 3404,
+      "terminal_oserror_line": 3402,
+      "tmp_path_fixture_line": 3369
+    },
+    {
+      "mkdir_attempt_line": 3506,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[source_sha256-value2]",
+      "section_first_line": 3405,
+      "section_last_line": 3519,
+      "summary_line": 9069,
+      "swallowing_except_line": 3507,
+      "terminal_frame_line": 3519,
+      "terminal_oserror_line": 3517,
+      "tmp_path_fixture_line": 3484
+    },
+    {
+      "mkdir_attempt_line": 3621,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[start_s--1.0]",
+      "section_first_line": 3520,
+      "section_last_line": 3634,
+      "summary_line": 9070,
+      "swallowing_except_line": 3622,
+      "terminal_frame_line": 3634,
+      "terminal_oserror_line": 3632,
+      "tmp_path_fixture_line": 3599
+    },
+    {
+      "mkdir_attempt_line": 3736,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[finished_s-1e+30]",
+      "section_first_line": 3635,
+      "section_last_line": 3749,
+      "summary_line": 9071,
+      "swallowing_except_line": 3737,
+      "terminal_frame_line": 3749,
+      "terminal_oserror_line": 3747,
+      "tmp_path_fixture_line": 3714
+    },
+    {
+      "mkdir_attempt_line": 3851,
+      "nodeid": "tests/test_research_central_response_cli.py::test_audit_rejects_reidentified_producer_receipt[request_sha256-0000000000000000000000000000000000000000000000000000000000000000]",
+      "section_first_line": 3750,
+      "section_last_line": 3864,
+      "summary_line": 9072,
+      "swallowing_except_line": 3852,
+      "terminal_frame_line": 3864,
+      "terminal_oserror_line": 3862,
+      "tmp_path_fixture_line": 3829
+    },
+    {
+      "mkdir_attempt_line": 3966,
+      "nodeid": "tests/test_research_central_response_cli.py::test_parent_original_deadline_blocks_cold_pair_without_reset",
+      "section_first_line": 3865,
+      "section_last_line": 3979,
+      "summary_line": 9073,
+      "swallowing_except_line": 3967,
+      "terminal_frame_line": 3979,
+      "terminal_oserror_line": 3977,
+      "tmp_path_fixture_line": 3944
+    },
+    {
+      "mkdir_attempt_line": 4081,
+      "nodeid": "tests/test_research_central_response_cli.py::test_cold_audit_cannot_promote_saved_success_after_parent_failure",
+      "section_first_line": 3980,
+      "section_last_line": 4094,
+      "summary_line": 9074,
+      "swallowing_except_line": 4082,
+      "terminal_frame_line": 4094,
+      "terminal_oserror_line": 4092,
+      "tmp_path_fixture_line": 4059
+    },
+    {
+      "mkdir_attempt_line": 4196,
+      "nodeid": "tests/test_research_central_response_cli.py::test_cold_audit_rejects_late_veto_even_with_success_receipt",
+      "section_first_line": 4095,
+      "section_last_line": 4209,
+      "summary_line": 9075,
+      "swallowing_except_line": 4197,
+      "terminal_frame_line": 4209,
+      "terminal_oserror_line": 4207,
+      "tmp_path_fixture_line": 4174
+    },
+    {
+      "mkdir_attempt_line": 4311,
+      "nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_first_request_read",
+      "section_first_line": 4210,
+      "section_last_line": 4324,
+      "summary_line": 9076,
+      "swallowing_except_line": 4312,
+      "terminal_frame_line": 4324,
+      "terminal_oserror_line": 4322,
+      "tmp_path_fixture_line": 4289
+    },
+    {
+      "mkdir_attempt_line": 4426,
+      "nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_interrupts_claimed_source_read",
+      "section_first_line": 4325,
+      "section_last_line": 4439,
+      "summary_line": 9077,
+      "swallowing_except_line": 4427,
+      "terminal_frame_line": 4439,
+      "terminal_oserror_line": 4437,
+      "tmp_path_fixture_line": 4404
+    },
+    {
+      "mkdir_attempt_line": 4541,
+      "nodeid": "tests/test_research_central_response_cli.py::test_active_phase_timer_covers_parent_receipt_readback",
+      "section_first_line": 4440,
+      "section_last_line": 4554,
+      "summary_line": 9078,
+      "swallowing_except_line": 4542,
+      "terminal_frame_line": 4554,
+      "terminal_oserror_line": 4552,
+      "tmp_path_fixture_line": 4519
+    },
+    {
+      "mkdir_attempt_line": 4656,
+      "nodeid": "tests/test_research_central_response_cli.py::test_active_parent_timer_covers_final_episode_readback",
+      "section_first_line": 4555,
+      "section_last_line": 4669,
+      "summary_line": 9079,
+      "swallowing_except_line": 4657,
+      "terminal_frame_line": 4669,
+      "terminal_oserror_line": 4667,
+      "tmp_path_fixture_line": 4634
+    },
+    {
+      "mkdir_attempt_line": 4771,
+      "nodeid": "tests/test_research_central_response_cli.py::test_parent_rejects_receipt_changed_by_artificial_writer[produce-parent.json]",
+      "section_first_line": 4670,
+      "section_last_line": 4784,
+      "summary_line": 9080,
+      "swallowing_except_line": 4772,
+      "terminal_frame_line": 4784,
+      "terminal_oserror_line": 4782,
+      "tmp_path_fixture_line": 4749
+    },
+    {
+      "mkdir_attempt_line": 4886,
+      "nodeid": "tests/test_research_central_response_cli.py::test_parent_rejects_receipt_changed_by_artificial_writer[episode-completion.json]",
+      "section_first_line": 4785,
+      "section_last_line": 4899,
+      "summary_line": 9081,
+      "swallowing_except_line": 4887,
+      "terminal_frame_line": 4899,
+      "terminal_oserror_line": 4897,
+      "tmp_path_fixture_line": 4864
+    },
+    {
+      "mkdir_attempt_line": 5001,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[None]",
+      "section_first_line": 4900,
+      "section_last_line": 5014,
+      "summary_line": 9082,
+      "swallowing_except_line": 5002,
+      "terminal_frame_line": 5014,
+      "terminal_oserror_line": 5012,
+      "tmp_path_fixture_line": 4979
+    },
+    {
+      "mkdir_attempt_line": 5116,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_full_cold_three_row_nine_arc_proposal_and_audits[central-slsqp-interior-two-block-v1]",
+      "section_first_line": 5015,
+      "section_last_line": 5129,
+      "summary_line": 9083,
+      "swallowing_except_line": 5117,
+      "terminal_frame_line": 5129,
+      "terminal_oserror_line": 5127,
+      "tmp_path_fixture_line": 5094
+    },
+    {
+      "mkdir_attempt_line": 5231,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[pin]",
+      "section_first_line": 5130,
+      "section_last_line": 5244,
+      "summary_line": 9084,
+      "swallowing_except_line": 5232,
+      "terminal_frame_line": 5244,
+      "terminal_oserror_line": 5242,
+      "tmp_path_fixture_line": 5209
+    },
+    {
+      "mkdir_attempt_line": 5346,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[factory]",
+      "section_first_line": 5245,
+      "section_last_line": 5359,
+      "summary_line": 9085,
+      "swallowing_except_line": 5347,
+      "terminal_frame_line": 5359,
+      "terminal_oserror_line": 5357,
+      "tmp_path_fixture_line": 5324
+    },
+    {
+      "mkdir_attempt_line": 5461,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[source]",
+      "section_first_line": 5360,
+      "section_last_line": 5474,
+      "summary_line": 9086,
+      "swallowing_except_line": 5462,
+      "terminal_frame_line": 5474,
+      "terminal_oserror_line": 5472,
+      "tmp_path_fixture_line": 5439
+    },
+    {
+      "mkdir_attempt_line": 5576,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[audit]",
+      "section_first_line": 5475,
+      "section_last_line": 5589,
+      "summary_line": 9087,
+      "swallowing_except_line": 5577,
+      "terminal_frame_line": 5589,
+      "terminal_oserror_line": 5587,
+      "tmp_path_fixture_line": 5554
+    },
+    {
+      "mkdir_attempt_line": 5691,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[claim]",
+      "section_first_line": 5590,
+      "section_last_line": 5704,
+      "summary_line": 9088,
+      "swallowing_except_line": 5692,
+      "terminal_frame_line": 5704,
+      "terminal_oserror_line": 5702,
+      "tmp_path_fixture_line": 5669
+    },
+    {
+      "mkdir_attempt_line": 5806,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[parent]",
+      "section_first_line": 5705,
+      "section_last_line": 5819,
+      "summary_line": 9089,
+      "swallowing_except_line": 5807,
+      "terminal_frame_line": 5819,
+      "terminal_oserror_line": 5817,
+      "tmp_path_fixture_line": 5784
+    },
+    {
+      "mkdir_attempt_line": 5921,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[stdout]",
+      "section_first_line": 5820,
+      "section_last_line": 5934,
+      "summary_line": 9090,
+      "swallowing_except_line": 5922,
+      "terminal_frame_line": 5934,
+      "terminal_oserror_line": 5932,
+      "tmp_path_fixture_line": 5899
+    },
+    {
+      "mkdir_attempt_line": 6036,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[context]",
+      "section_first_line": 5935,
+      "section_last_line": 6049,
+      "summary_line": 9091,
+      "swallowing_except_line": 6037,
+      "terminal_frame_line": 6049,
+      "terminal_oserror_line": 6047,
+      "tmp_path_fixture_line": 6014
+    },
+    {
+      "mkdir_attempt_line": 6151,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[caller]",
+      "section_first_line": 6050,
+      "section_last_line": 6164,
+      "summary_line": 9092,
+      "swallowing_except_line": 6152,
+      "terminal_frame_line": 6164,
+      "terminal_oserror_line": 6162,
+      "tmp_path_fixture_line": 6129
+    },
+    {
+      "mkdir_attempt_line": 6266,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_closed_admission_rejects_reidentified_corruption[caller-status]",
+      "section_first_line": 6165,
+      "section_last_line": 6279,
+      "summary_line": 9093,
+      "swallowing_except_line": 6267,
+      "terminal_frame_line": 6279,
+      "terminal_oserror_line": 6277,
+      "tmp_path_fixture_line": 6244
+    },
+    {
+      "mkdir_attempt_line": 6381,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[first-baseline]",
+      "section_first_line": 6280,
+      "section_last_line": 6394,
+      "summary_line": 9094,
+      "swallowing_except_line": 6382,
+      "terminal_frame_line": 6394,
+      "terminal_oserror_line": 6392,
+      "tmp_path_fixture_line": 6359
+    },
+    {
+      "mkdir_attempt_line": 6496,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[partial]",
+      "section_first_line": 6395,
+      "section_last_line": 6509,
+      "summary_line": 9095,
+      "swallowing_except_line": 6497,
+      "terminal_frame_line": 6509,
+      "terminal_oserror_line": 6507,
+      "tmp_path_fixture_line": 6474
+    },
+    {
+      "mkdir_attempt_line": 6611,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[final-resources]",
+      "section_first_line": 6510,
+      "section_last_line": 6624,
+      "summary_line": 9096,
+      "swallowing_except_line": 6612,
+      "terminal_frame_line": 6624,
+      "terminal_oserror_line": 6622,
+      "tmp_path_fixture_line": 6589
+    },
+    {
+      "mkdir_attempt_line": 6726,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_actual_cold_native_failure_keeps_first_error_without_retry[import]",
+      "section_first_line": 6625,
+      "section_last_line": 6739,
+      "summary_line": 9097,
+      "swallowing_except_line": 6727,
+      "terminal_frame_line": 6739,
+      "terminal_oserror_line": 6737,
+      "tmp_path_fixture_line": 6704
+    },
+    {
+      "mkdir_attempt_line": 6841,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[None]",
+      "section_first_line": 6740,
+      "section_last_line": 6854,
+      "summary_line": 9098,
+      "swallowing_except_line": 6842,
+      "terminal_frame_line": 6854,
+      "terminal_oserror_line": 6852,
+      "tmp_path_fixture_line": 6819
+    },
+    {
+      "mkdir_attempt_line": 6956,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_cold_audit_imports_neither_optimizer_nor_native_factory[central-slsqp-interior-two-block-v1]",
+      "section_first_line": 6855,
+      "section_last_line": 6969,
+      "summary_line": 9099,
+      "swallowing_except_line": 6957,
+      "terminal_frame_line": 6969,
+      "terminal_oserror_line": 6967,
+      "tmp_path_fixture_line": 6934
+    },
+    {
+      "mkdir_attempt_line": 7071,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_watchdog_is_active_before_first_request_read",
+      "section_first_line": 6970,
+      "section_last_line": 7084,
+      "summary_line": 9100,
+      "swallowing_except_line": 7072,
+      "terminal_frame_line": 7084,
+      "terminal_oserror_line": 7082,
+      "tmp_path_fixture_line": 7049
+    },
+    {
+      "mkdir_attempt_line": 7186,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[construct]",
+      "section_first_line": 7085,
+      "section_last_line": 7199,
+      "summary_line": 9101,
+      "swallowing_except_line": 7187,
+      "terminal_frame_line": 7199,
+      "terminal_oserror_line": 7197,
+      "tmp_path_fixture_line": 7164
+    },
+    {
+      "mkdir_attempt_line": 7301,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[proposal-audit]",
+      "section_first_line": 7200,
+      "section_last_line": 7314,
+      "summary_line": 9102,
+      "swallowing_except_line": 7302,
+      "terminal_frame_line": 7314,
+      "terminal_oserror_line": 7312,
+      "tmp_path_fixture_line": 7279
+    },
+    {
+      "mkdir_attempt_line": 7416,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[native]",
+      "section_first_line": 7315,
+      "section_last_line": 7429,
+      "summary_line": 9103,
+      "swallowing_except_line": 7417,
+      "terminal_frame_line": 7429,
+      "terminal_oserror_line": 7427,
+      "tmp_path_fixture_line": 7394
+    },
+    {
+      "mkdir_attempt_line": 7531,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_parent_phase_receipt_readback_is_inside_cap[result-audit]",
+      "section_first_line": 7430,
+      "section_last_line": 7544,
+      "summary_line": 9104,
+      "swallowing_except_line": 7532,
+      "terminal_frame_line": 7544,
+      "terminal_oserror_line": 7542,
+      "tmp_path_fixture_line": 7509
+    },
+    {
+      "mkdir_attempt_line": 7646,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_caps_cannot_be_extended",
+      "section_first_line": 7545,
+      "section_last_line": 7659,
+      "summary_line": 9105,
+      "swallowing_except_line": 7647,
+      "terminal_frame_line": 7659,
+      "terminal_oserror_line": 7657,
+      "tmp_path_fixture_line": 7624
+    },
+    {
+      "mkdir_attempt_line": 7761,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_returned_raw_artifact_survives_late_source_veto",
+      "section_first_line": 7660,
+      "section_last_line": 7774,
+      "summary_line": 9106,
+      "swallowing_except_line": 7762,
+      "terminal_frame_line": 7774,
+      "terminal_oserror_line": 7772,
+      "tmp_path_fixture_line": 7739
+    },
+    {
+      "mkdir_attempt_line": 7876,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_factory_import_is_lazy_inside_collect_preparation",
+      "section_first_line": 7775,
+      "section_last_line": 7889,
+      "summary_line": 9107,
+      "swallowing_except_line": 7877,
+      "terminal_frame_line": 7889,
+      "terminal_oserror_line": 7887,
+      "tmp_path_fixture_line": 7854
+    },
+    {
+      "mkdir_attempt_line": 7991,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[None]",
+      "section_first_line": 7890,
+      "section_last_line": 8004,
+      "summary_line": 9108,
+      "swallowing_except_line": 7992,
+      "terminal_frame_line": 8004,
+      "terminal_oserror_line": 8002,
+      "tmp_path_fixture_line": 7969
+    },
+    {
+      "mkdir_attempt_line": 8106,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[False]",
+      "section_first_line": 8005,
+      "section_last_line": 8119,
+      "summary_line": 9109,
+      "swallowing_except_line": 8107,
+      "terminal_frame_line": 8119,
+      "terminal_oserror_line": 8117,
+      "tmp_path_fixture_line": 8084
+    },
+    {
+      "mkdir_attempt_line": 8221,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[unrecognized]",
+      "section_first_line": 8120,
+      "section_last_line": 8234,
+      "summary_line": 9110,
+      "swallowing_except_line": 8222,
+      "terminal_frame_line": 8234,
+      "terminal_oserror_line": 8232,
+      "tmp_path_fixture_line": 8199
+    },
+    {
+      "mkdir_attempt_line": 8336,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_unknown_or_null_method_never_falls_back_to_legacy[unknown3]",
+      "section_first_line": 8235,
+      "section_last_line": 8349,
+      "summary_line": 9111,
+      "swallowing_except_line": 8337,
+      "terminal_frame_line": 8349,
+      "terminal_oserror_line": 8347,
+      "tmp_path_fixture_line": 8314
+    },
+    {
+      "mkdir_attempt_line": 8451,
+      "nodeid": "tests/test_research_central_trial_cli.py::test_authenticated_method_reaches_bundle_and_frozen_proposal",
+      "section_first_line": 8350,
+      "section_last_line": 8464,
+      "summary_line": 9112,
+      "swallowing_except_line": 8452,
+      "terminal_frame_line": 8464,
+      "terminal_oserror_line": 8462,
+      "tmp_path_fixture_line": 8429
+    }
+  ],
+  "findings": [
+    {
+      "classification": "observed immediate cause for all72",
+      "detail": "Each node fails during its per-test tmp_path fixture, before its test body, in pytest make_numbered_dir after10 mkdir attempts. This is the same fixture implementation repeated across nodes; the tracebacks do not show a single cached session-fixture/large-template failure.",
+      "representative_lines": [
+        185,
+        264,
+        267,
+        270,
+        278,
+        286,
+        287,
+        288,
+        293,
+        297,
+        299
+      ]
+    },
+    {
+      "classification": "underlying filesystem errno not retained for these72",
+      "detail": "The displayed pytest loop catches Exception from new_path.mkdir and passes before emitting a generic OSError. No ERROR traceback contains explicit [Errno28]/ENOSPC, or an independent assertion. ENOSPC attribution per ERROR node is therefore inference consistent with contemporaneous explicit Errno28 in the separate FAILURES region, not directly logged errno evidence.",
+      "representative_lines": [
+        285,
+        286,
+        287,
+        288,
+        293,
+        297
+      ]
+    },
+    {
+      "classification": "failed qualification remains failed",
+      "detail": "Terminal result is success=false,exit_code2/raw_wait_status512; portable summary is8failed/12801passed/53skipped/532deselected/72errors. This review grants no retry, release, resource transformation, Q or scientific authority.",
+      "portable_summary_line": 9121
+    }
+  ],
+  "full05_success": false,
+  "limits": [
+    "Only make.stdout/make.stderr/result.json were read; no scientific code executed or mutable process queried.",
+    "Exact line references are1-based in pinned make.stdout; full error-node map accounts for all72 sections and all72 summary ERROR nodes.",
+    "No independent scientific/numerical failure is established by these72 setup errors; the8FAILED region remains separately assessed."
+  ],
+  "pins": {
+    "result": {
+      "bytes": 869,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/result.json",
+      "sha256": "532ef768fa9a882e1214beb0619b00d62758b522037d1299f71273a51954ce8e"
+    },
+    "stderr": {
+      "bytes": 145,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/make.stderr",
+      "sha256": "e97a2522d08c70b6da95f1c56667701710cb5e6c86ddc09a317838a8e6cbdc19"
+    },
+    "stdout": {
+      "bytes": 569657,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/make.stdout",
+      "sha256": "47f3b72c5d51008865184e84d2098ed038db4e8e3cfc7989a404109d94c11bcd"
+    }
+  },
+  "review_completed": true,
+  "row_cause": "tmp_path mkdir retry exhaustion; original mkdir exception suppressed",
+  "schema": "ariadna-full05-error-sections-independent-review-v1",
+  "scope": "All72 pytest ERROR traceback sections only. Parent independently owns8FAILED, temporal/free-space and cleanup analysis."
+}

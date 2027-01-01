@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-01/manufactured-controls.py", line 64, in <module>
+    plan = ns['plan_for'](F, weights)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<actual-prototype-data-functions>", line 51, in plan_for
+  File "<actual-prototype-data-functions>", line 45, in inventories
+  File "<unchanged-data-inventory-validator>", line 256, in validate_collections
+NameError: name 'LANES' is not defined

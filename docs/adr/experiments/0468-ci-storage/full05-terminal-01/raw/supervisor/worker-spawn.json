@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "worker",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json",
+    "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+  ],
+  "observer_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/plan.json"
+    ],
+    "birth": [
+      1798753317,
+      95507
+    ],
+    "coalitions": [
+      96188,
+      96189
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 19170,
+    "ppid": 1
+  },
+  "plan_sha256": "b8f419cd17e7c3b52b17aec988959e7be4ca94d60bd92a60451a5d3f756fd134",
+  "time_ns": 1798753317201063000,
+  "worker_pid": 19172
+}

@@ -1,0 +1,82 @@
+{
+  "canonical_retention_authorized": false,
+  "file_count": 12,
+  "members": [
+    {
+      "bytes": 1781,
+      "path": "commands.pending.json",
+      "role": "preparation-evidence",
+      "sha256": "40494ce1b42ccbf4ce367870afda717768d4dcbae4fe2b7a99d3d7f4099c534f"
+    },
+    {
+      "bytes": 25051,
+      "path": "materialize-science-inputs-0467.py",
+      "role": "inert-source-copy",
+      "sha256": "a2c54e3162aae1bf3a0e9254d11710502bda3a59aa7314a2b31b4661af5387b8"
+    },
+    {
+      "bytes": 669,
+      "path": "pure-controls-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "f297c9c9338baa85516ed9560e5ae4df4ccf4875047712516d6c7697e7212186"
+    },
+    {
+      "bytes": 0,
+      "path": "pure-controls-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 595,
+      "path": "pure-controls-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "6d5a0a9c51f1b78dc24a3fbdb8400633e66b0a7d9908ba85cefa3c226c917b88"
+    },
+    {
+      "bytes": 8535,
+      "path": "pure-controls.py",
+      "role": "inert-source-copy",
+      "sha256": "d4809e24eff7edb78077d268bc734663c102d4a9338f06e276d8e0f5c37c87f3"
+    },
+    {
+      "bytes": 3801,
+      "path": "readiness.json",
+      "role": "preparation-evidence",
+      "sha256": "7afc07a7bba06af466b28969798fb17461cdeefb5d75816271c18d8e2cf44452"
+    },
+    {
+      "bytes": 849,
+      "path": "ruff-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "7fa9ccdd9feae387f50786c876f75d38c4ddcdabbeefb6ab14c813701ab62d01"
+    },
+    {
+      "bytes": 0,
+      "path": "ruff-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "path": "ruff-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 1297,
+      "path": "source-substitutions.json",
+      "role": "preparation-evidence",
+      "sha256": "c9e0c8cf800c9ada109ce17ca00d35a115b233348d813a8315a20217cc1b1b89"
+    },
+    {
+      "bytes": 11817,
+      "path": "source.diff",
+      "role": "preparation-evidence",
+      "sha256": "6fe6aa7d57e2332c50868cec0e65bab496ab4375dc73b45490369b2f7b6de46a"
+    }
+  ],
+  "physical_execution_authorized": false,
+  "root": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01",
+  "schema": "ariadna-e47-external-source-preparation-members-v1",
+  "total_bytes": 54414
+}

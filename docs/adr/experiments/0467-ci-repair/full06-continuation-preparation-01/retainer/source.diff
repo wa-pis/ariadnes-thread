@@ -1,0 +1,156 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/adr0467-explicit-retention-preparation-01/retain-0467-02.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01/retain-0467.py
+@@ -1,4 +1,4 @@
+-"""Explicit reviewed Full05-derived0467 retention; no project/native/science calls.
++"""Explicit reviewed Full06-derived0467 retention; no project/native/science calls.
+ 
+ Only an actual successful candidate, independent custody review and clean local x
+ may admit these exact exclusive copies. Final publication/CI/preflight remain future.
+@@ -22,22 +22,22 @@
+ WORK = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+ PYTHON = Path("/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12")
+ PARENT_HEAD = "6f523137e440defc64d8fa38eab77f4c5bedfa34"
+-SCOPE = "unchanged184-full05-local-accepted-pareto-all7"
++SCOPE = "unchanged184-full06-local-accepted-pareto-all7"
+ PRODUCER = (
+     WORK
+-    / "derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py"
++    / "derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py"
+ )
+-PRODUCER_SHA = "b1cbf215ac017c58b0782cf497e440ff8a0e9339273f20dd636834b014aac7d1"
++PRODUCER_SHA = "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+ PRODUCER_REVIEW = (
+-    WORK / "derived-full05-selection-q-producer-independent-review-01/report.json"
++    WORK / "derived-full06-selection-q-producer-independent-review-01/report.json"
+ )
+-PRODUCER_REVIEW_SHA = "5d99cb400c09d5785b713147ae788dd34e92c579529329e39306f772194e44b6"
++PRODUCER_REVIEW_SHA = "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1"
+ MATERIALIZER = (
+-    WORK / "science-launch-materialization-0467-01/materialize-science-inputs-0467.py"
++    WORK / "science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py"
+ )
+-MATERIALIZER_SHA = "d2fb703a13bb4fba3e473dfd1c21c4da5f43464e805d5b3cde0dbc937b4dbd89"
+-CANDIDATE = WORK / "derived-full05-selection-q-actual-01"
+-FULL05 = WORK / "numerical-ci-qualification-20261231-05"
++MATERIALIZER_SHA = "a2c54e3162aae1bf3a0e9254d11710502bda3a59aa7314a2b31b4661af5387b8"
++CANDIDATE = WORK / "derived-full06-selection-q-actual-01"
++FULL06 = WORK / "numerical-ci-qualification-20261231-06"
+ CLAIMS = Path("/Users/agrudin/ariadna/e46-state/claims")
+ SEED = {
+     "path": str(
+@@ -62,6 +62,7 @@
+     "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+     "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+     "docs/adr/README.md",
++    "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+ }
+ CODE = {
+     ".py",
+@@ -237,7 +238,7 @@
+         == str(REPO / "docs/adr/experiments/0467-base-qualification.json")
+         and provenance["original_parent_published_head"] == PARENT_HEAD
+         and checkpoint["published_or_physical_authority"] is False,
+-        "new Full05 local base and original published parent must stay distinct",
++        "new Full06 local base and original published parent must stay distinct",
+     )
+     need(
+         q["proposal_input"] == q["lineage"]["seed"] == review["fresh_seed"] == SEED
+@@ -376,7 +377,7 @@
+         pin(review[k])
+     need(
+         desc(MATERIALIZER)["sha256"] == MATERIALIZER_SHA,
+-        "held shared Full05 mapping validator changed",
++        "held shared Full06 mapping validator changed",
+     )
+     spec = importlib.util.spec_from_file_location(
+         "e47_retention_mapping_validator", MATERIALIZER
+@@ -413,13 +414,13 @@
+             "qualified controller/runtime/helper input changed",
+         )
+     need(
+-        fp(FULL05 / "intent.json")["sha256"] == mapping.FULL05_INTENT_SHA,
+-        "actual frozen Full05 intent changed",
+-    )
+-    need(
+-        read(FULL05 / "before.json") == before == read(FULL05 / "after.json")
+-        and read(FULL05 / "result.json") == suites["full_result"],
+-        "genuine Full05 terminal bytes differ",
++        fp(FULL06 / "intent.json")["sha256"] == mapping.FULL06_INTENT_SHA,
++        "actual frozen Full06 intent changed",
++    )
++    need(
++        read(FULL06 / "before.json") == before == read(FULL06 / "after.json")
++        and read(FULL06 / "result.json") == suites["full_result"],
++        "genuine Full06 terminal bytes differ",
+     )
+     for key in ("original_before", "original_after", "original_result"):
+         mapping.descriptor_file(verification[key])
+@@ -442,10 +443,10 @@
+         actual_config["historical"]["local_head"] == head
+         and actual_config["historical"]["qualification"]
+         == provenance["historical_qualification"]
+-        and actual_config["historical"]["full_root"] == str(FULL05)
++        and actual_config["historical"]["full_root"] == str(FULL06)
+         and actual_config["fresh"] == mapping.FRESH
+         and actual_config["intended_qualification_relative"] == QNAME,
+-        "actual producer config must bind new local Full05 base and original accepted parent",
++        "actual producer config must bind new local Full06 base and original accepted parent",
+     )
+     candidate_before = read(candidate / "before.json")
+     need(
+@@ -525,7 +526,7 @@
+ 
+     sources[str(MATERIALIZER)] = fp(MATERIALIZER)
+     for original in ("before.json", "after.json", "result.json", "intent.json"):
+-        sources[str(FULL05 / original)] = fp(FULL05 / original)
++        sources[str(FULL06 / original)] = fp(FULL06 / original)
+ 
+     def add(src: Path, name: str, previous: Record | None = None) -> None:
+         rel(name)
+@@ -542,7 +543,7 @@
+             "role": "inert-evidence-copy"
+             if PurePosixPath(name).suffix in CODE
+             else "document-or-evidence",
+-            "reason": "Retain actual independently reviewed Full05-derived0467 candidate/selection evidence and filled publication documents; no dispatch.",
++            "reason": "Retain actual independently reviewed Full06-derived0467 candidate/selection evidence and filled publication documents; no dispatch.",
+         }
+         if item["role"] == "inert-evidence-copy":
+             item["source"] = desc(src)
+@@ -612,9 +613,9 @@
+     documents = c["documents"]
+     need(
+         type(documents) is list
+-        and len(documents) == 8
++        and len(documents) == 9
+         and {x["target"] for x in documents} == DOCS,
+-        "exact eight filled document targets required",
++        "exact nine filled document targets required",
+     )
+     for item in documents:
+         src = pin(item["source"])
+@@ -708,7 +709,7 @@
+             else:
+                 need(
+                     name in DOCS,
+-                    "only eight explicitly bound publication documents may be replaced",
++                    "only nine explicitly bound publication documents may be replaced",
+                 )
+                 with tempfile.NamedTemporaryFile(
+                     dir=target.parent, prefix=".e47-retain-", delete=False
+@@ -770,14 +771,14 @@
+             "independent_review": c["independent_review"],
+             "pre_retention_head": head,
+             "copy_count": len(completed),
+-            "document_count": 8,
++            "document_count": 9,
+             "original_absolute_dependencies_rebased": False,
+             "source184_unchanged": True,
+             "source_before_after_equal": True,
+             "old_canonical_bytes_preserved": True,
+             "semantic_index_unchanged": True,
+             "claims_before_after_equal": True,
+-            "full05_local_qualification_only": True,
++            "full06_local_qualification_only": True,
+             "requires_future_final_publication_ci_preflight_native": True,
+             "derived_provenance": q["derived_selection_provenance"],
+             "local_qualification_checkpoint": provenance[

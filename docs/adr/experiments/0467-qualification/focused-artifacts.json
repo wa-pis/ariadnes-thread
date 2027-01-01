@@ -1,0 +1,1205 @@
+{
+  "artifacts": [
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/observer-exit.json",
+        "sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/interrupted-full-observer",
+        "sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnose-host-01.process.json",
+        "sha256": "206520c13245feeeb3645329af19e516d0c2895ff637fa6310b63b7edd463c23"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/descendant-cancel-failed01",
+        "sha256": "206520c13245feeeb3645329af19e516d0c2895ff637fa6310b63b7edd463c23"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-curation-01/curation-manifest.json",
+        "sha256": "b2f09cd0ad0368ca25b389b78678a17fc0e8a01b6062b54e1399213ee76b2c90"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/preserved-owner-history-manifest",
+        "sha256": "b2f09cd0ad0368ca25b389b78678a17fc0e8a01b6062b54e1399213ee76b2c90"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/focused-tests-04.process.json",
+        "sha256": "c82498c5dbbbd8d1a09089fda880da35bd135638becfd9b75c1c0cc64ba52ec2"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/owner-focused04",
+        "sha256": "c82498c5dbbbd8d1a09089fda880da35bd135638becfd9b75c1c0cc64ba52ec2"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/ruff-final04.process.json",
+        "sha256": "ddd05a5d74bee43405e824ab2e41be04c160dc30c4ad8616a13d27a2980a850b"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/owner-ruff04",
+        "sha256": "ddd05a5d74bee43405e824ab2e41be04c160dc30c4ad8616a13d27a2980a850b"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/summary-04.json",
+        "sha256": "8fb8ba30978cfaa048e629b10bcac369d8f2dd7387f7b03078e6dfdced6b0e13"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/final-lifecycle-summary04",
+        "sha256": "8fb8ba30978cfaa048e629b10bcac369d8f2dd7387f7b03078e6dfdced6b0e13"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+        "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/maintained-five-case-proof",
+        "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+        "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/exact-controller-evidence04",
+        "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/owner-completion.json",
+        "sha256": "b3b51e89eabb0d58fcc69be0c0a569f1e59f170be759d7a8efd6c6c7fab28492"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/actual-full-completion",
+        "sha256": "b3b51e89eabb0d58fcc69be0c0a569f1e59f170be759d7a8efd6c6c7fab28492"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/commands/completion-audit.stdout",
+        "sha256": "311f00fcf5fe133c87b27a1df1a2626d6f684f73648cec3053d59a79966b7dcd"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/actual-full-cold-completion-audit",
+        "sha256": "311f00fcf5fe133c87b27a1df1a2626d6f684f73648cec3053d59a79966b7dcd"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/seed-01/result.json",
+        "sha256": "6ecc82a6cb5a1efcc012af8b48fb699041b77a9744c65641d6fcbe3e69f56679"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/actual-saved-parent-assembly",
+        "sha256": "6ecc82a6cb5a1efcc012af8b48fb699041b77a9744c65641d6fcbe3e69f56679"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/cold-01/result.json",
+        "sha256": "1c2063c6d5ccbf3f38ab758267ac7ca7177304206010205aeda19a89f6f2c344"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/actual-cold-static-propose-check",
+        "sha256": "1c2063c6d5ccbf3f38ab758267ac7ca7177304206010205aeda19a89f6f2c344"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/frozen-admission-01/result.json",
+        "sha256": "82ff27e3b168f345a0714536c1f3b049b6e5dfcbe074c00a0e66d96a8f35f4f1"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/actual-frozen-proposal-admission",
+        "sha256": "82ff27e3b168f345a0714536c1f3b049b6e5dfcbe074c00a0e66d96a8f35f4f1"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/full-like-snapshot-check-04.json",
+        "sha256": "e6800a36443a11ef34bfb0e2bc22519d8386d7210df1374c531938473b451af8"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/final04-proof-enabled-snapshot",
+        "sha256": "e6800a36443a11ef34bfb0e2bc22519d8386d7210df1374c531938473b451af8"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+        "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/actual-full-before",
+        "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/support-inputs.json",
+        "sha256": "e211f368cf302cfdf4494c2ec6d0a29050d58ccc2b5fb37e85fece2360175d25"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/support-input-pins",
+        "sha256": "e211f368cf302cfdf4494c2ec6d0a29050d58ccc2b5fb37e85fece2360175d25"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-controller-01/diagnostic-evidence-02.json",
+        "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/science-controller-finite-proof02",
+        "sha256": "d83e5629dab2fdc049d13f1a47608ed7d080430bf9b5b18407ff0ae7579f1c38"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/report.json",
+        "sha256": "6413e3b62a6430936ad0fc39532530377ef063c91a15186f2130ed78c2c3bfbf"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-report.json",
+        "sha256": "6413e3b62a6430936ad0fc39532530377ef063c91a15186f2130ed78c2c3bfbf"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/delivery.json",
+        "sha256": "ac33b8ae10f138b62d590fdc102eab078b04232db9967d747f845c11412f33e1"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-delivery.json",
+        "sha256": "ac33b8ae10f138b62d590fdc102eab078b04232db9967d747f845c11412f33e1"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-members.json",
+        "sha256": "a53bfe907ff4a829ca7f6a3a37b039cbe85908fda0334047b28f66a2dd175a4e"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-analysis-members.json",
+        "sha256": "a53bfe907ff4a829ca7f6a3a37b039cbe85908fda0334047b28f66a2dd175a4e"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.process.json",
+        "sha256": "520c4a725009180d53cc642267e7cd3d1a96e40297c7baaa2bf3bcc16d3a134b"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-job-logs-01.process.json",
+        "sha256": "520c4a725009180d53cc642267e7cd3d1a96e40297c7baaa2bf3bcc16d3a134b"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-job-logs-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.stderr",
+        "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-job-logs-01.stderr",
+        "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-01.process.json",
+        "sha256": "2be9a675d807ac1958bb7df8062b7c0b27c0f969697486eb3f8393bd54a50e6e"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-analysis-01.process.json",
+        "sha256": "2be9a675d807ac1958bb7df8062b7c0b27c0f969697486eb3f8393bd54a50e6e"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-01.stdout",
+        "sha256": "76bd7cc9fe9ed7bff134e920a06a6b43039120640baebf6bc3b4e79de40656f4"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-analysis-01.stdout",
+        "sha256": "76bd7cc9fe9ed7bff134e920a06a6b43039120640baebf6bc3b4e79de40656f4"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-analysis-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analyze-final-artifact.py",
+        "sha256": "e64d335ac494a1582399983995581b701d47d24829254f2ffda6e035d55cf5ac"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-analysis-source.py",
+        "sha256": "e64d335ac494a1582399983995581b701d47d24829254f2ffda6e035d55cf5ac"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/report.json",
+        "sha256": "d375824d1dd6df3a4a3489e4d5d2115331a7237ac76cea72af89f05ee7833da6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-report.json",
+        "sha256": "d375824d1dd6df3a4a3489e4d5d2115331a7237ac76cea72af89f05ee7833da6"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/fragment-batches.json",
+        "sha256": "bdcbdeeef1df94220d6631fecbc24276e15cb1615bd8b870387becc5281df2b6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-fragment-batches.json",
+        "sha256": "bdcbdeeef1df94220d6631fecbc24276e15cb1615bd8b870387becc5281df2b6"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/review-01.process.json",
+        "sha256": "ec0148461706f3ab3207c49d44b620cc069c49a88127b7c206b914063d0baaca"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-readonly.process.json",
+        "sha256": "ec0148461706f3ab3207c49d44b620cc069c49a88127b7c206b914063d0baaca"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/review-01.stdout",
+        "sha256": "43365dc6e1bc506b6113df11d10265fb70c2878aa12bf8e5d13822de93303bc4"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-readonly.stdout",
+        "sha256": "43365dc6e1bc506b6113df11d10265fb70c2878aa12bf8e5d13822de93303bc4"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/review-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-readonly.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-console-tail-source-review-01/review.py",
+        "sha256": "eb5534896ecd215181df88d67937b765dc8b8e0513cb46d3970288f5b7df40e4"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/ci759-console-review-source.py",
+        "sha256": "eb5534896ecd215181df88d67937b765dc8b8e0513cb46d3970288f5b7df40e4"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.process.json",
+        "sha256": "a0935ca9858d35581fcdf9758517c4f279bdabb49a8a2203ada983181406763f"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-focused-01.process.json",
+        "sha256": "a0935ca9858d35581fcdf9758517c4f279bdabb49a8a2203ada983181406763f"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.stdout",
+        "sha256": "937a73ef035d2644d53b16bf602a8715278d777beb6f94379e04bec46ac3c86a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-focused-01.stdout",
+        "sha256": "937a73ef035d2644d53b16bf602a8715278d777beb6f94379e04bec46ac3c86a"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-focused-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/ruff-01.process.json",
+        "sha256": "9d680b880e6e7d1bb1802a3d87e25e3b3d61de6c04148de9995299bb7aaf71da"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-ruff-01.process.json",
+        "sha256": "9d680b880e6e7d1bb1802a3d87e25e3b3d61de6c04148de9995299bb7aaf71da"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/ruff-01.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-ruff-01.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/ruff-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-ruff-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/openspec-01.process.json",
+        "sha256": "d69b163b497fd17e3098924cc00b3a9c75e17e06ba43e153ccd3a722fb1cee26"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-openspec-01.process.json",
+        "sha256": "d69b163b497fd17e3098924cc00b3a9c75e17e06ba43e153ccd3a722fb1cee26"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/openspec-01.stdout",
+        "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-openspec-01.stdout",
+        "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/openspec-01.stderr",
+        "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-openspec-01.stderr",
+        "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.process.json",
+        "sha256": "ec77236250ab213d29c08df0b16c6c995a24b7d555c03ca8782900bcfc795f3d"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-collect-02.process.json",
+        "sha256": "ec77236250ab213d29c08df0b16c6c995a24b7d555c03ca8782900bcfc795f3d"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.stdout",
+        "sha256": "64ae4e48120017143ffac9d4e1fb82ceaa4af5c1b53d93d38b5deb0441b3a899"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-collect-02.stdout",
+        "sha256": "64ae4e48120017143ffac9d4e1fb82ceaa4af5c1b53d93d38b5deb0441b3a899"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-collect-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-02.process.json",
+        "sha256": "f7be94be12e373fce9ca45ac53a5eb057acc3b6fe943ec6dc7afa70214397101"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-baseline-rebind-02.process.json",
+        "sha256": "f7be94be12e373fce9ca45ac53a5eb057acc3b6fe943ec6dc7afa70214397101"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-02.stdout",
+        "sha256": "5a33f3e2500753fc9154dfce3927c304c823147af82671f5d12bea0ebe757ee5"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-baseline-rebind-02.stdout",
+        "sha256": "5a33f3e2500753fc9154dfce3927c304c823147af82671f5d12bea0ebe757ee5"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/integrated-baseline-rebind-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-01.process.json",
+        "sha256": "5eed235a810352024d97bb56e16de98cbe3eed0ce6189c6bde72297bf0991f53"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/integrated-collect-first-failed.process.json",
+        "sha256": "5eed235a810352024d97bb56e16de98cbe3eed0ce6189c6bde72297bf0991f53"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/integrated-collect-first-failed.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-01.stderr",
+        "sha256": "d1d7c6d7b87603a2dfff8eeec4c971c3a744d89eb51f5aea18300e706a0f973c"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/integrated-collect-first-failed.stderr",
+        "sha256": "d1d7c6d7b87603a2dfff8eeec4c971c3a744d89eb51f5aea18300e706a0f973c"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/actual-focused-01.process.json",
+        "sha256": "769f57b9433d19de7825d78352e07a5b66478455e660f9009e825628607c75d4"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/oem-actual88.process.json",
+        "sha256": "769f57b9433d19de7825d78352e07a5b66478455e660f9009e825628607c75d4"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/actual-focused-01.stdout",
+        "sha256": "92516653dd7861ea67a7173b6ee336a4081cde272f88beeede4cbb6de64d61b5"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/oem-actual88.stdout",
+        "sha256": "92516653dd7861ea67a7173b6ee336a4081cde272f88beeede4cbb6de64d61b5"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/actual-focused-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/oem-actual88.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/report.json",
+        "sha256": "aa37bd162847c544132a2fb54f9a1bb91b5efb64dab127a9c9a4197d1c710db1"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/oem-ids-only-ast-review.json",
+        "sha256": "aa37bd162847c544132a2fb54f9a1bb91b5efb64dab127a9c9a4197d1c710db1"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/ids-only.patch",
+        "sha256": "de3dc40707e4d0b61f4dc35773738c595d45cb3e0608d2a5933811b9a69a5fa5"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/oem-ids-only.patch",
+        "sha256": "de3dc40707e4d0b61f4dc35773738c595d45cb3e0608d2a5933811b9a69a5fa5"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collections.after.json",
+        "sha256": "c42da11389dd39321a7b5286a7bbb356607896ec3f32534ab97bf362c4c89432"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-four-collections-partition.json",
+        "sha256": "c42da11389dd39321a7b5286a7bbb356607896ec3f32534ab97bf362c4c89432"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/all.after",
+        "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-all-inventory.after",
+        "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after.result.json",
+        "sha256": "d56d3a988b92465a90334489f7fc3eda6ba1f53fc112c323422d9e71c764fd23"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-all-collection-result.json",
+        "sha256": "d56d3a988b92465a90334489f7fc3eda6ba1f53fc112c323422d9e71c764fd23"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/portable.after",
+        "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-portable-inventory.after",
+        "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after.result.json",
+        "sha256": "e13fb1486e8e3c7fe9594eecb9b59943a17d5ddd6884cb0778e1385ad67426f0"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-portable-collection-result.json",
+        "sha256": "e13fb1486e8e3c7fe9594eecb9b59943a17d5ddd6884cb0778e1385ad67426f0"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/live.after",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-live-inventory.after",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after.result.json",
+        "sha256": "a2f716c741c50a0aa79cae39d0ffa8777bd0ec2cb11bfad668701d94c3a4b22a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-live-collection-result.json",
+        "sha256": "a2f716c741c50a0aa79cae39d0ffa8777bd0ec2cb11bfad668701d94c3a4b22a"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/archive.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-archive-inventory.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      }
+    },
+    {
+      "group": "cold",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after.result.json",
+        "sha256": "5285d728bfd81da6fd64527d778215c6180d34cac98f3a612cb8884cac102db2"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/cold/genuine-archive-collection-result.json",
+        "sha256": "5285d728bfd81da6fd64527d778215c6180d34cac98f3a612cb8884cac102db2"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-baseline-independent-review-01/report.json",
+        "sha256": "b6456c10353cbac673ccf698d7bf78cc5c198f551761de6b79fb93f64d2d447a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/baseline-independent-report.json",
+        "sha256": "b6456c10353cbac673ccf698d7bf78cc5c198f551761de6b79fb93f64d2d447a"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-baseline-independent-review-01/report-02.json",
+        "sha256": "3df457118989346ee330b46c327c164c2d4e00281f35e92104920e806514e808"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/baseline-independent-report-02.json",
+        "sha256": "3df457118989346ee330b46c327c164c2d4e00281f35e92104920e806514e808"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/reviewed-weights-02.json",
+        "sha256": "ba5b79243e03276ac1eb3d383ce34fb3d2d16713417a795a688ea0a2f1806f3f"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/reviewed-adopted-weights.json",
+        "sha256": "ba5b79243e03276ac1eb3d383ce34fb3d2d16713417a795a688ea0a2f1806f3f"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-02/report.json",
+        "sha256": "5c32991a0f0aa511de0e2234cddea5b0253755b562a23a0bd5f424e1968baf78"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/sharding-held-source-independent-review.json",
+        "sha256": "5c32991a0f0aa511de0e2234cddea5b0253755b562a23a0bd5f424e1968baf78"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shards.py",
+        "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/reviewed-source-ci_shards.py",
+        "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shard_evidence.py",
+        "sha256": "8805c9b2ea227ee17cd37b95be73639bc6826432aea183f666985539a8027ed1"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/reviewed-source-ci_shard_evidence.py",
+        "sha256": "8805c9b2ea227ee17cd37b95be73639bc6826432aea183f666985539a8027ed1"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+        "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/seven-job-validator-source.py",
+        "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-bind-01.process.json",
+        "sha256": "a51bb3e1e8af00b3c260146c825a0d7ac7fb72d2606b447b614c580435810015"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bind-01.process.json",
+        "sha256": "a51bb3e1e8af00b3c260146c825a0d7ac7fb72d2606b447b614c580435810015"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-bind-01.stdout",
+        "sha256": "8910cb9266e74a3ce5dd6be5bd7c163d3584025a79e7e3c57a61254a2c73cbc8"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bind-01.stdout",
+        "sha256": "8910cb9266e74a3ce5dd6be5bd7c163d3584025a79e7e3c57a61254a2c73cbc8"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-bind-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bind-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-prepare-01.process.json",
+        "sha256": "8480120900181b9a24205fde15cfa7469bd9a4289277079b1a8ec21bbb215843"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-prepare-01.process.json",
+        "sha256": "8480120900181b9a24205fde15cfa7469bd9a4289277079b1a8ec21bbb215843"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-prepare-01.stdout",
+        "sha256": "67837fd9cb9d25be8fe99caea7cd5f016ea4f74025a95870f57f091c8f511667"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-prepare-01.stdout",
+        "sha256": "67837fd9cb9d25be8fe99caea7cd5f016ea4f74025a95870f57f091c8f511667"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-prepare-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-prepare-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-freeze-01.process.json",
+        "sha256": "5871c56a87bfd696101797423d6fe1fa5352ca5557765004f251d61ee6593f08"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-freeze-01.process.json",
+        "sha256": "5871c56a87bfd696101797423d6fe1fa5352ca5557765004f251d61ee6593f08"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-freeze-01.stdout",
+        "sha256": "6d61017807883e2c3561ce42321f23fa89853f4306fd71327060e5ebe973c711"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-freeze-01.stdout",
+        "sha256": "6d61017807883e2c3561ce42321f23fa89853f4306fd71327060e5ebe973c711"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-freeze-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-freeze-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-cold-01.process.json",
+        "sha256": "10a1847cf5ca75490fd31d0330359d2fcc9ecfd6e64ecf302ad32fa3f380abb5"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-cold-01.process.json",
+        "sha256": "10a1847cf5ca75490fd31d0330359d2fcc9ecfd6e64ecf302ad32fa3f380abb5"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-cold-01.stdout",
+        "sha256": "a635fac2aaf4c78368a890c675e565febc1b214ce5df8683ef9c4d813d9ba1c6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-cold-01.stdout",
+        "sha256": "a635fac2aaf4c78368a890c675e565febc1b214ce5df8683ef9c4d813d9ba1c6"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-cold-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-cold-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-launch-01.process.json",
+        "sha256": "64bd996d195bc197af100909890035200d201a4e65fc75da34d07c39979c83a6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-launch-01.process.json",
+        "sha256": "64bd996d195bc197af100909890035200d201a4e65fc75da34d07c39979c83a6"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-launch-01.stdout",
+        "sha256": "c25e8790939317eb5c20bd4dee3a2985be72cfaf3defa1c442f7715132f86ae6"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-launch-01.stdout",
+        "sha256": "c25e8790939317eb5c20bd4dee3a2985be72cfaf3defa1c442f7715132f86ae6"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-launch-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-launch-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/binding.json",
+        "sha256": "c3e3db77703c2f88000fb3edc8bc4a9f783208693777fd29fead68a85d94ab95"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bound-binding.json",
+        "sha256": "c3e3db77703c2f88000fb3edc8bc4a9f783208693777fd29fead68a85d94ab95"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/members.json",
+        "sha256": "7baac15f94ef3cb0d849b4c3d241520e5a87e9953172fcc88cc105fbc6f5fe75"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bound-members.json",
+        "sha256": "7baac15f94ef3cb0d849b4c3d241520e5a87e9953172fcc88cc105fbc6f5fe75"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/launch-plan.json",
+        "sha256": "5da3b52c71e223beeabb568b3186ff85541d0542f09c0e9cef7e5952e7b19077"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bound-launch-plan.json",
+        "sha256": "5da3b52c71e223beeabb568b3186ff85541d0542f09c0e9cef7e5952e7b19077"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/requester-observation.json",
+        "sha256": "2485e48f4e097c45248411085df907e536af80540e7c15e6f1c68d9fa15e0bb8"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bound-requester-observation.json",
+        "sha256": "2485e48f4e097c45248411085df907e536af80540e7c15e6f1c68d9fa15e0bb8"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/full-launch.py",
+        "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-bound-launcher.py",
+        "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bind-full05.py",
+        "sha256": "e6ee9f01f39d59e498455b74c1194f4af8d6676564cb65f50520381fec2f04be"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-binder-source.py",
+        "sha256": "e6ee9f01f39d59e498455b74c1194f4af8d6676564cb65f50520381fec2f04be"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-independent-review-01/report.json",
+        "sha256": "37ebf02db00d7bc5487e842c8ff2e76fecf0eb1a7983329b80721283a7826150"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-support-independent-review.json",
+        "sha256": "37ebf02db00d7bc5487e842c8ff2e76fecf0eb1a7983329b80721283a7826150"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-independent-review-01/check-01.process.json",
+        "sha256": "a9c46dc902b73865442f4e908af8890d4bcf474cd89a31797b3a0bc247f1a808"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-support-independent-raw.process.json",
+        "sha256": "a9c46dc902b73865442f4e908af8890d4bcf474cd89a31797b3a0bc247f1a808"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-independent-review-01/check-01.stdout",
+        "sha256": "c048eed2daaa8c532fbc6bfcbd8de8bdfc2cc2c5a3addf3881469bab1d624dbf"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-support-independent-raw.stdout",
+        "sha256": "c048eed2daaa8c532fbc6bfcbd8de8bdfc2cc2c5a3addf3881469bab1d624dbf"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-independent-review-01/check-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-support-independent-raw.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/plan.json",
+        "sha256": "b8f419cd17e7c3b52b17aec988959e7be4ca94d60bd92a60451a5d3f756fd134"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-startup-plan.json",
+        "sha256": "b8f419cd17e7c3b52b17aec988959e7be4ca94d60bd92a60451a5d3f756fd134"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/job.plist",
+        "sha256": "336f30b9ac7debec118c9d57ac31357c370896b837cbe262e682834bfccc690d"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-startup-job.plist",
+        "sha256": "336f30b9ac7debec118c9d57ac31357c370896b837cbe262e682834bfccc690d"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/observer-start.json",
+        "sha256": "8100e79fbe81e1aea1bc511ab781a14097823d821995e2fe05e3a643891a32a1"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-startup-observer-start.json",
+        "sha256": "8100e79fbe81e1aea1bc511ab781a14097823d821995e2fe05e3a643891a32a1"
+      }
+    },
+    {
+      "group": "owner",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/worker-spawn.json",
+        "sha256": "2082ed20bdc89897824d546b40f391ad0c17130c4fad2b2763e86d448e655f24"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/owner/full05-startup-worker-spawn.json",
+        "sha256": "2082ed20bdc89897824d546b40f391ad0c17130c4fad2b2763e86d448e655f24"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-retention-evidence-preparation-01/current-evidence-index.json",
+        "sha256": "77ac3c213c93be3c6cbbd9ab9467c5a561096e645aee2c93ed7e24913f37ee2b"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/full05-current-evidence-index.json",
+        "sha256": "77ac3c213c93be3c6cbbd9ab9467c5a561096e645aee2c93ed7e24913f37ee2b"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/result.json",
+        "sha256": "532ef768fa9a882e1214beb0619b00d62758b522037d1299f71273a51954ce8e"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/failed-full05-result.json",
+        "sha256": "532ef768fa9a882e1214beb0619b00d62758b522037d1299f71273a51954ce8e"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/owner-completion.json",
+        "sha256": "255b8b2d1d932033dc896254bd045a969337553f39c879bd9f31e0e9fdf2a8c5"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/failed-full05-owner-completion.json",
+        "sha256": "255b8b2d1d932033dc896254bd045a969337553f39c879bd9f31e0e9fdf2a8c5"
+      }
+    },
+    {
+      "group": "failure",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/native-owner-terminal.json",
+        "sha256": "3f49b3e5baf0fcb03b98eb650d6e83ece0ecbee952994e7826ae7584e2377356"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/failure/failed-full05-native-owner-terminal.json",
+        "sha256": "3f49b3e5baf0fcb03b98eb650d6e83ece0ecbee952994e7826ae7584e2377356"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.process.json",
+        "sha256": "c66776bc565d05c48ccef988fd0bd136ca8e7d3d7fffa808c361bd4a15e37076"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/storage-copy-focused26",
+        "sha256": "c66776bc565d05c48ccef988fd0bd136ca8e7d3d7fffa808c361bd4a15e37076"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.process.json",
+        "sha256": "095fb86652356965019530512900f9d65452add58d6a742e693996b61c0c4957"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/focused/storage-copy-ruff",
+        "sha256": "095fb86652356965019530512900f9d65452add58d6a742e693996b61c0c4957"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/report.json",
+        "sha256": "e69fb1d5901c6431ee93057e58ac40afabe24a2ec1b2e6f1496b51810062475a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/storage-copy-actual-apfs",
+        "sha256": "e69fb1d5901c6431ee93057e58ac40afabe24a2ec1b2e6f1496b51810062475a"
+      }
+    },
+    {
+      "group": "runtime",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/report.json",
+        "sha256": "fc9e9ad519968c8820400f2b9f75abe773a5165d9c01f3a9bcae8c5dc76046bd"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0467-qualification/evidence/runtime/storage-copy-source-review",
+        "sha256": "fc9e9ad519968c8820400f2b9f75abe773a5165d9c01f3a9bcae8c5dc76046bd"
+      }
+    }
+  ],
+  "failed_attempts_preserved": true,
+  "scope": "Raw attempts, including failures, are retained without changing their outcome."
+}

@@ -1,0 +1,88 @@
+{
+  "cohorts": [
+    {
+      "after_free_bytes": 25149440000,
+      "all_logical_bytes_and_held_full_identities_unchanged": true,
+      "before_free_bytes": 25149440000,
+      "cohort": 1,
+      "count": 8,
+      "cpu_s": 3.23525,
+      "elapsed_s": 3.259761624998646,
+      "inspect_result": {
+        "bytes": 6950,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "sha256": "b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170"
+      },
+      "maxrss_bytes": 38830080,
+      "observed_concurrent_free_delta_bytes": 0,
+      "physical_reclaim_claimed": false,
+      "process": {
+        "bytes": 992,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.process.json",
+        "sha256": "e36f4343b635d3b35620e36fd351f7594b8c44166851658a13097b7bb302acd0"
+      },
+      "raw_wait_status": 0,
+      "replacements": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 542,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.stdout",
+        "sha256": "5f25c70f2e937c2be02d324aeb8ea7ddcdd2ce9b00e14a970c336fff5ad68aa5"
+      }
+    },
+    {
+      "after_free_bytes": 25149440000,
+      "all_logical_bytes_and_held_full_identities_unchanged": true,
+      "before_free_bytes": 25149440000,
+      "cohort": 2,
+      "count": 21,
+      "cpu_s": 8.142846,
+      "elapsed_s": 8.216401500016218,
+      "inspect_result": {
+        "bytes": 17297,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json",
+        "sha256": "64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746"
+      },
+      "maxrss_bytes": 39895040,
+      "observed_concurrent_free_delta_bytes": 0,
+      "physical_reclaim_claimed": false,
+      "process": {
+        "bytes": 993,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.process.json",
+        "sha256": "b73d8dcb0cb46d6e0edf0a0e5ceb9b53af37f1514026492ca470359ff3e6b1ca"
+      },
+      "raw_wait_status": 0,
+      "replacements": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 542,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.stdout",
+        "sha256": "eca660a61111a4b732c5738d6bd01b0f49569fc5a07be6f25aea599606bf6179"
+      }
+    }
+  ],
+  "commands": {
+    "bytes": 7131,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-inspect-01/control-commands-ready.json",
+    "sha256": "8580534ea1ec4640e9ef210b7886829b117bdb41d50ec42a8d2d4e893e393296"
+  },
+  "members": {
+    "bytes": 6262,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-inspect-01/members.json",
+    "sha256": "69ac3862eabbe22b34e493194d0277efe778f8c237a87f24f08d50fe59525a70"
+  },
+  "no_control_or_bulk_executed": true,
+  "report": {
+    "bytes": 4972,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-inspect-01/report.json",
+    "sha256": "1edd5a6dfe221754dfd129d758e51600cc79c30584cbc1da0df4c0f632ac9f7e"
+  }
+}

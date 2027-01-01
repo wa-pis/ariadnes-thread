@@ -1,0 +1,161 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-01/materialize-science-inputs-0467.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py
+@@ -1,4 +1,4 @@
+-"""Materialize external0467 Full05-derived all7 model-validation inputs from actual root-supplied receipts.
++"""Materialize external0467 Full06-derived all7 model-validation inputs from actual root-supplied receipts.
+ 
+ This program never calls project admission, preflight, freeze, launch or a worker.
+ The final qualified controller must independently admit every produced operand.
+@@ -29,13 +29,13 @@
+ PARENT_CHECK = PARENT.parent / "parent-check-01/receipt.json"
+ COUNTERSIGN = WORK / "pareto01-cold-independent-review-01/countersign.json"
+ SELECTION = WORK / "next-model-validation-selection-01/selection.json"
+-PRODUCER = WORK / "derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py"
+-PRODUCER_REVIEW = WORK / "derived-full05-selection-q-producer-independent-review-01/report.json"
+-FULL05 = WORK / "numerical-ci-qualification-20261231-05"
++PRODUCER = WORK / "derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py"
++PRODUCER_REVIEW = WORK / "derived-full06-selection-q-producer-independent-review-01/report.json"
++FULL06 = WORK / "numerical-ci-qualification-20261231-06"
+ BASE_Q = REPO / "docs/adr/experiments/0467-base-qualification.json"
+-SCOPE = "unchanged184-full05-local-accepted-pareto-all7"
++SCOPE = "unchanged184-full06-local-accepted-pareto-all7"
+ WORKFLOW_SHA = "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+-FULL05_INTENT_SHA = "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
++FULL06_INTENT_SHA = "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+ PARENT_HEAD = "6f523137e440defc64d8fa38eab77f4c5bedfa34"
+ ORIGINAL_Q = {"path": str(REPO / "docs/adr/experiments/0465-qualification.json"),
+               "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"}
+@@ -64,8 +64,8 @@
+     PARENT_CHECK: "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7",
+     COUNTERSIGN: "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879",
+     SELECTION: "baca9ecbe9993be3b8cecd19c016c04c188a6dd3e39161e06b90d33dd7fedf4b",
+-    PRODUCER: "b1cbf215ac017c58b0782cf497e440ff8a0e9339273f20dd636834b014aac7d1",
+-    PRODUCER_REVIEW: "5d99cb400c09d5785b713147ae788dd34e92c579529329e39306f772194e44b6",
++    PRODUCER: "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5",
++    PRODUCER_REVIEW: "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1",
+     PYTHON: "795d8316b7dabff1c64e56d5f5787caf0fe1b1e18580d34fc3a4956d501475c2",
+ }
+ 
+@@ -132,18 +132,18 @@
+             and provenance["producer"] == {"path": str(PRODUCER), "sha256": PINS[PRODUCER]}
+             and provenance["producer_review"] == review_descriptor
+             == {"path": str(PRODUCER_REVIEW), "sha256": PINS[PRODUCER_REVIEW]},
+-            "exact reviewed Full05 derived-selection producer differs")
++            "exact reviewed Full06 derived-selection producer differs")
+     require(review.get("schema") == "ariadna-e47-derived-selection-producer-review-v1"
+             and review.get("producer") == provenance["producer"] and review.get("scope") == SCOPE
+             and all(review.get(k) is True for k in ("reviewed", "passed", "future_actual_inputs_required"))
+             and review.get("canonical_retention_authorized") is False
+             and review.get("physical_execution_authorized") is False,
+-            "actual independent Full05 producer review required")
++            "actual independent Full06 producer review required")
+     require(provenance["historical_qualification"]["path"] == str(BASE_Q)
+             and provenance["original_parent_qualification"] == ORIGINAL_Q
+             and provenance["original_parent_published_head"] == PARENT_HEAD
+             and provenance["fresh"] == FRESH,
+-            "new Full05 base and original published Pareto parent must remain distinct")
++            "new Full06 base and original published Pareto parent must remain distinct")
+     local = provenance["historical_local_head"]
+     require(type(local) is str and re.fullmatch("[0-9a-f]{40}", local)
+             and checkpoint["local_head"] == local
+@@ -155,31 +155,31 @@
+             and type(checkpoint["actual_remote_head"]) is str
+             and re.fullmatch("[0-9a-f]{40}", checkpoint["actual_remote_head"]),
+             "local qualification checkpoint is not original published-parent authority")
+-    require(verification["original_full_root"] == str(FULL05)
+-            and verification["original_before"]["path"] == str(FULL05 / "before.json")
+-            and verification["original_after"]["path"] == str(FULL05 / "after.json")
+-            and verification["original_result"]["path"] == str(FULL05 / "result.json")
++    require(verification["original_full_root"] == str(FULL06)
++            and verification["original_before"]["path"] == str(FULL06 / "before.json")
++            and verification["original_after"]["path"] == str(FULL06 / "after.json")
++            and verification["original_result"]["path"] == str(FULL06 / "result.json")
+             and q["test_evidence"] == base["test_evidence"] == provenance["historical_test_evidence"]
+             and q["qualified_worktree_snapshot"] == base["qualified_worktree_snapshot"]
+                 == provenance["historical_qualified_worktree_snapshot"]
+             and q["test_evidence"]["path"] == "docs/adr/experiments/0467-qualification/suite-summary.json"
+             and q["qualified_worktree_snapshot"]["path"] == "docs/adr/experiments/0467-qualification/full/before.json",
+-            "genuine Full05 suite/snapshot inheritance required; Full04 substitution refused")
++            "genuine Full06 suite/snapshot inheritance required; Full04 substitution refused")
+     full = suites["full_result"]
+     require(suites["schema"] == "ariadna-e47-full-qualification-suites-v1"
+             and suites["same_pytest_generation"] is True
+             and suites["workflow_sha256"] == WORKFLOW_SHA
+-            and suites["dedicated_owner_intent"] == {"path": str(FULL05 / "intent.json"), "sha256": FULL05_INTENT_SHA}
+-            and all(Path(suites[k]).is_relative_to(FULL05 / "pytest") for k in ("fixed_fixture", "dynamic_fixture"))
++            and suites["dedicated_owner_intent"] == {"path": str(FULL06 / "intent.json"), "sha256": FULL06_INTENT_SHA}
++            and all(Path(suites[k]).is_relative_to(FULL06 / "pytest") for k in ("fixed_fixture", "dynamic_fixture"))
+             and Path(suites["fixed_fixture"]).parent == Path(suites["dynamic_fixture"]).parent
+             and full["success"] is True and type(full["exit_code"]) is int and full["exit_code"] == 0
+             and type(full["raw_wait_status"]) is int and full["raw_wait_status"] == 0
+             and full["cancelled_signals"] == [] and full["mode"] == "full"
+-            and full["command"] == MAKE and full["intent_sha256"] == FULL05_INTENT_SHA
++            and full["command"] == MAKE and full["intent_sha256"] == FULL06_INTENT_SHA
+             and full["frozen_checkout"] is True and full["diagnostic_lifecycle_frozen"] is True
+             and full["source_count"] == 184 and full["source_sha256"] == SOURCE_DIGEST
+             and before["files"][".github/workflows/ci.yml"]["sha256"] == WORKFLOW_SHA,
+-            "actual successful frozen Full05 and its fresh same-generation native fixtures required")
++            "actual successful frozen Full06 and its fresh same-generation native fixtures required")
+     require(all(q.get(k) is False for k in ("retained_executed", "physical_validation", "target_closure"))
+             and q.get("qualification_only") is True,
+             "derived qualification cannot allege scientific execution or target closure")
+@@ -195,7 +195,7 @@
+ 
+ def selected_lineage(q: dict, proposal_path: Path, review_descriptor: dict,
+                      final_head: str) -> dict:
+-    """Check actual accepted Pareto operands and fresh Full05 qualification lineage."""
++    """Check actual accepted Pareto operands and fresh Full06 qualification lineage."""
+     selected = read(SELECTION)
+     require(selected["axes"] == list(range(7)) and selected["action"] == "model-validation",
+             "root-selected all7 model-validation differs")
+@@ -204,7 +204,7 @@
+     fresh, lineage = provenance["fresh"], q["lineage"]
+     review = read(descriptor_file(review_descriptor))
+     base_path = descriptor_file(provenance["historical_qualification"])
+-    require(base_path == BASE_Q, "only the new Full05 base Q supported")
++    require(base_path == BASE_Q, "only the new Full06 base Q supported")
+     base = read(base_path)
+     checkpoint = read(descriptor_file(provenance["local_qualification_checkpoint"]))
+     verification = read(descriptor_file(provenance["historical_verification"]))
+@@ -214,10 +214,10 @@
+                         review_descriptor, review)
+     for key in ("original_before", "original_after", "original_result"):
+         descriptor_file(verification[key])
+-    require(read(FULL05 / "before.json") == before == read(FULL05 / "after.json")
+-            and read(FULL05 / "result.json") == suites["full_result"],
+-            "original Full05 terminal/snapshot bytes differ from retained receipts")
+-    checked(FULL05 / "intent.json", FULL05_INTENT_SHA)
++    require(read(FULL06 / "before.json") == before == read(FULL06 / "after.json")
++            and read(FULL06 / "result.json") == suites["full_result"],
++            "original Full06 terminal/snapshot bytes differ from retained receipts")
++    checked(FULL06 / "intent.json", FULL06_INTENT_SHA)
+     require(lineage["parent_run"] == fresh["parent_run"] == str(PARENT)
+             and fresh["parent_check"] == pin(PARENT_CHECK)
+             and fresh["countersign"] == pin(COUNTERSIGN)
+@@ -234,7 +234,7 @@
+     require(git("show", local_head + ":" + str(BASE_Q.relative_to(REPO))) == base_path.read_bytes()
+             and git("show", PARENT_HEAD + ":" + str(Path(ORIGINAL_Q["path"]).relative_to(REPO)))
+                 == Path(ORIGINAL_Q["path"]).read_bytes(),
+-            "local Full05 base or original published-parent committed bytes differ")
++            "local Full06 base or original published-parent committed bytes differ")
+     require(provenance["selection"] == {
+                 "axes": list(range(7)), "rationale": selected["rationale"],
+                 "cheaper_scope_inadequacy": selected["cheaper_scope_inadequacy"]},
+@@ -275,7 +275,7 @@
+             "actual admitted all7 starting plan differs")
+     return {"root_selection": pin(SELECTION), "parent_check": pin(PARENT_CHECK),
+             "countersign": pin(COUNTERSIGN), "derived_provenance": pin(provenance_path),
+-            "full05_base": pin(base_path), "local_checkpoint": provenance["local_qualification_checkpoint"],
++            "full06_base": pin(base_path), "local_checkpoint": provenance["local_qualification_checkpoint"],
+             "producer_review": review_descriptor}
+ 
+ 
+@@ -310,7 +310,7 @@
+     q = read(QUALIFICATION)
+     require(encode(q) == QUALIFICATION.read_bytes()
+             and q["schema"] == "ariadna-e47-continuous-qualification-v1"
+-            and q["initial_action"] == "model-validation", "only actual0467 Full05-derived model-validation Q supported")
++            and q["initial_action"] == "model-validation", "only actual0467 Full06-derived model-validation Q supported")
+     proposal_path = descriptor_file(q["proposal"])
+     proposal_sha = q["proposal"]["sha256"]
+     require(encode(read(proposal_path)) == proposal_path.read_bytes(), "canonical actual starting plan required")

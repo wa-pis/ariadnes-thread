@@ -1,0 +1,517 @@
+{
+  "actual_total_replacements": 27,
+  "all_215_protected_pins_including_scientific184_and_failed_full05_exact": true,
+  "all_original_six_births_absent_and_three_advisory_PIDs_ESRCH_before_after": true,
+  "all_stages_passed": true,
+  "cohorts": [
+    {
+      "all_logical_bytes_and_held_clone_metadata_exact": true,
+      "anchor_full_identity_exact": true,
+      "cohort": 1,
+      "count": 8,
+      "new_inode_provenance_changes": [
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        }
+      ],
+      "stages": [
+        {
+          "after_free_bytes": 25149440000,
+          "before_free_bytes": 25149440000,
+          "cpu_s": 3.23525,
+          "elapsed_s": 3.259761624998646,
+          "maxrss_bytes": 38830080,
+          "observed_concurrent_free_delta_bytes": 0,
+          "process": {
+            "bytes": 992,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.process.json",
+            "sha256": "e36f4343b635d3b35620e36fd351f7594b8c44166851658a13097b7bb302acd0"
+          },
+          "raw_wait_status": 0,
+          "replacements": 0,
+          "result": {
+            "bytes": 6950,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+            "sha256": "b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170"
+          },
+          "stage": "inspect",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 542,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01.stdout",
+            "sha256": "5f25c70f2e937c2be02d324aeb8ea7ddcdd2ce9b00e14a970c336fff5ad68aa5"
+          }
+        },
+        {
+          "after_free_bytes": 25640960000,
+          "before_free_bytes": 25067520000,
+          "cpu_s": 3.806547,
+          "elapsed_s": 3.8602484579896554,
+          "maxrss_bytes": 38518784,
+          "observed_concurrent_free_delta_bytes": 573440000,
+          "process": {
+            "bytes": 1239,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01.process.json",
+            "sha256": "7774acd656916f7bda71c6115167f4b9690643da2e2211f35d8bf9c1ac362dc1"
+          },
+          "raw_wait_status": 0,
+          "replacements": 1,
+          "result": {
+            "bytes": 7421,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01/result.json",
+            "sha256": "f58f1375043ff2dc72999cd1b816848329002ac78c3703984cba3ecd04ac31c9"
+          },
+          "stage": "control",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 957,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01.stdout",
+            "sha256": "99ed62943725b49270be4e7f6e27614c4786f74922172fc6cbd21c83b94ffebf"
+          }
+        },
+        {
+          "after_free_bytes": 29491200000,
+          "before_free_bytes": 26173440000,
+          "cpu_s": 7.690358,
+          "elapsed_s": 8.016035667009419,
+          "maxrss_bytes": 38469632,
+          "observed_concurrent_free_delta_bytes": 3317760000,
+          "process": {
+            "bytes": 1232,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-process-01.process.json",
+            "sha256": "0a9884fba2de5dad53357206c5cd766ecd7f4d39d8e1b04e4282aa546c4c66c2"
+          },
+          "raw_wait_status": 0,
+          "replacements": 6,
+          "result": {
+            "bytes": 9724,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-01/result.json",
+            "sha256": "70aec4a6688445d6c18a4109d23d99728681eef63762c6a5c8249fc0a49e6ad7"
+          },
+          "stage": "bulk",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 3000,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-process-01.stdout",
+            "sha256": "08ea0d60348707d63e659e4ac1a249a585d8adcd7ef82d27792fd4f70e1c769b"
+          }
+        }
+      ],
+      "total_replacements": 7
+    },
+    {
+      "all_logical_bytes_and_held_clone_metadata_exact": true,
+      "anchor_full_identity_exact": true,
+      "cohort": 2,
+      "count": 21,
+      "new_inode_provenance_changes": [
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede28/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede29/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede30/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede31/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede32/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede33/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede34/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede35/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede36/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede37/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede39/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede40/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_original_cancellation_is_0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_original_cancellation_is_1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        },
+        {
+          "after_hex": "010200c87b6363f63494d7",
+          "allowed_only_for_replaced_new_inode": true,
+          "before_hex": "01020003f9423336be75e4",
+          "name": "com.apple.provenance",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_preflight_applies_dispatc1/repo/controls.tar.gz",
+          "value_changed": true,
+          "written_or_restored_by_helper": false
+        }
+      ],
+      "stages": [
+        {
+          "after_free_bytes": 25149440000,
+          "before_free_bytes": 25149440000,
+          "cpu_s": 8.142846,
+          "elapsed_s": 8.216401500016218,
+          "maxrss_bytes": 39895040,
+          "observed_concurrent_free_delta_bytes": 0,
+          "process": {
+            "bytes": 993,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.process.json",
+            "sha256": "b73d8dcb0cb46d6e0edf0a0e5ceb9b53af37f1514026492ca470359ff3e6b1ca"
+          },
+          "raw_wait_status": 0,
+          "replacements": 0,
+          "result": {
+            "bytes": 17297,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json",
+            "sha256": "64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746"
+          },
+          "stage": "inspect",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 542,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-process-01.stdout",
+            "sha256": "eca660a61111a4b732c5738d6bd01b0f49569fc5a07be6f25aea599606bf6179"
+          }
+        },
+        {
+          "after_free_bytes": 26173440000,
+          "before_free_bytes": 25640960000,
+          "cpu_s": 8.651233999999999,
+          "elapsed_s": 8.755507708003279,
+          "maxrss_bytes": 39780352,
+          "observed_concurrent_free_delta_bytes": 532480000,
+          "process": {
+            "bytes": 1247,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-process-01.process.json",
+            "sha256": "6039e3228c1b957f9e4b73dee7d338af0284de4c14484ca647f4cbd924c5707e"
+          },
+          "raw_wait_status": 0,
+          "replacements": 1,
+          "result": {
+            "bytes": 17769,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-01/result.json",
+            "sha256": "5b119c9f717c645e02c70edba536f17242e39e6f59ad6a94dbc3e521a0ea14d0"
+          },
+          "stage": "control",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 958,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-process-01.stdout",
+            "sha256": "66b03c788ffef1a1a92851b327ca4efbfbac8effa8c4ceb89562ca569445bfc0"
+          }
+        },
+        {
+          "after_free_bytes": 39976960000,
+          "before_free_bytes": 29491200000,
+          "cpu_s": 23.054375,
+          "elapsed_s": 24.109048958023777,
+          "maxrss_bytes": 39976960,
+          "observed_concurrent_free_delta_bytes": 10485760000,
+          "process": {
+            "bytes": 1234,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-process-01.process.json",
+            "sha256": "774d103ee14d36b218b89cf375102acbc5d29ac35128d9ab8952d9804513cd84"
+          },
+          "raw_wait_status": 0,
+          "replacements": 19,
+          "result": {
+            "bytes": 26077,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-01/result.json",
+            "sha256": "89169db9379b419e113b985f03f90022e3140819eda6cb424463d78a77ad021d"
+          },
+          "stage": "bulk",
+          "stderr": {
+            "bytes": 0,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-process-01.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 8330,
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-process-01.stdout",
+            "sha256": "6f78d55c677d5560df0225551c663fe0f06ac0d837a9764d4b211cbade71a37b"
+          }
+        }
+      ],
+      "total_replacements": 20
+    }
+  ],
+  "cross_cohort_operations_performed": false,
+  "final_independent_inodes": 29,
+  "guards": [
+    {
+      "bytes": 51643,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-controls-01/refresh-before-control01.json",
+      "sha256": "20962a607d8cec5f7954db566cea61d6b3d7ebf477d40244ef3152aacf18f210"
+    },
+    {
+      "bytes": 51642,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-controls-01/refresh-after-control01.json",
+      "sha256": "a6d82956290429be2f0476f3146147248fcb7fdb1ae24b64b68c97ef33a94b07"
+    },
+    {
+      "bytes": 51643,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-controls-01/refresh-before-control02.json",
+      "sha256": "deeed6a4b1c8fe0a75f6c1dcc91062228a1b62deaa381d4617b46b2f9edb7ae9"
+    },
+    {
+      "bytes": 51642,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-controls-01/refresh-after-control02.json",
+      "sha256": "bb5e606c88182dac9df9c99e6d5a29646053dc4ed831332e1001905a25e449a8"
+    },
+    {
+      "bytes": 51637,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-bulk-01/refresh-before-bulk01.json",
+      "sha256": "a867c8203821ea94233369fa20a056e1164b4167ceaa83d4d147a273647149c7"
+    },
+    {
+      "bytes": 51636,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-bulk-01/refresh-after-bulk01.json",
+      "sha256": "6a172a99f18ca44de5e478a745438e11931fb060a62c503ebbb8195e6e6f6dbf"
+    },
+    {
+      "bytes": 51637,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-bulk-01/refresh-before-bulk02.json",
+      "sha256": "c6887000fa9670c8aa57865efb797e75e46f1c0e38d0c5e0455c4c5e0c23c58a"
+    },
+    {
+      "bytes": 51636,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-bulk-01/refresh-after-bulk02.json",
+      "sha256": "ed91916abbf4e2e7e1110209ca28f45c7f456737f22bfce343f58c3109e3aa3f"
+    }
+  ],
+  "independent_actual_review_pending": true,
+  "limitations": [
+    "Observed free-space deltas include concurrent activity and are not exclusive causal reclaim estimates.",
+    "Replaced archive inode/ctime/birth and OS-assigned provenance VALUE changed as explicitly permitted; all other held metadata stays exact.",
+    "Actual failed Full05 remains failed and provides no qualification; this storage closure adds no scientific authority."
+  ],
+  "logical_bytes_preserved": 16017197640,
+  "logical_file_count": 29,
+  "logical_names_bytes_held_attrs_and_future_independent_writes_preserved": true,
+  "metadata_normalization_performed": false,
+  "no_deletion_hardlinks_native_project_import_science_claim_or_Q_change": true,
+  "original_preparation_delivery_and_members_unchanged": true,
+  "schema": "ariadna-full05-two-cohort-actual-cow-closure-v1",
+  "time_ns": 1798771114827633000
+}

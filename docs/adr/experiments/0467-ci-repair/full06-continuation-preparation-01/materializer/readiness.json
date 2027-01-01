@@ -1,0 +1,69 @@
+{
+  "actual_full06_intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+    "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+  },
+  "ast_parsed": true,
+  "canonical_retention_authorized": false,
+  "canonical_writes": 0,
+  "claims": 0,
+  "exact_reverse_bytes_equal_original": true,
+  "future_actual_base_qualification": null,
+  "future_actual_candidate_qualification": null,
+  "future_actual_full06_success": null,
+  "future_actual_hosted_ci": null,
+  "future_actual_local_checkpoint_x": null,
+  "future_actual_preflight": null,
+  "future_actual_publication_y": null,
+  "helper_main_executed": false,
+  "independent_leaf_source_review": null,
+  "limitations": [
+    "Conditional source preparation only; manufactured pure operands are not actual qualification evidence.",
+    "Original accepted Pareto parent remains Q0465/published6f; Full06 supplies a distinct new local base only after genuine successful retention.",
+    "Clean local x authorizes candidate preparation only; science still requires final published y, exact remote/head, actual seven-job CI, genuine zero-arc preflight and maintained native authorization."
+  ],
+  "native_or_science_dispatches": 0,
+  "original_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-01/materialize-science-inputs-0467.py",
+    "sha256": "d2fb703a13bb4fba3e473dfd1c21c4da5f43464e805d5b3cde0dbc937b4dbd89"
+  },
+  "physical_execution_authorized": false,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "producer_source_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-independent-review-01/report.json",
+    "sha256": "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1"
+  },
+  "project_api_imports": 0,
+  "pure_controls_count": 51,
+  "pure_controls_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/pure-controls-01.process.json",
+    "sha256": "f297c9c9338baa85516ed9560e5ae4df4ccf4875047712516d6c7697e7212186"
+  },
+  "pure_controls_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/pure-controls-01.stdout",
+    "sha256": "6d5a0a9c51f1b78dc24a3fbdb8400633e66b0a7d9908ba85cefa3c226c917b88"
+  },
+  "ruff_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/ruff-01.process.json",
+    "sha256": "7fa9ccdd9feae387f50786c876f75d38c4ddcdabbeefb6ab14c813701ab62d01"
+  },
+  "schema": "ariadna-e47-full06-leaf-source-preparation-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py",
+    "sha256": "a2c54e3162aae1bf3a0e9254d11710502bda3a59aa7314a2b31b4661af5387b8"
+  },
+  "source_count": 184,
+  "source_diff": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/source.diff",
+    "sha256": "6fe6aa7d57e2332c50868cec0e65bab496ab4375dc73b45490369b2f7b6de46a"
+  },
+  "source_preparation_complete": true,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "substitution_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/source-substitutions.json",
+    "sha256": "c9e0c8cf800c9ada109ce17ca00d35a115b233348d813a8315a20217cc1b1b89"
+  }
+}

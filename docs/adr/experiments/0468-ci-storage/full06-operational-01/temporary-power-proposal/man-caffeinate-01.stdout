@@ -1,0 +1,55 @@
+CAFFEINATE(8)               System Manager's Manual              CAFFEINATE(8)
+
+NNAAMMEE
+     ccaaffffeeiinnaattee – prevent the system from sleeping on behalf of a utility
+
+SSYYNNOOPPSSIISS
+     ccaaffffeeiinnaattee [--ddiissuu] [_-_t _t_i_m_e_o_u_t] [_-_w _p_i_d] [_u_t_i_l_i_t_y _a_r_g_u_m_e_n_t_s_._._.]
+
+DDEESSCCRRIIPPTTIIOONN
+     ccaaffffeeiinnaattee creates assertions to alter system sleep behavior.  If no
+     assertion flags are specified, ccaaffffeeiinnaattee creates an assertion to prevent
+     idle sleep.  If a utility is specified, ccaaffffeeiinnaattee creates the assertions
+     on the utility's behalf, and those assertions will persist for the
+     duration of the utility's execution. Otherwise, ccaaffffeeiinnaattee creates the
+     assertions directly, and those assertions will persist until ccaaffffeeiinnaattee
+     exits.
+
+     Available options:
+
+     --dd      Create an assertion to prevent the display from sleeping.
+
+     --ii      Create an assertion to prevent the system from idle sleeping.
+
+     --mm      Create an assertion to prevent the disk from idle sleeping.
+
+     --ss      Create an assertion to prevent the system from sleeping. This
+             assertion is valid only when system is running on AC power.
+
+     --uu      Create an assertion to declare that user is active. If the
+             display is off, this option turns the display on and prevents the
+             display from going into idle sleep. If a timeout is not specified
+             with '-t' option, then this assertion is taken with a default of
+             5 second timeout.
+
+     --tt      Specifies the timeout value in seconds for which this assertion
+             has to be valid. The assertion is dropped after the specified
+             timeout. Timeout value is not used when an utility is invoked
+             with this command.
+
+     --ww      Waits for the process with the specified pid to exit. Once the
+             the process exits, the assertion is also released.  This option
+             is ignored when used with utility option.
+
+EEXXAAMMPPLLEE
+     ccaaffffeeiinnaattee --ii make
+        ccaaffffeeiinnaattee forks a process, execs "make" in it, and holds an assertion
+     that prevents idle sleep as long as that process is running.
+
+SSEEEE AALLSSOO
+     pmset(1)
+
+LLOOCCAATTIIOONN
+     _/_u_s_r_/_b_i_n_/_c_a_f_f_e_i_n_a_t_e
+
+Darwin                         November 9, 2012                  CAFFEINATE(8)

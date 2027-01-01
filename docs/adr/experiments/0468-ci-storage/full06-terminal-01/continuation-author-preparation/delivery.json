@@ -1,0 +1,41 @@
+{
+  "actual_baseQ": null,
+  "actual_base_retainer_success": null,
+  "actual_extra_actor_exit": null,
+  "actual_full_success": null,
+  "canonical_retention_authorized_by_this_packet": false,
+  "canonical_retention_executed": false,
+  "copy_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/copy-plan.json",
+    "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+  },
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/members.json",
+    "sha256": "b9be2dee420324b6037798d6c9222402bd1dc253d21edf9ad66a9b6db126685b"
+  },
+  "preparation_bytes": 129527,
+  "preparation_files": 15,
+  "prospective_total_bytes": null,
+  "prospective_total_new_files": 225,
+  "readiness": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/readiness.json",
+    "sha256": "aa27b6b1cfa7626e9d1b2d98b975508437591be2004c818496696cce033f7335"
+  },
+  "retention_main_executed": false,
+  "schema": "ariadna-full06-selected-retention-preparation-delivery-v1",
+  "scientific_or_publication_authority": false,
+  "selected_bytes": 1752093,
+  "selected_files": 218,
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+  },
+  "template": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/config.template.json",
+    "sha256": "f5f45c6abce1e6e6ce15854e1039fde653357ae20d6e68daf5c3225a990eccd9"
+  },
+  "validation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/validation.json",
+    "sha256": "be6f4c27ccc5f0c5894e51bc5de97e624b7436d3778d77238edba70f584ca308"
+  }
+}

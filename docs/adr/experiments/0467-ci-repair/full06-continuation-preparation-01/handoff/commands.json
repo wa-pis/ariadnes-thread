@@ -1,0 +1,197 @@
+{
+  "schema": "ariadna-full06-first-postterminal-handoff-v1",
+  "executed": false,
+  "executable_now": false,
+  "command_order": [
+    "terminal_read",
+    "create_external_directory",
+    "audit",
+    "final_config",
+    "final_config_review",
+    "base_retainer",
+    "local_x_review",
+    "local_x_stage",
+    "local_x_staged_review",
+    "local_x_commit",
+    "local_x_verify",
+    "local_x_head"
+  ],
+  "commands": {
+    "terminal_read": [
+      "/bin/cat",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/result.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/owner-completion.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/native-owner-terminal.json"
+    ],
+    "create_external_directory": [
+      "/bin/mkdir",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06"
+    ],
+    "audit": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/launcher-audit",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "audit"
+    ],
+    "final_config": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/configuration-process",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/prepare-retention-config.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/retention-spec.pending.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json",
+      "--final",
+      "--root-frozen-verdict-confirmed"
+    ],
+    "final_config_review": [
+      "/bin/cat",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json"
+    ],
+    "base_retainer": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json"
+    ],
+    "local_x_review": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "diff",
+      "--stat"
+    ],
+    "local_x_stage": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "add",
+      "--pathspec-from-file=/Users/agrudin/ariadna/e47-implementation-20261229/full06-first-postterminal-handoff-01/local-x-pathspec.nul",
+      "--pathspec-file-nul"
+    ],
+    "local_x_staged_review": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "diff",
+      "--cached",
+      "--name-status"
+    ],
+    "local_x_commit": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "commit",
+      "-m",
+      "Qualify portable CI and fixture storage repair with Full06 evidence"
+    ],
+    "local_x_verify": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "local_x_head": [
+      "/usr/bin/git",
+      "-C",
+      "/Users/agrudin/dev/my/ariadna",
+      "rev-parse",
+      "HEAD"
+    ]
+  },
+  "notes_by_command": {
+    "terminal_read": "Wait for NATURAL Full06 terminal and after.json/result.json/owner-completion.json/native-owner-terminal.json. Read actual terminal JSON. Require Make raw0/exit0/success, native reason1/status0, and exact before==after. A missing or failed terminal stops this handoff. This command only reads; it does not establish PASS.",
+    "create_external_directory": "Create the absent external postfull-retention-readiness-06 directory once; preserve every existing attempt. Canonical freeze remains held.",
+    "audit": "Run the unchanged Full06 launcher audit once through the existing recorder. Require raw0/empty stderr, cold success+cleanup_complete and root-verdict passed; retain all receipts. Do not invoke the failed Full05 handoff.",
+    "final_config": "Run prepare-retention-config.py with exactly positional SPEC OUTPUT then --final --root-frozen-verdict-confirmed. SPEC is the actual Full06 bound pending spec3917d0e0; no old Full05 current-evidence spec is substituted.",
+    "final_config_review": "Read the real final config. Require configuration raw0 and ready_for_retention=true/pending=[], exact Full06 intent4f901, source184a2db, workflow425 and0467 base targets. Stop if anything is pending.",
+    "base_retainer": "Run the actual Full06 base retainer once with that final config. Only real retainer raw0/empty stderr plus its successful LAST FROZEN CHECK releases the pre-retention freeze. Preserve emitted baseQ SHA; require same_generation_native_packages/saved_receipt_replayed true, native_recollected=false, scientific imports/claims0 and retained_mission_dispatch=false.",
+    "local_x_review": "AFTER retainer freeze release only: finish explicitly authorized postfull evidence/docs and review the exact local-x stage set. Current pathspec contains all775 frozen dirty paths, including568 current0468-ci-storage files and explicit ninth mutable ADR0468, plus2 future base targets. Extend external pathspec by exact separately authorized new evidence paths before staging; no recursive wildcard staging.",
+    "local_x_stage": "Only after step7 and explicit exact-stage review, stage using the NUL pathspec. No stage/index command has been executed by this preparation.",
+    "local_x_staged_review": "Review git cached --name-status against the exact approved stage set, including authorized postfull additions. Stop on any unexpected path; do not infer approval from this template.",
+    "local_x_commit": "Create genuine local qualification-only commit x only after staged review. No intermediate push or hosted CI is required for x. Preserve its actual result and do not claim x in advance.",
+    "local_x_verify": "Require git status --porcelain=v1 --untracked-files=all to return EMPTY bytes. Clean local x is needed before derived-candidate inputs can be bound; no new all7 current Q is issued here.",
+    "local_x_head": "Record actual local x with rev-parse HEAD. Actual Full06 result/baseQ/config/x/y remain null in this prepared handoff. Derived candidate, audit, retention, publication y, exact-head CI and scientific preflight/resumption are later independently gated steps."
+  },
+  "base_targets": [
+    "docs/adr/experiments/0467-base-qualification.json",
+    "docs/adr/experiments/0467-qualification"
+  ],
+  "create_absent_external_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06",
+  "frozen_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "frozen_status_paths": 775,
+  "frozen_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "bytes": 8900799,
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  },
+  "frozen_mapped_file_count": 16657,
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+    "bytes": 26922,
+    "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+  },
+  "source184_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "workflow_sha256": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae",
+  "sources": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/launch-plan.json": "49ed71aa625a9ff2bc32580974cb5b011f89308e22a322cb2c0a92e1b42678ca",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/freeze-preflight.json": "6df479ed626e4a0a9b9380e9941e903233b8f0b2bfe2d126fa2fcc16ccd3bfa8",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/retention-spec.pending.json": "3917d0e0e4a064a33fedd2287a77db2dfcd4f2e80f5dc071ad371db6e84d28a5",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/prepare-retention-config.py": "17cb15d8999d1d8a37e71efc895d516cfc7f388d14c4b572b3d12ab40b5fcca7",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/validate-full-for-retention-v3.py": "47b1477a38117c120f59ebfe1a1df1180d91e2e7a2fd62e3f4a0fefef99a7f3b",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py": "5035b7b6dbd29c34694122c143a001caf6e6af669842d6c1f4ab5976eff6d8b6"
+  },
+  "future_required_outputs": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/after.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/result.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/owner-completion.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/native-owner-terminal.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/commands/completion-audit.stdout",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/commands/root-verdict.stdout",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process.process.json"
+  ],
+  "future_actual": {
+    "result": null,
+    "owner_completion": null,
+    "final_config": null,
+    "baseQ": null,
+    "baseQ_sha256": null,
+    "local_x": null,
+    "publication_y": null,
+    "candidate": null,
+    "hosted_ci": null,
+    "scientific_preflight": null,
+    "science_resume": null
+  },
+  "future_authority": null,
+  "local_x_pathspec_basis": "Exact775 paths from actual Full06 before.status_hex plus2 future base targets; subsequent authorized postfull additions must be appended explicitly.",
+  "stage_paths": 777,
+  "current_canonical_0468_family_paths": 568,
+  "explicit_ninth_mutable_document": "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+  "new_current_all7_q_not_issued_by_this_step": true,
+  "no_push_or_ci_required_for_local_x": true,
+  "old_failed_Full05_handoff_will_not_be_executed": true,
+  "old_failed_Full05_outcome": {
+    "success": false,
+    "exit_code": 2,
+    "raw_wait_status": 512
+  },
+  "no_stage_index_canonical_project_native_claim_or_handoff_command_execution": true
+}

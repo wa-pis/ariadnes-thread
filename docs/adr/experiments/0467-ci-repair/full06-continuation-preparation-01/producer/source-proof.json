@@ -1,0 +1,83 @@
+{
+  "actual_frozen_Full06_intent_pin_only": {
+    "bytes": 26922,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+    "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+  },
+  "all_other_control_flow_source_bytes_unchanged": true,
+  "exact_reverse_source_bytes_equal_original": true,
+  "manufactured_generation_shape_only": {
+    "failedFull05shape_refused": true,
+    "newFull06shape_accepted": true,
+    "scientific_qualification_authority": false
+  },
+  "no_actual_producer_or_project_native_claim_execution": true,
+  "original": {
+    "bytes": 54521,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "b1cbf215ac017c58b0782cf497e440ff8a0e9339273f20dd636834b014aac7d1"
+  },
+  "original_parent52807_outer64_held5claims_guards_unchanged_not_reaudited": true,
+  "producer": {
+    "bytes": 54521,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "schema": "ariadna-full06-derived-source-rebind-proof-v1",
+  "substitutions": [
+    {
+      "after": "Full06",
+      "before": "Full05",
+      "count": 8
+    },
+    {
+      "after": "full06",
+      "before": "full05",
+      "count": 2
+    },
+    {
+      "after": "FULL06",
+      "before": "FULL05",
+      "count": 7
+    },
+    {
+      "after": "numerical-ci-qualification-20261231-06",
+      "before": "numerical-ci-qualification-20261231-05",
+      "count": 1
+    },
+    {
+      "after": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5",
+      "before": "ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2",
+      "count": 1
+    }
+  ],
+  "unchanged_assignment_AST": [
+    "REPO",
+    "BASE",
+    "CLAIMS",
+    "SOURCE_SHA",
+    "RETAINER_SHA",
+    "PYTHON",
+    "MAKE",
+    "SCHEMA",
+    "BASE_Q",
+    "PARENT_HEAD",
+    "FRESH",
+    "DESIGN",
+    "DESIGN_SHA",
+    "CODE_SUFFIXES",
+    "PUBLICATION_DOCS"
+  ],
+  "unchanged_ten_custody_checkpoints": [
+    "after-historical",
+    "after-inherited-receipt",
+    "after-original-parent-receipt",
+    "after-complete-scope",
+    "after-parent-owner",
+    "after-parent-check",
+    "after-seed-and-selection",
+    "after-final-receipt",
+    "after-genuine-preparation",
+    "before-candidate-write"
+  ]
+}

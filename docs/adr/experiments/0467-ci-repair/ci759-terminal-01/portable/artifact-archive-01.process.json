@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "--method",
+    "GET",
+    "--hostname",
+    "github.com",
+    "-H",
+    "Accept: application/vnd.github+json",
+    "-H",
+    "X-GitHub-Api-Version: 2022-11-28",
+    "repos/wa-pis/ariadnes-thread/actions/artifacts/18360682132/zip"
+  ],
+  "cpu_s_host_recorder": 0.136116,
+  "elapsed_s": 3.2691655000089668,
+  "maxrss_bytes_host_recorder": 47218688,
+  "pid": 15552,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "03d274489157f2ad7797b72edc3625d4ba36a0733142590f2ad6cd3141f28f17"
+}

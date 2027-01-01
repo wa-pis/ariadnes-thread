@@ -1,0 +1,113 @@
+{
+  "actual_new_ci_verdict": null,
+  "actual_new_full_qualification": null,
+  "actual_new_head": null,
+  "allowed_baseline_delta": "Exactly seven OEM IDs-only bijection plus actual test_ci_shards.py additions; all remaining old nodes and archive/live unchanged.",
+  "baseline_rebinder_actual_B_CLI": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/rebind-portable-baseline-02.py",
+    "sha256": "4e376cca5e4b7c4f0d160e66abd3460ca1801cd447a692e93a564b0c20c737ce"
+  },
+  "baseline_rebinder_executed": false,
+  "baseline_rebinder_original": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/rebind-portable-baseline.py",
+    "sha256": "563cd0d7c094d4d1bdfc33c4d77ae1be2b9037489204a06c411cd357f9122892"
+  },
+  "baseline_values_pending_genuine_four_collections": true,
+  "canonical_writes_by_this_agent": 0,
+  "cost_scope": "CI758 observed whole-file phase weights schedule only; no exclusions, elapsed forecasts or speedup claims. Repeated setup/collection/fixtures add overhead.",
+  "focused_controls": {
+    "passed": 38,
+    "scope": "Manufactured infrastructure controls plus two existing workflow assertions; no scientific tests or subprocess dispatch."
+  },
+  "future_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+    "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+  },
+  "held_sources": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/held-source-pins.json",
+    "sha256": "adf6761d76954b720ddac172922417c76714c8af1f347504e86b3060f638f071"
+  },
+  "original01_members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/preserved01-pins.json",
+    "sha256": "396112388fdf7d92d86a091c3e09692b48ba0bb2548764e81f066f72abb696c3"
+  },
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-canonical.patch",
+    "sha256": "596da0646edd323811c203c7f27b2f18634a6585da2f2c911662901d7aff8bf7"
+  },
+  "pending_commands": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/commands.pending.txt",
+    "sha256": "a4a38d10b443d1adfd740f4e6dcbcd49972caab3d6a5468293cb33e1b9313662"
+  },
+  "physical_execution_authorized": false,
+  "preserved_failed_attempts": [
+    "isolated-tests-03.process.json: positive fixture left shard with zero passes; strict at-least-one-pass refusal held"
+  ],
+  "receipts": {
+    "corpus-replay-03": {
+      "process.json": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/corpus-replay-03.process.json",
+        "sha256": "779dbe852191ec2359f1118ac5ba9a68f7e586efdf97874794aaa51382af114f"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/corpus-replay-03.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/corpus-replay-03.stdout",
+        "sha256": "3c0d0c764c635d5dc43762c452effe6eb67e1714a11f5f83829e2c66cb4a4176"
+      }
+    },
+    "isolated-tests-04": {
+      "process.json": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/isolated-tests-04.process.json",
+        "sha256": "d07f27219d831995139158516955e6ef9dc7f2c3ce262f674bcc7b5a8dd2803d"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/isolated-tests-04.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/isolated-tests-04.stdout",
+        "sha256": "1d960b4dff849cb0b2532d527d5914eba7296aa65c78fca43d97335992adef79"
+      }
+    },
+    "ruff-02": {
+      "process.json": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/ruff-02.process.json",
+        "sha256": "073e6598766f45965eb1be7fd1f0d59cc10c6feb53b8dcccdcc0af4af2c3cc93"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/ruff-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/ruff-02.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    }
+  },
+  "retention_authorized": false,
+  "saved_data_grounding": {
+    "junit_nodes": 12898,
+    "scope": "Original completed CI758 corpus only; exact unique identities, phase outcomes and pinned raw Conda replay."
+  },
+  "schema": "ariadna-ci-portable-sharding-prospective-preparation-v2",
+  "scientific_dispatches": 0,
+  "source_provenance": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/source-provenance.json",
+    "sha256": "5ef86dc4ac56292b4b4cdc40155e576ca7a809ca480b854b1c520b32535e20ee"
+  },
+  "static_checks": {
+    "all_validator_functions_unchanged": true,
+    "canonical_writes": 0,
+    "four_real_regression_jobs": true,
+    "future_ci_verdict": false,
+    "physical_or_native_dispatches": 0,
+    "union_required_by_aggregate": true,
+    "union_sanitizer_explicit_no_login": true,
+    "variant01_all_eight_members_unchanged": true,
+    "workflow_yaml_parsed": true
+  },
+  "status": "held external prototype; root integration, qualification and actual CI separate"
+}

@@ -1,0 +1,51 @@
+{
+  "actual_materialization_executed": false,
+  "cwd": "/Users/agrudin/dev/my/ariadna",
+  "executable_with_placeholders": false,
+  "freeze_executed": false,
+  "future_bindings": {
+    "actual_candidate_review": null,
+    "ci_verdict": null,
+    "materialization_output": null,
+    "owner_label": null,
+    "owner_output": null,
+    "preflight": null,
+    "published_head": null,
+    "qualification_sha256": null,
+    "requester_pid": null,
+    "run_attempt": null,
+    "run_id": null,
+    "seven_job_ids": null
+  },
+  "launch_executed": false,
+  "materializer_argv_template": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py",
+    "--qualification-sha256",
+    "<ACTUAL_FINAL_0467_Q_SHA256>",
+    "--head",
+    "<ACTUAL_PUBLISHED_Y>",
+    "--ci-verdict",
+    "<ACTUAL_SEVEN_JOB_ROOT_VERDICT_PATH>",
+    "--ci-verdict-sha256",
+    "<ACTUAL_SEVEN_JOB_ROOT_VERDICT_SHA256>",
+    "--preflight",
+    "<ACTUAL_NEW_Y_ZERO_ARC_PREFLIGHT_PATH>",
+    "--preflight-sha256",
+    "<ACTUAL_NEW_Y_ZERO_ARC_PREFLIGHT_SHA256>",
+    "--requester-pid",
+    "<ACTUAL_REQUESTER_PID_TO_REOBSERVE_AT_FREEZE>",
+    "--owner-output",
+    "<FRESH_ABSENT_EXTERNAL_OWNER_OUTPUT>",
+    "--label",
+    "<FRESH_OWNER_LABEL>",
+    "--output",
+    "<FRESH_ABSENT_EXTERNAL_MATERIALIZATION_OUTPUT>"
+  ],
+  "producer_source_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-independent-review-01/report.json",
+    "sha256": "9250f17844e793375bdde78e5b3e549b49970b40d8a148ad81d459f4f69eeae1"
+  },
+  "qualification_generation": "Full06; actual success and final Q remain pending"
+}

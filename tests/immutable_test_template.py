@@ -3,9 +3,49 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+import errno
 from hashlib import file_digest
+import os
 from pathlib import Path
 import shutil
+import stat
+import sys
+
+_CLONE_MIN_BYTES = 8 * 1024 * 1024
+
+
+def _clone_file(source: Path, destination: Path) -> None:
+    """Use independent APFS extents; never hardlink or replace an existing file."""
+    import ctypes
+
+    library = ctypes.CDLL(None, use_errno=True)
+    try:
+        clone = library.clonefile
+    except AttributeError as error:
+        raise OSError(errno.ENOSYS, "clonefile is unavailable") from error
+    clone.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+    clone.restype = ctypes.c_int
+    # CLONE_NOFOLLOW | CLONE_ACL, matching the qualified private-copy control.
+    if clone(os.fsencode(source), os.fsencode(destination), 1 | 4) != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(source), None, str(destination))
+
+
+def _copy_template_file(source: str, destination: str) -> str:
+    """Avoid repeated large archive allocation while retaining copy2 semantics."""
+    original, copied = Path(source), Path(destination)
+    if sys.platform == "darwin" and original.name == "controls.tar.gz":
+        metadata = original.lstat()
+        if stat.S_ISREG(metadata.st_mode) and metadata.st_size >= _CLONE_MIN_BYTES:
+            try:
+                _clone_file(original, copied)
+            except OSError as error:
+                if error.errno not in (errno.EXDEV, errno.ENOTSUP, errno.ENOSYS, errno.EINVAL):
+                    raise
+            else:
+                shutil.copystat(original, copied)
+                return str(copied)
+    return shutil.copy2(source, destination)
 
 
 def _inventory(root: Path) -> dict[str, tuple[str, str]]:
@@ -48,4 +88,4 @@ def copy_template(source: Path, destination: Path) -> Path:
     parent, target = source.resolve(strict=True), destination.resolve()
     if parent == target or target.is_relative_to(parent) or parent.is_relative_to(target):
         raise ValueError("template and consumer must be disjoint")
-    return Path(shutil.copytree(source, destination))
+    return Path(shutil.copytree(source, destination, copy_function=_copy_template_file))

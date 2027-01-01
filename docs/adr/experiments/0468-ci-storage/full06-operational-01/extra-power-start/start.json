@@ -1,0 +1,33 @@
+{
+  "app_coalition_independence_claimed_for_this_extra_actor": false,
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-s",
+    "-w",
+    "46628"
+  ],
+  "batt_returncode": 0,
+  "purpose": "Extra temporary assertion only; existing qualified owner and idle assertion remain active.",
+  "recorder_pid": 53257,
+  "settings_changes": false,
+  "time_ns": 1798775864412127000,
+  "watched_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-I",
+      "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/supervisor/plan.json"
+    ],
+    "birth": [
+      1798771547,
+      610622
+    ],
+    "coalitions": [
+      98740,
+      98741
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 46628,
+    "ppid": 1
+  }
+}

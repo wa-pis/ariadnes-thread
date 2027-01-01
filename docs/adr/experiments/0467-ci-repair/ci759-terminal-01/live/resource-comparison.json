@@ -1,0 +1,244 @@
+{
+  "causal_speedup_or_hardware_claim": false,
+  "limits": [
+    "SELF counters include this process's reporting work.",
+    "CHILDREN includes children/descendants reaped during the interval; running children are omitted.",
+    "RSS values are process-lifetime high-water observations, not interval peaks, deltas or sums.",
+    "Block counts are OS accounting, not unique physical bytes or device latency.",
+    "Whole-VM and cgroup counters are not exclusive process/test costs.",
+    "Raw snapshots remain authoritative; missing counters are unavailable, never zero."
+  ],
+  "rows": [
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "input_blocks",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 36,
+      "ci759": 48,
+      "counter": "involuntary_context_switches",
+      "difference_ci759_minus_ci758": 12,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "major_faults",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 28,
+      "ci759": 29,
+      "counter": "minor_faults",
+      "difference_ci759_minus_ci758": 1,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 1136,
+      "ci759": 1088,
+      "counter": "output_blocks",
+      "difference_ci759_minus_ci758": -48,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 0.036468000000001055,
+      "ci759": 0.04661600000000021,
+      "counter": "system_cpu_s",
+      "difference_ci759_minus_ci758": 0.010147999999999158,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 0.4312149999999999,
+      "ci759": 0.34209000000000067,
+      "counter": "user_cpu_s",
+      "difference_ci759_minus_ci758": -0.08912499999999923,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 2049,
+      "ci759": 2034,
+      "counter": "voluntary_context_switches",
+      "difference_ci759_minus_ci758": -15,
+      "scope": "process.interval.self"
+    },
+    {
+      "ci758": 207151104,
+      "ci759": 209055744,
+      "counter": "before",
+      "difference_ci759_minus_ci758": 1904640,
+      "scope": "process.lifetime_maxrss_bytes.self"
+    },
+    {
+      "ci758": 207151104,
+      "ci759": 209055744,
+      "counter": "after",
+      "difference_ci759_minus_ci758": 1904640,
+      "scope": "process.lifetime_maxrss_bytes.self"
+    },
+    {
+      "ci758": 2577608,
+      "ci759": 2567416,
+      "counter": "input_blocks",
+      "difference_ci759_minus_ci758": -10192,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 12375,
+      "ci759": 9791,
+      "counter": "involuntary_context_switches",
+      "difference_ci759_minus_ci758": -2584,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 790,
+      "ci759": 874,
+      "counter": "major_faults",
+      "difference_ci759_minus_ci758": 84,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 1000969,
+      "ci759": 1006287,
+      "counter": "minor_faults",
+      "difference_ci759_minus_ci758": 5318,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 8712,
+      "ci759": 8696,
+      "counter": "output_blocks",
+      "difference_ci759_minus_ci758": -16,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 81.76610500000001,
+      "ci759": 59.389789,
+      "counter": "system_cpu_s",
+      "difference_ci759_minus_ci758": -22.37631600000001,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 969.281479,
+      "ci759": 801.7589849999999,
+      "counter": "user_cpu_s",
+      "difference_ci759_minus_ci758": -167.52249400000005,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 209079,
+      "ci759": 175892,
+      "counter": "voluntary_context_switches",
+      "difference_ci759_minus_ci758": -33187,
+      "scope": "process.interval.reaped_children"
+    },
+    {
+      "ci758": 207151104,
+      "ci759": 209055744,
+      "counter": "before",
+      "difference_ci759_minus_ci758": 1904640,
+      "scope": "process.lifetime_maxrss_bytes.reaped_children"
+    },
+    {
+      "ci758": 668602368,
+      "ci759": 672526336,
+      "counter": "after",
+      "difference_ci759_minus_ci758": 3923968,
+      "scope": "process.lifetime_maxrss_bytes.reaped_children"
+    },
+    {
+      "ci758": 1045.16,
+      "ci759": 854.56,
+      "counter": "pytest_summary_elapsed_s",
+      "difference_ci759_minus_ci758": -190.60000000000014,
+      "scope": "elapsed"
+    },
+    {
+      "ci758": 1044.469,
+      "ci759": 853.976,
+      "counter": "junit_suite_elapsed_s",
+      "difference_ci759_minus_ci758": -190.49300000000005,
+      "scope": "elapsed"
+    },
+    {
+      "ci758": 1047.494743216,
+      "ci759": 857.27530825,
+      "counter": "pytest_wrapper_elapsed_s",
+      "difference_ci759_minus_ci758": -190.219434966,
+      "scope": "elapsed"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "burst_usec",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "core_sched.force_idle_usec",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "nice_usec",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "nr_bursts",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "nr_periods",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "nr_throttled",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 94668439,
+      "ci759": 72916676,
+      "counter": "system_usec",
+      "difference_ci759_minus_ci758": -21751763,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 0,
+      "ci759": 0,
+      "counter": "throttled_usec",
+      "difference_ci759_minus_ci758": 0,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 1076051367,
+      "ci759": 879180415,
+      "counter": "usage_usec",
+      "difference_ci759_minus_ci758": -196870952,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    },
+    {
+      "ci758": 981382928,
+      "ci759": 806263739,
+      "counter": "user_usec",
+      "difference_ci759_minus_ci758": -175119189,
+      "scope": "host.cgroup_cpu_stat_delta_not_exclusive"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "all_original_test_functions_ast_exact": [
+    "_parent",
+    "test_actual_session_fixture_is_lazy_shared_across_modules_and_guards_teardown",
+    "test_copy_refuses_overlap_and_linked_parent",
+    "test_mutable_consumer_copies_cannot_contaminate_the_parent_or_each_other",
+    "test_shared_parent_guard_rejects_all_member_changes"
+  ],
+  "candidate_helper": {
+    "bytes": 3820,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/immutable_test_template.py",
+    "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6"
+  },
+  "candidate_tests": {
+    "bytes": 15010,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/test_immutable_test_template.py",
+    "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8"
+  },
+  "canonical_originals_unchanged": [
+    {
+      "bytes": 2197,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/immutable_test_template.py",
+      "sha256": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e"
+    },
+    {
+      "bytes": 7143,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+      "sha256": "6ce717d174509dc167d8b7afb79c9ccd9b7e70ff7d1e746506d4e4e12f17242a"
+    },
+    {
+      "bytes": 16472,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/conftest.py",
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550"
+    }
+  ],
+  "collection_baseline_note": "Root must obtain genuine four inventories after integration; this focused result is not a new qualified inventory.",
+  "copy_template_all_preexisting_guards_ast_exact": true,
+  "copy_template_only_call_delta": "shutil.copytree(..., copy_function=_copy_template_file)",
+  "focused_actual_nodes": 26,
+  "new_collection_baseline": null,
+  "new_test_functions": [
+    "test_actual_large_archive_copies_preserve_metadata_and_private_writes",
+    "test_archive_clone_fallback_uses_ordinary_independent_copy",
+    "test_archive_clone_operational_failure_is_not_hidden_by_fallback",
+    "test_clone_abi_and_unavailable_symbol_are_explicit",
+    "test_large_archive_copy_selects_clone_and_preserves_stat",
+    "test_nonselected_files_keep_ordinary_copy_semantics"
+  ],
+  "schema": "ariadna-test-archive-cow-source-proof-v1",
+  "unchanged_functions_ast_exact": [
+    "_inventory",
+    "immutable_template"
+  ]
+}

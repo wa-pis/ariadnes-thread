@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "ruff",
+    "check",
+    "--no-cache",
+    "--config",
+    "/Users/agrudin/dev/my/ariadna/pyproject.toml",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/pure-controls.py"
+  ],
+  "cpu_s_host_recorder": 0.021020999999999998,
+  "elapsed_s": 0.022647750010946766,
+  "maxrss_bytes_host_recorder": 22462464,
+  "pid": 47394,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+}

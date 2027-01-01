@@ -1,0 +1,121 @@
+{
+  "after_actual_result": false,
+  "document_changes": {},
+  "document_review": {
+    "path": null,
+    "sha256": null
+  },
+  "fresh": {
+    "countersign": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json",
+      "sha256": "482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879"
+    },
+    "descriptive_base": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/descriptive-new-base.json",
+      "sha256": "a90ad28dd6e34b27f8d7c9ea1cc2ced439cff671cf87d1d57498dc00938ca77f"
+    },
+    "descriptive_request": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/descriptive-new-request.json",
+      "sha256": "53c65bcef16e724c910991a3ce4f647f61de1552a7b296a2aff34d483af9b400"
+    },
+    "parent_check": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+      "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+    },
+    "parent_run": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+    "prefix": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/checked-prefix.json",
+      "sha256": "86561880dcdb0c153691e2a30ddd138f3334aa633c5034b27e35fb602a87e707"
+    },
+    "published_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+    "qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "science_owner_intent": {
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/intent.json",
+      "sha256": "02a501385b711a6a836f133abdfa801343fab77dd8e095d1f7503636c01db772"
+    },
+    "seed": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/accepted-e47-seed.json",
+      "sha256": "09af9f536219b1c59022bbc31448131b3e9d2fd01a12d7cfbdac4004d23adcf4"
+    },
+    "seed_review": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/seed-review.json",
+      "sha256": "bec5e973d55cc3894a833f1926c612b6ab4f4ea23a6fd65d944d78283954471c"
+    },
+    "starting_plan": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/starting-plan.json",
+      "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+    }
+  },
+  "historical": {
+    "full_root": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+    "local_head": null,
+    "qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": null
+    },
+    "remote_capture": {
+      "process": {
+        "path": null,
+        "sha256": null
+      },
+      "stderr": {
+        "path": null,
+        "sha256": null
+      },
+      "stdout": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "retainer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py",
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0"
+    },
+    "retainer_capture": {
+      "process": {
+        "path": null,
+        "sha256": null
+      },
+      "stderr": {
+        "path": null,
+        "sha256": null
+      },
+      "stdout": {
+        "path": null,
+        "sha256": null
+      }
+    },
+    "retainer_configuration": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "intended_qualification_relative": "docs/adr/experiments/0467-qualification.json",
+  "output": null,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "producer_review": {
+    "path": null,
+    "sha256": null
+  },
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "schema": "ariadna-e47-derived-selection-producer-inputs-v1",
+  "selection": {
+    "axes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "cheaper_scope_inadequacy": "Repeating axes3/4/6 cannot measure the four complementary directions or establish their interaction with the residual blocks. Complement-only measurements cannot supply a coherent fresh seven-coordinate response while the existing three-coordinate model is invalidated at this center. Old derivatives and native observation caches are not transferred as measurements at the new center.",
+    "rationale": "The accepted Pareto T2/T3 pair leaves both target blocks open. Its coordinate response is invalidated at the new accepted center; the previous scope measures only axes3/4/6 and leaves axes0/1/2/5 undefined. A coherent fresh seven-coordinate response is selected to measure complementary leverage and assess full-model rank and adequacy before further corrections."
+  }
+}

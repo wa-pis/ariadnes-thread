@@ -1,0 +1,145 @@
+{
+  "actual_main_executed": false,
+  "canonical_writes": 0,
+  "checks": [
+    {
+      "name": "two-empty-attempts-keep-distinct-source-identities",
+      "passed": true
+    },
+    {
+      "name": "duplicate-target",
+      "passed": true
+    },
+    {
+      "name": "duplicate-source",
+      "passed": true
+    },
+    {
+      "name": "escape-relative",
+      "passed": true
+    },
+    {
+      "name": "absolute-relative",
+      "passed": true
+    },
+    {
+      "name": "dot-directory",
+      "passed": true
+    },
+    {
+      "name": "git-path",
+      "passed": true
+    },
+    {
+      "name": "target-outside-root",
+      "passed": true
+    },
+    {
+      "name": "target-is-root",
+      "passed": true
+    },
+    {
+      "name": "wrong-source-sha",
+      "passed": true
+    },
+    {
+      "name": "source-mutated-before-write",
+      "passed": true
+    },
+    {
+      "name": "source-outside-work",
+      "passed": true
+    },
+    {
+      "name": "source-symlink",
+      "passed": true
+    },
+    {
+      "name": "two-megabyte-limit",
+      "passed": true
+    },
+    {
+      "name": "directory-source",
+      "passed": true
+    },
+    {
+      "name": "freeze-not-released",
+      "passed": true
+    },
+    {
+      "name": "refusals-create-no-target",
+      "passed": true
+    },
+    {
+      "name": "successful-bytes",
+      "passed": true
+    },
+    {
+      "name": "distinct-copied-inodes",
+      "passed": true
+    },
+    {
+      "name": "existing-target-root",
+      "passed": true
+    },
+    {
+      "name": "exclusive-target-no-overwrite",
+      "passed": true
+    },
+    {
+      "name": "attempt-two-preserved",
+      "passed": true
+    },
+    {
+      "name": "exact-file-only-prior-pathspec",
+      "passed": true
+    },
+    {
+      "name": "pathspec-wrong-pin",
+      "passed": true
+    },
+    {
+      "name": "pathspec-duplicate",
+      "passed": true
+    },
+    {
+      "name": "directory-pathspec",
+      "passed": true
+    },
+    {
+      "name": "raw0-streams",
+      "passed": true
+    },
+    {
+      "name": "raw-nonzero",
+      "passed": true
+    },
+    {
+      "name": "raw-stream-substitution",
+      "passed": true
+    },
+    {
+      "name": "three-exact-source-size-exceptions",
+      "passed": true
+    },
+    {
+      "name": "three-exact-target-size-exceptions",
+      "passed": true
+    },
+    {
+      "name": "three-megabyte-exception-bound",
+      "passed": true
+    },
+    {
+      "name": "other-file-has-no-size-exception",
+      "passed": true
+    },
+    {
+      "name": "actual-retention-main-never-called",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "qualification_or_physical_authority": false,
+  "schema": "ariadna-full06-supplement-synthetic-controls-v1"
+}

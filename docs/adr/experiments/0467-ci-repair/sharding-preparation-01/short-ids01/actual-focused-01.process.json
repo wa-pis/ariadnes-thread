@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-m",
+    "pytest",
+    "--offline",
+    "-q",
+    "tests/test_r1_oem_reader.py",
+    "-o",
+    "cache_dir=/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/pytest-cache",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/pytest"
+  ],
+  "cpu_s_host_recorder": 0.178153,
+  "elapsed_s": 0.20355341598042287,
+  "maxrss_bytes_host_recorder": 39747584,
+  "pid": 17283,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "92516653dd7861ea67a7173b6ee336a4081cde272f88beeede4cbb6de64d61b5"
+}

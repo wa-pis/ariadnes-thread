@@ -1,0 +1,66 @@
+{
+  "actual_time_ns": 1798771380619269000,
+  "canonical_targets": [
+    "docs/adr/experiments/0467-qualification",
+    "docs/adr/experiments/0467-base-qualification.json",
+    "docs/adr/experiments/0467-qualification.json"
+  ],
+  "full_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+  "future_actual_authority": {
+    "canonical_qualification": null,
+    "fresh_remote_receipt": null,
+    "frozen_intent": null,
+    "full_result": null,
+    "hosted_ci_verdict": null,
+    "owner_completion_audit": null,
+    "publication_head": null,
+    "requester_identity": null,
+    "retainer_terminal": null,
+    "root_frozen_verdict": null,
+    "source_preflight_receipt": null
+  },
+  "historical_generation_path_not_actual_launch_date": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+  "launcher_byte_identical_full05": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+    "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47"
+  },
+  "native_evidence": "Only genuine Full06 Make fixed/dynamic packages in its own same pytest generation may qualify.",
+  "no_full_intent_freeze_workload_claim_canonical_write": true,
+  "original0465_scoped_inputs_grants_cold_native_proofs_unchanged": true,
+  "original_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bound-01/launch-plan.json",
+    "sha256": "5da3b52c71e223beeabb568b3186ff85541d0542f09c0e9cef7e5952e7b19077"
+  },
+  "requester": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798647661,
+      815876
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 83075,
+    "ppid": 1
+  },
+  "schema": "ariadna-full06-external-support-binding-v1",
+  "status": "PREPARED_NOT_FROZEN_NOT_LAUNCHED",
+  "support_scripts_byte_identical_full05": {
+    "prepare-retention-config.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/prepare-retention-config.py",
+      "sha256": "17cb15d8999d1d8a37e71efc895d516cfc7f388d14c4b572b3d12ab40b5fcca7"
+    },
+    "retain-e47.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/retain-e47.py",
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0"
+    },
+    "validate-full-for-retention-v3.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py",
+      "sha256": "47b1477a38117c120f59ebfe1a1df1180d91e2e7a2fd62e3f4a0fefef99a7f3b"
+    }
+  }
+}

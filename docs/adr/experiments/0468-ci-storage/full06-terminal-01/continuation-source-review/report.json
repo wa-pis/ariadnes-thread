@@ -1,0 +1,93 @@
+{
+  "actual_base_qualification": null,
+  "actual_base_retainer_success": null,
+  "actual_extra_actor_natural_exit": null,
+  "actual_full06_success": null,
+  "author_raws": {
+    "ruff": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/ruff-01.process.json",
+      "sha256": "aabd02cf40ba4d2ce70aacab8e910d673127d53f23709a0a983f4392c9d2ac88"
+    },
+    "static": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/static-checks-01.process.json",
+      "sha256": "f9baf1c25d1da4169e8ef094b1c1c99c7d607e17f257bdfb3060c566aa11ee00"
+    }
+  },
+  "base_members_expansion": "Pinned real successful-retainer members manifest supplies exact file paths; regular-file/size checks replace the one directory path before writing an explicit NUL list. No large payload rehash in this helper.",
+  "canonical_destination_roots_absent": [
+    "docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01",
+    "docs/adr/experiments/0468-ci-storage/full06-operational-01"
+  ],
+  "canonical_retention_executed": false,
+  "canonical_writes": 0,
+  "checks": 2598,
+  "claims_written": 0,
+  "copy_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/copy-plan.json",
+    "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+  },
+  "destination_files_unique": true,
+  "findings": [],
+  "gates_before_first_mkdir_or_write": true,
+  "grounded_source_lines": {
+    "actual_gates": 96,
+    "all_plan_validation_before_write": 183,
+    "exact_base_expansion": 215,
+    "exclusive_copy_and_recheck": 234,
+    "explicit_stage_NUL": 253,
+    "first_mkdir": 230,
+    "individual_publication_docs": 225
+  },
+  "inherited_native_terminal_guard": {
+    "note": "The new helper checks terminal status/PIDs directly; reason=1 is enforced by the pinned base retainer whose actual raw0 capture is mandatory.",
+    "source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py",
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0"
+    },
+    "termination_reason": 1
+  },
+  "limitations": [
+    "This review authenticates only saved small selected files and source logic. Full06/base-Q/base-retainer/extra-actor terminal gates remain actual future inputs.",
+    "No retention helper import, main, actual gates or copy was executed. Only isolated pure path and first freeze-refusal predicates used manufactured in-memory inputs.",
+    "The copy operation is exclusive but not atomic; a later I/O failure preserves partial new copies and a failure report. Existing destination roots refuse retry.",
+    "Root must supply genuine pinned completed receipts and explicitly confirm release after the base retainer last frozen check; a caller-provided root flag is an authorization assertion, not an OS observation.",
+    "Original absolute dependency descriptors remain verbatim and may refer outside the retained tree. No publication, CI, preflight or scientific execution authority follows."
+  ],
+  "maximum_selected_file_bytes": 435711,
+  "original_stage_paths": 777,
+  "original_stage_pathspec": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-first-postterminal-handoff-01/local-x-pathspec.nul",
+    "sha256": "3893fbe8b9fb4954ca121ce1455ca56b0f99d111ac3593ef5a2f499e6826b8a2"
+  },
+  "packet_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/delivery.json",
+    "sha256": "e0a5eaad6ff67cfa5d349898d2cf30a1072010d05fe87cc12ec7ac71ffc77afa"
+  },
+  "preserved_reviewer_attempt": {
+    "raw": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/actual-review-01.process.json",
+      "sha256": "b848502365f502c93a711897ee47ea1b9132924c0c33487d2243eea4ba691ce3"
+    },
+    "reason": "Old canonical retention map uses retained, not target; only the independent reviewer assumption was corrected.",
+    "source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/review.py",
+      "sha256": "4d6778a48e5b761faa08218acdfb18a661237c9b85e83fb47f974c0bb5f925d7"
+    }
+  },
+  "project_native_science_calls": 0,
+  "retention_main_executed": false,
+  "review_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/review-02.py",
+    "sha256": "e8669d1a0f8ec1f280f0939274600218f14a0506ac0d0379b2ff277e7d2bf9c0"
+  },
+  "schema": "ariadna-full06-continuation-retention-independent-source-review-v1",
+  "selected_bytes": 1752093,
+  "selected_files": 218,
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+  },
+  "source_files_unique": true,
+  "source_review_passed": true,
+  "verdict": "CONDITIONAL_SOURCE_PASS_NO_RETENTION_OR_AUTHORITY"
+}

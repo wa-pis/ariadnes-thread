@@ -1,0 +1,119 @@
+--- a/CURRENT_STATE.md
++++ b/CURRENT_STATE.md
+@@ -2,7 +2,7 @@
+ 
+ Updated: 2027-01-01 (Europe/Samara). Keep under 60 lines.
+ 
+-## Current: Pareto pair checked; all-seven plan and derived Q checked
++## Current: Pareto pair checked; repaired full qualification passed
+ 
+ [ADR0466](docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) records the actual Pareto T2/T3 pair on published `6f523137e440defc64d8fa38eab77f4c5bedfa34`, unchanged 184-source `a2dbd04c…` and [Q0465](docs/adr/experiments/0465-qualification.json) `8f545f12…`. Owner exit/audit, genuine original-context parent cold check `0c32d7de…` and independent 691,564-check countersign `482acd7b…` pass. Their source/runtime/raw authority and consumed rights remain immutable.
+ 
+@@ -14,9 +14,9 @@
+ 
+ Result stage published/actual-remote verified at `0b47656641fd924956f07073c8f34a38424b8657`. Q0466 `7ea618ca…`, final-Q cold admission, independent candidate/doc-only checks and genuine new-HEAD zero-arc preflight passed. Exact-head [CI759](https://github.com/wa-pis/ariadnes-thread/actions/runs/52989392437) failed: quality/live passed; portable required step hit the explicit hosted345min timeout after345min13s, mandatory completion verification skipped. Its exact ZIP/raw evidence is preserved externally; final pytest result/JUnit/after snapshot are absent. No CI admission or scientific launch followed.
+ 
+-[ADR0467](docs/adr/0467-partition-portable-ci-with-an-exact-union.md) selects three genuine portable jobs and an exact-union gate; shorter OEM IDs preserve test inputs/assertions. Integrated focused182, OEM88, Ruff and strict OpenSpec passed. Its genuine collection13466 all/12934 portable/532 live/53 archive and reviewed3907/4473/4554 baseline describe the Full05 source generation. [ADR0468](docs/adr/0468-preserve-independent-test-archives-with-cow.md) retains Full05 failure:12801 passed/8 failed/72 setup errors/53 historical skips; live not run. Eight direct ENOSPC failures and72 retry-exhaustion setup errors remain distinct. All80 markers preceded recovery; before==after,184 sources unchanged, natural owner cleanup complete. No Q was minted. Lossless closed-fixture CoW preserves all logical bytes. The bounded consumer-copy repair is integrated;208 focused checks and hosted-scope Ruff pass. Genuine13481 all/12949 portable/532 live/53 archive collection and independently reviewed3907/4488/4554 partitions preserve every prior node and all359 weights. Fresh Full06/full-native qualification and exact-head hosted CI remain pending. Historical Q/preflight/claims remain immutable.
++[ADR0467](docs/adr/0467-partition-portable-ci-with-an-exact-union.md) selects three genuine portable jobs and an exact-union gate; shorter OEM IDs preserve test inputs/assertions. Integrated focused182, OEM88, Ruff and strict OpenSpec passed. Its genuine collection13466 all/12934 portable/532 live/53 archive and reviewed3907/4473/4554 baseline describe the Full05 source generation. [ADR0468](docs/adr/0468-preserve-independent-test-archives-with-cow.md) retains Full05 failure:12801 passed/8 failed/72 setup errors/53 historical skips; live not run. Eight direct ENOSPC failures and72 retry-exhaustion setup errors remain distinct. All80 markers preceded recovery; before==after,184 sources unchanged, natural owner cleanup complete. No Q was minted. Lossless closed-fixture CoW preserves all logical bytes. The bounded consumer-copy repair is integrated;208 focused checks and hosted-scope Ruff pass. Genuine13481 all/12949 portable/532 live/53 archive collection and independently reviewed3907/4488/4554 partitions preserve every prior node and all359 weights. Full06 ended naturally with raw/exit0:12896 portable passes/53 historical skips/532 deselections in11079.21s and532 live passes/12949 deselections in1234.93s. Its before/after snapshots match `36761fcf…`; the184 sources and workflow remain unchanged. The maintained audit passes for same-generation native packages and unchanged claims with zero scientific imports. Base/derived qualification retention, publication/actual remote, all seven hosted jobs and fresh scientific preflight remain pending. Historical Q/preflight/claims remain immutable.
+ 
+-After actual gates, continue all-seven validation and the full campaign automatically without another confirmation or arbitrary quota. E47.7/E47.7f/E47.7g, model validation, actual unreset orbit, closure, physical validation and M3/task3.9 remain open. Periodic automation remains PAUSED. Focused infrastructure checks passed; fresh full qualification of the repaired workflow remains pending.
++After actual gates, continue all-seven validation and the full campaign automatically without another confirmation or arbitrary quota. E47.7/E47.7f/E47.7g/E47.7h, model validation, actual unreset orbit, closure, physical validation and M3/task3.9 remain open. Periodic automation remains PAUSED. The local Full06 PASS leaves the remaining retention, publication, hosted CI and scientific gates open.
+ 
+ The [standing grant](docs/adr/experiments/0460/authorization-update/user-request.txt) and [plan correction](docs/adr/experiments/0465/baseline-evidence/qualification-interruption-01/user-plan-correction.txt) remain active. Preserve d0004-t0001, mission dates, 2000/500 kg, seven controls, engines/forces/kernels/TudatPy/SPICE, exact gap 1e-7, original full T2/conditional T3, seam/profile 10 m /1e-4 m/s /1e-6 kg and actual unreset orbit 1000 m /.01 m/s. Predictions, shared-profile agreement and empirical envelopes are not physical error bounds.
+ 
+--- a/docs/adr/0467-partition-portable-ci-with-an-exact-union.md
++++ b/docs/adr/0467-partition-portable-ci-with-an-exact-union.md
+@@ -2,7 +2,7 @@
+ 
+ Date: 2026-12-31
+ Decision status: accepted
+-Implementation: integrated; focused checks pass; Full05 failed; fresh full and hosted qualification pending
++Implementation: integrated; focused checks and Full06 frozen full pass; qualification retention and hosted CI pending
+ Scope / milestone: E47.7 CI repair and subsequent authorized campaign continuation
+ Base revision: `0b47656641fd924956f07073c8f34a38424b8657`; subsequent reviewed auxiliary changes are not qualified by that revision alone
+ Related OpenSpec: [active requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-exact-e47-regression-coverage-across-portable-shards)
+@@ -101,10 +101,20 @@
+ checks, all old identities and all359 weights; the new complete partitions are
+ 3907/4488/4554. The earlier12934-node baseline above remains historical.
+ 
+-A fresh frozen Full06 Make, same-generation native
+-fixtures, qualified receipt, publication, actual remote, seven-job hosted CI and
+-fresh scientific preflight remain required. Full04/Q0465, Q0466 and its successful
+-zero-arc preflight retain their original identities. They are not Full05 or
+-admission of the repaired workflow. Failed Full05 is preserved separately.
+-E47.7 and actual unreset closure remain open;
+-continue the selected all-seven validation automatically after the new gates.
++Full06 (`numerical-ci-qualification-20261231-06`) finished naturally with
++raw0/exit0/success true. Portable passed12896 tests with53 historical skips and
++532 deselections in11079.21s; live passed532 with12949 deselections in1234.93s.
++Make took12350.609510208s wall/12270.404029s CPU with peak RSS1867415552 bytes.
++Before and after snapshots match `36761fcf…`; the184 scientific sources
++`a2dbd04c…` and workflow `4255118e…` remain unchanged. All six core births are
++gone, native termination is reason1/status0, and the original power assertion
++was released. The additional assertion owner also exited naturally with raw0.
++The maintained audit passed raw0 with empty stderr in9.006948s, verifying
++same-generation native packages, unchanged claims and zero scientific imports.
++
++Base and derived qualification retention, publication, actual remote, all seven
++exact-head hosted jobs and fresh scientific preflight remain required.
++Full04/Q0465, Q0466 and its successful zero-arc preflight retain their original
++identities and authority scope. Failed Full05 remains preserved separately.
++E47.7/E47.7h and actual unreset closure remain open; continue the selected
++all-seven validation automatically after the remaining gates.
+--- a/docs/adr/0468-preserve-independent-test-archives-with-cow.md
++++ b/docs/adr/0468-preserve-independent-test-archives-with-cow.md
+@@ -2,7 +2,7 @@
+ 
+ Date: 2027-01-01 (Europe/Samara)
+ Decision status: accepted
+-Implementation: integrated; focused checks pass; fresh full and hosted qualification pending
++Implementation: integrated; focused checks and Full06 frozen full pass; qualification retention and hosted CI pending
+ Scope / milestone: E47.7 qualification storage; artificial test fixtures only
+ Base revision: published `0b47656641fd924956f07073c8f34a38424b8657` with the reviewed, uncommitted ADR0467 CI repair
+ Related OpenSpec: [active requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md), [tasks](../../openspec/changes/refine-physical-trajectory/tasks.md)
+@@ -83,9 +83,11 @@
+ Revisit if fallback allocation again exceeds available storage, metadata/isolation
+ checks fail, or another platform offers an equally checked independent-copy API.
+ Before another full run, establish adequate headroom and monitor actual failure
+-markers as well as percentage and CPU progress. A new successful frozen full run,
+-its own same-generation native fixtures, exact-head hosted CI and scientific
+-preflight remain mandatory before the selected all-seven E47 continuation.
++markers as well as percentage and CPU progress. Full06 has now supplied the
++successful frozen portable/live full run and its own same-generation native
++checks recorded below. Qualification retention, derived Q, publication,
++exact-head hosted CI and fresh scientific preflight remain mandatory before the
++selected all-seven E47 continuation.
+ 
+ ## Evidence and verification
+ 
+@@ -94,6 +96,7 @@
+ - [Exact completed closed-fixture operations](experiments/0468-ci-storage/full05-closed-fixture-cow/retention-map.json) retain the source preparation, six genuine stage receipts, predecessor controls, guards, private-write probes and full-payload final map. Old fixture payloads remain at their original local paths.
+ - [Independent actual CoW review](experiments/0468-ci-storage/full05-closed-fixture-cow/independent-actual-review-01/report.json):2057 checks pass; recorded full-payload rehash and direct current metadata/private-write reads are distinguished.
+ - [Exact storage-copy evidence](experiments/0468-ci-storage/storage-copy-fix-01/retention-map.json) retains the external implementation, independent84-check review, actual two-copy APFS probe and three private-write payloads, and canonical integration receipts. External26 focused cases and canonical208 combined storage/CI checks pass. Ruff passes for the hosted scope `src tests scripts`; the first overbroad root invocation also scanned historical documentary scripts and its failure is retained.
+-- Genuine new collection passes:13481 all/12949 portable/532 live/53 archive nodes. [Independent baseline checks](experiments/0468-ci-storage/baseline-review-01/retention-map.json) preserve every prior node and all359 weights, retain the exact15 added independent-copy cases and verify disjoint complete partitions3907/4488/4554. The updated baseline is integrated. Full06 portable/live qualification, its own native fixtures, exact-head hosted CI and publication remain pending.
++- Genuine new collection passes:13481 all/12949 portable/532 live/53 archive nodes. [Independent baseline checks](experiments/0468-ci-storage/baseline-review-01/retention-map.json) preserve every prior node and all359 weights, retain the exact15 added independent-copy cases and verify disjoint complete partitions3907/4488/4554. The updated baseline is integrated. Full06 passed the portable/live run and native checks below; exact-head hosted CI and publication remain pending.
+ - [Full06 source and binding preparation](experiments/0468-ci-storage/full06-preparation-01/retention-map.json) retains the unchanged qualified owner launcher/support, fresh requester binding and independent62-check binder review. Passive-observer controls detect all80 actual Full05 failure markers and handle terminal empty process samples without an IndexError. No Full06 result or Q is inferred from preparation.
+-- No all-seven measurement, new physical correction, unreset closure or physical-validation success follows from this storage work. E47.7 remains open under the standing campaign authorization.
++- Actual Full06 (`numerical-ci-qualification-20261231-06`) finished naturally with raw0/exit0/success true:12896 portable passes/53 historical skips/532 deselections in11079.21s;532 live passes/12949 deselections in1234.93s. Make used12350.609510208s wall/12270.404029s CPU with peak RSS1867415552 bytes. Before/after snapshots match `36761fcf…`;184 scientific sources `a2dbd04c…` and workflow `4255118e…` are unchanged. All six core births closed naturally, native reason1/status0 and original power release are recorded, and the extra assertion owner exited naturally with raw0. The maintained audit passed raw0/empty stderr in9.006948s for same-generation native packages and unchanged claims, with zero scientific imports. These measurements do not identify a sole cause of the earlier disk consumption.
++- Base/derived qualification retention, publication/actual remote, all seven exact-head hosted jobs and a fresh scientific preflight remain pending. No all-seven measurement, new physical correction, unreset closure or physical-validation success follows from this storage work. E47.7/E47.7h remain open under the standing campaign authorization.
+--- a/docs/adr/README.md
++++ b/docs/adr/README.md
+@@ -1,5 +1,5 @@
+-- [0468 — Preserve independent test archives with CoW](0468-preserve-independent-test-archives-with-cow.md) — Full05 storage failure and cleanup retained; bounded independent-copy storage repair selected. Fresh full/native qualification and campaign continuation remain pending.
+-- [0467 — Partition portable CI with an exact union](0467-partition-portable-ci-with-an-exact-union.md) — CI759 portable failure retained; three genuine portable jobs and an exact-union gate selected. Focused checks passed; Full05 failed from storage exhaustion, retained in ADR0468. Fresh full/hosted qualification and campaign continuation remain pending.
++- [0468 — Preserve independent test archives with CoW](0468-preserve-independent-test-archives-with-cow.md) — Full05 storage failure and cleanup retained; bounded independent-copy repair and Full06 frozen portable/live/native checks pass. Qualification retention, hosted CI and campaign continuation remain pending.
++- [0467 — Partition portable CI with an exact union](0467-partition-portable-ci-with-an-exact-union.md) — CI759 portable failure retained; three genuine portable jobs and an exact-union gate selected. Focused checks and Full06 frozen portable/live/native checks pass; Full05 failure remains in ADR0468. Qualification retention, all seven hosted jobs and campaign continuation remain pending.
+ 
+ - [0466 — Retain the Pareto pair and select full-response validation](0466-retain-pareto-pair-and-select-full-response-validation.md) — accepted pair and genuine cold/countersign pass;8798 new arcs/zero reuse, unchanged reserve/radius and invalidated new-center model. Seed input review and starting-plan admission pass; the model remains invalidated; conditional 74,794-arc cost. Derived Q0466, final-Q cold admission and independent candidate review pass; canonical retention completed; publication/CI/preflight and full campaign/closure remain open.
+ 
+--- a/openspec/changes/refine-physical-trajectory/tasks.md
++++ b/openspec/changes/refine-physical-trajectory/tasks.md
+@@ -2,7 +2,7 @@
+ 
+ [ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the accepted Pareto pair, genuine cold/countersign and admitted all-seven starting plan. Published `0b476566…`, actual remote, Q0466 and zero-arc preflight pass in their original context; exact-head CI759 portable failed after345min13s. [ADR0467](../../../docs/adr/0467-partition-portable-ci-with-an-exact-union.md) records the prospective exact-union CI repair. Keep E47.7/f/g unchecked. No new all-seven measurement or closure follows from the completed result stage.
+ 
+-- [ ] E47.7h: qualify and publish three genuine portable CI partitions with a required exact-union job and reviewed full inventory, preserving raw process/completion/JUnit identities, actual Conda lock replay, source/frozen checkout, all original tests and historical skips. Verify meaningful substitution/missing/duplicate/cancellation controls and actual saved CI758 replay, focused tests/Ruff/strict OpenSpec, fresh frozen full portable/live Make and same-generation native qualification. Retain CI759 failure and all reviews, publish/remote-verify, require all seven real exact-head hosted jobs and fresh scientific preflight, then automatically continue the selected all-seven validation and full E47.7 campaign. **Focused checks passed:** integrated182, OEM88, Ruff and strict OpenSpec; genuine collection13466 all/12934 portable/532 live/53 archive preserves all mapped old cases plus36 new checks. **Full05 failed:**12801 passed/8 direct ENOSPC failures/72 temporary-directory setup errors/53 skips; live not run, no Q, snapshots equal and owner cleanup complete. [ADR0468](../../../docs/adr/0468-preserve-independent-test-archives-with-cow.md) retains failure and selects bounded independent-copy storage repair. Canonical copy repair,208 combined focused checks and hosted-scope Ruff pass. Genuine new collection13481 all/12949 portable/532 live/53 archive and reviewed3907/4488/4554 partitions preserve all prior cases and359 weights with15 added copy checks. Fresh Full06/full-native qualification and actual seven-job hosted CI remain pending.
++- [ ] E47.7h: qualify and publish three genuine portable CI partitions with a required exact-union job and reviewed full inventory, preserving raw process/completion/JUnit identities, actual Conda lock replay, source/frozen checkout, all original tests and historical skips. Verify meaningful substitution/missing/duplicate/cancellation controls and actual saved CI758 replay, focused tests/Ruff/strict OpenSpec, fresh frozen full portable/live Make and same-generation native qualification. Retain CI759 failure and all reviews, publish/remote-verify, require all seven real exact-head hosted jobs and fresh scientific preflight, then automatically continue the selected all-seven validation and full E47.7 campaign. **Focused checks passed:** integrated182, OEM88, Ruff and strict OpenSpec; genuine collection13466 all/12934 portable/532 live/53 archive preserves all mapped old cases plus36 new checks. **Full05 failed:**12801 passed/8 direct ENOSPC failures/72 temporary-directory setup errors/53 skips; live not run, no Q, snapshots equal and owner cleanup complete. [ADR0468](../../../docs/adr/0468-preserve-independent-test-archives-with-cow.md) retains failure and selects bounded independent-copy storage repair. Canonical copy repair,208 combined focused checks and hosted-scope Ruff pass. Genuine new collection13481 all/12949 portable/532 live/53 archive and reviewed3907/4488/4554 partitions preserve all prior cases and359 weights with15 added copy checks. **Full06 passed:**12896 portable passes/53 historical skips/532 deselections in11079.21s and532 live passes/12949 deselections in1234.93s; Make raw0/exit0/success true, equal before/after snapshots, unchanged184 sources/workflow, natural owner cleanup and maintained same-generation native/claim audit pass with zero scientific imports. Base/derived qualification retention, publication/actual remote, all seven exact-head hosted jobs and fresh scientific preflight remain pending; E47.7h and scientific continuation remain open.
+ 
+ - [x] E47.1: reconcile the existing investigation/328 offline comparisons and actual interrupted E46 state under [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md); verify the nonclaiming saved prefix, immutable claims/raw evidence, authentic center/model source pins, integrated CI-performance history, links/diff and strict OpenSpec. **Verified:** design/custody stage published as `6a08ca2d`, actual origin/dev verified; fresh prefix six events/37 complete observations, zero scientific imports/integrations and unchanged claims. No E46 restart or reusable near8.262-billion-m data inferred from logs.
+ - [x] E47.2: implement joint useful-progress constraints and symmetric closed-block fine/coarse caps with independent Fraction dual-gap/KKT arithmetic, scaling and uncertainty screening. Verify analytic exact optima, rank-deficient and active-bound/fuel cases, closed/zero/boundary blocks, wrong recipe/raw/cap tamper, solver-success insufficiency and identical saved E46/E47 matrix comparisons. Record linear forecasts separately from physical outcomes. **Verified:** independent analytic/Fraction/derivative/tamper controls and [identical saved-matrix comparison](../../../docs/adr/experiments/0460-qualification/cold-saved/comparison.json) passed in the qualified first181 source; forecasts remain linear predictions.

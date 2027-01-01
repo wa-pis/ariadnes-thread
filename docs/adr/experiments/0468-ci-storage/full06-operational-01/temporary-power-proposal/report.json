@@ -1,0 +1,116 @@
+{
+  "actual_power_observation": {
+    "AC_attached": true,
+    "battery_percent": 80,
+    "charging": false,
+    "limitation": "Single current read-only sample; continuous future AC supply is not proved.",
+    "source": "AC Power"
+  },
+  "assertion_started": false,
+  "canonical_writes": 0,
+  "captures": {
+    "man-caffeinate-01": {
+      "process": {
+        "bytes": 512,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-caffeinate-01.process.json",
+        "sha256": "c7f18645e72dd8ff5af870a30a9224e45e70a2afd014bb0a8e3f2e14d427a918"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-caffeinate-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2660,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-caffeinate-01.stdout",
+        "sha256": "7ae465eeef1ed77ae0ca4362322b53ea283bfc878e4f7372a72084ee07c0476f"
+      }
+    },
+    "man-path-01": {
+      "process": {
+        "bytes": 496,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-path-01.process.json",
+        "sha256": "9751ed03631ac97498c2bc8d53d8390523bcf9ef4a7928c6918bbd4899010fab"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-path-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 33,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/man-path-01.stdout",
+        "sha256": "264a49c060ef8cf5fa6bbca5523655046637e838bc90c35a4893609f1e036ee2"
+      }
+    },
+    "pmset-batt-01": {
+      "process": {
+        "bytes": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/pmset-batt-01.process.json",
+        "sha256": "f838d9b652c118aa9b72f27cd9724cf4eb30d8c3963c12ac69d9d2727dc7c0c3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/pmset-batt-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 107,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/pmset-batt-01.stdout",
+        "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+      }
+    }
+  },
+  "evidence_review_completed": true,
+  "installed_manual": {
+    "bytes": 2007,
+    "path": "/usr/share/man/man8/caffeinate.8",
+    "sha256": "dcde2d301a6be6151afc331cbb5ab3b855e2e7a2a88c9a7db2e58c8195d33711"
+  },
+  "limits": [
+    "Manual semantics make -s applicable to the observed AC source, but this proposal does not demonstrate that it will block every OS-directed or externally forced sleep transition.",
+    "The recorded Maintenance Sleep and later wake are established facts. Why that sleep was allowed with the existing -i assertion remains unknown; the semantic distinction does not by itself prove the historical cause.",
+    "No new assertion was started. No settings, display/user-activity flags, native owner actions, qualification steps or claims were changed."
+  ],
+  "manual_semantics": {
+    "-i": "Prevents idle system sleep.",
+    "-s": "Prevents system sleep; valid only while running on AC power.",
+    "-w PID": "Waits for the specified process to exit and releases the assertion on that exit; ignored if a utility command is supplied."
+  },
+  "minimal_proposed_argv_not_executed": [
+    "/usr/bin/caffeinate",
+    "-s",
+    "-w",
+    "46628"
+  ],
+  "native_action_or_signal": false,
+  "plain_manual": {
+    "bytes": 2244,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/caffeinate-man-plain.txt",
+    "sha256": "7c85557254fd85d003c1c632e588ce829ad9485bf8d433a62c6271291abd48e0"
+  },
+  "proposed_target": {
+    "expected_kernel_birth": [
+      1798771547,
+      610622
+    ],
+    "identity_role": "Maintained Full06 one_shot observer; no PID-only assumption of current liveness.",
+    "pid": 46628,
+    "required_before_any_root_execution": "Reconfirm this exact live kernel birth from the current maintained observer immediately before starting; refuse stale/reused PID.",
+    "saved_identity_operand": {
+      "bytes": 12951,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0095.json",
+      "sha256": "d12698f15b7fb23a389f2d0b9d402ca956060ed57d5c99627da58e5b486eaf75"
+    }
+  },
+  "saved_manual": {
+    "bytes": 2007,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/caffeinate.installed.8",
+    "sha256": "dcde2d301a6be6151afc331cbb5ab3b855e2e7a2a88c9a7db2e58c8195d33711"
+  },
+  "schema": "ariadna-full06-temporary-power-assertion-readonly-proposal-v1",
+  "scope": "One temporary auxiliary PreventSystemSleep assertion for the already-running observer lifetime, on current AC power. Existing native owner, controller, worker and existing-idle assertion are unchanged.",
+  "self_ending_contract": "No utility command, schedule or arbitrary timeout. The -w target natural exit releases this proposed assertion; record its actual PID/assertion and natural raw exit if root later executes it.",
+  "settings_changed": false,
+  "user_activity_or_display_forced": false
+}

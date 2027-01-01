@@ -1,0 +1,37 @@
+...................................F..                                   [100%]
+=================================== FAILURES ===================================
+________ test_exact_call_skip_remains_admitted_with_completed_teardown _________
+
+proof = (<module 'ci_shards' from '/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prot...n-20261229/ci-portable-sharding-preparation-02/manufactured-basetemp-03/test_exact_call_skip_remains_a0/weights.json'))
+
+    def test_exact_call_skip_remains_admitted_with_completed_teardown(proof) -> None:
+        helper, _, _, roots, weights = proof
+        root = roots[0]
+        path = root / "pytest/summary.json"
+        summary = helper.read(path)
+        node = next(node for node, phases in summary["reports"].items() if phases.get("call") == "passed")
+        summary["reports"][node]["call"] = "skipped"
+        put(path, summary)
+        tree = ET.parse(root / "junit.xml")
+        ET.SubElement(tree.findall(".//testcase")[0], "skipped")
+        tree.write(root / "junit.xml", encoding="utf-8")
+>       helper.validate_shard(root, 0, weights)
+
+e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/tests/test_ci_shards.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shards.py:124: in validate_shard
+    need(all(checks.values()), "failed or incomplete shard: " + repr(checks))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = False
+message = "failed or incomplete shard: {'four_full_inventories': True, 'original_command': True, 'pytest_success': True, 'comple...tual_shard': True, 'same_tools': True, 'tools_match_measured_source': True, 'raw_recorded_environment_replayed': True}"
+
+    def need(value: object, message: str) -> None:
+        if not value:
+>           raise ValueError(message)
+E           ValueError: failed or incomplete shard: {'four_full_inventories': True, 'original_command': True, 'pytest_success': True, 'complete': True, 'exact_ordered_shard': True, 'all_reports_bound': True, 'junit_complete': True, 'junit_unique_exact_identities_and_outcomes': True, 'at_least_one_pass': False, 'checkout_unchanged': True, 'exact_head': True, 'same_run': True, 'actual_shard': True, 'same_tools': True, 'tools_match_measured_source': True, 'raw_recorded_environment_replayed': True}
+
+e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shards.py:26: ValueError
+=========================== short test summary info ============================
+FAILED ../../../dev::test_exact_call_skip_remains_admitted_with_completed_teardown
+1 failed, 37 passed in 0.48s

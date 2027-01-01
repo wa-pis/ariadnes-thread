@@ -1,0 +1,90 @@
+{
+  "actual_clone_calls": [
+    {
+      "actual_clonefile_returned_success": true,
+      "destination": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/first/controls.tar.gz",
+      "fallback_used": false,
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/source/controls.tar.gz"
+    },
+    {
+      "actual_clonefile_returned_success": true,
+      "destination": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/second/controls.tar.gz",
+      "fallback_used": false,
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/source/controls.tar.gz"
+    }
+  ],
+  "rows": [
+    {
+      "atime_ns": 1798770203752179670,
+      "birthtime_ns": 1700000001000000000,
+      "blocks": 16384,
+      "ctime_ns": 1798770203747393372,
+      "dev": 16777232,
+      "ino": 128680228,
+      "nlink": 1,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/source/controls.tar.gz",
+      "preserved": {
+        "acl_lines": [],
+        "flags": 0,
+        "gid": 20,
+        "mode": 416,
+        "mtime_ns": 1700000001000000000,
+        "uid": 501,
+        "xattrs_hex": {
+          "com.apple.provenance": "010200c87b6363f63494d7",
+          "org.ariadna.fixture-copy-probe": "66726573682d6172746966696369616c2d6f6e6c79"
+        }
+      },
+      "sha256": "b16bd32b101132fd0102461bc75ea65442c37293ac881ae953486c8ac26a7388",
+      "size": 8388608
+    },
+    {
+      "atime_ns": 1798770203752179670,
+      "birthtime_ns": 1700000001000000000,
+      "blocks": 16384,
+      "ctime_ns": 1798770203754485568,
+      "dev": 16777232,
+      "ino": 128680234,
+      "nlink": 1,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/first/controls.tar.gz",
+      "preserved": {
+        "acl_lines": [],
+        "flags": 0,
+        "gid": 20,
+        "mode": 416,
+        "mtime_ns": 1700000001000000000,
+        "uid": 501,
+        "xattrs_hex": {
+          "com.apple.provenance": "010200c87b6363f63494d7",
+          "org.ariadna.fixture-copy-probe": "66726573682d6172746966696369616c2d6f6e6c79"
+        }
+      },
+      "sha256": "b16bd32b101132fd0102461bc75ea65442c37293ac881ae953486c8ac26a7388",
+      "size": 8388608
+    },
+    {
+      "atime_ns": 1798770203752179670,
+      "birthtime_ns": 1700000001000000000,
+      "blocks": 16384,
+      "ctime_ns": 1798770203754763487,
+      "dev": 16777232,
+      "ino": 128680236,
+      "nlink": 1,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/second/controls.tar.gz",
+      "preserved": {
+        "acl_lines": [],
+        "flags": 0,
+        "gid": 20,
+        "mode": 416,
+        "mtime_ns": 1700000001000000000,
+        "uid": 501,
+        "xattrs_hex": {
+          "com.apple.provenance": "010200c87b6363f63494d7",
+          "org.ariadna.fixture-copy-probe": "66726573682d6172746966696369616c2d6f6e6c79"
+        }
+      },
+      "sha256": "b16bd32b101132fd0102461bc75ea65442c37293ac881ae953486c8ac26a7388",
+      "size": 8388608
+    }
+  ]
+}

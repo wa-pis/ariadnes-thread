@@ -1,0 +1,37 @@
+{
+  "base_source": {
+    "bytes": 12012,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/base/tests/test_r1_oem_reader.py",
+    "sha256": "1e6df59fe6f72a8ee101a30a69b3563828e2d0ce376b9aaef6f173b495e2c836"
+  },
+  "members": {
+    "bytes": 3711,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/members.json",
+    "sha256": "dda96181972bcc66bf40b3429258ee1d0a6566dc0379742fa0b4e87b716b23b9"
+  },
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01",
+  "patch": {
+    "bytes": 635,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/ids-only.patch",
+    "sha256": "de3dc40707e4d0b61f4dc35773738c595d45cb3e0608d2a5933811b9a69a5fa5"
+  },
+  "preparation_process": {
+    "bytes": 626,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/prepare-01.process.json",
+    "sha256": "40d80601f0c8ae8f88c1abbc0f69f7311877b8944800c325d1da50542aacee62"
+  },
+  "prospective_source": {
+    "bytes": 12159,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/prospective/tests/test_r1_oem_reader.py",
+    "sha256": "c512d52094ff3ad987d5f9a4b1ee9ba9cb0018f8e8ebabfa226b0d940f25bc4b"
+  },
+  "report": {
+    "bytes": 4681,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-short-oem-parameter-ids-prospective-01/report.json",
+    "sha256": "aa37bd162847c544132a2fb54f9a1bb91b5efb64dab127a9c9a4197d1c710db1"
+  },
+  "schema": "ariadna-ci759-short-oem-parameter-ids-delivery-v1",
+  "scope": "External prospective source-only patch; no canonical changes, tests, imports, API calls or current qualification/CI/science changes.",
+  "status": "EXTERNAL_PROSPECTIVE_SOURCE_ONLY_NOT_APPLIED",
+  "verification": "Whole-module AST equality after removing only added ids keyword; unchanged exact matrix text and referenced data pins."
+}

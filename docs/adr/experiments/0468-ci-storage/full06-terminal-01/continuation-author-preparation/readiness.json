@@ -1,0 +1,67 @@
+{
+  "actual_base_retainer_success": null,
+  "actual_extra_actor_natural_exit": null,
+  "actual_full06_baseQ": null,
+  "actual_full06_success": null,
+  "canonical_retention_executed": false,
+  "canonical_writes": 0,
+  "config_template": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/config.template.json",
+    "sha256": "f5f45c6abce1e6e6ce15854e1039fde653357ae20d6e68daf5c3225a990eccd9"
+  },
+  "copy_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/copy-plan.json",
+    "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+  },
+  "copy_roots": [
+    "docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01",
+    "docs/adr/experiments/0468-ci-storage/full06-operational-01"
+  ],
+  "expected_total_new_files_if_no_plan_change": 225,
+  "future_addition_bytes": null,
+  "future_copy_additions": {
+    "filled_actual_root_config": 1,
+    "generated_retention_map": 1,
+    "genuine_extra_actor_capture": 3,
+    "reviewed_source_and_plan": 2
+  },
+  "helper_main_executed": false,
+  "independent_review": null,
+  "index_or_claim_writes": 0,
+  "local_x_rule": "Use produced external local-x-pathspec.nul only after root review. It expands the old future base directory using actual retained base members and appends every verified new file; no recursive git add. Original777 pathspec remains unchanged. Additional actual publication docs must be supplied explicitly, including ROADMAP/ADR0466 if changed.",
+  "project_or_native_or_science_calls": 0,
+  "required_actual_values": [
+    "Real Full06 result/owner/native terminal SHA after natural success and cleanup",
+    "Real successful base-retainer config+raw process/stdout/stderr SHA; root last-frozen release flag",
+    "Actual new0467 baseQ+members SHA",
+    "Original self-ending caffeinate assertion raw process/stdout/stderr SHA",
+    "Optional exact current nine-publication-document descriptors to append when actually changed"
+  ],
+  "retention_argv_template": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "--config",
+    "<ROOT_FILLED_ABSOLUTE_CONFIG_PATH>",
+    "--config-sha256",
+    "<ACTUAL_CONFIG_SHA256>",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-actual-01",
+    "--copy"
+  ],
+  "schema": "ariadna-full06-continuation-retention-source-preparation-v1",
+  "scope_limits": [
+    "Existing canonical0468/full06-preparation-01 remains byte-unchanged and is referenced, not recopied.",
+    "Every selected original file is copied verbatim; absolute dependency descriptors remain original and may refer outside the retained tree.",
+    "Historical pending claims in reports remain historical. This curation provides no qualification, publication, CI, preflight or physical execution authority.",
+    "No whole WORK scan, archive reads, protected parent reads, project imports, OS calls or actual retention were performed.",
+    "Base large payload bytes are not rehashed by this copy helper; successful authentic base-retainer manifest supplies their exact path/hash authority and lstat/size are checked before pathspec expansion."
+  ],
+  "selected_bytes": 1752093,
+  "selected_file_count": 218,
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+  },
+  "status": "SOURCE_PREPARATION_ONLY_NO_RETENTION_EXECUTED"
+}

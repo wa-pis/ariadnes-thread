@@ -1,0 +1,40 @@
+{
+  "actual_baseQ": null,
+  "actual_base_retainer_success": null,
+  "actual_extra_actor_natural_exit": null,
+  "actual_full06_success": null,
+  "canonical_retention_authorized": false,
+  "canonical_writes": 0,
+  "checks": 2598,
+  "file_count": 11,
+  "helper_main_executed": false,
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/members.json",
+    "sha256": "c1a993fc340cdab0c7faca32bc8a3516280c64b875cbdae7826c90c221a89139"
+  },
+  "raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/actual-review-02.process.json",
+    "sha256": "121097d7656cff909ef6a65f90900f86d1b9cdb6bb1827d8160a01befa6121a8"
+  },
+  "raw_stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/actual-review-02.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw_stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/actual-review-02.stdout",
+    "sha256": "81d995ad33c2f736fc477ee03404554fb14238d7a7ec9ba43d955f15a132ed23"
+  },
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/report.json",
+    "sha256": "904469fcf4958de938eb59fdb4d25e3ed4ac58d5070f85a11cb950051192ca32"
+  },
+  "schema": "ariadna-full06-continuation-retention-independent-review-delivery-v1",
+  "selected_bytes": 1752093,
+  "selected_files": 218,
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-independent-source-review-01/review-02.py",
+    "sha256": "e8669d1a0f8ec1f280f0939274600218f14a0506ac0d0379b2ff277e7d2bf9c0"
+  },
+  "total_bytes": 415843,
+  "verdict": "CONDITIONAL_SOURCE_PASS_NO_RETENTION_OR_AUTHORITY"
+}

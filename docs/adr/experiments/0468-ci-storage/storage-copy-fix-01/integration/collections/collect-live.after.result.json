@@ -1,0 +1,155 @@
+{
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-m",
+    "pytest",
+    "-p",
+    "ci_report",
+    "--collect-only",
+    "-q",
+    "-m",
+    "live"
+  ],
+  "elapsed_s": 2.3584144590131473,
+  "resources": {
+    "host": {
+      "after": {
+        "affinity_cpus": null,
+        "cgroup_path": "/sys/fs/cgroup",
+        "clock_ticks_per_second": 100,
+        "files": {},
+        "limits": [
+          "Guest-reported hardware is not physical-provider attestation.",
+          "VM/cgroup counters can include other runner work; ancestors may impose additional constraints.",
+          "No cache clearing, affinity changes, thread tuning or quota modification is performed."
+        ],
+        "logical_cpus": 14,
+        "monotonic_s": 199241.098340333,
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "recorded_at_utc": "2027-01-01T02:33:16.648709+00:00",
+        "thread_environment": {
+          "BLIS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null,
+          "NUMEXPR_NUM_THREADS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "unavailable": {
+          "/proc/cpuinfo": "FileNotFoundError: 2",
+          "/proc/diskstats": "FileNotFoundError: 2",
+          "/proc/loadavg": "FileNotFoundError: 2",
+          "/proc/meminfo": "FileNotFoundError: 2",
+          "/proc/pressure/cpu": "FileNotFoundError: 2",
+          "/proc/pressure/io": "FileNotFoundError: 2",
+          "/proc/pressure/memory": "FileNotFoundError: 2",
+          "/proc/self/cgroup": "FileNotFoundError: 2",
+          "/proc/stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.max": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.pressure": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpuset.cpus.effective": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/io.pressure": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/io.stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.current": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.events": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.peak": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.pressure": "FileNotFoundError: 2"
+        }
+      },
+      "before": {
+        "affinity_cpus": null,
+        "cgroup_path": "/sys/fs/cgroup",
+        "clock_ticks_per_second": 100,
+        "files": {},
+        "limits": [
+          "Guest-reported hardware is not physical-provider attestation.",
+          "VM/cgroup counters can include other runner work; ancestors may impose additional constraints.",
+          "No cache clearing, affinity changes, thread tuning or quota modification is performed."
+        ],
+        "logical_cpus": 14,
+        "monotonic_s": 199238.740031541,
+        "platform": "macOS-27.2.1-arm64-arm-64bit",
+        "recorded_at_utc": "2027-01-01T02:33:14.290381+00:00",
+        "thread_environment": {
+          "BLIS_NUM_THREADS": null,
+          "MKL_NUM_THREADS": null,
+          "NUMEXPR_NUM_THREADS": null,
+          "OMP_NUM_THREADS": null,
+          "OPENBLAS_NUM_THREADS": null,
+          "VECLIB_MAXIMUM_THREADS": null
+        },
+        "unavailable": {
+          "/proc/cpuinfo": "FileNotFoundError: 2",
+          "/proc/diskstats": "FileNotFoundError: 2",
+          "/proc/loadavg": "FileNotFoundError: 2",
+          "/proc/meminfo": "FileNotFoundError: 2",
+          "/proc/pressure/cpu": "FileNotFoundError: 2",
+          "/proc/pressure/io": "FileNotFoundError: 2",
+          "/proc/pressure/memory": "FileNotFoundError: 2",
+          "/proc/self/cgroup": "FileNotFoundError: 2",
+          "/proc/stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.max": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.pressure": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpu.stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/cpuset.cpus.effective": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/io.pressure": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/io.stat": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.current": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.events": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.peak": "FileNotFoundError: 2",
+          "/sys/fs/cgroup/memory.pressure": "FileNotFoundError: 2"
+        }
+      },
+      "cgroup_cpu_stat_delta": null,
+      "elapsed_s": 2.3583087919978425,
+      "limits": [
+        "Whole-VM and cgroup counters are not exclusive process/test costs.",
+        "Raw snapshots remain authoritative; missing counters are unavailable, never zero."
+      ]
+    },
+    "process": {
+      "available": true,
+      "counter_regression_observed": false,
+      "interval": {
+        "reaped_children": {
+          "input_blocks": 0,
+          "involuntary_context_switches": 25,
+          "major_faults": 1,
+          "minor_faults": 32307,
+          "output_blocks": 0,
+          "system_cpu_s": 0.13384200000000002,
+          "user_cpu_s": 2.22072,
+          "voluntary_context_switches": 5
+        },
+        "self": {
+          "input_blocks": 0,
+          "involuntary_context_switches": 11,
+          "major_faults": 0,
+          "minor_faults": 265,
+          "output_blocks": 0,
+          "system_cpu_s": 0.0029829999999999995,
+          "user_cpu_s": 0.024092000000000002,
+          "voluntary_context_switches": 7
+        }
+      },
+      "lifetime_maxrss_bytes": {
+        "reaped_children": {
+          "after": 303841280,
+          "before": 303841280
+        },
+        "self": {
+          "after": 31391744,
+          "before": 31326208
+        }
+      },
+      "limits": [
+        "SELF counters include this process's reporting work.",
+        "CHILDREN includes children/descendants reaped during the interval; running children are omitted.",
+        "RSS values are process-lifetime high-water observations, not interval peaks, deltas or sums.",
+        "Block counts are OS accounting, not unique physical bytes or device latency."
+      ]
+    }
+  },
+  "returncode": 0
+}

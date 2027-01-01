@@ -1,0 +1,109 @@
+{
+  "CI_API_calls_by_this_preparation": 0,
+  "CI_changes_or_cancellation": 0,
+  "ast_parsed": true,
+  "baseline_inventories": {
+    "all": 13430,
+    "archive": 53,
+    "live": 532,
+    "portable": 12898
+  },
+  "baseline_portable_nodes": 12898,
+  "canonical_patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prospective-canonical.patch",
+    "sha256": "5677a3760f15f6bef96416fe5e4312f5322c0ba320a9e330c3c8d44f7221a8f7"
+  },
+  "canonical_writes": 0,
+  "claims": 0,
+  "cost_limits": [
+    "CI758 setup/call/teardown phase wall totals are scheduling weights only, not currentCI759 durations, hardware causes, predictions or speedup claims.",
+    "Three environments, four-inventory collections, native smoke, source snapshots and session fixtures duplicate overhead; whole files cannot split internal serial work.",
+    "Job/test timeouts remain existing345/360 portable and60/90 live; no tolerance increase.",
+    "Prototype/runtime/action integration has not executed; no action security audit or future runner compatibility guarantee is asserted."
+  ],
+  "coverage_contract": [
+    "Every shard first collects and validates unchanged all/portable/live/archive inventories.",
+    "Exact 12898-node reviewed portable baseline fingerprint is mandatory; file assignment cannot remove or add a node.",
+    "One whole test file belongs to exactly one deterministic weight-balanced partition; original order within its files retained.",
+    "Each shard runs genuine pytest offline through unchanged runner.run/ci_report, preserves raw result/streams/JUnit/resources and before/after checkout.",
+    "Actual summary exit0/complete/order/reports, original command, full inventory, JUnit and unchanged checkout must independently replay.",
+    "Required union job downloads all three exact same-run artifacts, replays all raw shard reports, compares all four inventories, source snapshots and recorded Conda inventory, and proves disjoint exact union.",
+    "Aggregate checks quality, all four regression matrix jobs and union success; seven-job API validator requires their real names and mandatory real steps.",
+    "No continue-on-error, fake success, retries, collection exclusions, skip/xfail changes or weaker counts are introduced."
+  ],
+  "current_Q_preserved": "7ea618cabbc259cea01545c530f5574e6995bc60290c47f5ec671237b99f2c6c",
+  "current_head_preserved": "0b47656641fd924956f07073c8f34a38424b8657",
+  "current_preflight_preserved": "38fc (root-owned actual receipt)",
+  "download_dependency_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-download-artifact-pin-review-01/delivery.json",
+    "sha256": "8ff2c8d84be465fdd5475164ae93ff7d4d80894cff5c6d432a76cf72c2238b2a"
+  },
+  "download_dependency_members_rehashed": 24,
+  "download_input_contract": "Three exact same-run artifact names to three distinct paths; no merge/flatten/cross-run token; default digest mismatch errors; v4+ immutable uploaded artifacts supported by official README.",
+  "new_required_real_jobs": [
+    "Python quality",
+    "live regression",
+    "portable shard 1 regression",
+    "portable shard 2 regression",
+    "portable shard 3 regression",
+    "portable complete union",
+    "Python quality and scientific tests"
+  ],
+  "original_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/hosted-ci-gate-current.py",
+    "sha256": "9b87c05403367b834ff0d1f01dd72e6e04ae00f7c296ee2b204cef6a8775b620"
+  },
+  "pass_verdict_or_authority_issued": false,
+  "project_or_native_or_qualification_runs": 0,
+  "prospective_validator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prospective-hosted-ci-gate.py",
+    "sha256": "7685f0c414ce6bb7d6f7d7dc093aac341771c7c7d3c2d2483816a2ca9c01fefd"
+  },
+  "prototype_executed": false,
+  "prototype_files": {
+    ".github/workflows/ci.yml": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prototype/.github/workflows/ci.yml",
+      "sha256": "7b5f564a7f373e13c399fabbf30b8464d13d4eafc92c8e6c7448777ba0ef3b40"
+    },
+    "scripts/ci_portable_shard_weights.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prototype/scripts/ci_portable_shard_weights.json",
+      "sha256": "a98c3c9a646d90e583d11de567b29525a61fef303c40fa4e7e57b1debab003b3"
+    },
+    "scripts/ci_shards.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prototype/scripts/ci_shards.py",
+      "sha256": "db6c49f7684b44c48ac505c25182b61d699259fb20d549aaf2af21703b57d6fd"
+    }
+  },
+  "qualification_pending": [
+    "Root actual decision to adopt after currentCI outcome/headroom evidence.",
+    "Independent source review and meaningful new/updated sharding coverage/cancellation/failure tests, including current test_ci_observability.py:968/971 old two-needs assertions. No tests were written or run here.",
+    "Reviewed baseline rebinding/extension if tests or parameter IDs change; preserve all original coverage, no silent automatic acceptance.",
+    "Fresh full qualification of active workflow/auxiliary scripts and exact new source/head inventory.",
+    "Future root CI admission/materializer pins must use the prospective new workflow hash, seven actual job IDs and new validator SHA; current9b87/four-job gates remain unchanged.",
+    "Actual seven-job hosted CI, union artifact verification and ordinary genuine preflight/launch gates; no existing Q or preflight is relabelled."
+  ],
+  "saved_data_exact_disjoint_union": true,
+  "saved_data_partition_files": [
+    121,
+    119,
+    119
+  ],
+  "saved_data_partition_nodes": [
+    4172,
+    4162,
+    4564
+  ],
+  "saved_data_preview": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/saved-data-scheduling-preview.json",
+    "sha256": "d92735ff5075e25ec14421b6563a150a4d0c26b5ddb16bd1ca6f07de3e9920ee"
+  },
+  "schema": "ariadna-ci-three-portable-shards-source-preparation-v1",
+  "source_only_checks": "No prototype import/run/verify/union or validator invocation; saved-data partition arithmetic and AST/YAML syntax only.",
+  "status": "CONDITIONAL_EXTERNAL_PROTOTYPE_NOT_ADOPTED_NOT_CURRENT_LAUNCH_GATE",
+  "tests_run": 0,
+  "validator_patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prospective-validator.patch",
+    "sha256": "94879436e7ea10d912d5904d73f56c16e69f55ed340a4a52a111e6e1e4dd3f70"
+  },
+  "workflow_syntax": "parsed with PyYAML; no workflow execution"
+}

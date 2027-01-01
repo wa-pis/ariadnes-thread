@@ -1,0 +1,156 @@
+{
+  "actual_hash_preflight": {
+    "bytes": 2963,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/hash-preflight.json",
+    "sha256": "6ab1c3452b4730758f04a9db33b2a9b96a6df403e2b7f1967b7d001eb8a8a7f4"
+  },
+  "actual_payloads": {
+    "bytes_each": 552317160,
+    "cohort_counts": [
+      8,
+      21
+    ],
+    "count": 29,
+    "independent_inode_count": 29,
+    "payload_sha256_values": [
+      "4851d26dbf59eb804476efe716227fbb344ac8a8b50f5496dac2b5c7c82e8f8d",
+      "9f9a85775b2b074d5daec697b0989c6cef0cfe6a1aa90b4e3a61215b35ce7426"
+    ],
+    "total_logical_bytes": 16017197640,
+    "total_reported_st_blocks_bytes": 16017309696
+  },
+  "birth_probe_after": {
+    "bytes": 2493,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/old-births-after.json",
+    "sha256": "ee6431ee126928a57f5fbd5b688308f2df086e6f3d95d638d7c224fd8e9be251"
+  },
+  "birth_probe_before": {
+    "bytes": 2493,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/old-births-before.json",
+    "sha256": "8738eafb9fb6af1122268c44d12437971c1a6bf19a5474f67f8101c57071563f"
+  },
+  "cohort_source_preparation_passed": true,
+  "full05_quiescence": {
+    "natural_failed_Make": {
+      "exit_code": 2,
+      "raw_wait_status": 512
+    },
+    "no_full05_Q": true,
+    "no_historical_birth_invented_for_advisory_PIDs": true,
+    "saved_owner_completion_cleanup_absent": true,
+    "saved_power_assertion_released": true,
+    "scope": "Saved genuine terminal receipts plus exact bounded proc_pidinfo probes; no process/global-FD enumeration.",
+    "six_exact_original_births_absent_before_after": true,
+    "three_advisory_descendant_PIDs_ESRCH_before_after": true
+  },
+  "known_births": {
+    "bytes": 4157,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/known-full05-births.json",
+    "sha256": "1b77bee68941389e94996db2b3fd1b0f8df8e2206268016633cf95a03722902d"
+  },
+  "limitations": [
+    "Reported st_blocks may include shared extents; no advance physical saving promise.",
+    "Each cohort requires its own fresh inspect/control; insufficient control netfree blocks its bulk.",
+    "Only OS-assigned provenance VALUE on a replaced new inode may differ; all other held metadata stays exact.",
+    "These files are retained closed artificial portable fixture archives; no deletion/disposability claim."
+  ],
+  "no_clone_control_bulk_executed": true,
+  "no_original_fixture_canonical_index_support_Full05_science_claim_mutation": true,
+  "physical_execution_authorized_by_this_report": false,
+  "proposal": {
+    "bytes": 5595,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-proposal.json",
+    "sha256": "b5cf26572f2e9e53de936ca2bbb1715c065b69e1a6ca0650e3e0ad1377864514"
+  },
+  "prospective_limit": {
+    "control_replacements": [
+      1,
+      1
+    ],
+    "cross_cohort_operations": false,
+    "duplicate_logical_bytes": 14912563320,
+    "fresh_receipt_hash_operands": "UNFILLED until actual successful per-cohort stages",
+    "future_bulk_replacements": [
+      6,
+      19
+    ],
+    "measured_or_guaranteed_reclaimed_bytes": null,
+    "metadata_normalization": false,
+    "minimum_each_control_net_free_bytes": 268435456,
+    "two_separate_anchors": true
+  },
+  "protected_after": {
+    "bytes": 45585,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/protected-after.json",
+    "sha256": "5fc7a558f26e15e60aaa138bc8bbd11789c3a370110e68b74dccfdd419e98c76"
+  },
+  "protected_before": {
+    "bytes": 45553,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/protected-before.json",
+    "sha256": "755fd4401c5f5d182bc3acf2cc1b3a56697c8c498288253d91c76f21abfe0a4d"
+  },
+  "raw_captures": [
+    {
+      "cpu_s": 6.074184000000001,
+      "elapsed_s": 6.950983416027157,
+      "maxrss_bytes": 75317248,
+      "process": {
+        "bytes": 660,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/hash-preflight-process.process.json",
+        "sha256": "346418937a264b11c71730ee23c3a81d4d20de3d599dd8b5551b0141fb84e879"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/hash-preflight-process.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2840,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/hash-preflight-process.stdout",
+        "sha256": "ae2a2ba950e30260eb5c56a95ef62d2a84a3a90e04c2c0d02c9134f677d7cf3d"
+      }
+    },
+    {
+      "cpu_s": 0.036280999999999994,
+      "elapsed_s": 0.03777900000568479,
+      "maxrss_bytes": 20627456,
+      "process": {
+        "bytes": 666,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/prepare-cohorts-process.process.json",
+        "sha256": "c8204db0cdbd652be958b7d8d54c873753ba798ba6ca022b5231fe7a14d5a6fc"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/prepare-cohorts-process.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 325,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/prepare-cohorts-process.stdout",
+        "sha256": "4723ba3797f87bf7d480f5d5404fa573d36bbb12882936e10c9e052d88991ad3"
+      }
+    }
+  ],
+  "read_only_hash_preflight_passed": true,
+  "root_independent_review_pending": true,
+  "schema": "ariadna-full05-closed-archive-cohort-preparation-report-v1",
+  "scope": "Only exact29 Full02 plan suffixes with literal Full05 root substitution; no broad path scan.",
+  "source_context": {
+    "bytes": 2418,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/source-context.json",
+    "sha256": "88722d627ceb119cd07c060413acb63eea19fdbd7f10b0b3682b58ba71c239fd"
+  },
+  "source_proofs": [
+    {
+      "bytes": 2934,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/source-substitution-proof.json",
+      "sha256": "7406f3dc6b976a815b5f1f4bbea85a36fe7994a14db38cdc534852e3f553e7b1"
+    },
+    {
+      "bytes": 2940,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/source-substitution-proof.json",
+      "sha256": "8356b6bc46bd39e0c1dd4aa8e7d7bad82e82bdd5256763a6c4983da95e65e9a8"
+    }
+  ],
+  "time_ns": 1798770284361291000
+}

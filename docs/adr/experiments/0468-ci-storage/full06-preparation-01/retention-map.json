@@ -1,0 +1,352 @@
+{
+  "bytes": 378843,
+  "file_count": 57,
+  "full_intent_or_workload_launched": false,
+  "members": [
+    {
+      "bytes": 2009,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/README.md",
+      "sha256": "8fbb03aa426d2ff23e8113bf1515be951bfe17ae49cb8540ee9a0e1938b4a085",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/README.md"
+    },
+    {
+      "bytes": 11309,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/bind-full06.py",
+      "sha256": "1fe9b90bca0a20d330a87b325e01c4137c2f83f7759e08a711d3d08c23a7847e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bind-full06.py"
+    },
+    {
+      "bytes": 20855,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/binder-vs-full05.diff",
+      "sha256": "2dd94a50bfe130731a49847b76daae749c19c5b2f36230322b9d5ef0d4867558",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/binder-vs-full05.diff"
+    },
+    {
+      "bytes": 9454,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/finalize-preparation.py",
+      "sha256": "e5008864f185ae1a7e4e298b323ee2239e1e7fff534a3610b82143cb4b156e3f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/finalize-preparation.py"
+    },
+    {
+      "bytes": 8839,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/observe-full06.py",
+      "sha256": "ebe928f1f0333cf625d3aefbbc1e82ca10390ba5e2c205e98de8ebe05399d015",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py"
+    },
+    {
+      "bytes": 12356,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/observe-full06.py.diff",
+      "sha256": "c58ddfadd8f6c92f81a994f6e02561bf0faa9b715e783c928dde183f976acbf6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py.diff"
+    },
+    {
+      "bytes": 1267,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/read-full06-progress.py",
+      "sha256": "1de02aabf5d992dbaac7226521ab73935011b4fddd520815ad608f7641b82411",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py"
+    },
+    {
+      "bytes": 2756,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/read-full06-progress.py.diff",
+      "sha256": "c5ddec7b7e8088fed1bf2f8d53be40471e09338ff0938be8d6898e5ce57813f3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py.diff"
+    },
+    {
+      "bytes": 7060,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/readiness.commands.json",
+      "sha256": "2b005eefe325698bf8f199de627c54d17530d74ce2a77b84f7115763f664d72a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/readiness.commands.json"
+    },
+    {
+      "bytes": 5738,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/report.json",
+      "sha256": "4ab4f6285166b40eb64be95e8a23781c4b425ada303ce11b32ff8d0954737f98",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/report.json"
+    },
+    {
+      "bytes": 1097,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/ruff-01.process.json",
+      "sha256": "675555aa66ee92078fb13672b9c8767ff89bf83719f1d97e60e1793ee7780ddb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/ruff-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.stderr"
+    },
+    {
+      "bytes": 19,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/ruff-01.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.stdout"
+    },
+    {
+      "bytes": 655,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/static-controls-01.process.json",
+      "sha256": "e536dfae441107524f9c6ff881c3740518b25f19b3bab40ec9ba86fb4984400d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/static-controls-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.stderr"
+    },
+    {
+      "bytes": 222,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/static-controls-01.stdout",
+      "sha256": "812f0d5021ebd1a6956c0eaa03180da19ff7c46b920e2f9f563df78fa9f5a672",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.stdout"
+    },
+    {
+      "bytes": 22968,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/static-controls-result.json",
+      "sha256": "d8be098d4fa7e4b264ade2749d6e2a1f30188e9d8ee7b2ba5a543391421744e0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-result.json"
+    },
+    {
+      "bytes": 8086,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/static-controls.py",
+      "sha256": "90597321a2b3e0fa074d51689ca6273350d0d757703d56a1098105f02b5c5fa9",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls.py"
+    },
+    {
+      "bytes": 12895,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/full-launch.py",
+      "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/full-launch.py"
+    },
+    {
+      "bytes": 6823,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/launch-plan.pending.json",
+      "sha256": "5c5444c0718c692a4569e98f447a283be06666e306b0b1ae9496fb15d2858fa9",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/launch-plan.pending.json"
+    },
+    {
+      "bytes": 24544,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/retention-spec.pending.json",
+      "sha256": "3917d0e0e4a064a33fedd2287a77db2dfcd4f2e80f5dc071ad371db6e84d28a5",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/retention-spec.pending.json"
+    },
+    {
+      "bytes": 12194,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/support-sources/prepare-retention-config.py",
+      "sha256": "17cb15d8999d1d8a37e71efc895d516cfc7f388d14c4b572b3d12ab40b5fcca7",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/support-sources/prepare-retention-config.py"
+    },
+    {
+      "bytes": 46003,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/support-sources/retain-e47.py",
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/support-sources/retain-e47.py"
+    },
+    {
+      "bytes": 6631,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/preview/support-sources/validate-full-for-retention-v3.py",
+      "sha256": "47b1477a38117c120f59ebfe1a1df1180d91e2e7a2fd62e3f4a0fefef99a7f3b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/preview/support-sources/validate-full-for-retention-v3.py"
+    },
+    {
+      "bytes": 1828,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/delivery.json",
+      "sha256": "7aeb4b4acf0d198dda57aee4c87a9dd05daebcc9f0a28764aaf1a9630a7fc61f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/delivery.json"
+    },
+    {
+      "bytes": 6026,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/preparation/members.json",
+      "sha256": "93f009f389055e96c01ec3c731d2784d4d361529b8b77d325c3cf0a194b09b59",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/members.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-02.stderr"
+    },
+    {
+      "bytes": 5966,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/report.json",
+      "sha256": "8a9f2974cf725bf7183fe2121ac1a4425c2397a3b3b91d441f5534cc2757a1bb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/report.json"
+    },
+    {
+      "bytes": 643,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-01.process.json",
+      "sha256": "55a7e86ace1e0034878fbf1b2acd40b24d3ecdc62130a0e2313cec896190cbcc",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-01.process.json"
+    },
+    {
+      "bytes": 7881,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review.py",
+      "sha256": "82804e01ec0e16fe4a33aa00dd79fd6fb96968eca50cef79af4acbd629eb5c74",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review.py"
+    },
+    {
+      "bytes": 142,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-02.stdout",
+      "sha256": "c8ecb2cfe18d68f41798e536b6208a16ace7fd1c19217ae6bd11066547e6f764",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-02.stdout"
+    },
+    {
+      "bytes": 658,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-01.stderr",
+      "sha256": "e576688e3963b1c41c5c3a2b41825c692667637f3108652bf9aa775d3a3f1216",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-01.stderr"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-01.stdout"
+    },
+    {
+      "bytes": 653,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-process-02.process.json",
+      "sha256": "861a677489d7d99346ac8a088604d7a83bdee6ab28d39c9d0fdd4d5e7a01c24a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-process-02.process.json"
+    },
+    {
+      "bytes": 7591,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/binder-independent-review/review-source-01.py",
+      "sha256": "2396f4977a536cbc51dd51430e6004d3a7e15f5176ae5704c8b5ec9667e4ea5d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review-source-01.py"
+    },
+    {
+      "bytes": 2886,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/binding.json",
+      "sha256": "d7ad78fe5a1bf6a89f7451f4a10c3a86f0a08ecb82f834a65ce97c848ecfc170",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/binding.json"
+    },
+    {
+      "bytes": 12895,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/full-launch.py",
+      "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py"
+    },
+    {
+      "bytes": 7387,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/launch-plan.json",
+      "sha256": "49ed71aa625a9ff2bc32580974cb5b011f89308e22a322cb2c0a92e1b42678ca",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/launch-plan.json"
+    },
+    {
+      "bytes": 617,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/requester-observation.json",
+      "sha256": "3ab84a743993015b9c1426f1ca43b01b53fc734f0005587fd7ad4c865a3bdd68",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/requester-observation.json"
+    },
+    {
+      "bytes": 24544,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/retention-spec.pending.json",
+      "sha256": "3917d0e0e4a064a33fedd2287a77db2dfcd4f2e80f5dc071ad371db6e84d28a5",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/retention-spec.pending.json"
+    },
+    {
+      "bytes": 12194,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/support-sources/prepare-retention-config.py",
+      "sha256": "17cb15d8999d1d8a37e71efc895d516cfc7f388d14c4b572b3d12ab40b5fcca7",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/prepare-retention-config.py"
+    },
+    {
+      "bytes": 46003,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/support-sources/retain-e47.py",
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/retain-e47.py"
+    },
+    {
+      "bytes": 6631,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/support-sources/validate-full-for-retention-v3.py",
+      "sha256": "47b1477a38117c120f59ebfe1a1df1180d91e2e7a2fd62e3f4a0fefef99a7f3b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py"
+    },
+    {
+      "bytes": 2520,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-binding/members.json",
+      "sha256": "11f235fb56e0cbf21dbbb98a34f88b1da72f5e8f241564029090aa0d48e0a7e9",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/members.json"
+    },
+    {
+      "bytes": 769,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-bind-01.process.json",
+      "sha256": "2b3bac3f6a0731a36f70be910b4918f3fa5e748f8b2fc9dd49e25cd30cfe3922",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-bind-01.process.json"
+    },
+    {
+      "bytes": 479,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-bind-01.stdout",
+      "sha256": "c0c0ec85c9b6aa55254e6abfab1ffa108988c8706d89ac3e74c5cd921e258a46",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-bind-01.stdout"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-bind-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-bind-01.stderr"
+    },
+    {
+      "bytes": 662,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-prepare-01.process.json",
+      "sha256": "7fcd83005cfcdca9446c8af847a55f30c2b3f6afd59ae70ce8c840b5909453a1",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-prepare-01.process.json"
+    },
+    {
+      "bytes": 168,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-prepare-01.stdout",
+      "sha256": "b6bb81a2aa246721d496cdb0f992f7c2095bbd98a06338000e6cf750027b3d24",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-prepare-01.stdout"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-prepare-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-prepare-01.stderr"
+    },
+    {
+      "bytes": 531,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-remote-before-01.process.json",
+      "sha256": "f62d596bbbf453d72b3dfa2d1edcfa80528237fd2fd990de98da464a4223ea7e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-remote-before-01.process.json"
+    },
+    {
+      "bytes": 56,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-remote-before-01.stdout",
+      "sha256": "b2231737a25ba80995a6fd8b91ad8fd99313a34a69f70365d0ef01af02eead53",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-remote-before-01.stdout"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-remote-before-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-remote-before-01.stderr"
+    },
+    {
+      "bytes": 612,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-openspec-before-01.process.json",
+      "sha256": "0b49149f1f41f15d38525ee5e2118823cbf466a9f7de451dfd6a5575de7d8ab2",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-openspec-before-01.process.json"
+    },
+    {
+      "bytes": 219,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-openspec-before-01.stdout",
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-openspec-before-01.stdout"
+    },
+    {
+      "bytes": 1166,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/root-records/full06-openspec-before-01.stderr",
+      "sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-openspec-before-01.stderr"
+    },
+    {
+      "bytes": 3336,
+      "retained": "docs/adr/experiments/0468-ci-storage/full06-preparation-01/retention-source.py",
+      "sha256": "0af2e2b0a7d2d8fb1c2e3a1b031699210c8d4a91bab1d40743ee37818dfa18a9",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/retain-full06-preparation.py"
+    }
+  ],
+  "original_descriptors_rebased": false,
+  "qualification_or_execution_authority": false,
+  "schema": "ariadna-exact-evidence-retention-v1"
+}

@@ -1,0 +1,47 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/read-full05-progress.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py
+@@ -1,13 +1,33 @@
+-"""Read the last fully written passive Full05 observation."""
++"""Read the latest complete passive observation, including terminal empty ps."""
++from __future__ import annotations
++
++import argparse
++import importlib.util
+ import json
+ from pathlib import Path
+-import re
+-root = Path(__file__).resolve().parent / "full05-observations-01"
+-paths = [p for p in sorted(root.glob("observation-*.json")) if (root / p.name.replace("observation-", "resources-")).exists()]
+-path = paths[-1]
+-record = json.loads(path.read_bytes())
+-resources = json.loads((root / path.name.replace("observation-", "resources-")).read_bytes())
+-raw = resources["raw_samples"][-1]
+-rows = bytes.fromhex(raw["stdout_hex"]).decode().splitlines() if raw["argv"][0] == "/bin/ps" else []
+-percent = re.findall(r"\[\s*(\d+)%\]", record["make_stdout_tail"])
+-print(json.dumps({"observation": path.name, "observed_time_ns": record["time_ns"], "stdout_bytes": record["make_stdout_bytes"], "last_reported_percent_in_tail": int(percent[-1]) if percent else None, "alive_by_pinned_birth": {k: v["same_birth_alive"] for k,v in record["observations"].items()}, "terminal_files": {k:v for k,v in record["files_present"].items() if k in ("result.json", "owner-completion.json", "native-owner-terminal.json")}, "resources_pid_ppid_etime_cpu_percent_rss_kib": [line.split(maxsplit=6)[:6] for line in rows], "admission_or_pass_issued": False}, sort_keys=True))
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--output-root', type=Path, required=True)
++    args = parser.parse_args()
++    root = args.output_root
++    paths = [path for path in sorted(root.glob('observation-*.json'))
++        if (root / path.name.replace('observation-', 'resources-')).is_file()]
++    if not paths:
++        print(json.dumps({'status': 'NO_COMPLETE_OBSERVATION', 'admission_or_pass_issued': False}))
++        return
++    spec = importlib.util.spec_from_file_location('passive_full06_summary', Path(__file__).with_name('observe-full06.py'))
++    assert spec and spec.loader
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    path = paths[-1]
++    record = json.loads(path.read_bytes())
++    resource_record = json.loads((root / path.name.replace('observation-', 'resources-')).read_bytes())
++    result = module.summary(record, resource_record)
++    result['observation'] = str(path)
++    print(json.dumps(result, sort_keys=True))
++
++
++if __name__ == '__main__':
++    main()

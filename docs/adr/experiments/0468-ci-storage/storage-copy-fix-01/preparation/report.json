@@ -1,0 +1,161 @@
+{
+  "Full05_qualified_or_retargeted": false,
+  "actual_fresh_APFS_probe": {
+    "bytes": 1137,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/report.json",
+    "sha256": "e69fb1d5901c6431ee93057e58ac40afabe24a2ec1b2e6f1496b51810062475a"
+  },
+  "candidate_helper": {
+    "bytes": 3820,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/immutable_test_template.py",
+    "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6"
+  },
+  "candidate_tests": {
+    "bytes": 15010,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/test_immutable_test_template.py",
+    "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8"
+  },
+  "canonical_files_modified": false,
+  "closed_Full05_exact29_counterparts": {
+    "bytes_each": 552317160,
+    "future_reclaim_requires": "Natural terminal cleanup/fresh exact birth absence, full payload/metadata cohort checks, protected Full05 authority/raw pins and separate reviewed transformation authorization.",
+    "logical_bytes": 16017197640,
+    "lstat": {
+      "bytes": 13396,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/full05-exact29-lstat.json",
+      "sha256": "9e32f74394c2ada465c98e992693a7439a18f77cf1fbbf3afcba78c2ed79e342"
+    },
+    "payload_hashes_unchanged_or_equal_claimed": false,
+    "present": 29
+  },
+  "errors_not_hidden": [
+    "ENOSPC",
+    "EACCES",
+    "EIO",
+    "EEXIST",
+    "all other errors"
+  ],
+  "fallback_errno": [
+    "EXDEV",
+    "ENOTSUP",
+    "ENOSYS",
+    "EINVAL"
+  ],
+  "limits": [
+    "Full05 remains failed and provides no new Q; no pipeline retargeting is authorized here.",
+    "APFS COW reduces repeated archive data allocation, not every fixture/profile/log allocation; no total Full06 growth bound or pass forecast.",
+    "Later writes can allocate private blocks and fail ENOSPC; sufficient real disk headroom remains necessary.",
+    "Linux and unsupported volumes retain actual ordinary-copy allocation and existing tests.",
+    "Only fresh local artificial copies were changed during focused/probe checks; every old file/result is retained."
+  ],
+  "meaningful_checks": [
+    "Injected clone selection with exact metadata and no ordinary-copy allocation",
+    "Four unsupported-clone ordinary-copy fallbacks",
+    "Four operational-error refusals without fallback",
+    "Linux/small/other-name/symlink ordinary-copy semantics",
+    "Exact clonefile ABI/errno/missing symbol",
+    "Real copy_template independent source/consumer writes and metadata",
+    "Actual APFS low-level success twice with custom xattr and all held metadata",
+    "All original immutable mutation/link/overlap/session-guard tests unchanged and passed"
+  ],
+  "metadata": "clonefile then shutil.copystat preserves copy2 logical semantics; no hardlinks, deletion, original replacement, metadata normalization or source hashing per consumer.",
+  "old_fixture_files_modified": false,
+  "patch": {
+    "bytes": 11044,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/fixture-copy-cow.patch",
+    "sha256": "6b60bc3ec9d7af3525b030a494ffcdf9f0df516ce5a4ca1ac1c377d08d07307a"
+  },
+  "primary_API_documentation": {
+    "contract": "clonefile shares data extents, creates an absent independent inode with private subsequent writes, is atomic, and can fail EXDEV/ENOTSUP on unsupported volume; CLONE_ACL copies source ACLs; ownership/set-id exceptions remain documented.",
+    "local_official_manual": {
+      "bytes": 9941,
+      "path": "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/share/man/man2/clonefile.2",
+      "sha256": "4d782d64dc79326de302ee78d7fdb631f260df28e379aee3b20d47ebce09bd74"
+    }
+  },
+  "production184_core_changed": false,
+  "raw_captures": [
+    {
+      "cpu_s": 0.611509,
+      "elapsed_s": 0.6589452500047628,
+      "maxrss_bytes": 63176704,
+      "process": {
+        "bytes": 1024,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.process.json",
+        "sha256": "c66776bc565d05c48ccef988fd0bd136ca8e7d3d7fffa808c361bd4a15e37076"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 99,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.stdout",
+        "sha256": "51a0ed98fc1ee8eb2c862639c9152be3dace874bb76720a1b417c700cb4937b6"
+      }
+    },
+    {
+      "cpu_s": 0.02511,
+      "elapsed_s": 0.07077587497769855,
+      "maxrss_bytes": 20856832,
+      "process": {
+        "bytes": 939,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.process.json",
+        "sha256": "095fb86652356965019530512900f9d65452add58d6a742e693996b61c0c4957"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    {
+      "cpu_s": 0.071211,
+      "elapsed_s": 0.08550983300665393,
+      "maxrss_bytes": 45514752,
+      "process": {
+        "bytes": 653,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.process.json",
+        "sha256": "45aa39cb458ecf15882888889d28537ff7085dc57786668187f9e20fb8c6ec8e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1091,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.stdout",
+        "sha256": "433132a31165873e95c010f864ca44519c0cb4356e85275ec236edc7203b2658"
+      }
+    }
+  ],
+  "retainer_or_qualification_producer_executed": false,
+  "reused_qualified_ABI_and_flags_source": {
+    "bytes": 16343,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+    "sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d"
+  },
+  "root_integration_and_fresh_full_qualification_pending": true,
+  "schema": "ariadna-large-artificial-archive-cow-copy-preparation-v1",
+  "selection": {
+    "all_other_files_and_Linux": "ordinary shutil.copy2",
+    "clone_flags": 5,
+    "minimum_bytes": 8388608,
+    "platform": "darwin",
+    "regular_file_basename": "controls.tar.gz"
+  },
+  "source_preparation_and_focused_checks_passed": true,
+  "source_proof": {
+    "bytes": 2454,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/source-proof.json",
+    "sha256": "c7aaaf8b3266014afebe5157ae5abc7b678fdb0c1d1abc000baec740ff080001"
+  },
+  "time_ns": 1798770319991359000
+}

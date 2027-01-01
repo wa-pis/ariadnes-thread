@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review.py", line 96, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review.py", line 78, in main
+    check(snippet in launcher, 'unchanged launcher actual freeze/audit gate: ' + snippet)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-binder-independent-review-01/review.py", line 23, in check
+    assert value, label
+           ^^^^^
+AssertionError: unchanged launcher actual freeze/audit gate: assert terminal["termination_status"] == 0

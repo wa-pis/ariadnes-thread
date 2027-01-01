@@ -1,0 +1,22 @@
+2027-01-01 06:48:27 +0400 
+Assertion status system-wide:
+   BackgroundTask                 1
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             0
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 384(dasd): [0x00030dcc000b8874] 00:00:11 ApplePushServiceTask named: "DASActivity:501:com.apple.biomesyncd.periodic-sync"  
+	Created for PID: 46534. 
+   pid 384(dasd): [0x0003071e000b87ea] 00:28:41 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+	Created for PID: 2327. 
+   pid 46633(caffeinate): [0x00030d3800018865] 00:02:39 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of Process ID 46628
+	Created for PID: 46628. 
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+No kernel assertions.

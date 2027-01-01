@@ -1,0 +1,95 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/derived-full05-selection-q-producer-preparation-01/produce-derived-selection.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py
+@@ -1,4 +1,4 @@
+-"""Qualification-only local Full05-base candidate for one accepted Pareto/all7 Q.
++"""Qualification-only local Full06-base candidate for one accepted Pareto/all7 Q.
+ 
+ No canonical write, claim, preflight, retained run, native collector or trajectory
+ evaluation is available. Actual entry imports are lazy and require genuine
+@@ -28,10 +28,10 @@
+ PYTHON = Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+ MAKE = ['make', 'CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda', 'ENV=space-nav', 'check']
+ SCHEMA = 'ariadna-e47-derived-selection-producer-inputs-v1'
+-SCOPE = 'unchanged184-full05-local-accepted-pareto-all7'
+-FULL05 = BASE / 'numerical-ci-qualification-20261231-05'
++SCOPE = 'unchanged184-full06-local-accepted-pareto-all7'
++FULL06 = BASE / 'numerical-ci-qualification-20261231-06'
+ BASE_Q = 'docs/adr/experiments/0467-base-qualification.json'
+-FULL05_INTENT_SHA = 'ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2'
++FULL06_INTENT_SHA = '4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5'
+ PARENT_HEAD = '6f523137e440defc64d8fa38eab77f4c5bedfa34'
+ FRESH = {'countersign': {'path': '/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/countersign.json',
+                  'sha256': '482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879'},
+@@ -77,7 +77,7 @@
+         '4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae',
+     str(BASE / 'ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py'):
+         '9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e',
+-    str(BASE / 'full05-support-preparation-01/bound-01/support-sources/retain-e47.py'): RETAINER_SHA,
++    str(BASE / 'full06-support-preparation-01/bound-01/support-sources/retain-e47.py'): RETAINER_SHA,
+     str(BASE / 'next-model-validation-selection-01/selection.json'):
+         'baca9ecbe9993be3b8cecd19c016c04c188a6dd3e39161e06b90d33dd7fedf4b',
+     str(BASE / 'qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner'):
+@@ -188,12 +188,12 @@
+ 
+ 
+ def fixed_generation(config: Record) -> None:
+-    """Only new Full05 base plus the exact completed original Pareto parent."""
++    """Only new Full06 base plus the exact completed original Pareto parent."""
+     historical, fresh = config['historical'], config['fresh']
+-    need(historical['full_root'] == str(FULL05)
++    need(historical['full_root'] == str(FULL06)
+          and historical['qualification'].get('path') == str(REPO / BASE_Q)
+-         and historical['retainer'].get('path') == str(FULL05 / 'retain-e47.py'),
+-         'only genuine Full05 base qualification is supported')
++         and historical['retainer'].get('path') == str(FULL06 / 'retain-e47.py'),
++         'only genuine Full06 base qualification is supported')
+     need(fresh == FRESH, 'actual accepted Pareto parent/seed/all-seven plan bindings differ')
+     need(config['intended_qualification_relative'] not in (
+         'docs/adr/experiments/0465-qualification.json', 'docs/adr/experiments/0466-qualification.json', BASE_Q),
+@@ -218,7 +218,7 @@
+ def local_checkpoint(config: Record) -> Record:
+     historical = config['historical']
+     head = git(REPO, 'rev-parse', 'HEAD').decode().strip()
+-    before = read(FULL05 / 'before.json')
++    before = read(FULL06 / 'before.json')
+     argv = ['/usr/bin/git', '-C', str(REPO), 'ls-remote', '--exit-code', 'origin', 'refs/heads/dev']
+     completed_capture(historical['remote_capture'], argv)
+     recorded = pin(historical['remote_capture']['stdout']).read_bytes()
+@@ -242,7 +242,7 @@
+         parent_in_remote=ancestor(PARENT_HEAD, remote_head))
+     base_path = pin(historical['qualification'])
+     need(git(REPO, 'show', head + ':' + str(base_path.relative_to(REPO))) == base_path.read_bytes(),
+-         'new Full05 base Q is not the exact local committed blob')
++         'new Full06 base Q is not the exact local committed blob')
+     parent_path = pin(FRESH['qualification'])
+     need(git(REPO, 'show', PARENT_HEAD + ':' + str(parent_path.relative_to(REPO))) == parent_path.read_bytes(),
+          'original published parent Q blob changed')
+@@ -328,8 +328,8 @@
+     completed_capture(historical['retainer_capture'],
+                       [str(PYTHON), '-IB', str(retainer), str(configuration)])
+     qpath = pin(historical['qualification'])
+-    need(qpath == REPO / BASE_Q, 'new successful Full05 base Q required')
+-    need(sha(FULL05 / 'intent.json') == FULL05_INTENT_SHA, 'actual Full05 frozen intent differs')
++    need(qpath == REPO / BASE_Q, 'new successful Full06 base Q required')
++    need(sha(FULL06 / 'intent.json') == FULL06_INTENT_SHA, 'actual Full06 frozen intent differs')
+     recorded = read(pin(historical['retainer_capture']['stdout']))
+     need(recorded.get('qualification') == str(qpath) and recorded.get('sha256') == sha(qpath)
+          and recorded.get('source_count') == 184 and recorded.get('native_recollected') is False
+@@ -527,7 +527,7 @@
+     dynamic = module.fixture(full, 'test_dynamic_native_prefix_*', 'dynamic-native-controls-pack.json', fixed.parent)
+     need(Path(owner_verdict['fixed_package']) == fixed / 'native-controls-pack.json'
+          and Path(owner_verdict['dynamic_package']) == dynamic / 'dynamic-native-controls-pack.json',
+-         'fresh Full05 same-generation native fixtures differ')
++         'fresh Full06 same-generation native fixtures differ')
+     q = read(pin(historical['qualification']))
+     summary = read(pin(q['test_evidence'], REPO))
+     need(summary['schema'] == 'ariadna-e47-full-qualification-suites-v1'
+@@ -722,7 +722,7 @@
+              'inherited qualification inventory differs')
+         need(before['head'] == historical['local_head']
+              and git(REPO, 'show', before['head'] + ':' + str(old_path.relative_to(REPO))) == old_raw,
+-             'new Full05 base is not the exact local qualification blob')
++             'new Full06 base is not the exact local qualification blob')
+         parent_q_path = pin(fresh['qualification'])
+         parent_q_raw = parent_q_path.read_bytes()
+         parent_q, parent_authority, parent_reviewed = entry.receipt(

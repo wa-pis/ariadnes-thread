@@ -1,0 +1,7 @@
+Explicit supplemental evidence retention source preparation only.
+
+Root is the sole canonical writer. Target must be absent: docs/adr/experiments/0468-ci-storage/full06-terminal-01. No original descriptors are rebased. Prior224 map original source+SHA matches are omitted (three exact sources); base-member byte aliases are not used. Every failed terminal/source-review attempt and its original stream identity is retained. The three explicitly authorized genuine semantic-index stdout are2,460,377 bytes each; they alone have a3,000,000-byte bound, all other source files remain below2MB. No large native/scientific archive or parent payload is read/copied.
+
+Source02 and34 synthetic controls/Ruff pass. Source01, its30 controls/Ruff and the initial bounded-selection stop remain as historical preparation evidence; the stop read no oversized payload. Synthetic control directories contain only artificial controls and are deliberately excluded from publication. Actual retention main has never executed. No canonical/index/Git mutation, project import, native work, qualification, claim, scientific dispatch or API occurred.
+
+The root command must bind source, plan, config and delivery SHA; validate actual completed Full06/base-retainer, native/power cleanup and prior224 raw0; retain exact selected bytes through exclusive opens; append only exact individual files to the original1243-path NUL, preserving that original file. Result/member counts are prospective until actual root copy. Qualified X/Y/derived Q/hosted CI/preflight/science are outside this helper.

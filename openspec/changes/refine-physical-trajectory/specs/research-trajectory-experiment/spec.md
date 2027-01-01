@@ -1,5 +1,50 @@
 ## ADDED Requirements
 
+### Requirement: Preserve exact E47 regression coverage across portable shards
+
+Under the standing E47 campaign authorization, the required hosted portable
+lane MAY execute in three real jobs with whole-file assignments and a required
+union job. This prospective E47 workflow supersedes the earlier isolated
+repair-branch publication restriction for this authorized integrated change.
+Scientific acceptance, numerical tolerances and the full local Make workload
+SHALL remain unchanged.
+
+#### Scenario: Establish and execute the reviewed full inventory
+
+- **WHEN** a hosted portable shard starts
+- **THEN** it SHALL collect and validate the complete all/portable/live/archive inventories against the reviewed baseline, assign every portable file to exactly one deterministic partition, and execute its genuine selected tests through the existing raw-exit and completion recorder.
+- **AND** an inventory update SHALL require an explicit reviewed collection; an added test or a shorter parameter ID SHALL NOT silently remove existing coverage or change input values, assertions, historical skips or live selection.
+
+#### Scenario: Reject incomplete or substituted shard evidence
+
+- **WHEN** a shard or union reports completion
+- **THEN** raw exit status, exact selected start/completion identities, unique JUnit testcase identities, unchanged checkout/source identity and the actual retained Conda inventory replayed against the pinned lock SHALL agree.
+- **AND** a missing artifact, failed or cancelled process, duplicate or wrong JUnit identity, altered raw environment inventory, missing completion or overlapping/incomplete union SHALL refuse success.
+
+#### Scenario: Require genuine aggregate qualification
+
+- **WHEN** the hosted workflow admits a published E47 revision
+- **THEN** quality, live regression, all three portable shards, the exact complete union and the final aggregate SHALL each have a real successful required job and mandatory steps for that exact revision.
+- **AND** the changed workflow and auxiliary implementation SHALL first pass focused boundary checks, strict OpenSpec and a fresh frozen full portable/live Make qualification. Historical CI failures and qualifications SHALL retain their original identities; no previous successful run SHALL be relabelled.
+
+### Requirement: Preserve independent qualification fixtures within available storage
+
+Qualification storage optimizations SHALL preserve every logical input and
+independent mutable consumer, the shared-template inventory guards and all
+scientific checks. A failed full run SHALL remain failed evidence.
+
+#### Scenario: Copy a large immutable artificial archive
+
+- **WHEN** a private qualification consumer copies an eligible immutable archive
+- **THEN** a supported filesystem CoW operation MAY preserve the exact bytes and held metadata in a distinct inode with independent future writes in both directions.
+- **AND** ordinary copies SHALL remain available on unsupported platforms or filesystems; existing parent/consumer disjointness and immutable-template teardown checks SHALL remain unchanged.
+
+#### Scenario: Preserve actual storage failures
+
+- **WHEN** copying encounters storage exhaustion, permission, I/O or an existing destination error
+- **THEN** the failure SHALL propagate without a duplicate large-copy retry, skipped coverage or promotion to qualification success.
+- **AND** a later storage recovery SHALL NOT relabel the failed full run; changed fixture-copy code and added tests SHALL receive focused verification, genuine recollection and fresh frozen full portable/live qualification with their own native fixtures.
+
 ### Requirement: Align E47 optimization with open and closed physical blocks
 
 E47 SHALL follow ADR0460 and ADR0465 using distinct versioned constrained recipes,

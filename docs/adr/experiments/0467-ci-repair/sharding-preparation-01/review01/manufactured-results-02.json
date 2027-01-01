@@ -1,0 +1,110 @@
+{
+  "actual_CI_or_test_verdict": false,
+  "canonical_writes": 0,
+  "checks": 5,
+  "frames": [
+    {
+      "actual_CI_authority": false,
+      "detail": {
+        "actual_shard": true,
+        "all_reports_bound": true,
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "exact_head": true,
+        "exact_ordered_shard": true,
+        "four_full_inventories": true,
+        "junit_complete": true,
+        "junit_success": true,
+        "original_command": true,
+        "pytest_success": true,
+        "recorded_environment": true,
+        "same_run": true,
+        "same_tools": true
+      },
+      "name": "manufactured positive",
+      "refused": false
+    },
+    {
+      "actual_CI_authority": false,
+      "detail": {
+        "actual_shard": true,
+        "all_reports_bound": true,
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "exact_head": true,
+        "exact_ordered_shard": true,
+        "four_full_inventories": true,
+        "junit_complete": true,
+        "junit_success": true,
+        "original_command": true,
+        "pytest_success": true,
+        "recorded_environment": true,
+        "same_run": true,
+        "same_tools": true
+      },
+      "name": "raw Conda inventory absent: incorrectly accepted",
+      "refused": false
+    },
+    {
+      "actual_CI_authority": false,
+      "detail": {
+        "actual_shard": true,
+        "all_reports_bound": true,
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "exact_head": true,
+        "exact_ordered_shard": true,
+        "four_full_inventories": true,
+        "junit_complete": true,
+        "junit_success": true,
+        "original_command": true,
+        "pytest_success": true,
+        "recorded_environment": true,
+        "same_run": true,
+        "same_tools": true
+      },
+      "name": "raw Conda inventory hash mismatch: incorrectly accepted",
+      "refused": false
+    },
+    {
+      "actual_CI_authority": false,
+      "detail": {
+        "actual_shard": true,
+        "all_reports_bound": true,
+        "at_least_one_pass": true,
+        "checkout_unchanged": true,
+        "complete": true,
+        "exact_head": true,
+        "exact_ordered_shard": true,
+        "four_full_inventories": true,
+        "junit_complete": true,
+        "junit_success": true,
+        "original_command": true,
+        "pytest_success": true,
+        "recorded_environment": true,
+        "same_run": true,
+        "same_tools": true
+      },
+      "name": "wrong duplicated JUnit identities: incorrectly accepted",
+      "refused": false
+    },
+    {
+      "actual_CI_authority": false,
+      "detail": "failed or incomplete shard: {'four_full_inventories': True, 'original_command': True, 'pytest_success': False, 'complete': True, 'exact_ordered_shard': True, 'all_reports_bound': True, 'junit_complete': True, 'junit_success': True, 'at_least_one_pass': True, 'checkout_unchanged': True, 'exact_head': True, 'same_run': True, 'actual_shard': True, 'same_tools': True, 'recorded_environment': True}",
+      "name": "nonzero worker still refuses",
+      "refused": true
+    }
+  ],
+  "native_or_science_calls": 0,
+  "project_imports": 0,
+  "proof_holes_reproduced": 3,
+  "pytest_or_CI_runs": 0,
+  "schema": "ariadna-ci-shard-explicit-manufactured-damage-review-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prototype/scripts/ci_shards.py",
+    "sha256": "db6c49f7684b44c48ac505c25182b61d699259fb20d549aaf2af21703b57d6fd"
+  }
+}

@@ -965,10 +965,10 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
     assert "fail-fast: false" in text
     assert "github.event_name }}-" in text and "github.run_id" in text
     assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in text
-    assert "needs: [ruff, regression]" in text
+    assert "needs: [ruff, regression, portable_union]" in text
     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
     assert "continue-on-error" not in text and "|| true" not in text
-    assert "if: always()\n    needs: [ruff, regression]" in text
+    assert "if: always()\n    needs: [ruff, regression, portable_union]" in text
     assert "pytest_minutes: 345" in text and "job_minutes: 360" in text
     assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
     assert "fetch-depth: 0" in text

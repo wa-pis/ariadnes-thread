@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-handoff-source-independent-review-01/check.py", line 121, in <module>
+    need(docs <= frozen_paths, 'all nine mutable docs belong to exact frozen dirty stage set')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-handoff-source-independent-review-01/check.py", line 21, in need
+    raise ValueError(label)
+ValueError: all nine mutable docs belong to exact frozen dirty stage set

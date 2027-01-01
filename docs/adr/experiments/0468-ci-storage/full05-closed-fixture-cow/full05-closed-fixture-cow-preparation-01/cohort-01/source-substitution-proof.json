@@ -1,0 +1,78 @@
+{
+  "all_nonmain_functions_ast_identical": [
+    "sha",
+    "write",
+    "load_pinned",
+    "attributes",
+    "pin",
+    "free_bytes",
+    "clone",
+    "validate_path",
+    "verify_payload",
+    "same_identity",
+    "clone_metadata",
+    "provenance_change",
+    "verify_final_identity",
+    "replace_one",
+    "tiny_control"
+  ],
+  "diff": {
+    "bytes": 2767,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/helper-vs-reviewed02.diff",
+    "sha256": "a6e0e8462bf63eed5b83dec79a8767f9e0eb926e658dd4683b97211ab2e86dc3"
+  },
+  "exact_reverse_bytes_equal_original": true,
+  "helper": {
+    "bytes": 16353,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+    "sha256": "7d7b05f0558b5e0d4aa88e3363adbfef3ac1ed32295cd5b8bfe0153227608b9c"
+  },
+  "main_ast_identical_after_four_count_and_two_label_restorations": true,
+  "main_count_constants_changed": 4,
+  "metadata_custody_reclaim_guards_unchanged": true,
+  "no_helper_main_stage_or_clone_execution": true,
+  "original": {
+    "bytes": 16343,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+    "sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d"
+  },
+  "schema": "ariadna-full05-cohort-helper-source-substitution-proof-v1",
+  "substitutions": [
+    {
+      "after": "Bounded, reviewable CoW replacement of 8 inactive Full05 cohort1 fixture copies.",
+      "before": "Bounded, reviewable CoW replacement of 29 inactive Full02 fixture copies."
+    },
+    {
+      "after": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0",
+      "before": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0"
+    },
+    {
+      "after": "EXPECTED = \"4851d26dbf59eb804476efe716227fbb344ac8a8b50f5496dac2b5c7c82e8f8d\"",
+      "before": "EXPECTED = \"7377d17ee94ebbb1b8b77b1192611891a1f3200fff93b1105ede877c8fd204ba\""
+    },
+    {
+      "after": "SIZE = 552317160",
+      "before": "SIZE = 558594219"
+    },
+    {
+      "after": "if len(paths) != 8 or len(set(paths)) != 8:",
+      "before": "if len(paths) != 29 or len(set(paths)) != 29:"
+    },
+    {
+      "after": "raise ValueError(\"expected exact8 distinct operands\")",
+      "before": "raise ValueError(\"expected exact29 distinct operands\")"
+    },
+    {
+      "after": "len({value[\"ino\"] for value in values}) != 8",
+      "before": "len({value[\"ino\"] for value in values}) != 29"
+    },
+    {
+      "after": "for number in range(2, 8):",
+      "before": "for number in range(2, 29):"
+    },
+    {
+      "after": "\"ariadna-full05-cohort1-private-portable-cow-v2\"",
+      "before": "\"ariadna-full02-private-portable-cow-v2\""
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "cold_guard_sha256": "f19c4db9eb803f13c15e94e2bd129f89aa81838cbe16b6cb8699209206f4c205",
+  "cold_runner_sha256": "877a8faa158cfcf7cc3f99ff119d206da0754a7afae4c43be8bdbcf606feb68a",
+  "files": {
+    "assemble-scoped-seed.py": {
+      "bytes": 9578,
+      "sha256": "e2741cbf4e976cc7c785b6a3c08a0a1a81b686049c1009ee31d179ae2b7869b5"
+    },
+    "cold-templates/guard.py": {
+      "bytes": 648,
+      "sha256": "f19c4db9eb803f13c15e94e2bd129f89aa81838cbe16b6cb8699209206f4c205"
+    },
+    "cold-templates/run.py": {
+      "bytes": 3147,
+      "sha256": "877a8faa158cfcf7cc3f99ff119d206da0754a7afae4c43be8bdbcf606feb68a"
+    },
+    "input-custody.schema.json": {
+      "bytes": 5466,
+      "sha256": "0eb382eec0971409263cf268d6c3c63b7d0cb0d1826a88f03d78fc35e41643b6"
+    },
+    "prepare-retention-config.py": {
+      "bytes": 12189,
+      "sha256": "a4f88059385f87f3c52970409e20c80485bf65262d58d56265a78f523328acbd"
+    },
+    "retain-e47.py": {
+      "bytes": 45998,
+      "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24"
+    },
+    "retention-spec.example.json": {
+      "bytes": 1592,
+      "sha256": "30cb87bc04b2be886d543499e2d863ebbf32f6982af86919c69217495dffe746"
+    },
+    "validate-full-for-retention-v3.py": {
+      "bytes": 6626,
+      "sha256": "72c767a37f577eae864aad1f9e3c501bf52b9f54f0e90ebf3110a861a4f86cea"
+    },
+    "verify-frozen-proposal.py": {
+      "bytes": 7149,
+      "sha256": "4f467bd15fd23319e026d7eaa8f9c1e2ad066d4616b8332410d25d88586171ae"
+    }
+  },
+  "generator": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/materialize.py",
+    "sha256": "5cc1ad145fcd857e957d5d38502e9c739787a511df7a5eeca9c574443976e67d"
+  },
+  "materialization_only": true,
+  "native_integrations": 0,
+  "qualified": false,
+  "retained_execution_authorized": false,
+  "runtime_programs_executed": false,
+  "schema": "ariadna-pareto-qualification-adapter-materialization-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "sources_operand": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-integration-01/selected-184-sources-01.json",
+    "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+  },
+  "template_sha256": {
+    "assemble-scoped-seed.py": "99b687685e5aa95d1e0020d53a1c0690ccec8ee58f8c7adc551fa7a6f6358ad5",
+    "cold-templates/guard.py": "f19c4db9eb803f13c15e94e2bd129f89aa81838cbe16b6cb8699209206f4c205",
+    "cold-templates/run.py": "3345a7cfd449397d29a27ce04246cbfc090f335a98985d275348f594a6484562",
+    "input-custody.schema.json": "259ce9f294b325621e559371660cb2fcb3bd3f118dba4f892680a23f33d3b423",
+    "prepare-retention-config.py": "ee555c1219fba2885f0cf17912b390e4cd5130845c25557aea5fb1abc2e08bc0",
+    "retain-e47.py": "9e0b4f831176c5c9b4e121862b304cc5532560b093069032886510b90b39a160",
+    "retention-spec.example.json": "30cb87bc04b2be886d543499e2d863ebbf32f6982af86919c69217495dffe746",
+    "validate-full-for-retention-v3.py": "8933f78ce8828d7b59747af89686b452364cef1b1fd042a4286633c588720869",
+    "verify-frozen-proposal.py": "575d8e021faa861fddd5b99b4677e53e2aa2ec3720d9dfc7af472b4888af6fa7"
+  },
+  "workflow_sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+}

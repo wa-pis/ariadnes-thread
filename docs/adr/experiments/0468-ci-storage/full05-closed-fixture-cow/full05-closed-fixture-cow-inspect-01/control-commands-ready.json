@@ -1,0 +1,90 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "--receipt-sha256",
+        "b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170"
+      ],
+      "cohort": 1,
+      "not_executed": true,
+      "receipt": {
+        "bytes": 6950,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "sha256": "b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170"
+      },
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "--receipt-sha256",
+        "b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170"
+      ],
+      "requires_parent_execution": true,
+      "shell_command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py control /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json 791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2 /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01 --receipt /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json --receipt-sha256 b1d6f049821a2242d70c153225fde7def19e4e1bb09830585d47e972216cb170",
+      "stage": "control"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-plan.json",
+        "48801f8d4d7c0b16c197beb7561b2b42445c958ac526d01c1c0bf065d76c34ca",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json",
+        "--receipt-sha256",
+        "64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746"
+      ],
+      "cohort": 2,
+      "not_executed": true,
+      "receipt": {
+        "bytes": 17297,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json",
+        "sha256": "64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746"
+      },
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-process-01",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-plan.json",
+        "48801f8d4d7c0b16c197beb7561b2b42445c958ac526d01c1c0bf065d76c34ca",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json",
+        "--receipt-sha256",
+        "64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746"
+      ],
+      "requires_parent_execution": true,
+      "shell_command": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-process-01 /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-controls.py control /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-plan.json 48801f8d4d7c0b16c197beb7561b2b42445c958ac526d01c1c0bf065d76c34ca /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/control-01 --receipt /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/inspect-01/result.json --receipt-sha256 64f90510141848ce9744d3d9edbc050357976eb7ad2cfe2e7233218df2f86746",
+      "stage": "control"
+    }
+  ],
+  "no_control_or_bulk_executed": true,
+  "schema": "ariadna-full05-cohort-controls-prospective-exact-commands-v1"
+}

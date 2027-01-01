@@ -1,0 +1,27 @@
+{
+  "actual_success_or_retention_verdict": null,
+  "canonical_writes": 0,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/copy-plan.json",
+    "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+  },
+  "retention_main_executed": false,
+  "ruff_raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/ruff-01.process.json",
+    "sha256": "aabd02cf40ba4d2ce70aacab8e910d673127d53f23709a0a983f4392c9d2ac88"
+  },
+  "schema": "ariadna-full06-continuation-retention-source-validation-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+  },
+  "static_checks": 1337,
+  "static_raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/static-checks-01.process.json",
+    "sha256": "f9baf1c25d1da4169e8ef094b1c1c99c7d607e17f257bdfb3060c566aa11ee00"
+  },
+  "static_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/static-checks-result.json",
+    "sha256": "986ddf1f77a43f41976654b7f89363a85a6bf954ff5eccaf6102c2852f08bc92"
+  }
+}

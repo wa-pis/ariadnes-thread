@@ -1,0 +1,27 @@
+{
+  "returncode": 1,
+  "external_recorder_capture": false,
+  "operation": "Initial explicit five-folder curation stopped at first oversized file before payload read; no selection output or canonical writes occurred.",
+  "exception": "AssertionError",
+  "oversized_paths_subsequently_identified_by_lstat": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-independent-review-01/git-semantic-index.stdout",
+      "bytes_lstat_only": 2460377,
+      "payload_read": false,
+      "reason": "outside explicit below2MB source bound; original review descriptors remain verbatim"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-independent-review-01/second-git-semantic-index.stdout",
+      "bytes_lstat_only": 2460377,
+      "payload_read": false,
+      "reason": "outside explicit below2MB source bound; original review descriptors remain verbatim"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-independent-review-01/third-git-semantic-index.stdout",
+      "bytes_lstat_only": 2460377,
+      "payload_read": false,
+      "reason": "outside explicit below2MB source bound; original review descriptors remain verbatim"
+    }
+  ],
+  "later_completion": "selection-01.json"
+}

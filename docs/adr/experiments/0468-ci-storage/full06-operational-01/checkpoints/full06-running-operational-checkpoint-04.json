@@ -1,0 +1,68 @@
+{
+  "AC_power_verified": true,
+  "OS_evidence": "Direct kernel PMRD:SystemSleep/Wake and powerd entries; not a wall-clock-jump inference.",
+  "OS_kernel_system_sleep_wake_s": 860.02537,
+  "OS_sleep_reason_reported": "Maintenance Sleep",
+  "app_coalition_independence_claimed_for_extra_actor": false,
+  "extra_actor_natural_exit": "PENDING: collect83824after46628naturallyexits; do not terminate healthy qualifying processes.",
+  "extra_actor_pid": 53260,
+  "extra_actor_start": {
+    "bytes": 928,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/start.json",
+    "sha256": "07ff056982678935391354d318248b9085c1afff09503182c6e17cb58d05ab28"
+  },
+  "extra_actor_tool_session": 83824,
+  "extra_actual_PreventSystemSleep": 1,
+  "extra_assertion_actual_pmset": {
+    "bytes": 512,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertions-after-01.process.json",
+    "sha256": "f7e41c7bebb48c8f820de449ab314d4648d31ef51d39652fff3054a54398a45c"
+  },
+  "extra_power_command": [
+    "/usr/bin/caffeinate",
+    "-s",
+    "-w",
+    "46628"
+  ],
+  "extra_power_source": {
+    "bytes": 2073,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-power-start.py",
+    "sha256": "e152f82df30d1cf6210ce2ec1493daa952f423f8e90b6e1a6b4526fe675e01ed"
+  },
+  "freeze_hold": "No canonical/index/docs/claims changes until natural terminal and successful last-frozen retainer gate. All diagnosis remains outsidecanonical.",
+  "future_science_note": "For later actual scientificowner launch, reobserve its own exact PID/birth and AC before any additional self-ending -s; never reuse Full06 PIDs. Do not treat extraactor as qualified independent nativeowner.",
+  "gap_observations": [
+    "0094",
+    "0095"
+  ],
+  "gap_review": {
+    "bytes": 10016,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/report.json",
+    "sha256": "5a8ca7025c51e97ade0592525c6b30557fdc817215f2e96e96702c36b8292016"
+  },
+  "make_pid": 46702,
+  "native_owner_pid": 46622,
+  "observed_gap_s": 890.214109,
+  "original_actual_PreventUserIdleSystemSleep": 1,
+  "passive_observer_tool_session": 53906,
+  "power_manual_proposal": {
+    "bytes": 5820,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/report.json",
+    "sha256": "0292449d50baa0567644dd8fa7d395a6307b7295986ba1a4bb2055d6e2a07251"
+  },
+  "previous": {
+    "bytes": 1977,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-preparation-checkpoint-03.json",
+    "sha256": "048462f03c1db00a45411535e76452ac0ce8941f4c3f99a0553ce65968df7d2e"
+  },
+  "qualification_Q_CI_preflight_science_actuals": "Still pending; no baseQ/currentQ/x/y/CI/nativeall7 has been executed. Use preparedFull06pipeline after genuinefullsuccess; no failed05handoff.",
+  "schema": "ariadna-full06-running-operational-checkpoint-v1",
+  "status": "FULL06_RUNNING_NOT_QUALIFIED_CANONICAL_FROZEN",
+  "system_settings_changed": false,
+  "watched_birth": [
+    1798771547,
+    610622
+  ],
+  "watched_pid": 46628,
+  "why_idle_assertion_did_not_prevent_sleep": "UNKNOWN"
+}

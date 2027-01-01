@@ -1,0 +1,168 @@
+{
+  "actual_make_pid": 46702,
+  "actual_native_owner_pid": 46622,
+  "advisory_pytest_pid": 46744,
+  "before": {
+    "bytes": 8900799,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  },
+  "before_file_count": 16657,
+  "before_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "canonical_retention_maps": [
+    {
+      "bytes": 76400,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full05-terminal-01/retention-map.json",
+      "sha256": "b33cdf005ec3737ca1519a99cb1996d8bb75443f0a7ce3dec73345320b96719a"
+    },
+    {
+      "bytes": 34165,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/retention-map.json",
+      "sha256": "b293217e3fbe12ed220a54e3c37f296b42ae6e9e8dbc16d7197ac25a8f1606c1"
+    },
+    {
+      "bytes": 7967,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/baseline-review-01/retention-map.json",
+      "sha256": "c124561cc519d1a148f62af8e2beb484f4a52c0467be91594deee49293e5dd8d"
+    },
+    {
+      "bytes": 108503,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full05-closed-fixture-cow/retention-map.json",
+      "sha256": "556f8547edda9c2be2e356b80e8975cea3d7b2730d63c2e9a45e26e52c5bb698"
+    },
+    {
+      "bytes": 4751,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full05-closed-fixture-cow/independent-actual-review-01/retention-map.json",
+      "sha256": "da8f6e70d4d3264ffee2c17f5747f1729dd140f8158836e41b4f1d10b18db21b"
+    },
+    {
+      "bytes": 20658,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full06-preparation-01/retention-map.json",
+      "sha256": "4023d045b8e53cf6880549acf777625c20a9735060e21a8860758f32bac6def0"
+    }
+  ],
+  "collections": {
+    "all": 13481,
+    "archive": 53,
+    "live": 532,
+    "portable": 12949
+  },
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "current_baseline_sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200",
+  "freeze_hold": "No canonical/index/docs/claims changes until natural terminal and successful last-frozen retainer gate. All preparation remains external.",
+  "future_outputs": "Actual baseQ/currentQ/localx/y/hostedCI/preflight/nativeall7 NOT CREATED; source-only Full06 rebind in progress.",
+  "future_producer_source": {
+    "bytes": 54521,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "historical_continuation_checkpoint": {
+    "bytes": 7044,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-continuation-preparation-checkpoint-01.json",
+    "sha256": "f024a820650fea169aa994c2b5e82eb1b95efe7acce174f301067833f3ed24ac"
+  },
+  "historical_full05": "Failed raw512/exit2; natural cleanup complete; never Q; all results/failure retained.",
+  "historical_terminal_checkpoint": {
+    "bytes": 7986,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-terminal-failure-continuation-checkpoint-01.json",
+    "sha256": "97b199d24214b316dae60b74018ce2d903572ce56024a386ec34da5d8dd4da34"
+  },
+  "integrated_focused": 208,
+  "intent": {
+    "bytes": 26922,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+    "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+  },
+  "observations": [
+    {
+      "available_bytes": 39864795136,
+      "markers": {
+        ".": 1712,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 12,
+      "record": {
+        "bytes": 12467,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0002.json",
+        "sha256": "705e5358fb5c5c13d6dca2cefb75bba3e5f9fbce5d72d1b170839347bb369fd2"
+      },
+      "stdout_bytes": 2150,
+      "utc": "2027-01-01T02:47:03.429203+00:00"
+    },
+    {
+      "available_bytes": 39864406016,
+      "markers": {
+        ".": 1737,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 13,
+      "record": {
+        "bytes": 12501,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0003.json",
+        "sha256": "48111da7d26c07ba9093f844b42c6a394cb17fe04bf47ea8435e0d6a1fb9652d"
+      },
+      "stdout_bytes": 2183,
+      "utc": "2027-01-01T02:47:33.599542+00:00"
+    },
+    {
+      "available_bytes": 39840972800,
+      "markers": {
+        ".": 1852,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 13,
+      "record": {
+        "bytes": 12625,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0004.json",
+        "sha256": "1acb4339f7915da5563bbf7fcfe8889d77cba1b35c6571dbb063f4764a72e985"
+      },
+      "stdout_bytes": 2306,
+      "utc": "2027-01-01T02:48:03.793269+00:00"
+    }
+  ],
+  "observer_reader": {
+    "bytes": 1267,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py",
+    "sha256": "1de02aabf5d992dbaac7226521ab73935011b4fddd520815ad608f7641b82411"
+  },
+  "observer_source": {
+    "bytes": 8839,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py",
+    "sha256": "ebe928f1f0333cf625d3aefbbc1e82ca10390ba5e2c205e98de8ebe05399d015"
+  },
+  "owner_label": "org.ariadna.e47.paretoqualification06",
+  "partitions": [
+    3907,
+    4488,
+    4554
+  ],
+  "passive_observer_session": 53906,
+  "required_next": "Preserve active full; monitor actual F/E, disk and CPU. On genuine success audit and retained same-generation native fixtures/baseQ, source-reviewed Full06 producer/auditor/materializer/retainer, localcleanx, actualremote/doc-only proof, finalderivedQ/custodyreview/exactretention, publishy/seven-jobCI/newpreflight/nativeall7, persist to actual unreset closure or unremovable blocker. Do not stop after CI/qualification/firstpair.",
+  "schema": "ariadna-full06-running-continuation-checkpoint-v1",
+  "scientific_current": "Pareto pair consumed and audited, two accepted total; no new all-seven execution; seed09af and plan2dd unchanged. Preserve all prior claims and full campaign grant.",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "status": "ACTUAL_FULL06_RUNNING_NOT_QUALIFIED",
+  "support_retainer_sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0",
+  "workflow_sha256": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+}

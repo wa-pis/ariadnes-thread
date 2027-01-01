@@ -1,0 +1,37 @@
+{
+  "all_previous_nodes_preserved": true,
+  "candidate_sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200",
+  "counts": {
+    "all": 13481,
+    "archive": 53,
+    "live": 532,
+    "portable": 12949
+  },
+  "incremental_nodes": [
+    "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
+    "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
+    "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
+    "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
+    "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
+  ],
+  "live_and_archive_exact": true,
+  "partition_counts": [
+    3907,
+    4488,
+    4554
+  ],
+  "relative_collection_cwd": "Root executed in canonical repository; recorder does not serialize cwd.",
+  "same_run_ci_or_qualification_authority": false,
+  "success": true,
+  "weights_and_scheduling_unchanged": true
+}

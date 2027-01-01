@@ -1,0 +1,132 @@
+# 0467 — Partition portable CI with an exact union
+
+Date: 2026-12-31
+Decision status: accepted
+Implementation: integrated; focused checks and Full06 frozen full pass; base qualification retained; derived Q and hosted CI pending
+Scope / milestone: E47.7 CI repair and subsequent authorized campaign continuation
+Base revision: `0b47656641fd924956f07073c8f34a38424b8657`; subsequent reviewed auxiliary changes are not qualified by that revision alone
+Related OpenSpec: [active requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-exact-e47-regression-coverage-across-portable-shards)
+Supersedes / Superseded by: none; earlier scientific and CI evidence retains its original scope
+
+## Context and constraints
+
+[CI759](https://github.com/wa-pis/ariadnes-thread/actions/runs/52989392437)
+failed on the exact base revision. Quality and live regression succeeded. The
+portable required-lane step ran from 15:27:52 to 21:13:05 UTC on 2026-12-31,
+345 min 13 s, then failed; mandatory completion verification was skipped.
+Its uploaded artifact lacks the final pytest result, JUnit and after snapshot.
+The final official job log explicitly records at21:13:05.1986138Z:
+`The action 'Run complete required lane' has timed out after 345 minutes.`
+This establishes the hosted step timeout; it does not establish an intrinsic
+software deadlock or an exclusive cause of accumulated runtime.
+
+The prior successful CI758 portable step took 292 min 06 s. These observations
+show inadequate serial headroom; different runners and revisions do not establish
+an exclusive cause or a measured speedup. A separate retained console snapshot
+contains a two-million-character generated parameter ID. Seven explicit short
+IDs preserve that test's exact inputs and assertions while bounding its labels.
+
+The user authorizes integrated CI repair and the complete E47.7 campaign. Retain
+all failures, genuine qualifications, accepted scientific states and consumed
+claims. Keep original physics, source184 scientific implementation, solver and
+physical gates unchanged. Required portable/live coverage remains complete.
+
+## Options considered
+
+- Keep one serial portable job: simplest execution, but its latest required
+  step failed after 345 minutes. Raising limits does not establish reliable
+  completion and is not the selected repair.
+- Execute three deterministic whole-file portable partitions with an independent
+  exact-union job: duplicates environment, collection and fixture overhead, but
+  distributes independent work while retaining explicit complete coverage.
+
+## Decision and rationale
+
+Use three real portable jobs and one required union job. Retained CI758 phase
+durations serve only as scheduling weights. Every shard recollects all four
+inventories, executes genuine pytest through the existing recorder, verifies its
+raw exit and exact completion, JUnit identities, checkout and actual Conda lock
+replay, and uploads its own evidence. The union downloads three exact same-run
+artifacts into separate directories, replays their evidence and proves disjoint
+coverage of the reviewed complete portable inventory. Inventory updates require
+explicit collection and review. A shorter parameter label requires an exact
+old/new identity mapping, not removal of a case.
+
+Quality, live regression, three portable jobs, union and aggregate are seven real
+required jobs. Their final exact-revision admission must use the changed workflow
+and actual job metadata. Old four-job gates and CI758 remain historical evidence.
+Pin the download action to its verified immutable revision, retain its primary
+source review, and keep the existing raw-exit/completion runner unchanged.
+
+## Consequences and revisit conditions
+
+Whole-file scheduling cannot split serial work inside one file. Three runner
+environments and repeated session setup may increase total CPU. No reduction in
+runtime or stable recovery is claimed before measured complete results. Revisit
+assignment when an explicitly reviewed inventory changes or real phase timings
+show an imbalanced shard. Missing, cancelled, substituted or incomplete artifacts
+must fail the union; job success alone cannot establish scientific closure.
+
+## Evidence and verification
+
+The [lossless CI759 retention map](experiments/0467-ci-repair/ci759-terminal-01/retention-map.json)
+and [supplement](experiments/0467-ci-repair/ci759-terminal-01/retention-supplement-01.json)
+retain official ZIPs, final metadata, raw GET failures/successes, parsers and
+[failed portable analysis](experiments/0467-ci-repair/ci759-terminal-01/portable/report.json).
+The unsealed events contain8540 whole passes/25 skips and three partial tuples;
+stdout contains8600 passes/25 skips and reaches66%. The streams differ and do
+not establish a completed portable lane. No failed test phase is present in
+the available prefix; absence of final seals prevents a global PASS claim.
+
+The external preparation retains the first nonpassing independent review and its
+manufactured raw-Conda/JUnit substitution witnesses. The repaired implementation
+must reject these controls and pass the retained actual CI758 identity/lock replay.
+The [preparation/failure review map](experiments/0467-ci-repair/sharding-preparation-01/retention-map.json)
+and [actual baseline review](experiments/0467-ci-repair/baseline-review-01/retention-map.json)
+retain the source review and exact collected extension. Integrated182 checks,
+OEM88 checks, Ruff and strict OpenSpec pass. The actual four inventories contain
+13466 all/12934 portable/532 live/53 archive nodes. Exactly36 new infrastructure
+nodes and the seven IDs-only bijection preserve old coverage. Independently
+reviewed portable partitions are3907/4473/4554; scheduling weights remain unchanged.
+The first isolated-mode collection failed on a sibling-module import and is
+preserved; the maintained ordinary script invocation then collected successfully.
+
+Full05 subsequently ended naturally with a failed portable lane:12801 passed,
+8 failed,72 errors,53 historical skips and532 deselected live tests. Live did
+not run. Checkout snapshots remain byte-identical; this failure produces no Q.
+[ADR0468](0468-preserve-independent-test-archives-with-cow.md) retains the
+independent storage diagnosis, the test-only independent-copy fix and its actual
+208-check integration. The new genuine inventories contain13481 all/12949
+portable/532 live/53 archive nodes. The reviewed extension retains15 added copy
+checks, all old identities and all359 weights; the new complete partitions are
+3907/4488/4554. The earlier12934-node baseline above remains historical.
+
+Full06 (`numerical-ci-qualification-20261231-06`) finished naturally with
+raw0/exit0/success true. Portable passed12896 tests with53 historical skips and
+532 deselections in11079.21s; live passed532 with12949 deselections in1234.93s.
+Make took12350.609510208s wall/12270.404029s CPU with peak RSS1867415552 bytes.
+Before and after snapshots match `36761fcf…`; the184 scientific sources
+`a2dbd04c…` and workflow `4255118e…` remain unchanged. All six core births are
+gone, native termination is reason1/status0, and the original power assertion
+was released. The additional assertion owner also exited naturally with raw0.
+The maintained audit passed raw0 with empty stderr in9.006948s, verifying
+same-generation native packages, unchanged claims and zero scientific imports.
+
+The [continuation source and operational map](experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json)
+retains the reviewed, unexecuted derived-Q/launch helpers and direct OS sleep
+diagnostics. The [terminal evidence map](experiments/0468-ci-storage/full06-terminal-01/retention-map.json)
+retains genuine completion/audit/retainer receipts, the633-check independent
+terminal review and6269-check actual-copy/document review, including failed
+reviewer attempts. Original descriptor paths and bytes remain unchanged.
+
+Base [Q0467-base](experiments/0467-base-qualification.json) `3fd4bc47…` is
+retained from the Full06 same-generation native fixtures. The retainer passed
+raw0/empty stderr in575.620968792s wall/558.717343s CPU, replayed saved receipts
+and consumed zero claims, with no scientific imports, native recollection or
+mission dispatch. Its last frozen gate preceded the first canonical write.
+Derived all-seven qualification, publication, actual remote, all seven exact-head
+hosted jobs and fresh scientific preflight remain required.
+Full04/Q0465, Q0466 and its successful zero-arc preflight retain their original
+identities and authority scope. Failed Full05 remains preserved separately.
+E47.7/E47.7h and actual unreset closure remain open; continue the selected
+all-seven validation automatically after the remaining gates.

@@ -1,0 +1,21 @@
+{
+  "actual_clonefile_success_count": 2,
+  "all_held_metadata_equal_except_OS_new_inode_provenance_value": true,
+  "all_original_fixture_canonical_claim_support_files_untouched": true,
+  "candidate_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/immutable_test_template.py",
+    "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6"
+  },
+  "canonical_source_pins_unchanged": true,
+  "custom_nonprovenance_xattr_preserved": true,
+  "elapsed_s": 0.064500208,
+  "initial_payload_bytes_each": 8388608,
+  "initial_payload_sha256": "b16bd32b101132fd0102461bc75ea65442c37293ac881ae953486c8ac26a7388",
+  "no_measured_or_guaranteed_full_suite_saving_claim": true,
+  "ordinary_fallback_count": 0,
+  "private_future_writes_source_and_both_copies": true,
+  "schema": "ariadna-test-archive-actual-apfs-copy-probe-v1",
+  "scope": "Only newly created synthetic 8MiB files under actual-copy-probe-01; no old fixture/scientific/native inputs.",
+  "source_identity_unchanged_by_both_copy_calls": true,
+  "three_independent_same_volume_inodes": true
+}

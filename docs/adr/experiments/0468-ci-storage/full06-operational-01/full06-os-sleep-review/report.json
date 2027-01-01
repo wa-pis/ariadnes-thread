@@ -1,0 +1,212 @@
+{
+  "actual_OS_log_findings": {
+    "entries_returned": 363,
+    "maximum_absolute_recorded_timed_adjustment_s": "0.000043392",
+    "no_large_clock_correction_evidence_in_returned_timed_messages": true,
+    "observation_gap_minus_OS_sleep_s": "30.188739",
+    "recorded_timed_adjustment_count": 9,
+    "selected_events": {
+      "bytes": 2736,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/selected-os-events.json",
+      "sha256": "c8caa49becc7232ffc70ebc34a4cebe9a19d84eaefbda977088a36b93564011a"
+    },
+    "sleep_entry_label": "Entering Sleep state due to 'Maintenance Sleep'",
+    "system_sleep": "2027-01-01 07:33:48.379852+0400",
+    "system_sleep_to_wake_s": "860.02537",
+    "system_wake": "2027-01-01 07:48:08.405222+0400",
+    "timezone": "Europe/Samara",
+    "wake_label": "DarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance",
+    "window_local": [
+      "2027-01-01 07:30:00+0400",
+      "2027-01-01 07:50:00+0400"
+    ]
+  },
+  "conclusion": "OS kernel/powerd records directly confirm a system sleep interval inside the observation gap;860.025370s of recorded sleep aligns with most of890.214109s gap. The30.188739s remainder is close to advisory childCPU+30.04s, an alignment rather than a precise scheduling proof.",
+  "evidence_review_completed": true,
+  "fresh_assertion_observation": {
+    "PreventSystemSleep": 0,
+    "PreventUserIdleSystemSleep": 1,
+    "caffeinate_pid": 46633,
+    "historical_assertion_continuity_proved": false,
+    "on_behalf_of_pid": 46628
+  },
+  "input_pins": {
+    "bytes": 1273,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/input-pins.json",
+    "sha256": "513f297f15abdbf7d9a471a1d4bacfad4df4f5679bd07f5d13a647d338c3de59"
+  },
+  "limitations": [
+    "Maintenance Sleep is the recorded OS label, not a fully established underlying policy/hardware cause.",
+    "Fresh pmset and one earlier powerd assertion summary do not prove uninterrupted historical assertion semantics or why this transition was allowed.",
+    "No clock-jump diagnosis follows from missing observations; returned timed adjustments are small, and a filtered log query is not exhaustive proof of all system clock activity.",
+    "No new scientific/native imports, settings changes, signals, app quit, tests, claims, canonical writes or qualification restart occurred. Full06 remains governed by its existing owner and freeze."
+  ],
+  "observation_window": {
+    "F_and_E_markers": 0,
+    "actual_utc_field_delta_s": "890.214029",
+    "advisory_child": {
+      "cpu_delta_s": "30.04",
+      "exact_child_kernel_birth_saved": false,
+      "first_ps_cpu": "1:56.09",
+      "first_ps_etime": "01:56",
+      "last_ps_cpu": "2:26.13",
+      "last_ps_etime": "16:46",
+      "limitation": "PID-only ps rows are advisory; core births are independently bound by maintained observations.",
+      "pid": 51928,
+      "ppid": 46744
+    },
+    "first_time_ns": 1798774417493734000,
+    "first_utc": "2027-01-01T03:33:37.494492+00:00",
+    "last_time_ns": 1798775307707843000,
+    "last_utc": "2027-01-01T03:48:27.708521+00:00",
+    "same_six_core_births_alive_at_both_samples": true,
+    "stdout_bytes_unchanged": 2628,
+    "time_ns_delta_s": "890.214109"
+  },
+  "physical_or_qualification_success_claimed": false,
+  "raw_captures": {
+    "host-zone-01": {
+      "process": {
+        "bytes": 513,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/host-zone-01.process.json",
+        "sha256": "8dfff873d937a47263ebedf8627f4af10bcb7cd9c02897a8696287e455c5ee85"
+      },
+      "resources": {
+        "argv": [
+          "/bin/date",
+          "+%Y-%m-%d %H:%M:%S %z %Z"
+        ],
+        "cpu_s_host_recorder": 0.0017039999999999998,
+        "elapsed_s": 0.0038997090014163405,
+        "maxrss_bytes_host_recorder": 1294336,
+        "pid": 52375,
+        "raw_wait_status": 0,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "406faa11e1d97a7dcfe076a8a3fddd531ca1ee6a38012fde37e978333e6f5661"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/host-zone-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 30,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/host-zone-01.stdout",
+        "sha256": "406faa11e1d97a7dcfe076a8a3fddd531ca1ee6a38012fde37e978333e6f5661"
+      }
+    },
+    "log-help-01": {
+      "process": {
+        "bytes": 498,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/log-help-01.process.json",
+        "sha256": "efab0f79b0932e3b17df293fa51be05c09ae82f365558984bd5b943d3473cdcf"
+      },
+      "resources": {
+        "argv": [
+          "/usr/bin/log",
+          "help",
+          "show"
+        ],
+        "cpu_s_host_recorder": 0.002387,
+        "elapsed_s": 0.00366700001177378,
+        "maxrss_bytes_host_recorder": 2048000,
+        "pid": 52378,
+        "raw_wait_status": 16384,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 64,
+        "stderr_sha256": "328b81bbde1ad956a1d02870a86f9913b10b7fd4447b68a6d6f0ae28f77bc8b6",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 2791,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/log-help-01.stderr",
+        "sha256": "328b81bbde1ad956a1d02870a86f9913b10b7fd4447b68a6d6f0ae28f77bc8b6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/log-help-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "os-power-clock-window-01": {
+      "process": {
+        "bytes": 1027,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/os-power-clock-window-01.process.json",
+        "sha256": "09f18cdd32281f98cc1b1086b7fa1645432fea1aba3a80220949711ab9c60004"
+      },
+      "resources": {
+        "argv": [
+          "/usr/bin/log",
+          "show",
+          "--start",
+          "2027-01-01 07:30:00+0400",
+          "--end",
+          "2027-01-01 07:50:00+0400",
+          "--timezone",
+          "Europe/Samara",
+          "--style",
+          "json",
+          "--info",
+          "--predicate",
+          "((process == \"powerd\" OR process == \"kernel\") AND (eventMessage CONTAINS[c] \"sleep\" OR eventMessage CONTAINS[c] \"wake\")) OR ((process == \"timed\" OR process == \"timed-helper\") AND (eventMessage CONTAINS[c] \"clock\" OR eventMessage CONTAINS[c] \"adjust\" OR eventMessage CONTAINS[c] \"step\" OR eventMessage CONTAINS[c] \"correction\"))"
+        ],
+        "cpu_s_host_recorder": 0.374502,
+        "elapsed_s": 1.4639555419853423,
+        "maxrss_bytes_host_recorder": 38731776,
+        "pid": 52493,
+        "raw_wait_status": 0,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c87ca2fc93c7d3c7f12333bd3e5de7344add64964ed21baca71cb834cfb9d582"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/os-power-clock-window-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 435711,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/os-power-clock-window-01.stdout",
+        "sha256": "c87ca2fc93c7d3c7f12333bd3e5de7344add64964ed21baca71cb834cfb9d582"
+      }
+    },
+    "pmset-assertions-01": {
+      "process": {
+        "bytes": 500,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/pmset-assertions-01.process.json",
+        "sha256": "e3f4e4c207f97593fe722c4096e7b60e5a36177e403ee5d33acbe3bbda446162"
+      },
+      "resources": {
+        "argv": [
+          "/usr/bin/pmset",
+          "-g",
+          "assertions"
+        ],
+        "cpu_s_host_recorder": 0.006503,
+        "elapsed_s": 0.009608291991753504,
+        "maxrss_bytes_host_recorder": 4128768,
+        "pid": 52376,
+        "raw_wait_status": 0,
+        "resource_scope": "direct host child; excludes virtual-machine process resources",
+        "returncode": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "45b4330a351eb382f22c8cd9fa823e93ef6a83e04146d44537b87b09b0ed4b58"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/pmset-assertions-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 902,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/pmset-assertions-01.stdout",
+        "sha256": "45b4330a351eb382f22c8cd9fa823e93ef6a83e04146d44537b87b09b0ed4b58"
+      }
+    }
+  },
+  "schema": "ariadna-full06-observation-gap-independent-review-v1",
+  "underlying_reason_sleep_was_allowed_despite_idle_assertion": "unknown"
+}

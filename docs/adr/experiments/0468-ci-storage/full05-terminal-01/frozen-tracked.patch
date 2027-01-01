@@ -1,0 +1,322 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index c2ce6d60..ead7a347 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -108,7 +108,7 @@ jobs:
+           retention-days: 14
+ 
+   regression:
+-    name: ${{ matrix.lane }} regression
++    name: ${{ matrix.job_name }}
+     runs-on: ubuntu-24.04
+     timeout-minutes: ${{ matrix.job_minutes }}
+     strategy:
+@@ -116,12 +116,27 @@ jobs:
+       matrix:
+         include:
+           - lane: portable
+-            # CI757 exhausted 300 min before the remaining native audit cases.
+-            # Keep complete coverage; reserve 15 min of the hosted 360-min job
+-            # for environment preparation and failure/success evidence upload.
++            shard: 0
++            job_name: portable shard 1 regression
++            artifact: portable-shard-1
++            pytest_minutes: 345
++            job_minutes: 360
++          - lane: portable
++            shard: 1
++            job_name: portable shard 2 regression
++            artifact: portable-shard-2
++            pytest_minutes: 345
++            job_minutes: 360
++          - lane: portable
++            shard: 2
++            job_name: portable shard 3 regression
++            artifact: portable-shard-3
+             pytest_minutes: 345
+             job_minutes: 360
+           - lane: live
++            shard: -1
++            job_name: live regression
++            artifact: live
+             pytest_minutes: 60
+             job_minutes: 90
+     defaults:
+@@ -130,18 +145,22 @@ jobs:
+         working-directory: source
+     env:
+       CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py
++      CI_SHARDS: ${{ github.workspace }}/tooling/scripts/ci_shards.py
++      CI_SHARD_WEIGHTS: ${{ github.workspace }}/tooling/scripts/ci_portable_shard_weights.json
+     steps:
+       - name: Initialize external diagnostics directory
+         working-directory: ${{ github.workspace }}
+         run: |
+-          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}" >> "$GITHUB_ENV"
+-          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}"
++          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}" >> "$GITHUB_ENV"
++          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}"
+       - name: Check out reporting tools
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+           path: tooling
+           persist-credentials: false
+-          sparse-checkout: scripts
++          sparse-checkout: |
++            scripts
++            environment.yml
+       - name: Check out measured source and full history
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+@@ -192,12 +211,19 @@ jobs:
+         if: ${{ inputs.baseline_ref == '' }}
+         run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
+       - name: Run complete required lane
+-        if: ${{ inputs.baseline_ref == '' }}
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
+         timeout-minutes: ${{ matrix.pytest_minutes }}
+-        run: python "$CI_RUNNER" lane --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
++        run: python "$CI_RUNNER" lane --lane live --output "$CI_RESULTS"
+       - name: Verify mandatory completion and reports
+-        if: ${{ inputs.baseline_ref == '' }}
+-        run: python "$CI_RUNNER" verify --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
++        run: python "$CI_RUNNER" verify --lane live --output "$CI_RESULTS"
++      - name: Run complete assigned portable shard
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
++        timeout-minutes: ${{ matrix.pytest_minutes }}
++        run: python "$CI_SHARDS" run --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
++      - name: Verify mandatory shard completion and reports
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
++        run: python "$CI_SHARDS" verify --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
+       - name: Sanitize all published lane evidence
+         if: always()
+         shell: bash --noprofile --norc -e -o pipefail {0}
+@@ -206,15 +232,64 @@ jobs:
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: validation-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: validation-${{ matrix.artifact }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ env.CI_RESULTS }}/
+           if-no-files-found: error
+           retention-days: 14
+ 
++  portable_union:
++    name: portable complete union
++    if: always()
++    needs: [regression]
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    steps:
++      - name: Check out exact reporting tools
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          path: tooling
++          persist-credentials: false
++          sparse-checkout: |
++            scripts
++            environment.yml
++      - name: Download exact portable shard 1 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Download exact portable shard 2 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Download exact portable shard 3 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Verify exact portable shard union and all four inventories
++        run: |
++          python3 tooling/scripts/ci_shards.py union \
++            --artifacts "$RUNNER_TEMP/portable-shards" \
++            --weights tooling/scripts/ci_portable_shard_weights.json \
++            --output "$RUNNER_TEMP/portable-union"
++      - name: Sanitize all available union evidence
++        if: always()
++        shell: bash --noprofile --norc -e -o pipefail {0}
++        run: python3 tooling/scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/portable-union"
++      - name: Upload available union evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: validation-portable-union-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-union/
++          if-no-files-found: error
++          retention-days: 14
++
+   quality:
+     name: Python quality and scientific tests
+     if: always()
+-    needs: [ruff, regression]
++    needs: [ruff, regression, portable_union]
+     runs-on: ubuntu-24.04
+     timeout-minutes: 5
+     steps:
+@@ -222,8 +297,10 @@ jobs:
+         env:
+           RUFF_RESULT: ${{ needs.ruff.result }}
+           REGRESSION_RESULT: ${{ needs.regression.result }}
++          PORTABLE_UNION_RESULT: ${{ needs.portable_union.result }}
+           BASELINE_REF: ${{ inputs.baseline_ref }}
+         run: |
+           test -z "$BASELINE_REF"
+           test "$RUFF_RESULT" = success
+           test "$REGRESSION_RESULT" = success
++          test "$PORTABLE_UNION_RESULT" = success
+diff --git a/CURRENT_STATE.md b/CURRENT_STATE.md
+index ad002303..99ed27ec 100644
+--- a/CURRENT_STATE.md
++++ b/CURRENT_STATE.md
+@@ -12,9 +12,11 @@ The accepted-center model is coordinate-invalidated/unadmitted/validation-requir
+ 
+ Campaign accounting is 22006 new arcs/two accepted corrections/zero physically rejected T2s/one scoped refresh/zero full refreshes. This pair used 8798 new arcs/zero reuse. Sealed run 1414.297617208009s wall/1407.289957 CPU; parent cold and 820.395598s/812.723984 CPU assembly are separate costs. [ADR0465](docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) retains Full04 (12845 portable/53 historical skips/532 deselected;532 live/12898 deselected), numerical/test failures and all finite-owner proof limits. Earlier accepted/scoped results remain in ADR0461/0463.
+ 
+-As of 2026-12-31T15:09:23+00:00, [derived Q0466](docs/adr/experiments/0466-qualification.json) `7ea618cabbc259cea01545c530f5574e6995bc60290c47f5ec671237b99f2c6c`, final-Q cold admission and independent candidate review pass. [ADR0466](docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md#evidence-pending-verification-and-continuation) records their exact pins and limits. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, all four exact-head CI jobs and next scientific preflight/native-owner admission remain pending. No future HEAD or successful verdict is asserted.
++Result stage published/actual-remote verified at `0b47656641fd924956f07073c8f34a38424b8657`. Q0466 `7ea618ca…`, final-Q cold admission, independent candidate/doc-only checks and genuine new-HEAD zero-arc preflight passed. Exact-head [CI759](https://github.com/wa-pis/ariadnes-thread/actions/runs/52989392437) failed: quality/live passed; portable required step hit the explicit hosted345min timeout after345min13s, mandatory completion verification skipped. Its exact ZIP/raw evidence is preserved externally; final pytest result/JUnit/after snapshot are absent. No CI admission or scientific launch followed.
+ 
+-After actual gates, continue all-seven validation and the full campaign automatically without another confirmation or arbitrary quota. E47.7/E47.7f/E47.7g, model validation, actual unreset orbit, closure, physical validation and M3/task3.9 remain open. Periodic automation remains PAUSED. Runtime tests were not rerun for this evidence/documentation stage.
++[ADR0467](docs/adr/0467-partition-portable-ci-with-an-exact-union.md) selects three genuine portable jobs and an exact-union gate; shorter OEM IDs preserve test inputs/assertions. The first prototype raw-Conda/JUnit/phase gaps were corrected and reviewed; original witnesses remain preserved. Integrated focused182 passed, OEM88 passed, Ruff and strict OpenSpec passed. Genuine new collection13466 all/12934 portable/532 live/53 archive preserves all mapped old cases plus36 new infrastructure checks. Final baseline review/adoption passed (3907/4473/4554); fresh frozen full Make and same-generation native Q, publication/actual remote, seven-job hosted CI and new scientific admission remain pending. Historical Q/preflight/claims remain immutable.
++
++After actual gates, continue all-seven validation and the full campaign automatically without another confirmation or arbitrary quota. E47.7/E47.7f/E47.7g, model validation, actual unreset orbit, closure, physical validation and M3/task3.9 remain open. Periodic automation remains PAUSED. Focused infrastructure checks passed; fresh full qualification of the repaired workflow remains pending.
+ 
+ The [standing grant](docs/adr/experiments/0460/authorization-update/user-request.txt) and [plan correction](docs/adr/experiments/0465/baseline-evidence/qualification-interruption-01/user-plan-correction.txt) remain active. Preserve d0004-t0001, mission dates, 2000/500 kg, seven controls, engines/forces/kernels/TudatPy/SPICE, exact gap 1e-7, original full T2/conditional T3, seam/profile 10 m /1e-4 m/s /1e-6 kg and actual unreset orbit 1000 m /.01 m/s. Predictions, shared-profile agreement and empirical envelopes are not physical error bounds.
+ 
+diff --git a/docs/adr/README.md b/docs/adr/README.md
+index a771a262..6338d3ac 100644
+--- a/docs/adr/README.md
++++ b/docs/adr/README.md
+@@ -1,3 +1,5 @@
++- [0467 — Partition portable CI with an exact union](0467-partition-portable-ci-with-an-exact-union.md) — CI759 portable failure retained; three genuine portable jobs and an exact-union gate selected. New focused/full/hosted qualification and campaign continuation remain pending.
++
+ - [0466 — Retain the Pareto pair and select full-response validation](0466-retain-pareto-pair-and-select-full-response-validation.md) — accepted pair and genuine cold/countersign pass;8798 new arcs/zero reuse, unchanged reserve/radius and invalidated new-center model. Seed input review and starting-plan admission pass; the model remains invalidated; conditional 74,794-arc cost. Derived Q0466, final-Q cold admission and independent candidate review pass; canonical retention completed; publication/CI/preflight and full campaign/closure remain open.
+ 
+ - [0465 — Select E47 Pareto gains with conic certificates](0465-select-e47-pareto-gains-with-conic-certificates.md) — endpoint-normalized norm-gain regret and epsilon polish implemented and qualified by Full04/Q0465; failures and earlier variants preserved. The subsequent actual Pareto pair and selected full-response validation are recorded in ADR0466.
+diff --git a/openspec/changes/refine-physical-trajectory/design.md b/openspec/changes/refine-physical-trajectory/design.md
+index 817ca622..73b9d07b 100644
+--- a/openspec/changes/refine-physical-trajectory/design.md
++++ b/openspec/changes/refine-physical-trajectory/design.md
+@@ -4,7 +4,7 @@
+ 
+ The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
+ 
+-As of 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, genuine final-Q cold admission and independent candidate review pass on clean 6f and its reviewed 1771-change document map. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, four exact-head CI jobs and next preflight/native-owner admission remain pending. ADR0466 retains the exact receipt fields; no future HEAD or verdict is asserted. After actual gates, continue automatically without another confirmation or arbitrary quota. E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open. [ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) preserves completed Full04 and immutable failure/qualification history.
++The result stage was published as `0b47656641fd924956f07073c8f34a38424b8657` and actual remote dev verified. Q0466 `7ea618ca…`, final-Q cold admission, independent candidate/doc-only review and a genuine new-HEAD zero-arc preflight pass in their original context. Exact-head CI759 failed: quality/live succeeded; the portable required step failed after345min13s and skipped mandatory completion verification. [ADR0467](../../../docs/adr/0467-partition-portable-ci-with-an-exact-union.md) selects three genuine portable jobs with an exact-union gate and bounded OEM parameter IDs, retaining all original inputs/assertions. Focused, fresh frozen full Make, same-generation native Q, publication, seven actual hosted jobs and fresh scientific admission remain required for the repaired workflow. No old qualification or preflight is relabelled. Continue all-seven validation and the full campaign automatically after the actual gates; E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open.
+ 
+ Use the accepted exact center with a newly measured seven-coordinate response.
+ The old scope3/4/6 model is coordinate-invalidated after the accepted step;
+diff --git a/openspec/changes/refine-physical-trajectory/proposal.md b/openspec/changes/refine-physical-trajectory/proposal.md
+index 3a28481e..c9f12634 100644
+--- a/openspec/changes/refine-physical-trajectory/proposal.md
++++ b/openspec/changes/refine-physical-trajectory/proposal.md
+@@ -4,7 +4,7 @@
+ 
+ The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
+ 
+-As of 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, genuine final-Q cold admission and independent candidate review pass on clean 6f and its reviewed 1771-change document map. Canonical retention completed; local links, diff and strict validation passed. Final independent doc-only closure, result-stage publication/actual remote, four exact-head CI jobs and next preflight/native-owner admission remain pending. ADR0466 retains the exact receipt fields; no future HEAD or verdict is asserted. After actual gates, continue automatically without another confirmation or arbitrary quota. E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open. [ADR0465](../../../docs/adr/0465-select-e47-pareto-gains-with-conic-certificates.md) preserves completed Full04 and immutable failure/qualification history.
++The result stage was published as `0b47656641fd924956f07073c8f34a38424b8657` and actual remote dev verified. Q0466 `7ea618ca…`, final-Q cold admission, independent candidate/doc-only review and a genuine new-HEAD zero-arc preflight pass in their original context. Exact-head CI759 failed: quality/live succeeded; the portable required step failed after345min13s and skipped mandatory completion verification. [ADR0467](../../../docs/adr/0467-partition-portable-ci-with-an-exact-union.md) selects three genuine portable jobs with an exact-union gate and bounded OEM parameter IDs, retaining all original inputs/assertions. Focused, fresh frozen full Make, same-generation native Q, publication, seven actual hosted jobs and fresh scientific admission remain required for the repaired workflow. No old qualification or preflight is relabelled. Continue all-seven validation and the full campaign automatically after the actual gates; E47.7/f/g, model validation, actual unreset closure and M3/task3.9 remain open.
+ 
+ The original mission, controls, physical/numerical gates and standing campaign
+ authority remain unchanged. Passing profiles and useful local progress do not
+diff --git a/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md b/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
+index 73f12105..626d07fb 100644
+--- a/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
++++ b/openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md
+@@ -1,5 +1,32 @@
+ ## ADDED Requirements
+ 
++### Requirement: Preserve exact E47 regression coverage across portable shards
++
++Under the standing E47 campaign authorization, the required hosted portable
++lane MAY execute in three real jobs with whole-file assignments and a required
++union job. This prospective E47 workflow supersedes the earlier isolated
++repair-branch publication restriction for this authorized integrated change.
++Scientific acceptance, numerical tolerances and the full local Make workload
++SHALL remain unchanged.
++
++#### Scenario: Establish and execute the reviewed full inventory
++
++- **WHEN** a hosted portable shard starts
++- **THEN** it SHALL collect and validate the complete all/portable/live/archive inventories against the reviewed baseline, assign every portable file to exactly one deterministic partition, and execute its genuine selected tests through the existing raw-exit and completion recorder.
++- **AND** an inventory update SHALL require an explicit reviewed collection; an added test or a shorter parameter ID SHALL NOT silently remove existing coverage or change input values, assertions, historical skips or live selection.
++
++#### Scenario: Reject incomplete or substituted shard evidence
++
++- **WHEN** a shard or union reports completion
++- **THEN** raw exit status, exact selected start/completion identities, unique JUnit testcase identities, unchanged checkout/source identity and the actual retained Conda inventory replayed against the pinned lock SHALL agree.
++- **AND** a missing artifact, failed or cancelled process, duplicate or wrong JUnit identity, altered raw environment inventory, missing completion or overlapping/incomplete union SHALL refuse success.
++
++#### Scenario: Require genuine aggregate qualification
++
++- **WHEN** the hosted workflow admits a published E47 revision
++- **THEN** quality, live regression, all three portable shards, the exact complete union and the final aggregate SHALL each have a real successful required job and mandatory steps for that exact revision.
++- **AND** the changed workflow and auxiliary implementation SHALL first pass focused boundary checks, strict OpenSpec and a fresh frozen full portable/live Make qualification. Historical CI failures and qualifications SHALL retain their original identities; no previous successful run SHALL be relabelled.
++
+ ### Requirement: Align E47 optimization with open and closed physical blocks
+ 
+ E47 SHALL follow ADR0460 and ADR0465 using distinct versioned constrained recipes,
+diff --git a/openspec/changes/refine-physical-trajectory/tasks.md b/openspec/changes/refine-physical-trajectory/tasks.md
+index d656f6b3..cd9d7e6f 100644
+--- a/openspec/changes/refine-physical-trajectory/tasks.md
++++ b/openspec/changes/refine-physical-trajectory/tasks.md
+@@ -1,6 +1,8 @@
+ ## E47 — implement and qualify closure-aware corrections
+ 
+-[ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the accepted Pareto pair with genuine parent cold 0c32/independent countersign 482 and seed input review 09af9f and starting-plan admission 2dd197; the model remains invalidated. Plan cost 74,794 arcs is conditional on28 complete signed observations; no new measurement has executed. Assembly, independent 275-check saved-output review and clean 6f document-map review pass. At 2026-12-31T15:09:23+00:00, derived Q0466 `7ea618ca…`, final-Q cold admission and independent candidate review pass; canonical retention completed; final independent doc-only closure and result-stage publication/remote/four-job exact-head CI/next preflight remain pending. Keep E47.7/f/g unchecked; no task closure follows from this evidence stage.
++[ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the accepted Pareto pair, genuine cold/countersign and admitted all-seven starting plan. Published `0b476566…`, actual remote, Q0466 and zero-arc preflight pass in their original context; exact-head CI759 portable failed after345min13s. [ADR0467](../../../docs/adr/0467-partition-portable-ci-with-an-exact-union.md) records the prospective exact-union CI repair. Keep E47.7/f/g unchecked. No new all-seven measurement or closure follows from the completed result stage.
++
++- [ ] E47.7h: qualify and publish three genuine portable CI partitions with a required exact-union job and reviewed full inventory, preserving raw process/completion/JUnit identities, actual Conda lock replay, source/frozen checkout, all original tests and historical skips. Verify meaningful substitution/missing/duplicate/cancellation controls and actual saved CI758 replay, focused tests/Ruff/strict OpenSpec, fresh frozen full portable/live Make and same-generation native qualification. Retain CI759 failure and all reviews, publish/remote-verify, require all seven real exact-head hosted jobs and fresh scientific preflight, then automatically continue the selected all-seven validation and full E47.7 campaign. **Focused checks passed:** integrated182, OEM88, Ruff and strict OpenSpec; genuine collection13466 all/12934 portable/532 live/53 archive preserves all mapped old cases plus36 new checks. Fresh frozen full/native qualification and actual seven-job hosted CI remain pending.
+ 
+ - [x] E47.1: reconcile the existing investigation/328 offline comparisons and actual interrupted E46 state under [ADR0460](../../../docs/adr/0460-constrain-closure-aware-trajectory-corrections.md); verify the nonclaiming saved prefix, immutable claims/raw evidence, authentic center/model source pins, integrated CI-performance history, links/diff and strict OpenSpec. **Verified:** design/custody stage published as `6a08ca2d`, actual origin/dev verified; fresh prefix six events/37 complete observations, zero scientific imports/integrations and unchanged claims. No E46 restart or reusable near8.262-billion-m data inferred from logs.
+ - [x] E47.2: implement joint useful-progress constraints and symmetric closed-block fine/coarse caps with independent Fraction dual-gap/KKT arithmetic, scaling and uncertainty screening. Verify analytic exact optima, rank-deficient and active-bound/fuel cases, closed/zero/boundary blocks, wrong recipe/raw/cap tamper, solver-success insufficiency and identical saved E46/E47 matrix comparisons. Record linear forecasts separately from physical outcomes. **Verified:** independent analytic/Fraction/derivative/tamper controls and [identical saved-matrix comparison](../../../docs/adr/experiments/0460-qualification/cold-saved/comparison.json) passed in the qualified first181 source; forecasts remain linear predictions.
+diff --git a/tests/test_ci_observability.py b/tests/test_ci_observability.py
+index 02bcca67..d5cf2880 100644
+--- a/tests/test_ci_observability.py
++++ b/tests/test_ci_observability.py
+@@ -965,10 +965,10 @@ def test_workflow_independence_and_event_groups_are_explicit() -> None:
+     assert "fail-fast: false" in text
+     assert "github.event_name }}-" in text and "github.run_id" in text
+     assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in text
+-    assert "needs: [ruff, regression]" in text
++    assert "needs: [ruff, regression, portable_union]" in text
+     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
+     assert "continue-on-error" not in text and "|| true" not in text
+-    assert "if: always()\n    needs: [ruff, regression]" in text
++    assert "if: always()\n    needs: [ruff, regression, portable_union]" in text
+     assert "pytest_minutes: 345" in text and "job_minutes: 360" in text
+     assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
+     assert "fetch-depth: 0" in text
+diff --git a/tests/test_ci_performance.py b/tests/test_ci_performance.py
+index 8dcb7fa0..23f1b646 100644
+--- a/tests/test_ci_performance.py
++++ b/tests/test_ci_performance.py
+@@ -480,7 +480,7 @@ def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
+             assert "conda-remove-defaults: true\n" in block
+         sanitizers.extend(block for block in current.split("      - ")
+                           if block.startswith("name: Sanitize "))
+-    assert len(sanitizers) == 4
++    assert len(sanitizers) == 5
+     for block in sanitizers:
+         # A failed environment can leave an activation command in the login
+         # profile. Preserve failure evidence with the host's available Python.
+diff --git a/tests/test_r1_oem_reader.py b/tests/test_r1_oem_reader.py
+index b6c758f8..eb6719cd 100644
+--- a/tests/test_r1_oem_reader.py
++++ b/tests/test_r1_oem_reader.py
+@@ -114,7 +114,9 @@ def test_reject_corrupt_or_unsupported_profile(old: bytes, new: bytes) -> None:
+ 
+ 
+ @pytest.mark.parametrize("payload", [b"", PAYLOAD[:-1], PAYLOAD[:500], PAYLOAD+b"META_START\n",
+-    PAYLOAD+b"\xff\n", b"X"*2_000_001, PAYLOAD.replace(b"ARIADNA", b"A"*1025)])
++    PAYLOAD+b"\xff\n", b"X"*2_000_001, PAYLOAD.replace(b"ARIADNA", b"A"*1025)], ids=[
++        "empty", "missing-final-lf", "truncated-prefix", "extra-meta-start",
++        "non-ascii", "over-file-limit", "overlong-originator"])
+ def test_file_limits_and_truncation(payload: bytes) -> None:
+     with pytest.raises(ValueError):
+         reader.read_bytes(payload)

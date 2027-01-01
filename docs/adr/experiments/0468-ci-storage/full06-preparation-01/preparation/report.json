@@ -1,0 +1,130 @@
+{
+  "actual_preparation_utc": "2027-01-01T02:43:53.909015+00:00",
+  "all_future_actual_success_authority_null": true,
+  "binder": {
+    "bytes": 11309,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bind-full06.py",
+    "sha256": "1fe9b90bca0a20d330a87b325e01c4137c2f83f7759e08a711d3d08c23a7847e"
+  },
+  "binder_diff": {
+    "bytes": 20855,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/binder-vs-full05.diff",
+    "sha256": "2dd94a50bfe130731a49847b76daae749c19c5b2f36230322b9d5ef0d4867558"
+  },
+  "canonical_support_or_scientific_evidence_mutation": false,
+  "historical_Full05_is_failed_no_Q": true,
+  "initial_source_template_no_requester_identity_observed_or_carried": true,
+  "launcher_and_three_support_sources_byte_identical_reviewed_Full05": true,
+  "monitor_checks": {
+    "actual0469_empty_resource_samples_no_IndexError": true,
+    "actual_UTC_recorded_separately_from_generation_path": true,
+    "actual_complete_Full05_failed_log": {
+      "E": 72,
+      "F": 8,
+      "passed_markers": 12801,
+      "skipped_markers": 53
+    },
+    "disk_raw_df_and_statvfs_errors_preserved": true,
+    "manufactured_empty_ps_return1_stdout_preserved_parser_only": true,
+    "no_monitor_qualification_pass_issued": true,
+    "saved0304": {
+      "E": 0,
+      "F": 0,
+      "percent": 47
+    },
+    "saved0305": {
+      "E": 72,
+      "F": 8,
+      "failure_error_markers": 80,
+      "percent": 51
+    },
+    "stdout_and_stderr_size_hash_tail_preserved": true
+  },
+  "new_full06_dir_label_stage_commands_support_operand_paths": true,
+  "no_binder_monitor_main_prepare_preflight_freeze_cold_launch_Make_native_claim_retainer_API_execution_by_preparation_agent": true,
+  "observer": {
+    "bytes": 8839,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py",
+    "sha256": "ebe928f1f0333cf625d3aefbbc1e82ca10390ba5e2c205e98de8ebe05399d015"
+  },
+  "observer_diff": {
+    "bytes": 12356,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py.diff",
+    "sha256": "c58ddfadd8f6c92f81a994f6e02561bf0faa9b715e783c928dde183f976acbf6"
+  },
+  "only_pure_controls_and_inert_preview_executed": true,
+  "qualification_gates_changed": false,
+  "raw_captures": [
+    {
+      "elapsed_s": 0.05303624999942258,
+      "process": {
+        "bytes": 655,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.process.json",
+        "sha256": "e536dfae441107524f9c6ff881c3740518b25f19b3bab40ec9ba86fb4984400d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 222,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-01.stdout",
+        "sha256": "812f0d5021ebd1a6956c0eaa03180da19ff7c46b920e2f9f563df78fa9f5a672"
+      }
+    },
+    {
+      "elapsed_s": 0.07407591701485217,
+      "process": {
+        "bytes": 1097,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.process.json",
+        "sha256": "675555aa66ee92078fb13672b9c8767ff89bf83719f1d97e60e1793ee7780ddb"
+      },
+      "stderr": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/ruff-01.stdout",
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    }
+  ],
+  "reader": {
+    "bytes": 1267,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py",
+    "sha256": "1de02aabf5d992dbaac7226521ab73935011b4fddd520815ad608f7641b82411"
+  },
+  "reader_diff": {
+    "bytes": 2756,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py.diff",
+    "sha256": "c5ddec7b7e8088fed1bf2f8d53be40471e09338ff0938be8d6898e5ce57813f3"
+  },
+  "readiness": {
+    "bytes": 7060,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/readiness.commands.json",
+    "sha256": "2b005eefe325698bf8f199de627c54d17530d74ce2a77b84f7115763f664d72a"
+  },
+  "root_independent_source_review_required": true,
+  "schema": "ariadna-full06-support-monitor-source-preparation-report-v1",
+  "source184_original0465_scope_grants_static_cold_parent_unchanged": true,
+  "source_saved_data_controls": {
+    "bytes": 22968,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/static-controls-result.json",
+    "sha256": "d8be098d4fa7e4b264ade2749d6e2a1f30188e9d8ee7b2ba5a543391421744e0"
+  },
+  "subsequent_actual_root_binding": {
+    "binding.json": {
+      "bytes": 2886,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/binding.json",
+      "sha256": "d7ad78fe5a1bf6a89f7451f4a10c3a86f0a08ecb82f834a65ce97c848ecfc170"
+    },
+    "full06-bind-01.process.json": {
+      "bytes": 769,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-bind-01.process.json",
+      "sha256": "2b3bac3f6a0731a36f70be910b4918f3fa5e748f8b2fc9dd49e25cd30cfe3922"
+    }
+  }
+}

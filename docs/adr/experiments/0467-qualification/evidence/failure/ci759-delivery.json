@@ -1,0 +1,30 @@
+{
+  "actual_analysis": {
+    "bytes": 630,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-01.process.json",
+    "sha256": "2be9a675d807ac1958bb7df8062b7c0b27c0f969697486eb3f8393bd54a50e6e"
+  },
+  "decisive_marker": {
+    "line": 21049,
+    "text": "2026-12-31T21:13:05.1986138Z ##[error]The action 'Run complete required lane' has timed out after 345 minutes."
+  },
+  "directory": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01",
+  "members": {
+    "bytes": 6170,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/analysis-members.json",
+    "sha256": "a53bfe907ff4a829ca7f6a3a37b039cbe85908fda0334047b28f66a2dd175a4e"
+  },
+  "new_api_calls_by_analysis": 0,
+  "official_timeout_log": {
+    "bytes": 8100414,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-02.stdout",
+    "sha256": "aa02d9881c1e9053f58b6d0ebb414450e945b4516527e1d8b575b6b0fdd9619a"
+  },
+  "report": {
+    "bytes": 16536,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/report.json",
+    "sha256": "6413e3b62a6430936ad0fc39532530377ef063c91a15186f2130ed78c2c3bfbf"
+  },
+  "schema": "ariadna-ci759-failed-portable-analysis-delivery-v1",
+  "status": "HOSTED_REQUIRED_STEP_TIMEOUT_CONFIRMED_INCOMPLETE_UNSEALED_PYTEST"
+}

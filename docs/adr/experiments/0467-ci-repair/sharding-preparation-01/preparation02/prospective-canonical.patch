@@ -1,0 +1,1190 @@
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -108,7 +108,7 @@
+           retention-days: 14
+ 
+   regression:
+-    name: ${{ matrix.lane }} regression
++    name: ${{ matrix.job_name }}
+     runs-on: ubuntu-24.04
+     timeout-minutes: ${{ matrix.job_minutes }}
+     strategy:
+@@ -116,12 +116,27 @@
+       matrix:
+         include:
+           - lane: portable
+-            # CI757 exhausted 300 min before the remaining native audit cases.
+-            # Keep complete coverage; reserve 15 min of the hosted 360-min job
+-            # for environment preparation and failure/success evidence upload.
++            shard: 0
++            job_name: portable shard 1 regression
++            artifact: portable-shard-1
++            pytest_minutes: 345
++            job_minutes: 360
++          - lane: portable
++            shard: 1
++            job_name: portable shard 2 regression
++            artifact: portable-shard-2
++            pytest_minutes: 345
++            job_minutes: 360
++          - lane: portable
++            shard: 2
++            job_name: portable shard 3 regression
++            artifact: portable-shard-3
+             pytest_minutes: 345
+             job_minutes: 360
+           - lane: live
++            shard: -1
++            job_name: live regression
++            artifact: live
+             pytest_minutes: 60
+             job_minutes: 90
+     defaults:
+@@ -130,18 +145,22 @@
+         working-directory: source
+     env:
+       CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py
++      CI_SHARDS: ${{ github.workspace }}/tooling/scripts/ci_shards.py
++      CI_SHARD_WEIGHTS: ${{ github.workspace }}/tooling/scripts/ci_portable_shard_weights.json
+     steps:
+       - name: Initialize external diagnostics directory
+         working-directory: ${{ github.workspace }}
+         run: |
+-          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}" >> "$GITHUB_ENV"
+-          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.lane }}"
++          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}" >> "$GITHUB_ENV"
++          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}"
+       - name: Check out reporting tools
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+           path: tooling
+           persist-credentials: false
+-          sparse-checkout: scripts
++          sparse-checkout: |
++            scripts
++            environment.yml
+       - name: Check out measured source and full history
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+         with:
+@@ -192,12 +211,19 @@
+         if: ${{ inputs.baseline_ref == '' }}
+         run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
+       - name: Run complete required lane
+-        if: ${{ inputs.baseline_ref == '' }}
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
+         timeout-minutes: ${{ matrix.pytest_minutes }}
+-        run: python "$CI_RUNNER" lane --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
++        run: python "$CI_RUNNER" lane --lane live --output "$CI_RESULTS"
+       - name: Verify mandatory completion and reports
+-        if: ${{ inputs.baseline_ref == '' }}
+-        run: python "$CI_RUNNER" verify --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
++        run: python "$CI_RUNNER" verify --lane live --output "$CI_RESULTS"
++      - name: Run complete assigned portable shard
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
++        timeout-minutes: ${{ matrix.pytest_minutes }}
++        run: python "$CI_SHARDS" run --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
++      - name: Verify mandatory shard completion and reports
++        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
++        run: python "$CI_SHARDS" verify --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
+       - name: Sanitize all published lane evidence
+         if: always()
+         shell: bash --noprofile --norc -e -o pipefail {0}
+@@ -206,15 +232,64 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+         with:
+-          name: validation-${{ matrix.lane }}-${{ github.run_id }}-${{ github.run_attempt }}
++          name: validation-${{ matrix.artifact }}-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ env.CI_RESULTS }}/
+           if-no-files-found: error
+           retention-days: 14
+ 
++  portable_union:
++    name: portable complete union
++    if: always()
++    needs: [regression]
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    steps:
++      - name: Check out exact reporting tools
++        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          path: tooling
++          persist-credentials: false
++          sparse-checkout: |
++            scripts
++            environment.yml
++      - name: Download exact portable shard 1 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Download exact portable shard 2 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Download exact portable shard 3 evidence
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
++      - name: Verify exact portable shard union and all four inventories
++        run: |
++          python3 tooling/scripts/ci_shards.py union \
++            --artifacts "$RUNNER_TEMP/portable-shards" \
++            --weights tooling/scripts/ci_portable_shard_weights.json \
++            --output "$RUNNER_TEMP/portable-union"
++      - name: Sanitize all available union evidence
++        if: always()
++        shell: bash --noprofile --norc -e -o pipefail {0}
++        run: python3 tooling/scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/portable-union"
++      - name: Upload available union evidence
++        if: always()
++        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
++        with:
++          name: validation-portable-union-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/portable-union/
++          if-no-files-found: error
++          retention-days: 14
++
+   quality:
+     name: Python quality and scientific tests
+     if: always()
+-    needs: [ruff, regression]
++    needs: [ruff, regression, portable_union]
+     runs-on: ubuntu-24.04
+     timeout-minutes: 5
+     steps:
+@@ -222,8 +297,10 @@
+         env:
+           RUFF_RESULT: ${{ needs.ruff.result }}
+           REGRESSION_RESULT: ${{ needs.regression.result }}
++          PORTABLE_UNION_RESULT: ${{ needs.portable_union.result }}
+           BASELINE_REF: ${{ inputs.baseline_ref }}
+         run: |
+           test -z "$BASELINE_REF"
+           test "$RUFF_RESULT" = success
+           test "$REGRESSION_RESULT" = success
++          test "$PORTABLE_UNION_RESULT" = success
+--- /dev/null
++++ b/scripts/ci_shards.py
+@@ -0,0 +1,213 @@
++"""Prospective three whole-file portable jobs plus mandatory union replay.
++
++Uses unchanged ci_runner/ci_report, offline flags, outcomes and complete four
++inventories. Observed file weights schedule work; they never exclude a node.
++"""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++import hashlib
++import json
++import math
++import os
++import signal
++from pathlib import Path
++import sys
++
++import ci_runner as runner
++from ci_shard_evidence import (SOURCE_ENVIRONMENT, environment_guard, validate_environment, validate_junit)
++
++COUNT = 3
++
++
++def need(value: object, message: str) -> None:
++    if not value:
++        raise ValueError(message)
++
++
++def read(path: Path) -> dict:
++    need(path.is_file() and not path.is_symlink(), "regular artifact required: " + str(path))
++    return json.loads(path.read_bytes())
++
++
++def digest(value: object) -> str:
++    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("ascii")
++    return hashlib.sha256(raw).hexdigest()
++
++
++def sha(path: Path) -> str:
++    need(path.is_file() and not path.is_symlink(), "regular input required")
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def inventories(output: Path) -> dict[str, list[str]]:
++    need(runner.validate_collections(output, "after")["success"], "four full inventories required")
++    return {name: (output / (name + ".after")).read_text().splitlines()
++            for name in ("all", "portable", "live", "archive")}
++
++
++def plan_for(output: Path, weights_path: Path) -> dict:
++    nodes = inventories(output)["portable"]
++    config = read(weights_path)
++    need(config["schema"] == "ariadna-ci-portable-file-weights-v1", "weight schema differs")
++    need(len(nodes) == config["baseline_portable_count"]
++         and digest(sorted(nodes)) == config["baseline_portable_sorted_sha256"],
++         "portable inventory differs from reviewed full-node baseline")
++    files = list(dict.fromkeys(node.split("::", 1)[0] for node in nodes))
++    need(all(name.startswith("tests/") and name.endswith(".py") and ".." not in Path(name).parts
++             for name in files), "whole test-file paths required")
++    saved = config["weights_s"]
++    need(type(saved) is dict and all(type(value) in (float, int) and math.isfinite(value)
++                                   and value > 0 for value in saved.values()), "invalid weight")
++    weights = {name: saved.get(name, 1.0) for name in files}
++    totals, assignments = [0.0] * COUNT, {}
++    for name in sorted(files, key=lambda value: (-weights[value], value)):
++        index = min(range(COUNT), key=lambda value: (totals[value], value))
++        assignments[name] = index
++        totals[index] += weights[name]
++    need(set(assignments.values()) == set(range(COUNT)), "three nonempty partitions required")
++    return {"schema": "ariadna-ci-portable-whole-file-plan-v1", "shards": COUNT,
++            "portable_count": len(nodes), "portable_sorted_sha256": digest(sorted(nodes)),
++            "weights_sha256": sha(weights_path), "files": files, "assignments": assignments,
++            "scheduling_weight_totals_only_not_forecasts_s": totals}
++
++
++def selected(plan: dict, full: dict, shard: int) -> list[str]:
++    return [node for node in full["portable"]
++            if plan["assignments"][node.split("::", 1)[0]] == shard]
++
++
++def validate_shard(output: Path, shard: int, weights: Path) -> dict:
++    full, plan = inventories(output), plan_for(output, weights)
++    need(read(output / "shard-plan.json") == plan, "saved partition plan changed")
++    expected = selected(plan, full, shard)
++    summary, raw = read(output / "pytest/summary.json"), read(output / "pytest.result.json")
++    before, after = read(output / "snapshot.before.json"), read(output / "snapshot.after.json")
++    context = read(output / "shard-context.json")
++    environment = validate_environment(output, context)
++    junit = validate_junit(output / "junit.xml", expected, summary["reports"])
++    files = [name for name in plan["files"] if plan["assignments"][name] == shard]
++    command = [context["executable"], "-m", "pytest", "-p", "ci_report", "-vv", "-rA",
++               "--tb=short", "--show-capture=no", *runner.LANES["portable"],
++               "--junitxml=" + context["junit_path"], *files]
++    checks = {
++        "four_full_inventories": runner.validate_collections(output, "after")["success"],
++        "original_command": raw["command"] == command,
++        "pytest_success": raw["returncode"] == summary["exitstatus"] == 0,
++        "complete": summary["complete"] is True and not summary["incomplete"] and not summary["collection_errors"],
++        "exact_ordered_shard": bool(expected) and summary["selected"] == expected,
++        "all_reports_bound": set(summary["reports"]) == set(expected),
++        "junit_complete": junit["cases"] == len(expected),
++        "junit_unique_exact_identities_and_outcomes": True,
++        "at_least_one_pass": any(phases.get("call") == "passed" for phases in summary["reports"].values()),
++        "checkout_unchanged": before == after and before["status"] == "",
++        "exact_head": before["head"] == context["head"] == os.environ["GITHUB_SHA"],
++        "same_run": context["run_id"] == os.environ["GITHUB_RUN_ID"]
++                    and context["run_attempt"] == os.environ["GITHUB_RUN_ATTEMPT"],
++        "actual_shard": context["shard"] == shard,
++        "same_tools": context["tool_sha256"] == sha(Path(__file__))
++                      and context["runner_sha256"] == sha(Path(runner.__file__))
++                      and context["environment_tool_sha256"] == sha(Path(environment_guard.__file__))
++                      and context["evidence_tool_sha256"] == sha(Path(validate_environment.__code__.co_filename))
++                      and context["lock_sha256"] == environment_guard.LOCK_SHA256
++                      and context["source_environment_sha256"] == environment_guard.SOURCE_SHA256,
++        "tools_match_measured_source": all(before["files"].get(name) == value for name, value in {
++            "scripts/ci_shards.py": sha(Path(__file__)),
++            "scripts/ci_shard_evidence.py": sha(Path(validate_environment.__code__.co_filename)),
++            "scripts/ci_runner.py": sha(Path(runner.__file__)),
++            "scripts/ci_environment.py": sha(Path(environment_guard.__file__)),
++            "scripts/ci-linux-64.explicit": environment_guard.LOCK_SHA256,
++            "environment.yml": environment_guard.SOURCE_SHA256}.items()),
++        "raw_recorded_environment_replayed": environment["actual_sha256"] == environment_guard.LOCK_SHA256,
++    }
++    need(all(checks.values()), "failed or incomplete shard: " + repr(checks))
++    return {"schema": "ariadna-ci-portable-shard-verification-v1", "shard": shard,
++            "success": True, "head": before["head"], "checks": checks,
++            "selected": expected, "plan_sha256": digest(plan), "context": context,
++            "full_inventory_sha256": digest(full), "recorded_conda_sha256": environment["actual_sha256"],
++            "elapsed_s": raw["elapsed_s"], "junit_cases": junit["cases"],
++            "junit_identity_sha256": junit["identity_sha256"], "replayed_environment": environment}
++
++
++def run_shard(output: Path, shard: int, weights: Path) -> int:
++    plan = plan_for(output, weights)
++    runner.write_json(output / "shard-plan.json", plan)
++    runner.write_json(output / "shard-context.json", {
++        "shard": shard, "head": os.environ["GITHUB_SHA"],
++        "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
++        "executable": sys.executable, "junit_path": str(output / "junit.xml"),
++        "tool_sha256": sha(Path(__file__)), "runner_sha256": sha(Path(runner.__file__)),
++        "environment_tool_sha256": sha(Path(environment_guard.__file__)),
++        "evidence_tool_sha256": sha(Path(validate_environment.__code__.co_filename)),
++        "lock_sha256": sha(environment_guard.DEFAULT_LOCK),
++        "source_environment_sha256": sha(SOURCE_ENVIRONMENT),
++        "conda_explicit_path": str(output / "conda-explicit.before-install.txt"),
++        "lock_path": str(environment_guard.DEFAULT_LOCK.resolve()),
++        "measured_source_environment": str((Path.cwd() / "environment.yml").resolve())})
++    runner.write_json(output / "snapshot.before.json", runner.snapshot())
++    files = [name for name in plan["files"] if plan["assignments"][name] == shard]
++    try:
++        code = runner.run([sys.executable, "-m", "pytest", "-p", "ci_report", "-vv", "-rA",
++            "--tb=short", "--show-capture=no", *runner.LANES["portable"],
++            "--junitxml=" + str(output / "junit.xml"), *files], output, "pytest",
++            runner.pytest_environment(output / "pytest"))
++    finally:
++        runner.write_json(output / "snapshot.after.json", runner.snapshot())
++    runner.write_json(output / "shard-result.json", validate_shard(output, shard, weights))
++    return code
++
++
++def union(artifacts: Path, output: Path, weights: Path) -> None:
++    names = [f"validation-portable-shard-{i + 1}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
++             for i in range(COUNT)]
++    need({p.name for p in artifacts.iterdir()} == set(names), "exact three same-run artifacts required")
++    roots = [artifacts / name for name in names]
++    reports = [validate_shard(root, i, weights) for i, root in enumerate(roots)]
++    full, reference = inventories(roots[0]), read(roots[0] / "snapshot.before.json")
++    need(all(inventories(root) == full and read(root / "snapshot.before.json") == reference for root in roots),
++         "four inventories or source snapshots differ across jobs")
++    need(len({row["plan_sha256"] for row in reports}) == 1
++         and len({row["recorded_conda_sha256"] for row in reports}) == 1, "plan/environment generation differs")
++    actual = [node for row in reports for node in row["selected"]]
++    need(Counter(actual) == Counter(full["portable"]) and len(actual) == len(set(actual)),
++         "portable union has omission/duplicate/extra node")
++    runner.write_json(output / "portable-union.json", {
++        "schema": "ariadna-ci-portable-complete-union-v1", "success": True,
++        "head": reference["head"], "run_id": os.environ["GITHUB_RUN_ID"],
++        "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "shard_count": COUNT,
++        "portable_nodes": len(actual), "all_four_inventory_counts": {key: len(value) for key, value in full.items()},
++        "exact_disjoint_union": True, "whole_test_files_only": True,
++        "original_raw_reports_replayed": True, "same_exact_source_snapshot": True,
++        "same_recorded_conda_inventory": True, "raw_conda_inventory_replayed_against_pinned_lock": True,
++        "exact_unique_junit_identities_replayed": True, "plan_sha256": reports[0]["plan_sha256"],
++        "shards": [{key: row[key] for key in ("shard", "head", "elapsed_s", "junit_cases", "checks")} for row in reports]})
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("mode", choices=("run", "verify", "union"))
++    parser.add_argument("--output", type=Path, required=True)
++    parser.add_argument("--weights", type=Path, required=True)
++    parser.add_argument("--shard", type=int, choices=range(COUNT))
++    parser.add_argument("--artifacts", type=Path)
++    args = parser.parse_args()
++    output = args.output.resolve()
++    need(not output.is_relative_to(Path.cwd().resolve()), "external reports required")
++    if args.mode == "union":
++        need(args.artifacts is not None, "downloaded same-run artifacts required")
++        union(args.artifacts, output, args.weights)
++        return 0
++    need(args.shard is not None, "explicit shard required")
++    if args.mode == "run":
++        return run_shard(output, args.shard, args.weights)
++    runner.write_json(output / "shard-verified.json", validate_shard(output, args.shard, args.weights))
++    return 0
++
++
++if __name__ == "__main__":
++    def interrupt(signum: int, frame: object) -> None:
++        raise KeyboardInterrupt
++
++    signal.signal(signal.SIGTERM, interrupt)
++    raise SystemExit(main())
+--- /dev/null
++++ b/scripts/ci_shard_evidence.py
+@@ -0,0 +1,86 @@
++"""Cold replay of exact portable JUnit identities and recorded Conda bytes."""
++from collections import Counter
++import hashlib
++import json
++from pathlib import Path
++import re
++import xml.etree.ElementTree as ET
++
++import ci_environment as environment_guard
++
++SOURCE_ENVIRONMENT = Path(__file__).resolve().parents[1] / "environment.yml"
++
++
++def need(value: object, message: str) -> None:
++    if not value:
++        raise ValueError(message)
++
++
++def sha(path: Path) -> str:
++    need(path.is_file() and not path.is_symlink(), "regular evidence file required")
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def junit_identity(nodeid: str) -> tuple[str, str]:
++    """Use pytest8.4.2 JUnit spelling, protecting :: inside parameters."""
++    path, bracket, params = nodeid.partition("[")
++    names = path.split("::")
++    names[0] = re.sub(r"\.py$", "", names[0].replace("/", "."))
++    name = names[-1] + bracket + params
++    def escape(match: re.Match[str]) -> str:
++        value = ord(match.group())
++        return f"#x{value:02X}" if value <= 0xFF else f"#x{value:04X}"
++    # Same invalid-character visual encoding as pinned pytest's bin_xml_escape.
++    pattern = "[^\u0009\u000a\u000d\u0020-\u007e\u0080-\ud7ff\ue000-\ufffd\u10000-\u10ffff]"
++    return ".".join(names[:-1]), re.sub(pattern, escape, name)
++
++
++def validate_junit(path: Path, expected: list[str], reports: dict) -> dict:
++    cases = ET.parse(path).findall(".//testcase")
++    expected_keys = [junit_identity(node) for node in expected]
++    actual_keys = [(case.get("classname"), case.get("name")) for case in cases]
++    need(len(expected_keys) == len(set(expected_keys)), "ambiguous expected JUnit identity")
++    need(len(actual_keys) == len(set(actual_keys)) and Counter(actual_keys) == Counter(expected_keys),
++         "JUnit testcase identities differ, duplicate or omitted")
++    need(set(reports) == set(expected), "reports are not exact selected IDs")
++    by_identity = dict(zip(expected_keys, expected, strict=True))
++    for key, case in zip(actual_keys, cases, strict=True):
++        phases = reports[by_identity[key]]
++        # Recompute the maintained ci_report completeness rule from raw phases.
++        need(isinstance(phases, dict) and {"setup", "teardown"} <= phases.keys()
++             and set(phases) <= {"setup", "call", "teardown"}
++             and all(outcome in {"passed", "skipped"} for outcome in phases.values())
++             and (phases["setup"] != "passed" or "call" in phases)
++             and (phases["setup"] != "skipped" or "call" not in phases),
++             "incomplete, failed or illegal original test phases")
++        need(case.find("failure") is None and case.find("error") is None, "JUnit failure/error")
++        need((case.find("skipped") is not None) == ("skipped" in phases.values()),
++             "JUnit skip status differs from original report")
++    raw = json.dumps(sorted(expected_keys), ensure_ascii=True, separators=(",", ":")).encode()
++    return {"cases": len(cases), "identity_sha256": hashlib.sha256(raw).hexdigest()}
++
++
++def validate_environment(output: Path, context: dict) -> dict:
++    raw = output / "conda-explicit.before-install.txt"
++    sha(raw)
++    receipt_path = output / "environment-verified.json"
++    sha(receipt_path)
++    receipt = json.loads(receipt_path.read_bytes())
++    # Authenticates full lock bytes,389 packages,12 direct pins and source YAML.
++    replay = environment_guard.verify(environment_guard.DEFAULT_LOCK, [SOURCE_ENVIRONMENT], raw)
++    need(replay["raw_inventory_matches"] is True, "raw retained Conda bytes differ from pinned lock")
++    need(receipt.get("schema_version") == 1 and receipt.get("operation") == "verify"
++         and receipt.get("success") is True
++         and receipt.get("expected_lock_sha256") == environment_guard.LOCK_SHA256
++         and receipt.get("expected_source_sha256") == environment_guard.SOURCE_SHA256,
++         "original environment verification receipt differs")
++    for key in ("lock_sha256", "lock_bytes", "packages", "platform", "direct_packages",
++                "package_payload_hashes_recorded", "actual_sha256", "actual_bytes", "raw_inventory_matches"):
++        need(receipt.get(key) == replay[key], "environment raw/replayed receipt differs: " + key)
++    need(receipt["actual_file"] == context["conda_explicit_path"]
++         and receipt["lock_file"] == context["lock_path"]
++         and receipt["source_environments"] == [{"path": context["measured_source_environment"],
++                                                 "sha256": environment_guard.SOURCE_SHA256}],
++         "original environment paths/source receipt differ")
++    return {"actual_sha256": replay["actual_sha256"], "actual_bytes": replay["actual_bytes"],
++            "lock_sha256": replay["lock_sha256"], "source_sha256": environment_guard.SOURCE_SHA256}
+--- /dev/null
++++ b/scripts/ci_portable_shard_weights.json
+@@ -0,0 +1,378 @@
++{
++  "baseline_policy": "Exact whole portable inventory must match. Any new/renamed test or IDs-only repair needs explicitly reviewed baseline extension/rebinding preserving coverage; no automatic removal.",
++  "baseline_portable_count": 12898,
++  "baseline_portable_sorted_sha256": "e22c69145006a32053c7f7500203e50295b1f424ec08141612f44a444bc71e77",
++  "meaning": "Observed CI758 phase wall sums are scheduling weights only, never forecasts, exclusions or outcome authority.",
++  "reference_inputs": {
++    "observed_phase_breakdown": {
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/phase-breakdown.json",
++      "sha256": "c758bbb5a28b55fdf7252d6164d15ab7342a52ebe41d7a33ef225b41a34d3cec"
++    },
++    "original_ordered_portable_inventory": {
++      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
++      "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
++    }
++  },
++  "schema": "ariadna-ci-portable-file-weights-v1",
++  "weights_s": {
++    "tests/test_artificial_bound_trace.py": 9.349419584000088,
++    "tests/test_artificial_clock.py": 0.20711523999995052,
++    "tests/test_bezier_local_physics.py": 0.4114324060009267,
++    "tests/test_bezier_local_targeting.py": 0.6369481119995726,
++    "tests/test_bounded_local_targeting.py": 0.2905773729997918,
++    "tests/test_bounded_witness_invocation.py": 12.654145985000014,
++    "tests/test_bounded_witness_points.py": 0.15540247600006296,
++    "tests/test_bounded_witness_search.py": 0.027048320000119475,
++    "tests/test_bounded_witness_trace.py": 0.022862403999511116,
++    "tests/test_capture_phase_screen.py": 3.872815206000098,
++    "tests/test_central_correction.py": 0.006273085999850991,
++    "tests/test_central_damping_experiment.py": 0.2548810709997724,
++    "tests/test_central_experiment.py": 0.30846917099989923,
++    "tests/test_checkpoint_ci_admission.py": 1.1415853880001805,
++    "tests/test_ci_observability.py": 5.916693118999831,
++    "tests/test_ci_performance.py": 2.4246713559999193,
++    "tests/test_ci_performance_scaling.py": 1.462016780999761,
++    "tests/test_cli.py": 0.2798698799995236,
++    "tests/test_coast_diagnostic.py": 0.06931774999952722,
++    "tests/test_coast_step_study.py": 0.04781155799946646,
++    "tests/test_coepoch_mars_arithmetic.py": 0.08440748599980452,
++    "tests/test_coepoch_mars_worksheet.py": 0.8809750069995061,
++    "tests/test_column_experiment.py": 0.7005974869995271,
++    "tests/test_compensated_time_diagnostic.py": 0.2490461329991831,
++    "tests/test_corrected_audit.py": 26.950477867000814,
++    "tests/test_corrected_inputs.py": 5.683869094001011,
++    "tests/test_corrected_integrator.py": 0.4745329999992691,
++    "tests/test_corrected_reference.py": 0.10020223199944667,
++    "tests/test_corrected_study.py": 5.601868168000351,
++    "tests/test_coupled_benchmark.py": 4.551674966000746,
++    "tests/test_coupled_benchmark_oracle.py": 2.2296696209990614,
++    "tests/test_coupled_benchmark_run.py": 0.6648890180008493,
++    "tests/test_coupled_bridge.py": 0.10902909399987948,
++    "tests/test_coupled_bridge_limits.py": 0.2915884060001872,
++    "tests/test_damping_experiment.py": 0.16447190600092654,
++    "tests/test_e29_solver_trace.py": 0.020093951000376364,
++    "tests/test_e29_trace_audit.py": 0.09037913599991043,
++    "tests/test_e33_admission.py": 0.18519184099943686,
++    "tests/test_e33_full_grid.py": 2.34118635599998,
++    "tests/test_e33_native_entry.py": 0.31215547900001184,
++    "tests/test_e33_native_startup.py": 0.005058775999827958,
++    "tests/test_e33_tnw_audit.py": 0.13741134699978375,
++    "tests/test_e33_tnw_capture.py": 0.024516013999686947,
++    "tests/test_e33_trial.py": 4.1704077770004915,
++    "tests/test_e36_lunar_seed.py": 0.1884108379998679,
++    "tests/test_e37_a9_transfer.py": 3.199480033999862,
++    "tests/test_e38_mars_approach.py": 2.5899238430001787,
++    "tests/test_e39_mars_capture.py": 7.435903456999995,
++    "tests/test_e40_seam.py": 17.347954180999977,
++    "tests/test_e41_anchor.py": 0.831624611000052,
++    "tests/test_e41_branch.py": 0.028897467999968285,
++    "tests/test_e41_campaign.py": 1.390885406999132,
++    "tests/test_e41_entry.py": 14.547275923000143,
++    "tests/test_e41_numerics.py": 0.08145953999974154,
++    "tests/test_e41_storage.py": 0.05311696299986579,
++    "tests/test_e46_continuation_controller.py": 0.7439187300000185,
++    "tests/test_e46_continuation_model.py": 0.029555531999676532,
++    "tests/test_e46_entry.py": 1626.4277152050006,
++    "tests/test_e46_inventory.py": 28.942186824996952,
++    "tests/test_e46_physical_plan.py": 11.713917842001138,
++    "tests/test_e46_progress.py": 3.6994643039993207,
++    "tests/test_e46_recovery.py": 0.3398393779993967,
++    "tests/test_e46_relative_objective.py": 0.2287141839974538,
++    "tests/test_e46_reuse.py": 34.94395551099797,
++    "tests/test_e46_store.py": 22.769684295000843,
++    "tests/test_e47_conic_certificate.py": 0.009488178000538028,
++    "tests/test_e47_continuous_bridge.py": 36.99200599400183,
++    "tests/test_e47_coordinate_handoff.py": 32.00598898499993,
++    "tests/test_e47_coverage_expansion.py": 100.54976765900119,
++    "tests/test_e47_frozen_compat.py": 0.47720627099988633,
++    "tests/test_e47_imported_scope_refresh.py": 4.599063047999607,
++    "tests/test_e47_model.py": 0.2585078939991945,
++    "tests/test_e47_native_entry.py": 1615.1971850469986,
++    "tests/test_e47_numerical_interior.py": 0.06078095600059896,
++    "tests/test_e47_one_shot.py": 0.046177875999092066,
++    "tests/test_e47_optimization.py": 0.3734224949912459,
++    "tests/test_e47_optimization_scope.py": 0.07447182700070698,
++    "tests/test_e47_owner.py": 6.078369591002229,
++    "tests/test_e47_parent_check.py": 58.60846834399672,
++    "tests/test_e47_pareto.py": 4.377939725999568,
++    "tests/test_e47_pareto_refusal.py": 4.24123522800528,
++    "tests/test_e47_policy.py": 4.352388993001114,
++    "tests/test_e47_qualification_owner.py": 0.06169508400034829,
++    "tests/test_e47_science_owner.py": 11.84999200999664,
++    "tests/test_e47_seed.py": 47.06829487700634,
++    "tests/test_e47_terminal_parent.py": 26.104428976001145,
++    "tests/test_e47_validation.py": 2.1931616219990246,
++    "tests/test_e47_validation_entry.py": 3614.482544124001,
++    "tests/test_earth_coast_integrator.py": 0.7616569100000561,
++    "tests/test_earth_coast_native.py": 0.4253243939947424,
++    "tests/test_earth_coast_study.py": 4.538713378000466,
++    "tests/test_environment.py": 0.4106452879987046,
++    "tests/test_ephemeris.py": 0.005340627002624387,
++    "tests/test_ephemeris_cell_bound.py": 0.04858713899466238,
++    "tests/test_explorer.py": 0.0035398160025579273,
++    "tests/test_explorer_ui.py": 0.0007786790010868572,
++    "tests/test_extension_launch.py": 3.8178192499990473,
++    "tests/test_far_lunar_range.py": 12.072020407001219,
++    "tests/test_far_range_archive.py": 0.051032018001933466,
++    "tests/test_fixed_command_archive_adapter.py": 0.3099189579970698,
++    "tests/test_fixed_command_readiness.py": 2.5651489110032344,
++    "tests/test_fixed_command_seed.py": 1.9494229329948212,
++    "tests/test_fixed_gravity_audit.py": 0.2685283499995421,
++    "tests/test_fixed_gravity_inputs.py": 0.5522645669962003,
++    "tests/test_fixed_gravity_reference.py": 0.15500982500270766,
++    "tests/test_fixed_gravity_study.py": 0.35589751400402747,
++    "tests/test_frozen_moon_inputs.py": 2.3462883549946127,
++    "tests/test_frozen_moon_math.py": 0.22127663400260644,
++    "tests/test_frozen_moon_run.py": 0.44245480200243037,
++    "tests/test_historical_ci_admission.py": 0.869796121998661,
++    "tests/test_immutable_test_template.py": 0.7971466330027397,
++    "tests/test_import_probe.py": 1.9231338330009748,
++    "tests/test_import_probe_audit.py": 0.3821365499998137,
++    "tests/test_inter_node_mars_phase.py": 6.287355922999268,
++    "tests/test_lineage_dispatch.py": 5.371473001993763,
++    "tests/test_lineage_runner.py": 7.753439886997512,
++    "tests/test_local_burn.py": 0.06259648300601839,
++    "tests/test_local_targeting.py": 0.30873926999629475,
++    "tests/test_long_b_adaptive.py": 0.005456082001728646,
++    "tests/test_long_b_audit.py": 0.00536915300108376,
++    "tests/test_long_b_native.py": 0.2809154899996429,
++    "tests/test_long_b_study.py": 15.389944759002901,
++    "tests/test_lunar_departure.py": 0.02660976700281026,
++    "tests/test_lunar_extension.py": 4.670513596001911,
++    "tests/test_m3_fixture.py": 0.0018860410000343109,
++    "tests/test_matched_norm.py": 10.396899149996898,
++    "tests/test_matched_norm_dispatch.py": 8.240298574994085,
++    "tests/test_matched_norm_metadata.py": 7.425974970002244,
++    "tests/test_moon_holdout_analysis.py": 0.02518984400012414,
++    "tests/test_moon_holdout_capture.py": 0.3694879040012893,
++    "tests/test_moon_holdout_inputs.py": 5.952334547004284,
++    "tests/test_moon_holdout_run.py": 2.7685591870013013,
++    "tests/test_moving_audit.py": 0.3195993669960444,
++    "tests/test_moving_inputs.py": 10.919416546998946,
++    "tests/test_moving_reference.py": 0.10520270899178286,
++    "tests/test_moving_study.py": 0.5109954099989409,
++    "tests/test_native_adaptive_safety.py": 0.00973963499745878,
++    "tests/test_native_arc_conformance.py": 0.23357321099047113,
++    "tests/test_native_arc_oracle.py": 0.3557711329931408,
++    "tests/test_native_checkpoint_entry.py": 301.1337769410047,
++    "tests/test_native_epoch_clock_contract.py": 0.028311058997132932,
++    "tests/test_native_epoch_entry.py": 23.04538041700107,
++    "tests/test_native_epoch_workflow.py": 1.9293702169998141,
++    "tests/test_native_ignition_entry.py": 3634.8597660920022,
++    "tests/test_native_terminal_audit.py": 0.3051203560007707,
++    "tests/test_native_terminal_capture.py": 0.09664675800740952,
++    "tests/test_native_terminal_entry.py": 20.38765258499552,
++    "tests/test_native_terminal_live.py": 0.0012959279993083328,
++    "tests/test_native_terminal_workflow.py": 6.6096213279961376,
++    "tests/test_owner_completed_audit.py": 0.41932435198759777,
++    "tests/test_owner_completed_probe.py": 0.3751412280053046,
++    "tests/test_owner_endpoint_audit.py": 0.14281837002272368,
++    "tests/test_owner_endpoint_fixture.py": 0.7345931400068366,
++    "tests/test_owner_endpoint_run.py": 4.5462050850019295,
++    "tests/test_owner_setup_audit.py": 0.47884472696205194,
++    "tests/test_owner_setup_probe.py": 5.192976356011059,
++    "tests/test_paired_moon_inputs.py": 12.244093454011818,
++    "tests/test_paired_moon_math.py": 0.10401806600020791,
++    "tests/test_paired_moon_run.py": 0.3621835710000596,
++    "tests/test_payload_planning.py": 1.011292348999632,
++    "tests/test_plan_cli.py": 0.01313186399420374,
++    "tests/test_portable_artificial_inputs.py": 0.01607372200123791,
++    "tests/test_post_cutoff.py": 24.812483811003403,
++    "tests/test_post_cutoff_direction.py": 0.06498886800181936,
++    "tests/test_post_cutoff_inputs.py": 2.1561499560029915,
++    "tests/test_precision_test_checkout.py": 2.616356900991377,
++    "tests/test_production_deadlines.py": 3.5273344359993644,
++    "tests/test_r1_elliptic_benchmark.py": 0.15957143601008283,
++    "tests/test_r1_oem_reader.py": 0.09519776398701651,
++    "tests/test_r2_reference_coast.py": 1.4431019729890977,
++    "tests/test_r3_gravity_screen.py": 2.8596072610107512,
++    "tests/test_r5_short_coast_audit.py": 0.16041295499599073,
++    "tests/test_r5_short_coast_evidence.py": 0.8696824529943115,
++    "tests/test_r5_short_coast_inputs.py": 0.18146298599458532,
++    "tests/test_r5_short_coast_native.py": 0.04950903600547463,
++    "tests/test_r5_short_coast_offline.py": 0.46777885999472346,
++    "tests/test_r5_short_coast_oracle.py": 0.09449960699021176,
++    "tests/test_r5_short_coast_runner.py": 0.18661693298963655,
++    "tests/test_range_inputs.py": 0.013800661001369008,
++    "tests/test_real_ephemeris_time_oracle.py": 0.032619843010252225,
++    "tests/test_real_ephemeris_time_study.py": 0.4155028620007215,
++    "tests/test_realized_clock_packet.py": 0.08425768300003256,
++    "tests/test_realized_clock_run.py": 1.6386267170037172,
++    "tests/test_research_affine_closure_cli.py": 22.230259529003888,
++    "tests/test_research_budget.py": 0.007347126002059667,
++    "tests/test_research_campaign_production_lock.py": 0.38888703099837585,
++    "tests/test_research_central_response.py": 0.05076770300183853,
++    "tests/test_research_central_response_audit.py": 0.8055661290018179,
++    "tests/test_research_central_response_cli.py": 7.172802007993596,
++    "tests/test_research_central_trial.py": 0.34316224401118234,
++    "tests/test_research_central_trial_audit.py": 1.8181809979760146,
++    "tests/test_research_central_trial_cli.py": 22.078565076004452,
++    "tests/test_research_central_trial_native.py": 0.13481563300592825,
++    "tests/test_research_checkpoint_contract.py": 1.3043823540083395,
++    "tests/test_research_checkpoint_control_audit.py": 20.955464298007428,
++    "tests/test_research_checkpoint_flight.py": 0.1666231909985072,
++    "tests/test_research_checkpoint_native.py": 2.5512933989994053,
++    "tests/test_research_checkpoint_origin.py": 0.044538845997522,
++    "tests/test_research_columns.py": 0.00788527099393832,
++    "tests/test_research_common_entry_coast_audit.py": 1.3266663740014337,
++    "tests/test_research_common_entry_coast_campaign.py": 8.30146814300133,
++    "tests/test_research_common_entry_coast_native.py": 0.04684268799974234,
++    "tests/test_research_comparison.py": 0.08128617399597715,
++    "tests/test_research_continuous_audit.py": 85.3504236560002,
++    "tests/test_research_continuous_cli.py": 853.5608561830068,
++    "tests/test_research_continuous_shooting.py": 24.11236396401,
++    "tests/test_research_correction.py": 0.010890207000556984,
++    "tests/test_research_cutoff_state_coast.py": 6.238982659002431,
++    "tests/test_research_departure_allowance_cli.py": 19.279595798021546,
++    "tests/test_research_departure_campaign.py": 7.74097120499755,
++    "tests/test_research_departure_directional.py": 7.700729808995675,
++    "tests/test_research_departure_grid.py": 0.8752239200020995,
++    "tests/test_research_departure_grid_audit.py": 0.18069009900500532,
++    "tests/test_research_departure_grid_math.py": 0.08349372799602861,
++    "tests/test_research_departure_grid_time.py": 0.005789967008240637,
++    "tests/test_research_departure_native.py": 0.03037608999875374,
++    "tests/test_research_departure_refinement_auditor.py": 0.009217847997206263,
++    "tests/test_research_departure_refinement_producer.py": 0.011229288002141402,
++    "tests/test_research_e31_audit.py": 0.01590760400358704,
++    "tests/test_research_e31_cli.py": 1.4726845400000457,
++    "tests/test_research_e31_native.py": 0.03166572599911888,
++    "tests/test_research_e31_refusal_capture.py": 0.6523127190048399,
++    "tests/test_research_e31_stability.py": 0.43887656000333664,
++    "tests/test_research_e31_tnw.py": 0.9692241009979625,
++    "tests/test_research_experiment.py": 0.013655237999046221,
++    "tests/test_research_export.py": 0.2093045020046702,
++    "tests/test_research_fixed_origin.py": 0.05608540899629588,
++    "tests/test_research_ignition_audit.py": 0.38336209901899565,
++    "tests/test_research_ignition_budget.py": 5.559126998992724,
++    "tests/test_research_ignition_capture.py": 0.031938616008119425,
++    "tests/test_research_ignition_contract.py": 6.460472293998464,
++    "tests/test_research_ignition_controls_audit.py": 29.15920745499534,
++    "tests/test_research_ignition_flight.py": 17.842188495997107,
++    "tests/test_research_ignition_integration.py": 0.021773651995317778,
++    "tests/test_research_ignition_native.py": 0.016822293000586797,
++    "tests/test_research_ignition_origin.py": 0.006897154005855555,
++    "tests/test_research_ignition_qualification.py": 0.04482809999535675,
++    "tests/test_research_ignition_workflow.py": 87.85870649099343,
++    "tests/test_research_native_closure.py": 2.5562143539991666,
++    "tests/test_research_native_closure_audit.py": 9.77731448000668,
++    "tests/test_research_native_closure_cli.py": 34.158428099006414,
++    "tests/test_research_native_epoch_audit.py": 0.09020141199653153,
++    "tests/test_research_native_epoch_capture.py": 0.10779322400412639,
++    "tests/test_research_orbit_audit.py": 92.17484945000433,
++    "tests/test_research_orbit_benchmark.py": 18.257598201998917,
++    "tests/test_research_orbit_campaign.py": 0.42204980099995737,
++    "tests/test_research_orbit_cli.py": 190.64680395501819,
++    "tests/test_research_orbit_closure.py": 97.61978945498595,
++    "tests/test_research_orbit_continuation.py": 73.34058082798038,
++    "tests/test_research_orbit_continuation_audit.py": 77.31315752700539,
++    "tests/test_research_orbit_continuation_cli.py": 386.2071134650032,
++    "tests/test_research_orbit_epoch_span.py": 72.55041655899186,
++    "tests/test_research_orbit_epoch_span_audit.py": 103.97386947800624,
++    "tests/test_research_orbit_epoch_span_cli.py": 517.2087408170064,
++    "tests/test_research_orbit_epoch_span_supervision.py": 0.282002359001126,
++    "tests/test_research_orbit_goal.py": 1.1790119950092048,
++    "tests/test_research_orbit_locality.py": 40.046424542999375,
++    "tests/test_research_orbit_locality_audit.py": 15.317715211003815,
++    "tests/test_research_orbit_locality_cli.py": 68.84847811300642,
++    "tests/test_research_orbit_locality_supervision.py": 0.09558141901106865,
++    "tests/test_research_orbit_lsmr.py": 0.017201753998961067,
++    "tests/test_research_orbit_padded_exact.py": 114.5272130429912,
++    "tests/test_research_orbit_padded_exact_audit.py": 74.2641680169927,
++    "tests/test_research_orbit_padded_exact_cli.py": 1225.5411858230036,
++    "tests/test_research_orbit_restart.py": 129.27401844900305,
++    "tests/test_research_orbit_span.py": 95.39436199199918,
++    "tests/test_research_orbit_span_audit.py": 148.2464698370277,
++    "tests/test_research_orbit_span_cli.py": 483.85700524399726,
++    "tests/test_research_orbit_span_supervision.py": 0.0840489490001346,
++    "tests/test_research_precision_audit.py": 0.7835128699807683,
++    "tests/test_research_precision_campaign.py": 11.213474883985327,
++    "tests/test_research_precision_native.py": 0.34630861400364665,
++    "tests/test_research_precision_profiles.py": 0.024613499987026444,
++    "tests/test_research_precision_propagation.py": 0.0670363809877017,
++    "tests/test_research_propagation.py": 0.03221214800214511,
++    "tests/test_research_report.py": 0.05279035501007456,
++    "tests/test_research_response.py": 0.006031033997714985,
++    "tests/test_research_sensitivity.py": 0.11591649999900255,
++    "tests/test_research_sensitivity_archive.py": 1.9694987690018024,
++    "tests/test_research_sensitivity_audit.py": 1.011260998006037,
++    "tests/test_research_sensitivity_cli.py": 9.149750572974881,
++    "tests/test_research_sensitivity_derived.py": 6.07551024001441,
++    "tests/test_research_sensitivity_lineage.py": 1.2287570609987597,
++    "tests/test_research_sensitivity_native.py": 0.3138695620109502,
++    "tests/test_research_sensitivity_watchdog.py": 1.7972341859967855,
++    "tests/test_research_step_refinement.py": 0.10999428499053465,
++    "tests/test_research_step_refinement_audit.py": 0.22616495701731765,
++    "tests/test_research_step_refinement_campaign.py": 19.976627448999352,
++    "tests/test_response_experiment.py": 0.26453746003244305,
++    "tests/test_retained_bound_trace.py": 18.647899996005435,
++    "tests/test_retained_bounded_invocation.py": 12.106738970036531,
++    "tests/test_retained_bounded_points.py": 0.13630922497759457,
++    "tests/test_retained_command_runner.py": 1.817601551025291,
++    "tests/test_retained_inter_node_binding.py": 2.576681506994646,
++    "tests/test_retained_json_compat.py": 6.3572913029674964,
++    "tests/test_retained_lunar_interface.py": 0.4412392769991129,
++    "tests/test_retained_phase_binding.py": 3.843497681002191,
++    "tests/test_retained_range_brackets.py": 0.10204002300451975,
++    "tests/test_retained_range_run.py": 0.017005418001645012,
++    "tests/test_saved_lineage.py": 3.0653830799856223,
++    "tests/test_saved_phase_readback.py": 1.0613149189994147,
++    "tests/test_scenario.py": 0.0530405009885726,
++    "tests/test_split_coast_audit.py": 0.0339262759880512,
++    "tests/test_split_coast_reference.py": 0.05886201600151253,
++    "tests/test_split_coast_study.py": 4.239021484983823,
++    "tests/test_split_ephemeris_analysis.py": 0.047458310011279536,
++    "tests/test_split_ephemeris_capture.py": 0.40709341699039214,
++    "tests/test_split_ephemeris_inputs.py": 5.2039101860173105,
++    "tests/test_split_ephemeris_run.py": 0.7166714329978277,
++    "tests/test_synthetic_step_diagnostic.py": 0.10475323699211003,
++    "tests/test_targeting_experiment.py": 0.19872460501937894,
++    "tests/test_test_policy.py": 1.9764475900010439,
++    "tests/test_trajectory_arc_completion.py": 0.04274323000208824,
++    "tests/test_trajectory_bounded_force.py": 1.5572354669857305,
++    "tests/test_trajectory_budget.py": 0.008659300998260733,
++    "tests/test_trajectory_c20.py": 0.4982188680114632,
++    "tests/test_trajectory_collision.py": 0.11776209699746687,
++    "tests/test_trajectory_contracts.py": 0.04165149899927201,
++    "tests/test_trajectory_controls.py": 0.023790890005329857,
++    "tests/test_trajectory_coupling.py": 0.017879407001601066,
++    "tests/test_trajectory_degree_map.py": 0.7114989290457743,
++    "tests/test_trajectory_distance_bound.py": 0.04952427198077203,
++    "tests/test_trajectory_duration_seed.py": 0.009900933993776562,
++    "tests/test_trajectory_endpoint_binding.py": 0.031795644979865756,
++    "tests/test_trajectory_engine.py": 0.011886690997926053,
++    "tests/test_trajectory_environment.py": 0.06147568299638806,
++    "tests/test_trajectory_ephemeris.py": 0.06535553399589844,
++    "tests/test_trajectory_error_transport.py": 0.5664336370318779,
++    "tests/test_trajectory_force_assembly.py": 0.015060997022374067,
++    "tests/test_trajectory_force_derivatives.py": 0.03431399897817755,
++    "tests/test_trajectory_fourth_curvature.py": 0.001988521009479882,
++    "tests/test_trajectory_gravity.py": 0.09281362100227852,
++    "tests/test_trajectory_gravity_assembly.py": 0.045851693976146635,
++    "tests/test_trajectory_gravity_bound.py": 0.025669159986136947,
++    "tests/test_trajectory_gravity_reference.py": 0.04471080800067284,
++    "tests/test_trajectory_gravity_sum.py": 0.007650240986549761,
++    "tests/test_trajectory_guidance.py": 0.09328317702238564,
++    "tests/test_trajectory_handoff.py": 0.0761438669906056,
++    "tests/test_trajectory_harmonic_reuse.py": 0.04020861800381681,
++    "tests/test_trajectory_harmonic_source.py": 0.03039970900863409,
++    "tests/test_trajectory_integrator.py": 0.006882608009618707,
++    "tests/test_trajectory_interval_jets.py": 0.789869323005405,
++    "tests/test_trajectory_lineage.py": 1.2022931119863642,
++    "tests/test_trajectory_mass_bound.py": 0.016933039998548338,
++    "tests/test_trajectory_midpoint.py": 0.03372219900847995,
++    "tests/test_trajectory_native_runner.py": 0.008759979009482777,
++    "tests/test_trajectory_pck_angles.py": 0.2650647729933553,
++    "tests/test_trajectory_point_vector.py": 0.03464663500562892,
++    "tests/test_trajectory_radiation.py": 0.075754447010695,
++    "tests/test_trajectory_relativity.py": 0.07173763699393021,
++    "tests/test_trajectory_rounded_arithmetic.py": 0.09938154900737572,
++    "tests/test_trajectory_schwarzschild_vector.py": 0.019599685008870438,
++    "tests/test_trajectory_spk.py": 57.75843927295864,
++    "tests/test_trajectory_srp_vector.py": 0.030441840997809777,
++    "tests/test_trajectory_subdivision_accounting.py": 0.06940553900130908,
++    "tests/test_trajectory_tracefree.py": 0.03136806600741693,
++    "tests/test_trajectory_zonal_rotation.py": 0.26302760207181564,
++    "tests/test_transfer.py": 0.016031509003369138,
++    "tests/test_transfer_contracts.py": 0.8768243929953314
++  }
++}
+--- /dev/null
++++ b/tests/test_ci_shards.py
+@@ -0,0 +1,305 @@
++"""Manufactured CI proof checks; never run scientific tests or install an env."""
++from __future__ import annotations
++
++import importlib
++import json
++from pathlib import Path
++import sys
++import xml.etree.ElementTree as ET
++
++import pytest
++
++SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
++
++
++def put(path: Path, value: object) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
++
++
++@pytest.fixture
++def proof(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
++    monkeypatch.syspath_prepend(str(SCRIPTS))
++    helper = importlib.import_module("ci_shards")
++    evidence = importlib.import_module("ci_shard_evidence")
++    assert Path(helper.__file__).resolve() == SCRIPTS / "ci_shards.py"
++    monkeypatch.setenv("GITHUB_SHA", "a" * 40)
++    monkeypatch.setenv("GITHUB_RUN_ID", "123")
++    monkeypatch.setenv("GITHUB_RUN_ATTEMPT", "1")
++    nodes = ["tests/test_a.py::test_pass", "tests/test_a.py::test_skip",
++             "tests/test_b.py::test_pass", "tests/test_c.py::TestC::test_param[a::b.c]"]
++    inventories = {"portable": nodes, "live": ["tests/test_live.py::test_live"],
++                   "archive": [nodes[1]], "all": nodes + ["tests/test_live.py::test_live"]}
++    weights = tmp_path / "weights.json"
++    put(weights, {"schema": "ariadna-ci-portable-file-weights-v1", "baseline_portable_count": len(nodes),
++                  "baseline_portable_sorted_sha256": helper.digest(sorted(nodes)),
++                  "weights_s": {"tests/test_a.py": 3., "tests/test_b.py": 2., "tests/test_c.py": 1.}})
++    artifacts = tmp_path / "artifacts"
++    roots = []
++    source_files = {"scripts/ci_shards.py": helper.sha(Path(helper.__file__)),
++                    "scripts/ci_shard_evidence.py": helper.sha(Path(evidence.__file__)),
++                    "scripts/ci_runner.py": helper.sha(Path(helper.runner.__file__)),
++                    "scripts/ci_environment.py": helper.sha(Path(evidence.environment_guard.__file__)),
++                    "scripts/ci-linux-64.explicit": evidence.environment_guard.LOCK_SHA256,
++                    "environment.yml": evidence.environment_guard.SOURCE_SHA256}
++    for i in range(3):
++        root = artifacts / f"validation-portable-shard-{i + 1}-123-1"
++        roots.append(root)
++        root.mkdir(parents=True)
++        for name, values in inventories.items():
++            (root / (name + ".after")).write_text("\n".join(values) + "\n")
++        plan = helper.plan_for(root, weights)
++        put(root / "shard-plan.json", plan)
++        chosen = helper.selected(plan, inventories, i)
++        reports = {node: ({"setup": "skipped", "teardown": "passed"} if node == nodes[1]
++                         else {"setup": "passed", "call": "passed", "teardown": "passed"}) for node in chosen}
++        put(root / "pytest/summary.json", {"exitstatus": 0, "complete": True, "incomplete": [],
++            "collection_errors": [], "selected": chosen, "reports": reports})
++        raw = root / "conda-explicit.before-install.txt"
++        raw.write_bytes(evidence.environment_guard.DEFAULT_LOCK.read_bytes())
++        environment = evidence.environment_guard.verify(evidence.environment_guard.DEFAULT_LOCK,
++                                                       [evidence.SOURCE_ENVIRONMENT], raw)
++        put(root / "environment-verified.json", {**environment, "schema_version": 1,
++            "operation": "verify", "success": True,
++            "expected_lock_sha256": evidence.environment_guard.LOCK_SHA256,
++            "expected_source_sha256": evidence.environment_guard.SOURCE_SHA256})
++        context = {"shard": i, "head": "a" * 40, "run_id": "123", "run_attempt": "1",
++                   "executable": sys.executable, "junit_path": str(root / "junit.xml"),
++                   "tool_sha256": source_files["scripts/ci_shards.py"],
++                   "runner_sha256": source_files["scripts/ci_runner.py"],
++                   "evidence_tool_sha256": source_files["scripts/ci_shard_evidence.py"],
++                   "environment_tool_sha256": source_files["scripts/ci_environment.py"],
++                   "lock_sha256": evidence.environment_guard.LOCK_SHA256,
++                   "source_environment_sha256": evidence.environment_guard.SOURCE_SHA256,
++                   "conda_explicit_path": str(raw),
++                   "lock_path": str(evidence.environment_guard.DEFAULT_LOCK.resolve()),
++                   "measured_source_environment": str(evidence.SOURCE_ENVIRONMENT.resolve())}
++        put(root / "shard-context.json", context)
++        before = {"head": "a" * 40, "status": "", "files": source_files}
++        put(root / "snapshot.before.json", before)
++        put(root / "snapshot.after.json", before)
++        files = [name for name in plan["files"] if plan["assignments"][name] == i]
++        put(root / "pytest.result.json", {"returncode": 0, "elapsed_s": 1., "command": [
++            sys.executable, "-m", "pytest", "-p", "ci_report", "-vv", "-rA", "--tb=short",
++            "--show-capture=no", "--offline", "--junitxml=" + str(root / "junit.xml"), *files]})
++        tree = ET.Element("testsuites")
++        suite = ET.SubElement(tree, "testsuite")
++        for node in chosen:
++            classname, name = evidence.junit_identity(node)
++            case = ET.SubElement(suite, "testcase", classname=classname, name=name)
++            if node == nodes[1]:
++                ET.SubElement(case, "skipped")
++        ET.ElementTree(tree).write(root / "junit.xml", encoding="utf-8")
++    return helper, evidence, artifacts, roots, weights
++
++
++def test_exact_three_shard_union_replays_whole_files_and_raw_environment(proof, tmp_path: Path) -> None:
++    helper, _, artifacts, _, weights = proof
++    helper.union(artifacts, tmp_path / "union", weights)
++    result = helper.read(tmp_path / "union/portable-union.json")
++    assert result["portable_nodes"] == 4 and result["exact_disjoint_union"] is True
++    assert result["raw_conda_inventory_replayed_against_pinned_lock"] is True
++    assert result["exact_unique_junit_identities_replayed"] is True
++
++
++@pytest.mark.parametrize("mutation", ["duplicate", "wrong_name", "wrong_class", "missing_identity", "wrong_skip", "failure"])
++def test_shard_refuses_same_count_wrong_junit_identities_or_outcomes(proof, mutation: str) -> None:
++    helper, _, _, roots, weights = proof
++    path = roots[0] / "junit.xml"
++    tree = ET.parse(path)
++    cases = tree.findall(".//testcase")
++    assert len(cases) == 2
++    if mutation == "duplicate":
++        cases[1].attrib.update(cases[0].attrib)
++    elif mutation == "wrong_name":
++        cases[0].set("name", "unrelated_test")
++    elif mutation == "wrong_class":
++        cases[0].set("classname", "unrelated.module")
++    elif mutation == "missing_identity":
++        del cases[0].attrib["classname"]
++    elif mutation == "wrong_skip":
++        ET.SubElement(cases[0], "skipped")
++    else:
++        ET.SubElement(cases[0], "failure")
++    tree.write(path, encoding="utf-8")
++    with pytest.raises(ValueError):
++        helper.validate_shard(roots[0], 0, weights)
++
++
++@pytest.mark.parametrize("mutation", ["missing_raw", "changed_raw", "forged_claims", "wrong_actual_sha",
++                                      "wrong_lock_sha", "wrong_source", "wrong_direct_pin", "missing_receipt"])
++def test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match(proof, mutation: str) -> None:
++    helper, _, _, roots, weights = proof
++    root = roots[0]
++    raw, receipt_path = root / "conda-explicit.before-install.txt", root / "environment-verified.json"
++    receipt = helper.read(receipt_path)
++    if mutation == "missing_raw":
++        raw.unlink()
++    elif mutation in ("changed_raw", "forged_claims"):
++        raw.write_bytes(raw.read_bytes() + b"\n")
++        if mutation == "forged_claims":
++            receipt["actual_sha256"] = helper.sha(raw)
++            receipt["actual_bytes"] = raw.stat().st_size
++    elif mutation == "wrong_actual_sha":
++        receipt["actual_sha256"] = "0" * 64
++    elif mutation == "wrong_lock_sha":
++        receipt["lock_sha256"] = "0" * 64
++    elif mutation == "wrong_source":
++        receipt["source_environments"][0]["sha256"] = "0" * 64
++    elif mutation == "wrong_direct_pin":
++        receipt["direct_packages"]["python"]["version"] = "0"
++    else:
++        receipt_path.unlink()
++    if mutation != "missing_receipt":
++        put(receipt_path, receipt)
++    with pytest.raises((ValueError, FileNotFoundError)):
++        helper.validate_shard(root, 0, weights)
++
++
++@pytest.mark.parametrize("mutation", ["source", "head", "extra_artifact", "missing_artifact", "nonzero", "incomplete"])
++def test_union_refuses_cross_job_source_head_or_completion_changes(proof, tmp_path: Path, mutation: str) -> None:
++    helper, _, artifacts, roots, weights = proof
++    if mutation in ("source", "head"):
++        for name in ("snapshot.before.json", "snapshot.after.json"):
++            value = helper.read(roots[1] / name)
++            if mutation == "source":
++                value["files"]["unrelated-existing-data.json"] = "0" * 64
++            else:
++                value["head"] = "b" * 40
++            put(roots[1] / name, value)
++    elif mutation == "extra_artifact":
++        (artifacts / "unreviewed-extra").mkdir()
++    elif mutation == "missing_artifact":
++        roots[2].rename(artifacts / "wrong-run-name")
++    elif mutation == "nonzero":
++        value = helper.read(roots[1] / "pytest.result.json")
++        value["returncode"] = 1
++        put(roots[1] / "pytest.result.json", value)
++    else:
++        value = helper.read(roots[1] / "pytest/summary.json")
++        value["complete"] = False
++        put(roots[1] / "pytest/summary.json", value)
++    with pytest.raises(ValueError):
++        helper.union(artifacts, tmp_path / "union", weights)
++
++
++def test_junit_parameter_encoding_protects_colons_dots_and_xml_controls(proof) -> None:
++    _, evidence, _, _, _ = proof
++    assert evidence.junit_identity("tests/test_a.py::Outer::Inner::test_x[a::b.c]") == (
++        "tests.test_a.Outer.Inner", "test_x[a::b.c]")
++    assert evidence.junit_identity("tests/test_a.py::test_x[bell\x07]")[1] == "test_x[bell#x07]"
++
++
++def test_union_sanitizer_is_explicit_no_login_fifth_block_and_required_by_aggregate() -> None:
++    root = SCRIPTS.parent
++    normal = (root / ".github/workflows/ci.yml").read_text()
++    performance = (root / ".github/workflows/ci-performance.yml").read_text()
++    union = normal.split("  portable_union:\n", 1)[1].split("  quality:\n", 1)[0]
++    assert "name: Sanitize all available union evidence\n        if: always()\n" in union
++    assert "shell: bash --noprofile --norc -e -o pipefail {0}\n" in union
++    assert "run: python3 tooling/scripts/ci_runner.py sanitize --output" in union
++    assert "needs: [ruff, regression, portable_union]" in normal
++    assert 'test "$PORTABLE_UNION_RESULT" = success' in normal
++    blocks = [block for text in (normal, performance) for block in text.split("      - ")
++              if block.startswith("name: Sanitize ")]
++    assert len(blocks) == 5
++    assert all("shell: bash --noprofile --norc -e -o pipefail {0}\n" in block for block in blocks)
++
++
++@pytest.mark.parametrize("operand", ["lock", "source"])
++def test_replay_refuses_changed_reference_inputs(proof, tmp_path: Path,
++                                                 monkeypatch: pytest.MonkeyPatch, operand: str) -> None:
++    helper, evidence, _, roots, weights = proof
++    if operand == "lock":
++        path = tmp_path / "changed.explicit"
++        path.write_bytes(evidence.environment_guard.DEFAULT_LOCK.read_bytes() + b"\n")
++        monkeypatch.setattr(evidence.environment_guard, "DEFAULT_LOCK", path)
++    else:
++        path = tmp_path / "changed-environment.yml"
++        path.write_bytes(evidence.SOURCE_ENVIRONMENT.read_bytes() + b"\n")
++        monkeypatch.setattr(evidence, "SOURCE_ENVIRONMENT", path)
++    with pytest.raises(ValueError, match="SHA256|specification"):
++        helper.validate_shard(roots[0], 0, weights)
++
++
++def test_actual_run_boundary_emits_all_raw_replay_operands_without_pytest_dispatch(
++    proof, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    helper, evidence, _, roots, weights = proof
++    root = roots[0]
++    before = helper.read(root / "snapshot.before.json")
++    monkeypatch.chdir(SCRIPTS.parent)
++    monkeypatch.setattr(helper.runner, "snapshot", lambda: before)
++    calls = []
++    def fake_run(command, output, label, env):
++        calls.append(command)
++        assert output == root and label == "pytest" and "--offline" in command
++        put(root / "pytest.result.json", {"command": command, "returncode": 0, "elapsed_s": 1.})
++        return 0
++    monkeypatch.setattr(helper.runner, "run", fake_run)
++    assert helper.run_shard(root, 0, weights) == 0
++    context = helper.read(root / "shard-context.json")
++    assert len(calls) == 1
++    assert context["conda_explicit_path"] == str(root / "conda-explicit.before-install.txt")
++    assert context["lock_path"] == str(evidence.environment_guard.DEFAULT_LOCK.resolve())
++    assert context["measured_source_environment"] == str(evidence.SOURCE_ENVIRONMENT.resolve())
++    assert context["environment_tool_sha256"] == helper.sha(Path(evidence.environment_guard.__file__))
++    assert context["evidence_tool_sha256"] == helper.sha(Path(evidence.__file__))
++    assert context["lock_sha256"] == evidence.environment_guard.LOCK_SHA256
++    assert context["source_environment_sha256"] == evidence.environment_guard.SOURCE_SHA256
++
++
++def test_injected_run_cancellation_retains_snapshot_and_never_issues_shard_success(
++    proof, monkeypatch: pytest.MonkeyPatch,
++) -> None:
++    helper, _, _, roots, weights = proof
++    root = roots[0]
++    before = helper.read(root / "snapshot.before.json")
++    snapshots = []
++    def snapshot():
++        snapshots.append(True)
++        return before
++    def cancel(*args):
++        raise KeyboardInterrupt
++    monkeypatch.setattr(helper.runner, "snapshot", snapshot)
++    monkeypatch.setattr(helper.runner, "run", cancel)
++    with pytest.raises(KeyboardInterrupt):
++        helper.run_shard(root, 0, weights)
++    assert len(snapshots) == 2
++    assert helper.read(root / "snapshot.after.json") == before
++    assert not (root / "shard-result.json").exists()
++
++
++@pytest.mark.parametrize("mutation", ["failed_setup", "failed_call", "failed_teardown", "missing_setup",
++                                      "missing_call", "missing_teardown", "unknown_phase", "unknown_outcome"])
++def test_shard_refuses_forged_complete_summary_with_damaged_raw_phases(proof, mutation: str) -> None:
++    helper, _, _, roots, weights = proof
++    path = roots[0] / "pytest/summary.json"
++    summary = helper.read(path)
++    node = next(node for node, phases in summary["reports"].items() if phases.get("call") == "passed")
++    phases = summary["reports"][node]
++    if mutation.startswith("failed_"):
++        phases[mutation.removeprefix("failed_")] = "failed"
++    elif mutation.startswith("missing_"):
++        del phases[mutation.removeprefix("missing_")]
++    elif mutation == "unknown_phase":
++        phases["made_up"] = "passed"
++    else:
++        phases["call"] = "unknown"
++    put(path, summary)
++    with pytest.raises(ValueError, match="test phases"):
++        helper.validate_shard(roots[0], 0, weights)
++
++
++def test_exact_call_skip_remains_admitted_with_completed_teardown(proof) -> None:
++    helper, evidence, _, roots, _ = proof
++    root = roots[0]
++    path = root / "pytest/summary.json"
++    summary = helper.read(path)
++    node = next(node for node, phases in summary["reports"].items() if phases.get("call") == "passed")
++    summary["reports"][node]["call"] = "skipped"
++    put(path, summary)
++    tree = ET.parse(root / "junit.xml")
++    ET.SubElement(tree.findall(".//testcase")[0], "skipped")
++    tree.write(root / "junit.xml", encoding="utf-8")
++    evidence.validate_junit(root / "junit.xml", summary["selected"], summary["reports"])
+--- a/tests/test_ci_observability.py
++++ b/tests/test_ci_observability.py
+@@ -965,10 +965,10 @@
+     assert "fail-fast: false" in text
+     assert "github.event_name }}-" in text and "github.run_id" in text
+     assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in text
+-    assert "needs: [ruff, regression]" in text
++    assert "needs: [ruff, regression, portable_union]" in text
+     assert 'test "$RUFF_RESULT" = success' in text and 'test "$REGRESSION_RESULT" = success' in text
+     assert "continue-on-error" not in text and "|| true" not in text
+-    assert "if: always()\n    needs: [ruff, regression]" in text
++    assert "if: always()\n    needs: [ruff, regression, portable_union]" in text
+     assert "pytest_minutes: 345" in text and "job_minutes: 360" in text
+     assert "pytest_minutes: 60" in text and "job_minutes: 90" in text
+     assert "fetch-depth: 0" in text
+--- a/tests/test_ci_performance.py
++++ b/tests/test_ci_performance.py
+@@ -480,7 +480,7 @@
+             assert "conda-remove-defaults: true\n" in block
+         sanitizers.extend(block for block in current.split("      - ")
+                           if block.startswith("name: Sanitize "))
+-    assert len(sanitizers) == 4
++    assert len(sanitizers) == 5
+     for block in sanitizers:
+         # A failed environment can leave an activation command in the login
+         # profile. Preserve failure evidence with the host's available Python.

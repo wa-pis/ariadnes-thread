@@ -1,0 +1,74 @@
+[
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "assertions",
+    "eventMessage": "Process caffeinate.46633 Summary PreventUserIdleSystemSleep \"caffeinate command-line tool\" age:00:45:30  id:4295002213 [System: PrevIdle BGTask kCPU] [Qualifiers: AllowsDeviceRestart]",
+    "machTimestamp": 7738397949522,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 07:31:17.839347+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 7741967195884,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 07:33:46.557946+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "Entering Sleep state due to 'Maintenance Sleep'",
+    "machTimestamp": 7741967619901,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 07:33:46.575613+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Sleep",
+    "machTimestamp": 7742010921633,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 07:33:48.379852+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Wake",
+    "machTimestamp": 7762651530519,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 07:48:08.405222+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "DarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance",
+    "machTimestamp": 7762656503933,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 07:48:08.612448+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 7762656633864,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 07:48:08.617861+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System sleep prevented by kPMCPUAssertion",
+    "machTimestamp": 7762656635081,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 07:48:08.617912+0400"
+  }
+]

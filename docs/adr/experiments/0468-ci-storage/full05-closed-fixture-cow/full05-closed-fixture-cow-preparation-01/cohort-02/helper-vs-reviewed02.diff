@@ -1,0 +1,60 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/clone-controls.py
+@@ -1,4 +1,4 @@
+-"""Bounded, reviewable CoW replacement of 29 inactive Full02 fixture copies."""
++"""Bounded, reviewable CoW replacement of 21 inactive Full05 cohort2 fixture copies."""
+ 
+ from __future__ import annotations
+ 
+@@ -16,10 +16,10 @@
+ 
+ 
+ ROOT = Path(
+-    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0"
++    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0"
+ )
+-EXPECTED = "7377d17ee94ebbb1b8b77b1192611891a1f3200fff93b1105ede877c8fd204ba"
+-SIZE = 558594219
++EXPECTED = "9f9a85775b2b074d5daec697b0989c6cef0cfe6a1aa90b4e3a61215b35ce7426"
++SIZE = 552317160
+ WORK = Path(__file__).resolve().parent
+ PROVENANCE = "com.apple.provenance"
+ 
+@@ -356,8 +356,8 @@
+         if sha(Path(protected["path"])) != protected["sha256"]:
+             raise ValueError("protected raw/support pin changed")
+     paths = [Path(item) for item in plan["paths"]]
+-    if len(paths) != 29 or len(set(paths)) != 29:
+-        raise ValueError("expected exact29 distinct operands")
++    if len(paths) != 21 or len(set(paths)) != 21:
++        raise ValueError("expected exact21 distinct operands")
+     for path in paths:
+         validate_path(path)
+     arguments.output.mkdir(parents=False, exist_ok=False)
+@@ -382,7 +382,7 @@
+         raise ValueError("metadata differs; do not normalize historical copies")
+     if (
+         len({value["dev"] for value in values}) != 1
+-        or len({value["ino"] for value in values}) != 29
++        or len({value["ino"] for value in values}) != 21
+     ):
+         raise ValueError("expected same-volume independent files")
+     write(arguments.output / "before-pins.json", {"rows": values})
+@@ -417,7 +417,7 @@
+             raise ValueError(
+                 "one-file control did not establish sufficient actual free-space recovery"
+             )
+-        for number in range(2, 29):
++        for number in range(2, 21):
+             results.append(
+                 replace_one(paths[0], values[number], arguments.output, number)
+             )
+@@ -431,7 +431,7 @@
+         if sha(Path(protected["path"])) != protected["sha256"]:
+             raise RuntimeError("protected raw/support pin changed")
+     result = {
+-        "schema": "ariadna-full02-private-portable-cow-v2",
++        "schema": "ariadna-full05-cohort2-private-portable-cow-v2",
+         "stage": arguments.stage,
+         "success": True,
+         "plan_sha256": arguments.plan_sha256,

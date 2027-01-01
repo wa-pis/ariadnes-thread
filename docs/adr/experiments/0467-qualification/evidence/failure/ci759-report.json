@@ -1,0 +1,428 @@
+{
+  "actions": {
+    "new_api_calls_by_analysis": 0,
+    "tests_project_imports_native_canonical_or_claim_changes": 0
+  },
+  "artifact": {
+    "bytes": 4760171,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/artifact-archive-01.stdout",
+    "sha256": "03d274489157f2ad7797b72edc3625d4ba36a0733142590f2ad6cd3141f28f17"
+  },
+  "cause": {
+    "confirmed": "GitHub reports the required lane action timed out after its345-minute step limit. This conclusion uses the explicit marker, not elapsed time alone.",
+    "decisive_marker": {
+      "line": 21049,
+      "text": "2026-12-31T21:13:05.1986138Z ##[error]The action 'Run complete required lane' has timed out after 345 minutes."
+    },
+    "not_established": [
+      "Intrinsic deadlock or defective last test",
+      "Why the lane consumed345minutes",
+      "OOM or an assertion failure as the cause",
+      "Exact pytest exit code/raw signal/actor beyond the hosted timeout marker",
+      "Cause of the event-file continuity gap"
+    ],
+    "official_final_job_log": {
+      "bytes": 8100414,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-02.stdout",
+      "sha256": "aa02d9881c1e9053f58b6d0ebb414450e945b4516527e1d8b575b6b0fdd9619a"
+    },
+    "official_process": {
+      "bytes": 753,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-02.process.json",
+      "sha256": "63812b5d428176e5a598a765cccf0df1105301fc703a20545022ea6417de17ef"
+    }
+  },
+  "events": {
+    "complete_exact_ordered_prefix": 8565,
+    "complete_whole_node_phase_tuples": 8565,
+    "continuity_limit": "After setup index8565, the file jumps to call+teardown index8624, then start+setup index8625. Valid JSONL is not a continuous complete event history; the cause of the missing records is unknown.",
+    "event_counts": {
+      "collection": 1,
+      "report": 25674,
+      "start": 8567
+    },
+    "json_lines": 34242,
+    "last_events": [
+      {
+        "event": "start",
+        "index_zero_based": 8563,
+        "line": 34229,
+        "node": {
+          "chars": 115,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[False]",
+          "sha256": "5bbcac0ff8928f92fdf7d3cf01e788a53f76689b67d93d5ef61554b299442c2b"
+        }
+      },
+      {
+        "duration_s": 0.00027193600180908106,
+        "event": "report",
+        "index_zero_based": 8563,
+        "line": 34230,
+        "node": {
+          "chars": 115,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[False]",
+          "sha256": "5bbcac0ff8928f92fdf7d3cf01e788a53f76689b67d93d5ef61554b299442c2b"
+        },
+        "outcome": "passed",
+        "phase": "setup"
+      },
+      {
+        "duration_s": 5.494960247000563,
+        "event": "report",
+        "index_zero_based": 8563,
+        "line": 34231,
+        "node": {
+          "chars": 115,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[False]",
+          "sha256": "5bbcac0ff8928f92fdf7d3cf01e788a53f76689b67d93d5ef61554b299442c2b"
+        },
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "duration_s": 0.00019905999943148345,
+        "event": "report",
+        "index_zero_based": 8563,
+        "line": 34232,
+        "node": {
+          "chars": 115,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[False]",
+          "sha256": "5bbcac0ff8928f92fdf7d3cf01e788a53f76689b67d93d5ef61554b299442c2b"
+        },
+        "outcome": "passed",
+        "phase": "teardown"
+      },
+      {
+        "event": "start",
+        "index_zero_based": 8564,
+        "line": 34233,
+        "node": {
+          "chars": 114,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[True]",
+          "sha256": "999da6a969765be96f848ffc03e7988819c4fe8f7e15ddf7bb38138f38b48fa5"
+        }
+      },
+      {
+        "duration_s": 0.00029320600151550025,
+        "event": "report",
+        "index_zero_based": 8564,
+        "line": 34234,
+        "node": {
+          "chars": 114,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[True]",
+          "sha256": "999da6a969765be96f848ffc03e7988819c4fe8f7e15ddf7bb38138f38b48fa5"
+        },
+        "outcome": "passed",
+        "phase": "setup"
+      },
+      {
+        "duration_s": 4.944374930000777,
+        "event": "report",
+        "index_zero_based": 8564,
+        "line": 34235,
+        "node": {
+          "chars": 114,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[True]",
+          "sha256": "999da6a969765be96f848ffc03e7988819c4fe8f7e15ddf7bb38138f38b48fa5"
+        },
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "duration_s": 0.00017833099991548806,
+        "event": "report",
+        "index_zero_based": 8564,
+        "line": 34236,
+        "node": {
+          "chars": 114,
+          "prefix": "tests/test_research_orbit_span.py::test_fresh_matrices_use_final_state_operands_and_actual_scaled_chord_once[True]",
+          "sha256": "999da6a969765be96f848ffc03e7988819c4fe8f7e15ddf7bb38138f38b48fa5"
+        },
+        "outcome": "passed",
+        "phase": "teardown"
+      },
+      {
+        "event": "start",
+        "index_zero_based": 8565,
+        "line": 34237,
+        "node": {
+          "chars": 107,
+          "prefix": "tests/test_research_orbit_span.py::test_actual_pinned_scipy_closes_at_point_excluded_by_old_numerical_inset",
+          "sha256": "0abc976eed0c35530213e6e7d7b99ff717d5f680ad5bcc020255868d52256377"
+        }
+      },
+      {
+        "duration_s": 0.003177818998665316,
+        "event": "report",
+        "index_zero_based": 8565,
+        "line": 34238,
+        "node": {
+          "chars": 107,
+          "prefix": "tests/test_research_orbit_span.py::test_actual_pinned_scipy_closes_at_point_excluded_by_old_numerical_inset",
+          "sha256": "0abc976eed0c35530213e6e7d7b99ff717d5f680ad5bcc020255868d52256377"
+        },
+        "outcome": "passed",
+        "phase": "setup"
+      },
+      {
+        "duration_s": 3.168393768999522,
+        "event": "report",
+        "index_zero_based": 8624,
+        "line": 34239,
+        "node": {
+          "chars": 110,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[mass]",
+          "sha256": "548cd1f577916da12e2e329150c59af991325f4261b309e91f2245135b207df8"
+        },
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "duration_s": 0.00016667900126776658,
+        "event": "report",
+        "index_zero_based": 8624,
+        "line": 34240,
+        "node": {
+          "chars": 110,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[mass]",
+          "sha256": "548cd1f577916da12e2e329150c59af991325f4261b309e91f2245135b207df8"
+        },
+        "outcome": "passed",
+        "phase": "teardown"
+      },
+      {
+        "event": "start",
+        "index_zero_based": 8625,
+        "line": 34241,
+        "node": {
+          "chars": 111,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+          "sha256": "a6d625a3f9a6b4ff93964dc07512aaf9c2f1a5c30a7a14f280fbce241b04fd71"
+        }
+      },
+      {
+        "duration_s": 0.0002895989964599721,
+        "event": "report",
+        "index_zero_based": 8625,
+        "line": 34242,
+        "node": {
+          "chars": 111,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+          "sha256": "a6d625a3f9a6b4ff93964dc07512aaf9c2f1a5c30a7a14f280fbce241b04fd71"
+        },
+        "outcome": "passed",
+        "phase": "setup"
+      }
+    ],
+    "nodes_with_phase_reports": 8568,
+    "nodes_without_phase_reports": 4330,
+    "nodes_without_start_records": 4331,
+    "observed_phase_duration_s": {
+      "call": 16178.998200405062,
+      "setup": 4269.529780958039,
+      "teardown": 1.979152980005665
+    },
+    "partial_nodes": [
+      {
+        "index_zero_based": 8565,
+        "node": {
+          "chars": 107,
+          "prefix": "tests/test_research_orbit_span.py::test_actual_pinned_scipy_closes_at_point_excluded_by_old_numerical_inset",
+          "sha256": "0abc976eed0c35530213e6e7d7b99ff717d5f680ad5bcc020255868d52256377"
+        },
+        "phases": {
+          "setup": "passed"
+        },
+        "start_observed": true
+      },
+      {
+        "index_zero_based": 8624,
+        "node": {
+          "chars": 110,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[mass]",
+          "sha256": "548cd1f577916da12e2e329150c59af991325f4261b309e91f2245135b207df8"
+        },
+        "phases": {
+          "call": "passed",
+          "teardown": "passed"
+        },
+        "start_observed": false
+      },
+      {
+        "index_zero_based": 8625,
+        "node": {
+          "chars": 111,
+          "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+          "sha256": "a6d625a3f9a6b4ff93964dc07512aaf9c2f1a5c30a7a14f280fbce241b04fd71"
+        },
+        "phases": {
+          "setup": "passed"
+        },
+        "start_observed": true
+      }
+    ],
+    "phase_outcome_counts": [
+      {
+        "count": 8541,
+        "outcome": "passed",
+        "phase": "call"
+      },
+      {
+        "count": 8542,
+        "outcome": "passed",
+        "phase": "setup"
+      },
+      {
+        "count": 25,
+        "outcome": "skipped",
+        "phase": "setup"
+      },
+      {
+        "count": 8566,
+        "outcome": "passed",
+        "phase": "teardown"
+      }
+    ],
+    "recorded_failed_phase_count": 0,
+    "skip_reasons": {
+      "Skipped: exact historical-environment check; enable with --run-archive": 24,
+      "Skipped: pinned native Time ABI": 1
+    },
+    "source": {
+      "bytes": 46933467,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/members/pytest/events.jsonl",
+      "sha256": "985ade4dd86095be6e546b0d29968a17528cdc1e1fabe6983c9a236afb9efd49"
+    },
+    "start_records": 8567,
+    "unique_starts": 8567,
+    "valid_jsonl": true,
+    "whole_passed": 8540,
+    "whole_skipped": 25
+  },
+  "head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "initial_job_log_get": {
+    "preserved": true,
+    "process": {
+      "bytes": 723,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.process.json",
+      "sha256": "520c4a725009180d53cc642267e7cd3d1a96e40297c7baaa2bf3bcc16d3a134b"
+    },
+    "reason_supplied_by_root": "gh rejected terminal escape sequences; root obtained02with --allow-escape-sequences.",
+    "stderr": {
+      "bytes": 99,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.stderr",
+      "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/job-logs-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "inventory": {
+    "nodeids": {
+      "bytes": 4008632,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/members/pytest/nodeids.txt",
+      "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
+    },
+    "portable": {
+      "bytes": 4008632,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/members/portable.after",
+      "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
+    },
+    "portable_and_plugin_and_collection_event_equal": true,
+    "selected": 12898,
+    "unique": 12898
+  },
+  "last_unfinished_node": {
+    "meaning": "start and passed setup recorded; no captured call/teardown result. Earlier index8565 also remains partial; index8624 has only call/teardown.",
+    "node": {
+      "chars": 111,
+      "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+      "sha256": "a6d625a3f9a6b4ff93964dc07512aaf9c2f1a5c30a7a14f280fbce241b04fd71"
+    },
+    "phases": {
+      "setup": "passed"
+    }
+  },
+  "leaf_count": 62,
+  "limits": [
+    "No PASS or complete portable outcome is asserted.",
+    "Zero captured failures does not imply all selected tests passed.",
+    "Final job log and artifact are separate captures; no shared terminal process seal exists."
+  ],
+  "mandatory_seals_present": {
+    "junit.xml": false,
+    "pytest.result.json": false,
+    "pytest/summary.json": false,
+    "result.json": false,
+    "snapshot.after.json": false,
+    "verified.json": false
+  },
+  "schema": "ariadna-ci759-failed-portable-final-artifact-analysis-v1",
+  "source_protocol": {
+    "measured_sources": [
+      {
+        "bytes": 22945,
+        "measured_relative_path": "scripts/ci_runner.py",
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/measured-source/ci_runner.py",
+        "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
+      },
+      {
+        "bytes": 5191,
+        "measured_relative_path": "scripts/ci_report.py",
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/measured-source/ci_report.py",
+        "sha256": "226a0a9008b5344363a4d573a21819f550905fb89de152ffd5bb2e6126fef00d"
+      },
+      {
+        "bytes": 10429,
+        "measured_relative_path": ".github/workflows/ci.yml",
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/measured-source/ci.yml",
+        "sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+      }
+    ],
+    "references": [
+      "ci_report.py:pytest_sessionfinish writes summary; complete requires setup/teardown and call after passed setup.",
+      "ci_runner.py:run/lane_run writes result/after snapshot and verifies summary/JUnit; those terminal seals are absent.",
+      "collections.after.json comes from the collection step before the lane; its suffix does not certify lane completion."
+    ]
+  },
+  "status": "HOSTED_REQUIRED_STEP_TIMEOUT_CONFIRMED_INCOMPLETE_UNSEALED_PYTEST",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/members/pytest.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "explicit_error_prefixes": [],
+    "last_progress_row": {
+      "line": 17259,
+      "outcome": "PASSED",
+      "percent": 66
+    },
+    "last_start_node": {
+      "chars": 111,
+      "prefix": "tests/test_research_orbit_span_audit.py::test_valid_partial_evidence_does_not_promote_failed_native_work[final]",
+      "sha256": "a6d625a3f9a6b4ff93964dc07512aaf9c2f1a5c30a7a14f280fbce241b04fd71"
+    },
+    "limit": "Observed console outcomes do not replace complete phase tuples/JUnit/terminal seals.",
+    "recognized_start_labels": 8626,
+    "recognized_starts_equal_inventory_prefix": true,
+    "same_bytes_as_pytest_log": true,
+    "source": {
+      "bytes": 7331737,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/members/pytest.stdout",
+      "sha256": "397beeaf007f3df2de463c299e98617aeebd7c291811bdbe68d85b58a842bd72"
+    },
+    "standalone_progress_outcomes": {
+      "PASSED": 8600,
+      "SKIPPED": 25
+    }
+  },
+  "uncompressed_bytes": 126175485,
+  "verified_leaves": {
+    "bytes": 19312,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-failed-portable-analysis-01/verified-leaves.json",
+    "sha256": "809361f866057d3f7963531140bb5fd3e7bd9db2b70550ffa2d03eb66bd46e70"
+  }
+}

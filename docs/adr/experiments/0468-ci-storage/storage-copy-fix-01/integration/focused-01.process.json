@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "--offline",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/focused-tmp",
+    "-o",
+    "cache_dir=/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/focused-cache",
+    "tests/test_immutable_test_template.py",
+    "tests/test_ci_shards.py",
+    "tests/test_ci_observability.py",
+    "tests/test_ci_performance.py"
+  ],
+  "cpu_s_host_recorder": 5.58793,
+  "elapsed_s": 6.984404999995604,
+  "maxrss_bytes_host_recorder": 182583296,
+  "pid": 44606,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f2d01e21b33ff979d0e428097cf78f76dcb8957a00edf6d46c3197499fe38fbb"
+}

@@ -1,0 +1,82 @@
+{
+  "canonical_retention_authorized": false,
+  "file_count": 12,
+  "members": [
+    {
+      "bytes": 2776,
+      "path": "inputs.template.json",
+      "role": "preparation-evidence",
+      "sha256": "934d6613b4686f295c3556df82701776c076f0d34428d571f700e9604b34706c"
+    },
+    {
+      "bytes": 660,
+      "path": "pure-controls-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "4f9dd820e234ef14be038487e84c0767cd4f02d3674aa8ee20584bf92f47a8c1"
+    },
+    {
+      "bytes": 0,
+      "path": "pure-controls-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 552,
+      "path": "pure-controls-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "c1f4c444f5ff278dfb9a494b1fb9469ef54286664e5cdff34cbb61693431671f"
+    },
+    {
+      "bytes": 6175,
+      "path": "pure-controls.py",
+      "role": "inert-source-copy",
+      "sha256": "2b0dff5adcc2b4e80d00da636c57f326ae2fbfd4c5c8bc84ae003b9629673a02"
+    },
+    {
+      "bytes": 4238,
+      "path": "readiness.json",
+      "role": "preparation-evidence",
+      "sha256": "aca1a21e1d974c11f4167bc0b42591a9e1459ec5fd9cec96fdf9151772dbca2e"
+    },
+    {
+      "bytes": 30095,
+      "path": "retain-0467.py",
+      "role": "inert-source-copy",
+      "sha256": "2b3a9aa8313611a6fe1546e3e22f26a7079c42dd0e3e1cbc19562ed3db7d1d17"
+    },
+    {
+      "bytes": 846,
+      "path": "ruff-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "8d19817469b58ac2a4b66fc3b6cb9cbf4caa2b7e9e2e81dda282b3fb428d8199"
+    },
+    {
+      "bytes": 0,
+      "path": "ruff-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "path": "ruff-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 2281,
+      "path": "source-substitutions.json",
+      "role": "preparation-evidence",
+      "sha256": "f11f60aabbfa671e0a56a13f6740f5d82cd7c4ae56ee2d71cc682cf4e74a3b0a"
+    },
+    {
+      "bytes": 7779,
+      "path": "source.diff",
+      "role": "preparation-evidence",
+      "sha256": "b4ac534b72f343c2555b55d009c02323a61d4b972e3a217780573f0e94b6a429"
+    }
+  ],
+  "physical_execution_authorized": false,
+  "root": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01",
+  "schema": "ariadna-e47-external-source-preparation-members-v1",
+  "total_bytes": 55421
+}

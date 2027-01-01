@@ -1,0 +1,98 @@
+{
+  "file_count": 15,
+  "files": [
+    {
+      "bytes": 1120,
+      "name": "README.md",
+      "role": "preparation-evidence",
+      "sha256": "681de32ff5bb113db24cef3077db2158985a4051454e24762b67ce81dbfe8e81"
+    },
+    {
+      "bytes": 2697,
+      "name": "config.template.json",
+      "role": "preparation-evidence",
+      "sha256": "f5f45c6abce1e6e6ce15854e1039fde653357ae20d6e68daf5c3225a990eccd9"
+    },
+    {
+      "bytes": 96813,
+      "name": "copy-plan.json",
+      "role": "preparation-evidence",
+      "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+    },
+    {
+      "bytes": 3726,
+      "name": "readiness.json",
+      "role": "preparation-evidence",
+      "sha256": "aa27b6b1cfa7626e9d1b2d98b975508437591be2004c818496696cce033f7335"
+    },
+    {
+      "bytes": 15900,
+      "name": "retain.py",
+      "role": "inert-source",
+      "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+    },
+    {
+      "bytes": 834,
+      "name": "ruff-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "aabd02cf40ba4d2ce70aacab8e910d673127d53f23709a0a983f4392c9d2ac88"
+    },
+    {
+      "bytes": 0,
+      "name": "ruff-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "name": "ruff-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 306,
+      "name": "selection-attempt-01.json",
+      "role": "preparation-evidence",
+      "sha256": "1827b63a1a440b2ee5094771981e13c6d67412bc06f27f529954d549b6aff9d8"
+    },
+    {
+      "bytes": 657,
+      "name": "static-checks-01.process.json",
+      "role": "preparation-evidence",
+      "sha256": "f9baf1c25d1da4169e8ef094b1c1c99c7d607e17f257bdfb3060c566aa11ee00"
+    },
+    {
+      "bytes": 0,
+      "name": "static-checks-01.stderr",
+      "role": "preparation-evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 628,
+      "name": "static-checks-01.stdout",
+      "role": "preparation-evidence",
+      "sha256": "4255b5e9235c60314ec2dd847b8add038d47526678e1e1ce011af46e5cad2689"
+    },
+    {
+      "bytes": 668,
+      "name": "static-checks-result.json",
+      "role": "preparation-evidence",
+      "sha256": "986ddf1f77a43f41976654b7f89363a85a6bf954ff5eccaf6102c2852f08bc92"
+    },
+    {
+      "bytes": 4765,
+      "name": "static-checks.py",
+      "role": "inert-source",
+      "sha256": "70c2058983d2333180de04c80905ee9b9a913326cd3bc6300cd6fb82a836c4bb"
+    },
+    {
+      "bytes": 1394,
+      "name": "validation.json",
+      "role": "preparation-evidence",
+      "sha256": "be6f4c27ccc5f0c5894e51bc5de97e624b7436d3778d77238edba70f584ca308"
+    }
+  ],
+  "root": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01",
+  "schema": "ariadna-external-preparation-members-v1",
+  "total_bytes": 129527
+}

@@ -1,0 +1,68 @@
+{
+  "CI758_actual_JUnit_replay": {
+    "cases": 12898,
+    "identity_sha256": "97d6431e5c81c9ee3636cf95af97712723a3d4d45565aabaa6021ad8c35e00d4"
+  },
+  "actual_new_CI_authority": false,
+  "canonical_writes": 0,
+  "current_baseline_nodes": 12898,
+  "manufactured_phase_damage_refusals": 8,
+  "manufactured_positive": 1,
+  "partition_files": [
+    121,
+    119,
+    119
+  ],
+  "partition_nodes": [
+    4172,
+    4162,
+    4564
+  ],
+  "passed": true,
+  "project_or_test_or_native_execution": false,
+  "required_actual_jobs": 7,
+  "reviewed_source_pins": {
+    ".github/workflows/ci.yml": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/.github/workflows/ci.yml",
+      "sha256": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+    },
+    "prospective-canonical.patch": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-canonical.patch",
+      "sha256": "596da0646edd323811c203c7f27b2f18634a6585da2f2c911662901d7aff8bf7"
+    },
+    "prospective-hosted-ci-gate.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+      "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+    },
+    "prospective-validator.patch": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-validator.patch",
+      "sha256": "fef993b607dad95671c2b052c8212e16bd99c9f72a5543ca39f579ea51f6251d"
+    },
+    "scripts/ci_portable_shard_weights.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_portable_shard_weights.json",
+      "sha256": "a98c3c9a646d90e583d11de567b29525a61fef303c40fa4e7e57b1debab003b3"
+    },
+    "scripts/ci_shard_evidence.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shard_evidence.py",
+      "sha256": "8805c9b2ea227ee17cd37b95be73639bc6826432aea183f666985539a8027ed1"
+    },
+    "scripts/ci_shards.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shards.py",
+      "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+    },
+    "tests/test_ci_observability.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/tests/test_ci_observability.py",
+      "sha256": "f2a4855524817702e40140c76dc65b21462eb0a9ef02f5d3425d19655b2cfc99"
+    },
+    "tests/test_ci_performance.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/tests/test_ci_performance.py",
+      "sha256": "889a6dc40f563b3af52c4a8281dd4492401bacb8480ff2ff273d00e03da0cf58"
+    },
+    "tests/test_ci_shards.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/tests/test_ci_shards.py",
+      "sha256": "731e67bc27a9338b55d764442e2d867a80289c9ff792786e22bcb67eb2409c4e"
+    }
+  },
+  "source_files_stable": true,
+  "validator_AST_unchanged_except_two_constants": true
+}

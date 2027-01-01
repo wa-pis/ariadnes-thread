@@ -1,0 +1,104 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/rebind-portable-baseline-02.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/rebind-portable-baseline-03.py
+@@ -43,9 +43,9 @@
+ 
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    for name in ('new', 'bijection', 'weights', 'collection-process', 'output'):
++    for name in ('new', 'bijection', 'weights', 'collection-process', 'output', 'runner'):
+         parser.add_argument('--' + name, type=Path, required=True)
+-    for name in ('bijection-sha256', 'weights-sha256', 'collection-process-sha256'):
++    for name in ('bijection-sha256', 'weights-sha256', 'collection-process-sha256', 'runner-sha256'):
+         parser.add_argument('--' + name, required=True)
+     args = parser.parse_args()
+     root = args.new.resolve()
+@@ -68,14 +68,17 @@
+     process = read(args.collection_process)
+     need(sha(args.collection_process) == args.collection_process_sha256, 'actual collection receipt SHA differs')
+     need(process['returncode'] == process['raw_wait_status'] == 0, 'genuine collection did not succeed')
+-    expected_tail = ['-B', str(REPO / 'scripts/ci_runner.py'), 'collect', '--output', str(root)]
++    need(args.runner.resolve() == REPO / 'scripts/ci_runner.py' and sha(args.runner) == args.runner_sha256,
++         'explicit current runner source pin differs')
++    expected_tail = ['-B', 'scripts/ci_runner.py', 'collect', '--output', str(root)]
+     need(process['argv'][1:] == expected_tail, 'actual collection argv differs')
+     prefix = str(args.collection_process).removesuffix('.process.json')
+     need(prefix != str(args.collection_process), 'recorder process suffix required')
+     for stream in ('stdout', 'stderr'):
+         need(sha(Path(prefix + '.' + stream)) == process[stream + '_sha256'], 'collection raw stream differs')
+     inventories = {}
+-    inputs = {'collection_process': pin(args.collection_process), 'bijection': pin(args.bijection)}
++    inputs = {'collection_process': pin(args.collection_process), 'bijection': pin(args.bijection),
++              'runner_source': pin(args.runner)}
+     for name, options in LANES.items():
+         path = root / (name + '.after')
+         nodes = path.read_text().splitlines()
+@@ -95,34 +98,57 @@
+     sets = {name: set(nodes) for name, nodes in inventories.items()}
+     need(not sets['portable'] & sets['live'] and sets['portable'] | sets['live'] == sets['all']
+          and sets['archive'] <= sets['all'], 'four new collection partition differs')
+-    added = {}
++    weights = read(args.weights)
++    need(sha(args.weights) == args.weights_sha256, 'previous weights SHA differs')
++    need(weights['schema'] == 'ariadna-ci-portable-file-weights-v1'
++         and weights['baseline_portable_count'] == 12934, 'previous reviewed baseline differs')
++    previous = weights['baseline_rebinding']
++    previous_sets = {}
++    for name in LANES:
++        item = previous['inputs'][name]['inventory']
++        path = Path(item['path'])
++        need(sha(path) == item['sha256'], 'prior actual inventory changed')
++        prior_nodes = path.read_text().splitlines()
++        need(prior_nodes and len(prior_nodes) == len(set(prior_nodes)), 'prior inventory duplicate/empty')
++        previous_sets[name] = set(prior_nodes)
++        need(previous_sets[name] <= sets[name], 'previous reviewed node omitted from ' + name)
++    need(len(previous_sets['portable']) == weights['baseline_portable_count']
++         and digest(sorted(previous_sets['portable'])) == weights['baseline_portable_sorted_sha256'],
++         'previous baseline identity differs')
++    added, incremental = {}, {}
+     for name in LANES:
+         preserved = {mapping.get(node, node) for node in old[name]}
+-        need(preserved <= sets[name], 'old mapped node omitted from ' + name)
++        need(preserved <= previous_sets[name] <= sets[name], 'old mapped/previous node omitted from ' + name)
+         added[name] = sets[name] - preserved
+-        need(all(node.startswith('tests/test_ci_shards.py::') for node in added[name]), 'unreviewed new test module')
+-    need(not added['live'] and not added['archive'] and added['all'] == added['portable'] and added['all'],
++        incremental[name] = sets[name] - previous_sets[name]
++        need(all(node.split('::', 1)[0] in ('tests/test_ci_shards.py', 'tests/test_immutable_test_template.py')
++                 for node in added[name]), 'unreviewed new test module')
++    need(not added['live'] and not added['archive'] and added['all'] == added['portable']
++         and not incremental['live'] and not incremental['archive']
++         and incremental['all'] == incremental['portable'] and incremental['portable'],
+          'live/archive changed or new module coverage differs')
+-    weights = read(args.weights)
+-    need(sha(args.weights) == args.weights_sha256, 'original weights SHA differs')
+-    need(weights['schema'] == 'ariadna-ci-portable-file-weights-v1'
+-         and weights['baseline_portable_count'] == len(old['portable']) == 12898
+-         and weights['baseline_portable_sorted_sha256'] == digest(sorted(old['portable'])), 'original baseline differs')
+     result = dict(weights)
+     result['baseline_portable_count'] = len(inventories['portable'])
+     result['baseline_portable_sorted_sha256'] = digest(sorted(inventories['portable']))
+     result['baseline_rebinding'] = {
+-        'scope': 'Root-reviewed seven OEM IDs-only bijection plus genuinely collected new shard infrastructure tests.',
++        'scope': 'Original CI758 OEM bijection plus preserved reviewed12934 baseline and genuinely collected shard/immutable-template infrastructure additions.',
+         'original_weights': pin(args.weights), 'inputs': inputs,
++        'previous_rebinding': previous,
++        'previous_baseline_count': weights['baseline_portable_count'],
++        'previous_baseline_sorted_sha256': weights['baseline_portable_sorted_sha256'],
++        'incremental_new_nodes': sorted(incremental['portable']),
++        'previous_baseline_preserved': True,
++        'relative_runner_binding': 'Exact recorded relative argv plus explicit pinned REPO/scripts/ci_runner.py source; recorder does not serialize cwd.',
+         'unchanged_live_archive': True, 'mapped_original_nodes_preserved': True,
+         'new_nodes': sorted(added['portable']), 'new_counts': {n: len(v) for n, v in inventories.items()},
+         'ci_pass_or_execution_authority': False}
+-    for key in weights.keys() - {'baseline_portable_count', 'baseline_portable_sorted_sha256'}:
++    for key in weights.keys() - {'baseline_portable_count', 'baseline_portable_sorted_sha256', 'baseline_rebinding'}:
+         need(result[key] == weights[key], 'scheduling weights/provenance changed')
+     with output.open('x') as stream:
+         stream.write(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + '\n')
+     print(json.dumps({'external_weights': pin(output), 'counts': result['baseline_rebinding']['new_counts'],
+-                      'actual_additions': len(added['portable']), 'ci_pass_or_execution_authority': False}, sort_keys=True))
++                      'actual_additions_from_original_CI758': len(added['portable']),
++                      'actual_incremental_additions': len(incremental['portable']), 'ci_pass_or_execution_authority': False}, sort_keys=True))
+ 
+ 
+ if __name__ == '__main__':

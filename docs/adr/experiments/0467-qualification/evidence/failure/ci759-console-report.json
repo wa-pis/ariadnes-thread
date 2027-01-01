@@ -1,0 +1,110 @@
+{
+  "actions": {
+    "additional_gets": 0,
+    "canonical_writes": 0,
+    "claims_changes": 0,
+    "native_or_physical_work": 0,
+    "polling": 0,
+    "project_or_test_imports": 0,
+    "tests_or_benchmarks": 0,
+    "unrelated_continued_source_script_access": false
+  },
+  "existing_regression_source": "tests/test_ci_observability.py:908-938 checks two-megabyte node-ID fragment round-trip and physical line limits. Source read only; no test ran.",
+  "facts": [
+    "tests/test_r1_oem_reader.py:116-120 passes bX*2000001 without explicit short parameter IDs; the test expects ValueError.",
+    "0124-oem-reader.py:77-80 rejects length greater than 2000000 before ASCII decoding and parsing. The huge text is the node ID, not reader diagnostic output.",
+    "The complete first node ID is present in the saved prefix: 2000063 characters, containing 2000001 X characters. It is repeated by the pytest -vv prefix and ci_report CI start label.",
+    "ci_runner.py:68-86 JSON-encodes each long original line once and emits 4032-character payload chunks, flushing each. The approximately 4 MB doubled node-ID record is consistent with the declared 993 parts.",
+    "The previous eight batches are complete and JSON-decodable. The tail has consecutive parts 1-852 of 993, each observed payload 4032 characters; the last physical line has LF. The final JSON record cannot be reconstructed because 141 parts are unavailable in this response."
+  ],
+  "head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "independent_source_sanity_check": "A second agent independently confirmed the exact ordering/backpressure caveats and that the source does not establish the snapshot-lag cause.",
+  "job_id": 164067880874,
+  "limits": [
+    "24.6704646 seconds is the interval between assigned log timestamps on observed parts, not a function/CPU timer or the whole test time.",
+    "An incomplete encoded batch in this response does not establish malformed actual output or prove that unobserved parts were never emitted.",
+    "No observation separates delayed server visibility, append/upload/transport behavior or a blocked producer. The 19:34 tail versus later local capture gap remains unexplained.",
+    "Enormous node-ID output and flush/lock work are concrete possible I/O/performance contributions, not an established CI-duration cause, hang or deadlock.",
+    "No final test/job/aggregate success or failure is inferred. The existing watcher owns that verdict."
+  ],
+  "local_capture_final_stdout_mtime_utc": "2026-12-31T20:11:39.067917+00:00",
+  "local_mtime_limit": "Filesystem metadata after the single GET, not a GitHub HTTP/server timestamp.",
+  "observed_tail_timestamp_span_s": "24.6704646",
+  "original_log": {
+    "bytes": 6314544,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-portable-running-log-observation-01/job-log-01.stdout",
+    "sha256": "433cc1ada682ab6d0c1f8734fc83fe9198376e3543b323c690b1022bf5a7c6f5"
+  },
+  "original_official_get_process": {
+    "bytes": 622,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-portable-running-log-observation-01/job-log-01.process.json",
+    "sha256": "c01c808c415d9f08f7c1bc34a2439986397fc9bd8174b58796a445cfe5c53be0"
+  },
+  "prior_observation": {
+    "bytes": 6454,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci759-portable-running-log-observation-01/report-02.json",
+    "sha256": "945eb4a5c1989f48476f929f1de44a473480e237d79a5fb9ff76db97f1eed14b"
+  },
+  "recorded_at_utc": "2026-12-31T20:19:48.879644+00:00",
+  "run_id": 52989392437,
+  "schema": "ariadna-ci759-console-tail-source-review-v1",
+  "source_order_and_buffering": [
+    "ci_report.py:24-36 writes, flushes and closes the structured start event before writing/flushing its CI start console label. logstart runs before setup; this record does not establish entry into the test body.",
+    "ci_runner.py:104-115 reads a full text line from the child pipe, redacts it, writes/flushes the separate stream, then acquires the shared lock, writes/flushes the combined stream and calls console_write.",
+    "This orders complete local artifact-line writes before the console batch. It is source reasoning, not fresh observation of pending CI759 artifact files or fsync/HTTP publication proof.",
+    "Each synchronous console part is flushed while the reader holds the shared stdout/stderr lock. Slow stdout consumption could stop that reader draining its pipe; the other reader can flush its separate line but then wait for the lock. Child output could encounter pipe backpressure. No intrinsic lock cycle or exclusive cost is demonstrated.",
+    "Python flush does not guarantee immediate availability via the GitHub job-log API. This repository does not implement that remote publication boundary, so its timing cannot be derived from this source."
+  ],
+  "sources": [
+    {
+      "bytes": 12012,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_r1_oem_reader.py",
+      "relative_path": "tests/test_r1_oem_reader.py",
+      "sha256": "1e6df59fe6f72a8ee101a30a69b3563828e2d0ce376b9aaef6f173b495e2c836"
+    },
+    {
+      "bytes": 8067,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0124-oem-reader.py",
+      "relative_path": "docs/adr/experiments/0124-oem-reader.py",
+      "sha256": "a531dec0b774f29a78b02a2b65c7418bd27919bacbcf8f2893372c9b80541247"
+    },
+    {
+      "bytes": 22945,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "relative_path": "scripts/ci_runner.py",
+      "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
+    },
+    {
+      "bytes": 5191,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_report.py",
+      "relative_path": "scripts/ci_report.py",
+      "sha256": "226a0a9008b5344363a4d573a21819f550905fb89de152ffd5bb2e6126fef00d"
+    },
+    {
+      "bytes": 2016,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_common.py",
+      "relative_path": "scripts/ci_common.py",
+      "sha256": "83b46cae919fddec393a8e35884e55cd53039dbd954702775fc8595a178799ca"
+    },
+    {
+      "bytes": 53454,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_ci_observability.py",
+      "relative_path": "tests/test_ci_observability.py",
+      "sha256": "0c8e668f2e372ea0d550cd5919470ab3382840ddd6c9f60070578181ec155447"
+    },
+    {
+      "bytes": 10429,
+      "matches_actual_ci759_head_snapshot": true,
+      "path": "/Users/agrudin/dev/my/ariadna/.github/workflows/ci.yml",
+      "relative_path": ".github/workflows/ci.yml",
+      "sha256": "bbb60fe364c3eb4f53efe36038c15e56accb1837f37578df2eb54ce604c3bd60"
+    }
+  ],
+  "status": "STATIC_SOURCE_AND_ONE_SAVED_RESPONSE_ONLY"
+}

@@ -1,0 +1,234 @@
+{
+  "actions": {
+    "canonical_writes": 0,
+    "claims_writes": 0,
+    "native_calls": 0,
+    "project_imports": 0,
+    "scientific_qualification_launches": 0,
+    "settings_changes": 0,
+    "signals": 0
+  },
+  "assessment": "Recorded same-child CPU advancement shows active work in the sampled Full06 chain. Within these three samples stdout did not grow and the child did not change. Inspected records give no basis for a complete deadlock or a second real campaign launch.",
+  "editorial_correction": "The prior generic assessment mentioned child turnover/stdout progress; actual selected169\u2013171 facts show CPU progress only. All observation/pin checks and raw receipts are unchanged; no probe repeated.",
+  "evidence_check_completed": true,
+  "facts": {
+    "all_sampled_ENOSPC_zero": true,
+    "all_sampled_F_and_E_zero": true,
+    "all_six_original_core_births_alive_in_all_three_samples": true,
+    "recorded_CPU_or_child_or_stdout_progress": true,
+    "small_scope_frozen_pins_match": true
+  },
+  "frozen_small_scope": {
+    "before": {
+      "bytes": 8900799,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+      "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+    },
+    "current_index_matches_frozen": true,
+    "current_source_path_set_and_bytes_equal": true,
+    "full_checkout_or_native_archive_rehash_repeated": false,
+    "index_sha256": "b4ab97cbb23a14b6f86ce6adb45cd7fc7297f316e1a33b3999307d0f991eca56",
+    "intent": {
+      "bytes": 26922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+      "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+    },
+    "source_count": 184,
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "workflow_matches_frozen": true
+  },
+  "input_pins": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0169.json": {
+      "bytes": 13245,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0169.json",
+      "sha256": "1ba44c94a8c70f80f373fd02a1a752fc205e53a41b6e18040da98192e8166967"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0170.json": {
+      "bytes": 13245,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0170.json",
+      "sha256": "41ce0cdf2fa685c901dec455fdea851687d5511d7a643f8e9f88c3e0639ebf27"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0171.json": {
+      "bytes": 13245,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/observation-0171.json",
+      "sha256": "943db6a6333bb35a6ee4de3d216f45e3d77040b1982c55e284b938399116b936"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0169.json": {
+      "bytes": 3453,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0169.json",
+      "sha256": "3c2ac328acee0cfd8b007af27169d65c9e36e3ec69c43af70f8fab745d9054c7"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0170.json": {
+      "bytes": 3453,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0170.json",
+      "sha256": "8003a6f3d549669561d3a99643e8c11ac865dd38915c3d3f643398730fff97f3"
+    },
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0171.json": {
+      "bytes": 3453,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01/resources-0171.json",
+      "sha256": "9174ebfbdb8d397779c95a34c9290a31c2d9dead74fd58d5d9da80643083878f"
+    }
+  },
+  "intervals": [
+    {
+      "child_PID_changed": false,
+      "exact_child_kernel_birth_saved": false,
+      "from": "0169",
+      "same_advisory_child_CPU_delta_s": "30.19",
+      "stdout_bytes_delta": 0,
+      "to": "0170",
+      "wall_ns_delta_s": "30.201263"
+    },
+    {
+      "child_PID_changed": false,
+      "exact_child_kernel_birth_saved": false,
+      "from": "0170",
+      "same_advisory_child_CPU_delta_s": "30.18",
+      "stdout_bytes_delta": 0,
+      "to": "0171",
+      "wall_ns_delta_s": "30.185266"
+    }
+  ],
+  "limitations": [
+    "This is a finite saved-observation check, not a suite PASS or completed qualification.",
+    "Resource-child rows are PID-only advisory samples; they do not carry the core kernel-birth admission strength.",
+    "No global process, claims or run-directory scan was performed. Absence of a second scientific launch is not globally proved; none is indicated by the inspected Full06 owner/Make descendant records.",
+    "CPU progress does not rule out every partial or future deadlock. No stack probing or process interruption was needed.",
+    "Only saved before/index/source184/workflow pins and six small observation/resource files were authenticated; no archive or complete checkout rehash."
+  ],
+  "observations": [
+    {
+      "ENOSPC_text_occurrences": 0,
+      "F_and_E": 0,
+      "advisory_child": {
+        "comm": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "cpu": "0:49.66",
+        "etime": "00:50",
+        "percent_CPU": "100.0",
+        "pid": 54302,
+        "ppid": 46744,
+        "rss_KiB": 214112,
+        "state": "R"
+      },
+      "available_bytes": 33411567616,
+      "core_same_birth_alive": {
+        "controller": true,
+        "make": true,
+        "native_owner": true,
+        "observer": true,
+        "power": true,
+        "worker": true
+      },
+      "index": "0169",
+      "markers": {
+        ".": 2400,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 18,
+      "stdout_bytes": 2918,
+      "terminal_files": {
+        "native-owner-terminal.json": false,
+        "owner-completion.json": false,
+        "result.json": false
+      },
+      "time_ns": 1798777546079295000,
+      "utc": "2027-01-01T04:25:46.079947+00:00"
+    },
+    {
+      "ENOSPC_text_occurrences": 0,
+      "F_and_E": 0,
+      "advisory_child": {
+        "comm": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "cpu": "1:19.85",
+        "etime": "01:20",
+        "percent_CPU": "100.0",
+        "pid": 54302,
+        "ppid": 46744,
+        "rss_KiB": 216880,
+        "state": "R"
+      },
+      "available_bytes": 33411420160,
+      "core_same_birth_alive": {
+        "controller": true,
+        "make": true,
+        "native_owner": true,
+        "observer": true,
+        "power": true,
+        "worker": true
+      },
+      "index": "0170",
+      "markers": {
+        ".": 2400,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 18,
+      "stdout_bytes": 2918,
+      "terminal_files": {
+        "native-owner-terminal.json": false,
+        "owner-completion.json": false,
+        "result.json": false
+      },
+      "time_ns": 1798777576280558000,
+      "utc": "2027-01-01T04:26:16.281229+00:00"
+    },
+    {
+      "ENOSPC_text_occurrences": 0,
+      "F_and_E": 0,
+      "advisory_child": {
+        "comm": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+        "cpu": "1:50.03",
+        "etime": "01:50",
+        "percent_CPU": "100.0",
+        "pid": 54302,
+        "ppid": 46744,
+        "rss_KiB": 224416,
+        "state": "R"
+      },
+      "available_bytes": 33411272704,
+      "core_same_birth_alive": {
+        "controller": true,
+        "make": true,
+        "native_owner": true,
+        "observer": true,
+        "power": true,
+        "worker": true
+      },
+      "index": "0171",
+      "markers": {
+        ".": 2400,
+        "E": 0,
+        "F": 0,
+        "X": 0,
+        "f": 0,
+        "s": 10,
+        "x": 0
+      },
+      "percent": 18,
+      "stdout_bytes": 2918,
+      "terminal_files": {
+        "native-owner-terminal.json": false,
+        "owner-completion.json": false,
+        "result.json": false
+      },
+      "time_ns": 1798777606465824000,
+      "utc": "2027-01-01T04:26:46.466489+00:00"
+    }
+  ],
+  "review_time_ns": 1798777631404797000,
+  "schema": "ariadna-full06-current-independent-readonly-check-v1",
+  "selected_last_three_complete_at_start": [
+    "0169",
+    "0170",
+    "0171"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "CI_changes_or_cancellation": 0,
+  "action_compatibility_scope": "Exact official action.yml declares node24; official README supports upload-artifact v4+ immutable artifacts; retained runner2.338.2 newer than documented Node24 release2.327.1 is an inference, not action execution/future runner guarantee.",
+  "blocking_findings": [
+    {
+      "finding": "JUnit count/failure tags do not establish selected testcase identities or uniqueness.",
+      "id": "F1",
+      "manufactured_witness": "wrong duplicated identities accepted",
+      "source": "ci_shards.py:88-101"
+    },
+    {
+      "finding": "Cold replay trusts environment JSON booleans/digest and never rehashes raw Conda inventory/lock evidence.",
+      "id": "F2",
+      "manufactured_witness": "missing and changed Conda raw inventory accepted",
+      "source": "ci_shards.py:87-116,150-151"
+    },
+    {
+      "finding": "Prospective workflow requires explicit updated infra tests; added fifth union sanitizer also lacks required no-login shell.",
+      "id": "F3",
+      "source": "tests/test_ci_observability.py:968; tests/test_ci_performance.py:481-490"
+    }
+  ],
+  "canonical_writes": 0,
+  "coverage": {
+    "exact_disjoint_union": true,
+    "partition_files": [
+      121,
+      119,
+      119
+    ],
+    "partition_nodes": [
+      4172,
+      4162,
+      4564
+    ],
+    "portable_nodes": 12898,
+    "whole_files": true
+  },
+  "download_official_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-download-artifact-pin-review-01/delivery.json",
+    "sha256": "8ff2c8d84be465fdd5475164ae93ff7d4d80894cff5c6d432a76cf72c2238b2a"
+  },
+  "download_official_members_rehashed": 24,
+  "full_tests_run": 0,
+  "future_actual_CI_authority": false,
+  "manufactured_raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-01/manufactured-controls-02.process.json",
+    "sha256": "5e8983a635232c547d606f83b581bc1dec3ebadeda732b69da1aa249bd1c95dd"
+  },
+  "manufactured_results": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-01/manufactured-results-02.json",
+    "sha256": "1c982c5bfe48ad01732c9fd76ff5e8fc5adec90f3ae6ad9e3ffa50c691e3170a"
+  },
+  "next": "Author prepares distinct02; review repaired source/controls before adoption. Actual qualification/hosted CI remain pending.",
+  "passed": false,
+  "preserved_failed_attempt": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-01/manufactured-controls-01.process.json",
+      "sha256": "8b95871044bf80fa40c3f10d8acfbce1c4203c9bc0ebaa007c78e73c6678efb7"
+    },
+    "reason": "Harness-only missing LANES global; distinct02 supplies original LANES. No prototype/data gate changed.",
+    "source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-independent-review-01/manufactured-controls.py",
+      "sha256": "c5ee75032896937588fb1c6a4fc0f3842dab149c589d2358caf32830d1f5aaac"
+    }
+  },
+  "project_or_native_or_science_calls": 0,
+  "reviewed_patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/prospective-canonical.patch",
+    "sha256": "5677a3760f15f6bef96416fe5e4312f5322c0ba320a9e330c3c8d44f7221a8f7"
+  },
+  "reviewed_readiness": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-01/readiness.json",
+    "sha256": "015ae216d176aa3714837ff67b828c3bf28b8341f980450ff3043e0a87b0302f"
+  },
+  "schema": "ariadna-ci-three-shard-independent-source-review-v1",
+  "union_failure_semantics": "Missing/invalid shard artifact prevents union/aggregate success. Current union may leave no structured failed-union artifact; original shard artifacts/logs remain. Diagnostic completeness only.",
+  "validator_all_AST_except_two_constants_unchanged": true,
+  "validator_functions_unchanged": 7,
+  "variant": "01"
+}

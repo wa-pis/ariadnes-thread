@@ -1,0 +1,65 @@
+{
+  "additional_publication_documents": [],
+  "base_members": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/members.json",
+    "sha256": null
+  },
+  "base_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+    "sha256": null
+  },
+  "base_retainer_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process.process.json",
+      "sha256": null
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process.stderr",
+      "sha256": null
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process.stdout",
+      "sha256": null
+    }
+  },
+  "base_retainer_config": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json",
+    "sha256": null
+  },
+  "copy_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/copy-plan.json",
+    "sha256": "9592a8ac61b384c292881cd0f42912bdc6c60f2140becf485383c71fcd5d7baf"
+  },
+  "extra_actor_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertion.process.json",
+      "sha256": null
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertion.stderr",
+      "sha256": null
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-system-sleep-assertion-01/assertion.stdout",
+      "sha256": null
+    }
+  },
+  "full_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/result.json",
+    "sha256": null
+  },
+  "native_terminal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/native-owner-terminal.json",
+    "sha256": null
+  },
+  "owner_completion": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/owner-completion.json",
+    "sha256": null
+  },
+  "retention_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-continuation-retention-preparation-01/retain.py",
+    "sha256": "ae0a445ceae8f4774aec301076f45b6993ead8ae9603911a1d1f1fcb82f314c4"
+  },
+  "root_freeze_released_after_successful_base_retainer": false,
+  "schema": "ariadna-full06-continuation-retention-inputs-v1"
+}

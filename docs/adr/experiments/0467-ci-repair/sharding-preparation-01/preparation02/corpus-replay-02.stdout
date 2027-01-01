@@ -1,0 +1,57 @@
+{
+  "canonical_writes": 0,
+  "environment": {
+    "actual_bytes": 32668,
+    "actual_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+    "lock_sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843",
+    "source_sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+  },
+  "environment_guard": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_environment.py",
+    "sha256": "13f6ec3995f201fcab1b8152b0ce567f86130a2500585ed5dd4a8ac5784dded3"
+  },
+  "fixture_bytes_unchanged": true,
+  "inputs": {
+    "conda-explicit.before-install.txt": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/conda-explicit.before-install.txt",
+      "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+    },
+    "environment-verified.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/environment-verified.json",
+      "sha256": "40fe46d285854cb251aff40e74ce7ab10f128205c47d181439d5b0c9f2cd7c79"
+    },
+    "junit.xml": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/junit.xml",
+      "sha256": "e1ec4589ecd68d00bca50f7d4e8cefb6c6d6a86717df5b0779594d9d2074a81f"
+    },
+    "portable.after": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+      "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
+    },
+    "pytest/summary.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/pytest/summary.json",
+      "sha256": "ccec9c35595aea4f59e5a3bf70483872bc5869f1c467700d08728a4167a15058"
+    }
+  },
+  "junit": {
+    "cases": 12898,
+    "identity_sha256": "97d6431e5c81c9ee3636cf95af97712723a3d4d45565aabaa6021ad8c35e00d4"
+  },
+  "native_or_science_dispatches": 0,
+  "new_ci_verdict": null,
+  "parser": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_shard_evidence.py",
+    "sha256": "9a4b1e1a9ecc108427f6213655723733bf09673bce89c0314d1a1d485f78b6d7"
+  },
+  "project_api_imports": 0,
+  "reference_lock": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci-linux-64.explicit",
+    "sha256": "dd5fa8f047192ee8dca8c8ed2c7cf12a5ec602d675a850eb1eb06fbd82ec2843"
+  },
+  "reference_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/environment.yml",
+    "sha256": "c2948772bfbe09677354f803d9ba79e4c78eb44c5916c98b8d58126832c0e4b7"
+  },
+  "schema": "ariadna-ci758-shard-parser-readonly-corpus-replay-v1",
+  "scope": "Actual original CI758 saved-data parser grounding only; no new tests or sharded CI pass asserted."
+}

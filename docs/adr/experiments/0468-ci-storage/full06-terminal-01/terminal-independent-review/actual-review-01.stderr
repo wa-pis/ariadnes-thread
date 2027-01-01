@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-independent-review-01/review.py", line 153, in <module>
+    check(sha(F / ('cleanup-after-' + str(i) + '.' + suffix)) == raw[suffix + '_sha256'], 'cleanup raw stream binding: ' + str(i) + suffix)
+                                                                 ~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'stdout_sha256'

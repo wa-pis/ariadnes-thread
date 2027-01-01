@@ -1,0 +1,40 @@
+{
+  "schema": "ariadna-full06-first-postterminal-handoff-preparation-v1",
+  "original_files": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-first-postterminal-handoff-01/CHECKLIST.txt",
+      "bytes": 1844,
+      "sha256": "c3b404a9eb15c6b61b2bbbd64eece70a34b46c05e3c345a91d3345a1e8da3a7d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-first-postterminal-handoff-01/commands.json",
+      "bytes": 5673,
+      "sha256": "323f53c6a07766d18f5b13e7d610465aabb048f99567d72c68583f61e31ba17f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-first-postterminal-handoff-01/local-x-pathspec.nul",
+      "bytes": 17961,
+      "sha256": "ad6754806b7b9d3add0bfd2c3ce61d6452ed4d9cb305f050e9a5c19447f0c036"
+    }
+  ],
+  "actual_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "bytes": 8900799,
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  },
+  "actual_intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/intent.json",
+    "bytes": 26922,
+    "sha256": "4f9019f3a6dd1fbfe8cb549c23ee30a8d71a0e2d79c424c6863964b17a5f0aa5"
+  },
+  "old_seven_known_CLIs_rebound_without_execution": true,
+  "five_extra_commands_are_existing_cat_mkdir_git_readonly_review_or_external_directory_templates": true,
+  "command_count": 12,
+  "frozen_dirty_paths": 775,
+  "future_base_paths": 2,
+  "pathspec_nul_sha256": "3893fbe8b9fb4954ca121ce1455ca56b0f99d111ac3593ef5a2f499e6826b8a2",
+  "ninth_mutable_ADR": "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+  "oldFull05failed_handoff_not_executed": true,
+  "all_future_outcomes_unfilled": true,
+  "canonical_freeze_preserved": true
+}

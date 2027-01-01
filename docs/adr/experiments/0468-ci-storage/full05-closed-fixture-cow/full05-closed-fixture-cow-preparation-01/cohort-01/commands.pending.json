@@ -1,0 +1,106 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "inspect",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01"
+      ],
+      "not_executed": true,
+      "pending": [],
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-process-01",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "inspect",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01"
+      ],
+      "stage": "inspect"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "--receipt-sha256",
+        "UNFILLED_ACTUAL_INSPECT_RESULT_SHA256"
+      ],
+      "not_executed": true,
+      "pending": [
+        "actual successful inspect receipt SHA; no prior generation reuse"
+      ],
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-process-01",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "control",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/inspect-01/result.json",
+        "--receipt-sha256",
+        "UNFILLED_ACTUAL_INSPECT_RESULT_SHA256"
+      ],
+      "stage": "control"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "bulk",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01/result.json",
+        "--receipt-sha256",
+        "UNFILLED_ACTUAL_CONTROL_RESULT_SHA256"
+      ],
+      "not_executed": true,
+      "pending": [
+        "actual successful control receipt SHA; no prior generation reuse"
+      ],
+      "recorded_argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-process-01",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-controls.py",
+        "bulk",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/clone-plan.json",
+        "791a1c9bc6a7894fcd0f38359f90e1d6415e53ed64b978395210e06f1e9bd2d2",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-01",
+        "--receipt",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/control-01/result.json",
+        "--receipt-sha256",
+        "UNFILLED_ACTUAL_CONTROL_RESULT_SHA256"
+      ],
+      "stage": "bulk"
+    }
+  ],
+  "requires_root_review_and_execution_authorization": true
+}

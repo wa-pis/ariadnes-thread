@@ -1,0 +1,445 @@
+{
+  "actual_utc": "2027-01-01T02:41:25.681533+00:00",
+  "binder_main_monitor_main_full_api_workload_native_claims_not_executed": true,
+  "controls": [
+    {
+      "result": {
+        "admission_or_pass_issued": false,
+        "alive_by_pinned_birth": {
+          "controller": true,
+          "make": true,
+          "native_owner": true,
+          "observer": true,
+          "power": true,
+          "worker": true
+        },
+        "disk": null,
+        "empty_ps_stdout": false,
+        "failure_error_markers": 0,
+        "last_reported_percent": 47,
+        "make_stderr": null,
+        "observed_time_ns": 1798763853132919000,
+        "pytest_marker_counts": {
+          ".": 3677,
+          "E": 0,
+          "F": 0,
+          "X": 0,
+          "f": 0,
+          "s": 11,
+          "x": 0
+        },
+        "raw_ps": {
+          "argv": [
+            "/bin/ps",
+            "-p",
+            "19164,19165,19170,19172,19175,19221,19243,19244,19263",
+            "-o",
+            "pid=,ppid=,etime=,time=,%cpu=,rss=,command="
+          ],
+          "returncode": 0,
+          "stderr_hex": "",
+          "stdout_hex": "31393136342020202020312030323a35353a3337202020303a30302e3035202020302e3020203539373630202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f7175616c696669636174696f6e2d6f776e65722d696e7374616c6c6174696f6e2d30312f50726f64756374696f6e4f776e65722e6170702f436f6e74656e74732f4d61634f532f50726f64756374696f6e4f776e6572202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393136352031393136342030323a35353a3337202020303a34382e3534202020302e3720203532373230202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d4942202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f736372697074732f6534375f7175616c696669636174696f6e5f6f776e65722e707920737570657276697365202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393137302020202020312030323a35353a3336202020303a30302e3638202020302e3020203234373532202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d49202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f7372632f73706163655f6e61762f72657365617263685f6534372f6f6e655f73686f742e7079202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f73757065727669736f722f706c616e2e6a736f6e0a31393137322031393137302030323a35353a3336202020303a30372e3233202020302e3020353931383838202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d4942202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f736372697074732f6534375f7175616c696669636174696f6e5f6f776e65722e707920776f726b6572202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393137352020202020312030323a35353a3336202020303a30302e3031202020302e3020202031383038202f7573722f62696e2f6361666665696e617465202d69202d772031393137300a31393232312031393137322030323a35353a3236202020303a30302e3031202020302e3020202031393834202f4170706c69636174696f6e732f58636f64652e6170702f436f6e74656e74732f446576656c6f7065722f7573722f62696e2f6d616b6520434f4e44413d2f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f636f6e646120454e563d73706163652d6e617620636865636b0a31393234332031393232312030323a35353a3234202020303a30302e3234202020302e3020313033363136202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f707974686f6e202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f636f6e64612072756e202d2d6e6f2d636170747572652d6f7574707574202d6e2073706163652d6e617620707974686f6e202d6d20707974657374202d71202d7261202d2d6f66666c696e650a31393234342031393234332030323a35353a3234202020303a30302e3031202020302e3020202032383438202f62696e2f62617368202f7661722f666f6c646572732f6b682f306b63307463796a357a355f6c6737733271647a6333726d30303030676e2f542f746d7078376d77346e357a0a31393236332031393234342030323a35353a3233202032343a33342e3131202039372e33203133383338323420707974686f6e202d6d20707974657374202d71202d7261202d2d6f66666c696e650a"
+        },
+        "resource_samples": 5,
+        "resource_sampling_errors": [],
+        "resources_pid_ppid_etime_cpu_percent_rss_stat_comm": [
+          [
+            "19164",
+            "1",
+            "02:55:37",
+            "0:00.05",
+            "0.0",
+            "59760",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19165",
+            "19164",
+            "02:55:37",
+            "0:48.54",
+            "0.7",
+            "52720",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB /Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py supervise /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19170",
+            "1",
+            "02:55:36",
+            "0:00.68",
+            "0.0",
+            "24752",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I /Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/plan.json"
+          ],
+          [
+            "19172",
+            "19170",
+            "02:55:36",
+            "0:07.23",
+            "0.0",
+            "591888",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB /Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py worker /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19175",
+            "1",
+            "02:55:36",
+            "0:00.01",
+            "0.0",
+            "1808",
+            "/usr/bin/caffeinate",
+            "-i -w 19170"
+          ],
+          [
+            "19221",
+            "19172",
+            "02:55:26",
+            "0:00.01",
+            "0.0",
+            "1984",
+            "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+            "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda ENV=space-nav check"
+          ],
+          [
+            "19243",
+            "19221",
+            "02:55:24",
+            "0:00.24",
+            "0.0",
+            "103616",
+            "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+            "/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline"
+          ],
+          [
+            "19244",
+            "19243",
+            "02:55:24",
+            "0:00.01",
+            "0.0",
+            "2848",
+            "/bin/bash",
+            "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpx7mw4n5z"
+          ],
+          [
+            "19263",
+            "19244",
+            "02:55:23",
+            "24:34.11",
+            "97.3",
+            "1383824",
+            "python",
+            "-m pytest -q -ra --offline"
+          ]
+        ],
+        "saved_terminal": null,
+        "stdout_bytes": 7065,
+        "terminal_files": {
+          "native-owner-terminal.json": false,
+          "owner-completion.json": false,
+          "result.json": false
+        }
+      },
+      "saved_observation": "0304"
+    },
+    {
+      "result": {
+        "admission_or_pass_issued": false,
+        "alive_by_pinned_birth": {
+          "controller": true,
+          "make": true,
+          "native_owner": true,
+          "observer": true,
+          "power": true,
+          "worker": true
+        },
+        "disk": null,
+        "empty_ps_stdout": false,
+        "failure_error_markers": 80,
+        "last_reported_percent": 51,
+        "make_stderr": null,
+        "observed_time_ns": 1798763883452269000,
+        "pytest_marker_counts": {
+          ".": 3589,
+          "E": 72,
+          "F": 8,
+          "X": 0,
+          "f": 0,
+          "s": 11,
+          "x": 0
+        },
+        "raw_ps": {
+          "argv": [
+            "/bin/ps",
+            "-p",
+            "19164,19165,19170,19172,19175,19221,19243,19244,19263",
+            "-o",
+            "pid=,ppid=,etime=,time=,%cpu=,rss=,command="
+          ],
+          "returncode": 0,
+          "stderr_hex": "",
+          "stdout_hex": "31393136342020202020312030323a35363a3037202020303a30302e3035202020302e3020203539373434202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f7175616c696669636174696f6e2d6f776e65722d696e7374616c6c6174696f6e2d30312f50726f64756374696f6e4f776e65722e6170702f436f6e74656e74732f4d61634f532f50726f64756374696f6e4f776e6572202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393136352031393136342030323a35363a3037202020303a34382e3733202020302e3420203532373230202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d4942202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f736372697074732f6534375f7175616c696669636174696f6e5f6f776e65722e707920737570657276697365202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393137302020202020312030323a35363a3036202020303a30302e3638202020302e3020203234373532202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d49202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f7372632f73706163655f6e61762f72657365617263685f6534372f6f6e655f73686f742e7079202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f73757065727669736f722f706c616e2e6a736f6e0a31393137322031393137302030323a35363a3036202020303a30372e3233202020302e3020353931383838202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e3132202d4942202f55736572732f6167727564696e2f6465762f6d792f61726961646e612f736372697074732f6534375f7175616c696669636174696f6e5f6f776e65722e707920776f726b6572202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f6e756d65726963616c2d63692d7175616c696669636174696f6e2d32303236313233312d30352f696e74656e742e6a736f6e20656164343062653235303135633465653730663935303438346463363830643761336262363634313334353434383831333031343832323862383336366562320a31393137352020202020312030323a35363a3036202020303a30302e3031202020302e3020202031383038202f7573722f62696e2f6361666665696e617465202d69202d772031393137300a31393232312031393137322030323a35353a3536202020303a30302e3031202020302e3020202031393834202f4170706c69636174696f6e732f58636f64652e6170702f436f6e74656e74732f446576656c6f7065722f7573722f62696e2f6d616b6520434f4e44413d2f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f636f6e646120454e563d73706163652d6e617620636865636b0a31393234332031393232312030323a35353a3534202020303a30302e3234202020302e3020313033363030202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f707974686f6e202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f636f6e64612072756e202d2d6e6f2d636170747572652d6f7574707574202d6e2073706163652d6e617620707974686f6e202d6d20707974657374202d71202d7261202d2d6f66666c696e650a31393234342031393234332030323a35353a3534202020303a30302e3031202020302e3020202032383438202f62696e2f62617368202f7661722f666f6c646572732f6b682f306b63307463796a357a355f6c6737733271647a6333726d30303030676e2f542f746d7078376d77346e357a0a31393236332031393234342030323a35353a3533202032343a35362e3635202037392e30203133363137343420707974686f6e202d6d20707974657374202d71202d7261202d2d6f66666c696e650a"
+        },
+        "resource_samples": 5,
+        "resource_sampling_errors": [],
+        "resources_pid_ppid_etime_cpu_percent_rss_stat_comm": [
+          [
+            "19164",
+            "1",
+            "02:56:07",
+            "0:00.05",
+            "0.0",
+            "59744",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19165",
+            "19164",
+            "02:56:07",
+            "0:48.73",
+            "0.4",
+            "52720",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB /Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py supervise /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19170",
+            "1",
+            "02:56:06",
+            "0:00.68",
+            "0.0",
+            "24752",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-I /Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/supervisor/plan.json"
+          ],
+          [
+            "19172",
+            "19170",
+            "02:56:06",
+            "0:07.23",
+            "0.0",
+            "591888",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB /Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py worker /Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/intent.json ead40be25015c4ee70f950484dc680d7a3bb66413454488130148228b8366eb2"
+          ],
+          [
+            "19175",
+            "1",
+            "02:56:06",
+            "0:00.01",
+            "0.0",
+            "1808",
+            "/usr/bin/caffeinate",
+            "-i -w 19170"
+          ],
+          [
+            "19221",
+            "19172",
+            "02:55:56",
+            "0:00.01",
+            "0.0",
+            "1984",
+            "/Applications/Xcode.app/Contents/Developer/usr/bin/make",
+            "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda ENV=space-nav check"
+          ],
+          [
+            "19243",
+            "19221",
+            "02:55:54",
+            "0:00.24",
+            "0.0",
+            "103600",
+            "/opt/homebrew/Caskroom/miniforge/base/bin/python",
+            "/opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n space-nav python -m pytest -q -ra --offline"
+          ],
+          [
+            "19244",
+            "19243",
+            "02:55:54",
+            "0:00.01",
+            "0.0",
+            "2848",
+            "/bin/bash",
+            "/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/T/tmpx7mw4n5z"
+          ],
+          [
+            "19263",
+            "19244",
+            "02:55:53",
+            "24:56.65",
+            "79.0",
+            "1361744",
+            "python",
+            "-m pytest -q -ra --offline"
+          ]
+        ],
+        "saved_terminal": null,
+        "stdout_bytes": 7610,
+        "terminal_files": {
+          "native-owner-terminal.json": false,
+          "owner-completion.json": false,
+          "result.json": false
+        }
+      },
+      "saved_observation": "0305"
+    },
+    {
+      "result": {
+        "admission_or_pass_issued": false,
+        "alive_by_pinned_birth": {
+          "controller": false,
+          "make": false,
+          "native_owner": false,
+          "observer": false,
+          "power": false,
+          "worker": false
+        },
+        "disk": null,
+        "empty_ps_stdout": false,
+        "failure_error_markers": 0,
+        "last_reported_percent": null,
+        "make_stderr": null,
+        "observed_time_ns": 1798768853956209000,
+        "pytest_marker_counts": {
+          ".": 0,
+          "E": 0,
+          "F": 0,
+          "X": 0,
+          "f": 0,
+          "s": 0,
+          "x": 0
+        },
+        "raw_ps": null,
+        "resource_samples": 0,
+        "resource_sampling_errors": [],
+        "resources_pid_ppid_etime_cpu_percent_rss_stat_comm": [],
+        "saved_terminal": null,
+        "stdout_bytes": 569657,
+        "terminal_files": {
+          "native-owner-terminal.json": true,
+          "owner-completion.json": true,
+          "result.json": true
+        }
+      },
+      "saved_observation": "0469_actual_empty_resource_samples_no_IndexError"
+    },
+    {
+      "explicitly_manufactured_control": "empty_ps_return1_preserved_without_IndexError_or_pass",
+      "result": {
+        "admission_or_pass_issued": false,
+        "alive_by_pinned_birth": {
+          "controller": false,
+          "make": false,
+          "native_owner": false,
+          "observer": false,
+          "power": false,
+          "worker": false
+        },
+        "disk": null,
+        "empty_ps_stdout": true,
+        "failure_error_markers": 0,
+        "last_reported_percent": null,
+        "make_stderr": null,
+        "observed_time_ns": 1798768853956209000,
+        "pytest_marker_counts": {
+          ".": 0,
+          "E": 0,
+          "F": 0,
+          "X": 0,
+          "f": 0,
+          "s": 0,
+          "x": 0
+        },
+        "raw_ps": {
+          "argv": [
+            "/bin/ps",
+            "-p",
+            "12345"
+          ],
+          "returncode": 1,
+          "stderr_hex": "",
+          "stdout_hex": ""
+        },
+        "resource_samples": 1,
+        "resource_sampling_errors": [],
+        "resources_pid_ppid_etime_cpu_percent_rss_stat_comm": [],
+        "saved_terminal": null,
+        "stdout_bytes": 569657,
+        "terminal_files": {
+          "native-owner-terminal.json": true,
+          "owner-completion.json": true,
+          "result.json": true
+        }
+      }
+    },
+    {
+      "saved_complete_failed_Full05_log": {
+        "ENOSPC_text_occurrences": 0,
+        "errno28_text_occurrences": 11,
+        "failure_error_markers": 80,
+        "last_reported_percent": 100,
+        "no_space_text_occurrences": 11,
+        "progress_lines": 180,
+        "pytest_marker_counts": {
+          ".": 12801,
+          "E": 72,
+          "F": 8,
+          "X": 0,
+          "f": 0,
+          "s": 53,
+          "x": 0
+        },
+        "scope": "Only full lines made of pytest progress symbols are counted; traceback letters are excluded. This is observation, not a suite verdict.",
+        "stdout_snapshot_bytes": 569657,
+        "stdout_snapshot_sha256": "47f3b72c5d51008865184e84d2098ed038db4e8e3cfc7989a404109d94c11bcd"
+      }
+    }
+  ],
+  "exact_old85_supplemental_history_rows_unchanged": true,
+  "future_requester_and_authority_null": true,
+  "launcher_and_three_support_scripts_byte_identical_full05": true,
+  "no_full06_directory_or_intent_created": true,
+  "original0465_PINNED_INPUTS_parent_cold_proofs_grants_unchanged": true,
+  "passed": true,
+  "saved_operand_pins": [
+    {
+      "bytes": 12430,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/observation-0304.json",
+      "sha256": "7eef350bcdd2548e8e224e094d8f7e9a3babfb9c28d83ab5e3df044fea723569"
+    },
+    {
+      "bytes": 5175,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/resources-0304.json",
+      "sha256": "a77e8df67e2cb8582bf236f2fedfea9d9a2b7e0a14f81109adb02d13a556ae73"
+    },
+    {
+      "bytes": 12431,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/observation-0305.json",
+      "sha256": "f30c5ca0e97f790ba0db093197ba23e7d3995c7d7fbbfad3f61da542064f263c"
+    },
+    {
+      "bytes": 5175,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/resources-0305.json",
+      "sha256": "437eb030d28f878a6c7edbef8651c31025a565a87bb2b33305c39cb6df202158"
+    },
+    {
+      "bytes": 8885,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/observation-0469.json",
+      "sha256": "87a50bc5150e876fd08aa3ed70dd3e012312dc1f07885178ecbc674d0dba3a7b"
+    },
+    {
+      "bytes": 181,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/full05-observations-01/resources-0469.json",
+      "sha256": "039122772d6d2b7e9ce9be30c6643c5385fe875a267771eb7e051e601e9f67ef"
+    },
+    {
+      "bytes": 569657,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/make.stdout",
+      "sha256": "47f3b72c5d51008865184e84d2098ed038db4e8e3cfc7989a404109d94c11bcd"
+    }
+  ],
+  "schema": "ariadna-full06-source-saved-data-controls-v1"
+}

@@ -1,0 +1,111 @@
+{
+  "advisory_descendant_pids_absent": [
+    {
+      "historical_birth_not_saved": true,
+      "pid": 19243,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "conda",
+      "state": "ESRCH"
+    },
+    {
+      "historical_birth_not_saved": true,
+      "pid": 19244,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "conda_shell",
+      "state": "ESRCH"
+    },
+    {
+      "historical_birth_not_saved": true,
+      "pid": 19263,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "pytest",
+      "state": "ESRCH"
+    }
+  ],
+  "all_original_six_births_absent": true,
+  "rows": [
+    {
+      "expected_birth": [
+        1798753316,
+        943946
+      ],
+      "observed_birth": null,
+      "pid": 19165,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "controller",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "expected_birth": [
+        1798753327,
+        57618
+      ],
+      "observed_birth": null,
+      "pid": 19221,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "make",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "expected_birth": [
+        1798753316,
+        853860
+      ],
+      "observed_birth": null,
+      "pid": 19164,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "native_owner",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "expected_birth": [
+        1798753317,
+        95507
+      ],
+      "observed_birth": null,
+      "pid": 19170,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "observer",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "expected_birth": [
+        1798753317,
+        223172
+      ],
+      "observed_birth": null,
+      "pid": 19175,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "power",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    },
+    {
+      "expected_birth": [
+        1798753317,
+        200404
+      ],
+      "observed_birth": null,
+      "pid": 19172,
+      "query_errno": 3,
+      "query_returned_bytes": 0,
+      "role": "worker",
+      "same_original_birth_alive": false,
+      "state": "ESRCH"
+    }
+  ],
+  "scope": "Exact six saved Full05 births plus three saved advisory descendant PIDs via proc_pidinfo only; no enumeration/signals.",
+  "time_ns": 1798771109376091000
+}

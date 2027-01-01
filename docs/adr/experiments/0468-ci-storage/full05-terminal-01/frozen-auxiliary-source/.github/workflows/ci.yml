@@ -1,0 +1,306 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, dev]
+  workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: Optional historical SHA for diagnostic-only evidence (never a green qualification)
+        required: false
+        default: ''
+        type: string
+      verify_make_check:
+        description: Also run the exact developer make check command on a separate runner
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+# Pushes serialize by branch; a newer pending push can replace an older pending
+# push. PR revisions replace stale checks. A manual control run has its own group.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ruff:
+    name: Python quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 scripts/ci_environment.py stage --source-environment environment.yml \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          # Conda26.11 otherwise interprets the requested .yml basename as YAML.
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
+        with:
+          miniconda-version: latest
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
+          activate-environment: space-nav-ci-quality
+          auto-activate-base: false
+          channel-priority: strict
+      - name: Require the complete recorded environment before quality checks
+        run: |
+          conda list --explicit > "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt"
+          python scripts/ci_environment.py verify --source-environment environment.yml \
+            --actual "$RUNNER_TEMP/ariadna-ci-quality/conda-explicit.txt" \
+            --report "$RUNNER_TEMP/ariadna-ci-quality/environment-verified.json"
+      - name: Lint
+        run: ruff check src tests scripts
+      - name: Validate every OpenSpec change and specification strictly
+        env:
+          OPENSPEC_TELEMETRY: '0'
+        run: npm exec --yes --package=@fission-ai/openspec@1.12.0 -- openspec validate --all --strict --no-interactive
+      - name: Install package for requested developer acceptance
+        if: ${{ inputs.verify_make_check }}
+        run: uv pip install --no-deps --no-build-isolation --editable .
+      - name: Run exact developer acceptance on unchanged checkout
+        if: ${{ inputs.verify_make_check }}
+        timeout-minutes: 180
+        # setup-miniconda exports CONDA as its install directory; Make's CONDA
+        # variable instead denotes an executable. Keep the active prefix/name.
+        run: env -u CONDA python scripts/ci_runner.py developer-check --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+      - name: Sanitize requested developer acceptance evidence
+        if: ${{ always() && inputs.verify_make_check }}
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci/developer-check"
+      - name: Upload requested developer acceptance evidence
+        if: ${{ always() && inputs.verify_make_check }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-make-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci/developer-check/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Sanitize all available environment preparation evidence
+        if: always()
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/ariadna-ci-quality"
+      - name: Upload environment preparation evidence including failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-environment-quality-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ariadna-ci-quality/
+          if-no-files-found: error
+          retention-days: 14
+
+  regression:
+    name: ${{ matrix.job_name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.job_minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: portable
+            shard: 0
+            job_name: portable shard 1 regression
+            artifact: portable-shard-1
+            pytest_minutes: 345
+            job_minutes: 360
+          - lane: portable
+            shard: 1
+            job_name: portable shard 2 regression
+            artifact: portable-shard-2
+            pytest_minutes: 345
+            job_minutes: 360
+          - lane: portable
+            shard: 2
+            job_name: portable shard 3 regression
+            artifact: portable-shard-3
+            pytest_minutes: 345
+            job_minutes: 360
+          - lane: live
+            shard: -1
+            job_name: live regression
+            artifact: live
+            pytest_minutes: 60
+            job_minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+        working-directory: source
+    env:
+      CI_RUNNER: ${{ github.workspace }}/tooling/scripts/ci_runner.py
+      CI_SHARDS: ${{ github.workspace }}/tooling/scripts/ci_shards.py
+      CI_SHARD_WEIGHTS: ${{ github.workspace }}/tooling/scripts/ci_portable_shard_weights.json
+    steps:
+      - name: Initialize external diagnostics directory
+        working-directory: ${{ github.workspace }}
+        run: |
+          echo "CI_RESULTS=$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ariadna-ci/${{ matrix.artifact }}"
+      - name: Check out reporting tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: tooling
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            environment.yml
+      - name: Check out measured source and full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: source
+          ref: ${{ inputs.baseline_ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify scientific specification and stage the recorded Linux environment
+        id: ci_environment
+        run: |
+          python3 "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" stage \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --output "$RUNNER_TEMP/ariadna-ci-environment/environment.yml" \
+            --report "$CI_RESULTS/environment-stage.json" \
+            --workspace "$GITHUB_WORKSPACE" --github-output "$GITHUB_OUTPUT"
+      - uses: conda-incubator/setup-miniconda@fc2d68f6413eb2d87b895e92f8584b5b94a10167 # v3
+        env:
+          CONDA_ENVIRONMENT_SPECIFIER: explicit
+        with:
+          miniconda-version: latest
+          conda-version: '26.11.0'
+          auto-update-conda: false
+          use-mamba: false
+          channels: conda-forge
+          conda-remove-defaults: true
+          environment-file: ${{ steps.ci_environment.outputs.environment_file }}
+          activate-environment: space-nav-ci-${{ matrix.lane }}
+          auto-activate-base: false
+          channel-priority: strict
+      - name: Require the complete recorded environment before tests
+        run: |
+          conda list --explicit > "$CI_RESULTS/conda-explicit.before-install.txt"
+          python "$GITHUB_WORKSPACE/tooling/scripts/ci_environment.py" verify \
+            --source-environment "$GITHUB_WORKSPACE/source/environment.yml" \
+            --actual "$CI_RESULTS/conda-explicit.before-install.txt" \
+            --report "$CI_RESULTS/environment-verified.json"
+      - name: Install isolated editable package
+        run: uv pip install --no-deps --no-build-isolation --editable .
+      - name: Record environment, isolated import and historical Git objects
+        run: python "$CI_RUNNER" prepare --output "$CI_RESULTS"
+      - name: Verify installed CLI and real native runtime in separate processes
+        run: python "$CI_RUNNER" smoke --output "$CI_RESULTS"
+      - name: Preserve diagnostic-only historical baseline
+        if: ${{ inputs.baseline_ref != '' }}
+        timeout-minutes: 30
+        run: python "$CI_RUNNER" diagnose --lane "${{ matrix.lane }}" --output "$CI_RESULTS"
+      - name: Collect and verify all four test inventories
+        if: ${{ inputs.baseline_ref == '' }}
+        run: python "$CI_RUNNER" collect --output "$CI_RESULTS"
+      - name: Run complete required lane
+        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
+        timeout-minutes: ${{ matrix.pytest_minutes }}
+        run: python "$CI_RUNNER" lane --lane live --output "$CI_RESULTS"
+      - name: Verify mandatory completion and reports
+        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'live' }}
+        run: python "$CI_RUNNER" verify --lane live --output "$CI_RESULTS"
+      - name: Run complete assigned portable shard
+        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
+        timeout-minutes: ${{ matrix.pytest_minutes }}
+        run: python "$CI_SHARDS" run --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
+      - name: Verify mandatory shard completion and reports
+        if: ${{ inputs.baseline_ref == '' && matrix.lane == 'portable' }}
+        run: python "$CI_SHARDS" verify --shard "${{ matrix.shard }}" --weights "$CI_SHARD_WEIGHTS" --output "$CI_RESULTS"
+      - name: Sanitize all published lane evidence
+        if: always()
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 "$CI_RUNNER" sanitize --output "$CI_RESULTS"
+      - name: Upload available lane evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-${{ matrix.artifact }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CI_RESULTS }}/
+          if-no-files-found: error
+          retention-days: 14
+
+  portable_union:
+    name: portable complete union
+    if: always()
+    needs: [regression]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact reporting tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: tooling
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+            environment.yml
+      - name: Download exact portable shard 1 evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Download exact portable shard 2 evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Download exact portable shard 3 evidence
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-shards/validation-portable-shard-3-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Verify exact portable shard union and all four inventories
+        run: |
+          python3 tooling/scripts/ci_shards.py union \
+            --artifacts "$RUNNER_TEMP/portable-shards" \
+            --weights tooling/scripts/ci_portable_shard_weights.json \
+            --output "$RUNNER_TEMP/portable-union"
+      - name: Sanitize all available union evidence
+        if: always()
+        shell: bash --noprofile --norc -e -o pipefail {0}
+        run: python3 tooling/scripts/ci_runner.py sanitize --output "$RUNNER_TEMP/portable-union"
+      - name: Upload available union evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: validation-portable-union-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-union/
+          if-no-files-found: error
+          retention-days: 14
+
+  quality:
+    name: Python quality and scientific tests
+    if: always()
+    needs: [ruff, regression, portable_union]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require explicit success of every mandatory job
+        env:
+          RUFF_RESULT: ${{ needs.ruff.result }}
+          REGRESSION_RESULT: ${{ needs.regression.result }}
+          PORTABLE_UNION_RESULT: ${{ needs.portable_union.result }}
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+        run: |
+          test -z "$BASELINE_REF"
+          test "$RUFF_RESULT" = success
+          test "$REGRESSION_RESULT" = success
+          test "$PORTABLE_UNION_RESULT" = success

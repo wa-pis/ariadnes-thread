@@ -1,0 +1,549 @@
+{
+  "bytes": 56742163,
+  "descriptors_rebased": false,
+  "file_count": 90,
+  "members": [
+    {
+      "bytes": 593,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/apply-01.process.json",
+      "sha256": "6eb7bf5513d332d8382e296c9d762fb00b3d0c8d51c27765274a20cec71ccaa4",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/apply-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/apply-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/apply-01.stderr"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/apply-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/apply-01.stdout"
+    },
+    {
+      "bytes": 703,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collect-01.process.json",
+      "sha256": "a30a5716c695c2db1fa99d8fdbe88e1176573f33e8232ea85cb17447f8bb606b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collect-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collect-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collect-01.stderr"
+    },
+    {
+      "bytes": 447,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collect-01.stdout",
+      "sha256": "c1aefca4effda67ea08d5510ece4c9e9da30d4267d6532c60fbd977d60b493cc",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collect-01.stdout"
+    },
+    {
+      "bytes": 2065544,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/all.after",
+      "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after"
+    },
+    {
+      "bytes": 4395,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after"
+    },
+    {
+      "bytes": 2065576,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after.log",
+      "sha256": "81a6d569ff4a4aa83decf291c8822d102cfe3ac24bc42026a10e72a1d969a784",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.log"
+    },
+    {
+      "bytes": 6106,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after.result.json",
+      "sha256": "5f38d7b69f51692e9c192920f7bc356ee2b0685d2140d67439145d5415998091",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.result.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.stderr"
+    },
+    {
+      "bytes": 2065576,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after.stdout",
+      "sha256": "81a6d569ff4a4aa83decf291c8822d102cfe3ac24bc42026a10e72a1d969a784",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.stdout"
+    },
+    {
+      "bytes": 2106291,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after/events.jsonl",
+      "sha256": "3734f4797d6fbe0f4f3a953ba6efa09030557cafb1c4b2417c0793136822c7a6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/events.jsonl"
+    },
+    {
+      "bytes": 2065544,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after/nodeids.txt",
+      "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/nodeids.txt"
+    },
+    {
+      "bytes": 4320485,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-all.after/summary.json",
+      "sha256": "80993418384ae3c8cce10638efa415d14a09e8e6718bc3776f112dbf1c53b045",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/summary.json"
+    },
+    {
+      "bytes": 4449,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after.log",
+      "sha256": "90b71f2c07f81391c2194faf439a5471f9aa9c9aae62000da826135791afc9ca",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.log"
+    },
+    {
+      "bytes": 6165,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after.result.json",
+      "sha256": "bd46328f1d22e43cd651867659ececd9eed3fee41c5fedbcfc246b72ca77b0d1",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.result.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.stderr"
+    },
+    {
+      "bytes": 4449,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after.stdout",
+      "sha256": "90b71f2c07f81391c2194faf439a5471f9aa9c9aae62000da826135791afc9ca",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.stdout"
+    },
+    {
+      "bytes": 4591,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after/events.jsonl",
+      "sha256": "40161b967cb30cb886babaff3a401147525290601ab9d91a5d41398ccfdb56cf",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/events.jsonl"
+    },
+    {
+      "bytes": 4395,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after/nodeids.txt",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/nodeids.txt"
+    },
+    {
+      "bytes": 9661,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-archive.after/summary.json",
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/summary.json"
+    },
+    {
+      "bytes": 57730,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after.log",
+      "sha256": "b03c07879b29559dd3e6fa4018b2a0e320063a0f68985cad4fa5a6bd4037505a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.log"
+    },
+    {
+      "bytes": 6141,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after.result.json",
+      "sha256": "06abf12a5d0833e1c50404621fc4b63611dd1a2ad9f8346022e0640d6a4515d4",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.result.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.stderr"
+    },
+    {
+      "bytes": 57730,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after.stdout",
+      "sha256": "b03c07879b29559dd3e6fa4018b2a0e320063a0f68985cad4fa5a6bd4037505a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.stdout"
+    },
+    {
+      "bytes": 59320,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after/events.jsonl",
+      "sha256": "e64177cc176c67b31d14a3e2bfba38267089697764d89fc3ec0debd2fa90cd0d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/events.jsonl"
+    },
+    {
+      "bytes": 57675,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after/nodeids.txt",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/nodeids.txt"
+    },
+    {
+      "bytes": 122951,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-live.after/summary.json",
+      "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/summary.json"
+    },
+    {
+      "bytes": 2007924,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after.log",
+      "sha256": "ecde839c40d81c83bda7b9ced1e3a4e2fa1a45e2719f5b8ea1fe8b6a6ecef979",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.log"
+    },
+    {
+      "bytes": 6111,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after.result.json",
+      "sha256": "188dcdec259f0e6f9b94e2a7af36786cbef0cf655571d8addca8d9c0588fc293",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.result.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.stderr"
+    },
+    {
+      "bytes": 2007924,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after.stdout",
+      "sha256": "ecde839c40d81c83bda7b9ced1e3a4e2fa1a45e2719f5b8ea1fe8b6a6ecef979",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.stdout"
+    },
+    {
+      "bytes": 2047008,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after/events.jsonl",
+      "sha256": "7722ebca970a1667271c92e1f3a91682a8c4b7911ef7ca69b359a9d2244e9e97",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/events.jsonl"
+    },
+    {
+      "bytes": 2007869,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after/nodeids.txt",
+      "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/nodeids.txt"
+    },
+    {
+      "bytes": 4197663,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collect-portable.after/summary.json",
+      "sha256": "ff329e8448f020a3c1cd3493b60bca05350c9f3644c80b144be3252125bf8460",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/summary.json"
+    },
+    {
+      "bytes": 133,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/collections.after.json",
+      "sha256": "86d3dd8943d75ca3856a1d701856e4b08b3c708efc5e47fd7087f47962296f22",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collections.after.json"
+    },
+    {
+      "bytes": 57675,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after"
+    },
+    {
+      "bytes": 2007869,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/collections/portable.after",
+      "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after"
+    },
+    {
+      "bytes": 994,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/focused-01.process.json",
+      "sha256": "b6021879588e8ecbfb303e21fee03151fa3c097538e07931d19e75202746041e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/focused-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/focused-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/focused-01.stderr"
+    },
+    {
+      "bytes": 260,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/focused-01.stdout",
+      "sha256": "f2d01e21b33ff979d0e428097cf78f76dcb8957a00edf6d46c3197499fe38fbb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/focused-01.stdout"
+    },
+    {
+      "bytes": 3378,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/retain-storage-copy-evidence.py",
+      "sha256": "ca3322e184c6fe8dd12002773beb120b303240249943d8da00bdc683f14acd86",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/retain-storage-copy-evidence.py"
+    },
+    {
+      "bytes": 590,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-01.process.json",
+      "sha256": "4f9453b068b95aec4999c7625df8941ebe159a292e115e47c7da4bb3d2bc1f07",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-01.stderr"
+    },
+    {
+      "bytes": 1969355,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-01.stdout",
+      "sha256": "54140a86ed61c0eb3700c0cceafad513cf182331ed56dcb0e423438ea55f0f5a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-01.stdout"
+    },
+    {
+      "bytes": 627,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-02.process.json",
+      "sha256": "d4f1a59a32577a525825837ec53a51903d66a0dc0fa5181ce6e64526e0c32714",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-02.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-02.stderr"
+    },
+    {
+      "bytes": 19,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/integration/ruff-02.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/ruff-02.stdout"
+    },
+    {
+      "bytes": 2529,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/copies-after-private-writes.json",
+      "sha256": "5df5cbcb5410ce0e2b2967894c72e251fa0dddf2afc9e73cf5f0255823efe6d2",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/copies-after-private-writes.json"
+    },
+    {
+      "bytes": 3358,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/copies-before-private-writes.json",
+      "sha256": "2c536470b98fa7fac240a0908eee3754a4ff1f1dcece0dffcc536fc122e9512e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/copies-before-private-writes.json"
+    },
+    {
+      "bytes": 8388608,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/first/controls.tar.gz",
+      "sha256": "af858a8ed1a672615ca43dc18c86d3f849698b40e148299283b32420bdde3853",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/first/controls.tar.gz"
+    },
+    {
+      "bytes": 1137,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/report.json",
+      "sha256": "e69fb1d5901c6431ee93057e58ac40afabe24a2ec1b2e6f1496b51810062475a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/report.json"
+    },
+    {
+      "bytes": 8388608,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/second/controls.tar.gz",
+      "sha256": "c343a17c806aba31911f4210fe3cb274640ad7023262fe18b1d81a309767ed3e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/second/controls.tar.gz"
+    },
+    {
+      "bytes": 740,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/source-before.json",
+      "sha256": "e557c560ee49bb7c1130d54c98421cbbfcf3be10ea3f95f097c4f292b374d1e8",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/source-before.json"
+    },
+    {
+      "bytes": 8388608,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/source/controls.tar.gz",
+      "sha256": "5e809cc2d300bff62f7b5e85e4396c33409ec2e7d5b398022a9db19e7e988d09",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/source/controls.tar.gz"
+    },
+    {
+      "bytes": 277,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/xattr-result.json",
+      "sha256": "23bdb5c1721c44b43b84f3369ce8f8a1ea38326439f80cfe0a6ecefadfc9f03b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/xattr-result.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/xattr.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/xattr.stderr"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-01/xattr.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-01/xattr.stdout"
+    },
+    {
+      "bytes": 653,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-process-01.process.json",
+      "sha256": "45aa39cb458ecf15882888889d28537ff7085dc57786668187f9e20fb8c6ec8e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-process-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.stderr"
+    },
+    {
+      "bytes": 1091,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe-process-01.stdout",
+      "sha256": "433132a31165873e95c010f864ca44519c0cb4356e85275ec236edc7203b2658",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe-process-01.stdout"
+    },
+    {
+      "bytes": 4998,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/actual-copy-probe.py",
+      "sha256": "a050878d3241c139e3b26257b1a87652f95d48574aee94ac00ecc6127cac9973",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/actual-copy-probe.py"
+    },
+    {
+      "bytes": 16472,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/candidate/tests/conftest.py",
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/conftest.py"
+    },
+    {
+      "bytes": 3820,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/candidate/tests/immutable_test_template.py",
+      "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/immutable_test_template.py"
+    },
+    {
+      "bytes": 15010,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/candidate/tests/test_immutable_test_template.py",
+      "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/candidate/tests/test_immutable_test_template.py"
+    },
+    {
+      "bytes": 1317,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/delivery.json",
+      "sha256": "32cf29f2b41e6af5ed9a7498fa55cc90baf7265778af7688e66847e6f026dc5b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/delivery.json"
+    },
+    {
+      "bytes": 9409,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/finalize-preparation.py",
+      "sha256": "0b5f3855663e7a482f763f1d4dbaf65e1533fd27e91df715305523e0714bf398",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/finalize-preparation.py"
+    },
+    {
+      "bytes": 11044,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/fixture-copy-cow.patch",
+      "sha256": "6b60bc3ec9d7af3525b030a494ffcdf9f0df516ce5a4ca1ac1c377d08d07307a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/fixture-copy-cow.patch"
+    },
+    {
+      "bytes": 1024,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/focused-01.process.json",
+      "sha256": "c66776bc565d05c48ccef988fd0bd136ca8e7d3d7fffa808c361bd4a15e37076",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/focused-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.stderr"
+    },
+    {
+      "bytes": 99,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/focused-01.stdout",
+      "sha256": "51a0ed98fc1ee8eb2c862639c9152be3dace874bb76720a1b417c700cb4937b6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/focused-01.stdout"
+    },
+    {
+      "bytes": 13396,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/full05-exact29-lstat.json",
+      "sha256": "9e32f74394c2ada465c98e992693a7439a18f77cf1fbbf3afcba78c2ed79e342",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/full05-exact29-lstat.json"
+    },
+    {
+      "bytes": 8633,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/members.json",
+      "sha256": "664c9222d29cf30d5d3337d149c89ca29c366f051b5b7aac3d4f490d87497db3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/members.json"
+    },
+    {
+      "bytes": 646,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/original-source-pins.json",
+      "sha256": "7a991a47f127b6214a8ca67a4f3456b0ebb7520e985f74f367084cef0230750c",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/original-source-pins.json"
+    },
+    {
+      "bytes": 16472,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/original/tests/conftest.py",
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/original/tests/conftest.py"
+    },
+    {
+      "bytes": 2197,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/original/tests/immutable_test_template.py",
+      "sha256": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/original/tests/immutable_test_template.py"
+    },
+    {
+      "bytes": 7143,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/original/tests/test_immutable_test_template.py",
+      "sha256": "6ce717d174509dc167d8b7afb79c9ccd9b7e70ff7d1e746506d4e4e12f17242a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/original/tests/test_immutable_test_template.py"
+    },
+    {
+      "bytes": 7727,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/report.json",
+      "sha256": "aa6da5ff2b6417fca78f656f586c4e2f95efb162cbe481edafc43c4efa6b373f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/report.json"
+    },
+    {
+      "bytes": 939,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/ruff-01.process.json",
+      "sha256": "095fb86652356965019530512900f9d65452add58d6a742e693996b61c0c4957",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/ruff-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.stderr"
+    },
+    {
+      "bytes": 19,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/ruff-01.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/ruff-01.stdout"
+    },
+    {
+      "bytes": 2454,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/preparation/source-proof.json",
+      "sha256": "c7aaaf8b3266014afebe5157ae5abc7b678fdb0c1d1abc000baec740ff080001",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-preparation-01/source-proof.json"
+    },
+    {
+      "bytes": 650,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/actual-review-01.process.json",
+      "sha256": "e103e34c6dec72810de970a7db3a19ded5bd106c040d8fd456a2550db0965e22",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/actual-review-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/actual-review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/actual-review-01.stderr"
+    },
+    {
+      "bytes": 256,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/actual-review-01.stdout",
+      "sha256": "a4557823640579b2e5a51d0ccca218cd994e1eb9f9e6282d9cc6482801466836",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/actual-review-01.stdout"
+    },
+    {
+      "bytes": 1154,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/delivery.json",
+      "sha256": "8c53a94dc9a4194c7b1d20d3d8f2dea6ee0694d40d752db4aa68d0acc08d2747",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/delivery.json"
+    },
+    {
+      "bytes": 1573,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/members.json",
+      "sha256": "00dc16080609e1fb9b332456ec92981cb5fba8745cc9604ad73682b49104b486",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/members.json"
+    },
+    {
+      "bytes": 18498,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/report.json",
+      "sha256": "fc9e9ad519968c8820400f2b9f75abe773a5165d9c01f3a9bcae8c5dc76046bd",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/report.json"
+    },
+    {
+      "bytes": 9688,
+      "retained": "docs/adr/experiments/0468-ci-storage/storage-copy-fix-01/review/review.py",
+      "sha256": "4c3245e26b2ed0cfe10b3fff41222d68fc7b3aed3434f7b0361e880e693dfb7f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-independent-review-01/review.py"
+    }
+  ],
+  "qualification_or_execution_authority": false,
+  "schema": "ariadna-exact-evidence-retention-v1"
+}

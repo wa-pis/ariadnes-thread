@@ -1,0 +1,47 @@
+{
+  "archive_identity_cause": "Two complete archive SHA values and distinct mtimes were measured. No unsupported explanation for their difference is claimed.",
+  "current_mutable_factory_helpers_operationally_pinned": false,
+  "explanatory_copy_chain": [
+    "test_e47_native_entry.native_fixture copies an artificial ignition template into a separate repo",
+    "test_e47_validation_entry.persisted_fixture copies native_fixture then _persisted_case binds artificial recursive stores",
+    "immutable_test_template.copy_template performs independent fixture copies",
+    "ignition_entry_data.build_pack creates manufactured detached controls.tar.gz"
+  ],
+  "historical_factory_source_pins": {
+    "tests/conftest.py": {
+      "bytes": 16472,
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550"
+    },
+    "tests/ignition_entry_data.py": {
+      "bytes": 25267,
+      "sha256": "b116332656f3ce3d536f23024e70ad84a09829e519efe1b118efeee566de59d9"
+    },
+    "tests/immutable_test_template.py": {
+      "bytes": 2197,
+      "sha256": "d30bc970911c6e9bbc09bf7ce25176eddc3bbeb3946b4bf4f8e7abd1f753b55e"
+    },
+    "tests/test_e47_native_entry.py": {
+      "bytes": 24829,
+      "sha256": "df5ec543b10c8100dfe302c672f476e0b39ad0a61ea164467c5769843366f65e"
+    },
+    "tests/test_e47_validation_entry.py": {
+      "bytes": 28208,
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    }
+  },
+  "historical_full05_before": {
+    "bytes": 8633345,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/before.json",
+    "sha256": "7fac748f610f8f9396869cb161e06d63fdba34c81956e828acf4724774e00aba"
+  },
+  "no_disposability_claim": true,
+  "no_historical_factory_equality_to_future_auxiliary_patch_claimed": true,
+  "no_scientific_evidence_or_authority_replaced": true,
+  "schema": "ariadna-full05-resource-historical-source-context-v1",
+  "scientific184": {
+    "bytes": 38195,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/source184-before.json",
+    "sha256": "302dc98b62e52956abdf5f74e08e5dc2f779c912667314cfdfd4c7857fd5029e"
+  },
+  "storage_contract": "Preserve all listed logical names/bytes/modes/uid/gid/mtime/flags/ACL/xattrs and independent future writes. Only replaced clone inode/ctime/birth and OS-only provenance value changes are declared."
+}

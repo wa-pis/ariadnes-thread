@@ -480,7 +480,7 @@ def test_workflow_bootstrap_is_limited_and_environment_shared() -> None:
             assert "conda-remove-defaults: true\n" in block
         sanitizers.extend(block for block in current.split("      - ")
                           if block.startswith("name: Sanitize "))
-    assert len(sanitizers) == 4
+    assert len(sanitizers) == 5
     for block in sanitizers:
         # A failed environment can leave an activation command in the login
         # profile. Preserve failure evidence with the host's available Python.

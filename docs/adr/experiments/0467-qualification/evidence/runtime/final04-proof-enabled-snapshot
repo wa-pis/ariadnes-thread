@@ -1,0 +1,43 @@
+{
+  "actual_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/inventory.json",
+    "sha256": "5d2c60dd20baa88d1aba2ccff23c7a0840dd24e71e033247ed05f59eee8c56a6"
+  },
+  "all_checks_true": true,
+  "blocked_scientific_imports": [
+    "numpy",
+    "scipy",
+    "spiceypy",
+    "tudatpy"
+  ],
+  "checks": {
+    "actual_git_index_pin": true,
+    "core_operands_present": true,
+    "fresh_component_proof_operand": true,
+    "no_scientific_imports": true,
+    "owner_runtime_matches_actual_inventory": true,
+    "scientific_runtime_matches_actual_inventory": true,
+    "source_inventory_matches_actual_inventory": true
+  },
+  "claims_consumed": 0,
+  "component_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+    "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+  },
+  "controller": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+    "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+  },
+  "diagnostic_evidence": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+    "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+  },
+  "full_launched": false,
+  "physical_integrations": 0,
+  "schema": "ariadna-proof-enabled-full-like-snapshot-check-v1",
+  "scope": "metadata-only in-memory full-like intent; actual maintained proof and all raw operands; no full freeze, Make or scientific execution",
+  "snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/full-like-snapshot-04.json",
+    "sha256": "233966e371851cab9b8615781e38bb28872b22d1a749075288c7ad815c5b7fb1"
+  }
+}

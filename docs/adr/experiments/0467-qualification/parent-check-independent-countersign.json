@@ -1,0 +1,114 @@
+{
+  "actions": {
+    "canonical_run_existing_artifact_or_claim_writes": 0,
+    "new_external_review_files_only": true,
+    "project_auditor_reruns": 0,
+    "tests_native_solver_science": 0
+  },
+  "actual_child_process": {
+    "bytes": 2252,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/process.json",
+    "sha256": "f80da398b070821428069c7fc583231c4a5414315faeaef896d68367718c0cf7"
+  },
+  "actual_child_stdout": {
+    "bytes": 19283411,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/stdout",
+    "sha256": "bc417798d7085a96f7207c4321ee7266ef740e54361ae8700e8aeb8fd4c736e7"
+  },
+  "after": {
+    "bytes": 3889607,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/after.json",
+    "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+  },
+  "before": {
+    "bytes": 3889607,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+    "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+  },
+  "checks_count": 26568,
+  "completed_observed_utc": "2026-12-30T10:38:09.799164+00:00",
+  "driver_sha256": "dd4c43c788851edda13e6665e439da4083357750f108a707214ebbf81bc69922",
+  "elapsed_monotonic_s": 2.8777595829888014,
+  "import_guard_evidence": {
+    "saved_driver_explicitly_blocks": [
+      "tudatpy",
+      "spiceypy"
+    ],
+    "saved_driver_numpy_scipy_absence": "not independently measured; no absence claim",
+    "this_review_project_or_scientific_imports": 0
+  },
+  "limits": [
+    "No fresh native or numerical audit was rerun; actual pinned old maintained check output is authenticated as evidence.",
+    "Source/runtime verification covers full183 sources, Python bytes and exact pinned Conda metadata; actual old Q/native admission is evidenced by the recorded successful old main.",
+    "Static metadata/custody review does not establish physical validation or change the recorded numerical refusal."
+  ],
+  "logical_repo": "/Users/agrudin/dev/my/ariadna",
+  "numerical_result": {
+    "accepted_steps": 0,
+    "certificate_passed": false,
+    "coverage_expansion_certified": false,
+    "feasible": true,
+    "gap": 1.816236565887532e-07,
+    "outcome": "uncertified-constrained-solution",
+    "physical_candidate_dispatched": false,
+    "tolerance": 1e-07
+  },
+  "outer_process": {
+    "bytes": 1507,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-process-01/process.json",
+    "sha256": "b9772ebf36c3b903c78ebd59c31a66d599b58a99108b728bec9b04094fb26ac1"
+  },
+  "passed": true,
+  "prefix": {
+    "accepted_center_pair_radius_unchanged": true,
+    "admitted": true,
+    "committed_events": 2,
+    "complete_field": false,
+    "complete_field_scope": "Progress-view field; actual main artifact_valid and native process returned verified separately.",
+    "last_state_sha256": "ea04ab1bda3c798e8f9121616b88c4dcc3381e62787b4b37e7b02b0cc69624cc",
+    "model_only_refreshed": true,
+    "resume_authorized": false,
+    "scope": {
+      "axes": [
+        3,
+        4,
+        6
+      ],
+      "kind": "coordinate",
+      "radius_cap_normalized": 0.125,
+      "unmeasured_columns": "undefined"
+    },
+    "valid": true
+  },
+  "prior_authorship": "Reviewer authored parent_check producer/entry and some model/policy/controller code. This is algorithmic cross-verification and a fresh static countersign, not unaffiliated authorship.",
+  "producer_sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+  "qualification_sha256": "26aeb75f091ff7a532ff3d423952ea6e45fb7cb151c5c4a965c93d23a363cc7b",
+  "qualified_head": "0c0adc26fe38b72b5de6f029a0ab75a600b87711",
+  "raw_custody": {
+    "all_hashes_match": true,
+    "bytes": 831172291,
+    "files": 26462,
+    "native_process_seal_matches": true,
+    "ordered_events": [
+      "events/event-00000000.json",
+      "events/event-00000001.json"
+    ]
+  },
+  "receipt": {
+    "bytes": 1246,
+    "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/receipt.json",
+    "sha256": "047cb876637c5d084c2b9962361213467de39dced81d4a91363cb634f58189ad"
+  },
+  "resources": {
+    "inner_child_cpu_s": 1263.998918,
+    "inner_elapsed_monotonic_s": 1289.7613206670067,
+    "outer_elapsed_monotonic_s": 1295.4341822499991,
+    "outer_maximum_rss_bytes": 1774796800,
+    "outer_wait4_cpu_s": 1269.6012329999999,
+    "scope_note": "Distinct outer producer and inner check child scopes, not additional scientific work or awake UTC duration."
+  },
+  "review_mode": "stdlib-only independent saved-byte/process-custody verification; no project auditor rerun",
+  "schema": "ariadna-scoped01-independent-cold-custody-review-v1",
+  "source_count": 183,
+  "source_sha256": "9e7a49634a9579ddd48964212347bf720bf416a3f61ca257fba26f50763d394c"
+}

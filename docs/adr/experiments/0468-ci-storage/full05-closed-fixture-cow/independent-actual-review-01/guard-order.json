@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "after_guard_time_ns": 1798770905300627000,
+      "before_guard_time_ns": 1798770883714333000,
+      "cohort": 1,
+      "stage": "control",
+      "stage_started_time_ns": 1798770891209066000
+    },
+    {
+      "after_guard_time_ns": 1798771005226427000,
+      "before_guard_time_ns": 1798770977296183000,
+      "cohort": 1,
+      "stage": "bulk",
+      "stage_started_time_ns": 1798770977465062000
+    },
+    {
+      "after_guard_time_ns": 1798770937206592000,
+      "before_guard_time_ns": 1798770920493429000,
+      "cohort": 2,
+      "stage": "control",
+      "stage_started_time_ns": 1798770920669469000
+    },
+    {
+      "after_guard_time_ns": 1798771109062804000,
+      "before_guard_time_ns": 1798771005514130000,
+      "cohort": 2,
+      "stage": "bulk",
+      "stage_started_time_ns": 1798771005682695000
+    }
+  ],
+  "scope": "Saved before/started/after wall-time ordering only; no clock-cause inference."
+}

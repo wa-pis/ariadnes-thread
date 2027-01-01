@@ -1,0 +1,7 @@
+Prospective Full05 closed-fixture COW retention; no canonical writes executed.
+Target root: /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full05-closed-fixture-cow
+Exact map: 255 small files, 1723257 bytes.
+Copy bytes verbatim with exclusive destinations and verify each SHA256/size; retain all source files.
+Keep historical preparation fields unchanged; actual six stage receipts, 27 operation chains, source/proofs, fresh 29 payload hashes, 215 protected pins and birth guards are separate retained evidence.
+Include new 8192-byte isolation diagnostics; exclude all old fixture archive payloads. Add the independent actual review as a separate exact-byte supplement when ready.
+The JSON plan maps every listed absolute source path to its prospective exact target path. Also retain this plan, text, final members and delivery as small evidence.

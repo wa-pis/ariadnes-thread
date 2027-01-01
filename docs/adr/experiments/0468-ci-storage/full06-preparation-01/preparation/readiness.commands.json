@@ -1,0 +1,152 @@
+{
+  "actual_preparation_utc": "2027-01-01T02:43:53.908733+00:00",
+  "campaign_generation_prefix_is_not_actual_launch_date": true,
+  "canonical_targets": [
+    "docs/adr/experiments/0467-base-qualification.json",
+    "docs/adr/experiments/0467-qualification",
+    "docs/adr/experiments/0467-qualification.json"
+  ],
+  "commands": {
+    "actual_cold": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "cold"
+    ],
+    "actual_freeze": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "freeze"
+    ],
+    "actual_launch_root_only": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "launch"
+    ],
+    "actual_preflight": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "preflight",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/preflight-root-01.json"
+    ],
+    "actual_retainer_only_after_genuine_final_config": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/final-config.json"
+    ],
+    "audit_after_actual_natural_success": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "audit"
+    ],
+    "bind_after_root_source_review_immediately_before_freeze": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bind-full06.py",
+      "--workflow-sha256",
+      "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae",
+      "--requester-pid",
+      "UNFILLED_ACTUAL_FRESH_REQUESTER_PID"
+    ],
+    "passive_monitor_after_actual_launch_root_only": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/observe-full06.py",
+      "--intent-sha256",
+      "UNFILLED_ACTUAL_FULL06_FROZEN_INTENT_SHA256",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "prepare_actual_final_config_after_root_verdict": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/prepare-retention-config.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/retention-spec.pending.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/final-config.json",
+      "--final",
+      "--root-frozen-verdict-confirmed"
+    ],
+    "prepare_support": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/full-launch.py",
+      "prepare"
+    ],
+    "read_latest_passive_observation": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/read-full06-progress.py",
+      "--output-root",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observations-01"
+    ]
+  },
+  "deferred_finite_evidence": "Root may explicitly add its current208-focused/Ruff/collections/baseline/strict and Full06 startup receipts to a distinct external retention specification after actual descriptors are available; no future success is invented here.",
+  "distinct_label": "org.ariadna.e47.paretoqualification06",
+  "do_not_repeat_already_completed_root_commands": true,
+  "external_output_note": "Create fresh external postfull-retention-readiness-06 before recording final config/retainer. Record every actual command through the unchanged absolute WORK record-command.py. Preserve every failed prefix/output.",
+  "freeze_release": "No canonical/index/support mutation until genuine successful retainer terminal and its final frozen check.",
+  "full_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+  "initial_template_future_actual": {
+    "base_Q": null,
+    "current_Q": null,
+    "final_config": null,
+    "full06_intent": null,
+    "full_result": null,
+    "head": null,
+    "hosted_CI": null,
+    "index": null,
+    "native_packages_same_generation": null,
+    "owner_completion": null,
+    "publication": null,
+    "remote": null,
+    "requester_identity": null,
+    "retainer_result": null,
+    "root_verdict": null,
+    "science_preflight": null,
+    "source_preflight": null
+  },
+  "no_command_above_executed_by_preparation_agent": true,
+  "root_execution_order": [
+    "review source",
+    "finish current reviewed checkout changes",
+    "observe fresh requester and bind once",
+    "prepare and actual remote/source preflight",
+    "freeze entire checkout/index/claims/support",
+    "cold then root launch",
+    "passive monitor",
+    "natural successful terminal",
+    "root audit",
+    "final config",
+    "actual retainer last-frozen check"
+  ],
+  "schema": "ariadna-full06-source-only-readiness-v1",
+  "status": "INITIAL_SOURCE_TEMPLATES_ROOT_BINDING_RECORDED_SEPARATELY",
+  "subsequent_root_binding": {
+    "binding.json": {
+      "bytes": 2886,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-support-preparation-01/bound-01/binding.json",
+      "sha256": "d7ad78fe5a1bf6a89f7451f4a10c3a86f0a08ecb82f834a65ce97c848ecfc170"
+    },
+    "full06-bind-01.process.json": {
+      "bytes": 769,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-bind-01.process.json",
+      "sha256": "2b3bac3f6a0731a36f70be910b4918f3fa5e748f8b2fc9dd49e25cd30cfe3922"
+    }
+  },
+  "unknowns": [
+    "Actual fresh requester PID at root binding/freeze",
+    "actual source/head/index/remote preflight",
+    "actual frozen Full06 intent SHA",
+    "natural full result/resources/current-generation native packages",
+    "actual cleanup/root verdict/final config/retainer",
+    "new publication/exact-head7job CI/science preflight"
+  ]
+}
