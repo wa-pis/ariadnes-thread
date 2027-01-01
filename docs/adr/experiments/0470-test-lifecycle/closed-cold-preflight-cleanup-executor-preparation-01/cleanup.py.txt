@@ -1,0 +1,416 @@
+"""Root-reviewed, exact-26 closed artificial fixture cleanup. Never removes root dirs.
+
+This procedure assumes the fresh ownership checks establish cooperative closed
+temporary trees. It detects changed names/inodes/metadata and uses bound directory
+FDs; it does not claim atomic inode-conditional unlink against an adversarial writer.
+Only --execute enables payload removal. No scientific/project modules are imported.
+"""
+import argparse
+import base64
+import ctypes
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import sys
+import time
+import zipfile
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+AUDIT = B / 'disk-audit-20270101-project-01'
+PLAN = AUDIT / 'cold-preflight-exact-cleanup-plan-02.json'
+PLAN_SHA = '86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a'
+OVERLAY = AUDIT / 'cold-preflight-exact-recovery-overlays-02.zip'
+OVERLAY_SHA = '67b96249f0548e5990ec5ceb7cdc818cb74350bc3cd806a4c82e25d821c6bfd0'
+PYTHON = Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+RECORDER = B / 'hosted-ci-status-20261230-01/record-command.py'
+RECORDER_SHA = '5035b7b6dbd29c34694122c143a001caf6e6af669842d6c1f4ab5976eff6d8b6'
+SOURCE_MAP = B / 'pareto-integration-01/selected-184-sources-01.json'
+SOURCE_MAP_SHA = 'a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de'
+GENERATIONS = ('numerical-ci-qualification-20261230-03', 'numerical-ci-qualification-20261231-05')
+KNOWN = {40296: [1798662513, 138451], 40297: [1798662513, 238326],
+         40302: [1798662513, 403970], 40304: [1798662513, 508815], 40307: [1798662513, 522619],
+         19164: [1798753316, 853860], 19165: [1798753316, 943946],
+         19170: [1798753317, 95507], 19172: [1798753317, 200404], 19175: [1798753317, 223172]}
+OPEN_DIR = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+OPEN_FILE = os.O_RDONLY | os.O_NOFOLLOW
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        while chunk := f.read(4 * 1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def pin(descriptor):
+    p = Path(descriptor['path'])
+    s = p.lstat()
+    require(stat.S_ISREG(s.st_mode) and not p.is_symlink(), f'nonregular operand {p}')
+    require(digest(p) == descriptor['sha256'], f'operand hash changed {p}')
+    if 'bytes' in descriptor:
+        require(s.st_size == descriptor['bytes'], f'operand size changed {p}')
+    return p
+
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+
+
+def write_json(path, data):
+    with path.open('x') as f:
+        json.dump(data, f, indent=2, sort_keys=True)
+        f.write('\n')
+
+
+def fd_meta(fd):
+    s = os.fstat(fd)
+    return {'device': s.st_dev, 'inode': s.st_ino, 'mode': stat.S_IMODE(s.st_mode),
+            'mtime_ns': s.st_mtime_ns, 'bytes': s.st_size, 'nlink': s.st_nlink,
+            'flags': s.st_flags, 'allocated_bytes_st_blocks': s.st_blocks * 512,
+            'kind': 'file' if stat.S_ISREG(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'REFUSE'}
+
+
+def fattrs(fd):
+    lib = ctypes.CDLL(None, use_errno=True)
+    listing = lib.flistxattr
+    listing.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+    listing.restype = ctypes.c_ssize_t
+    getting = lib.fgetxattr
+    getting.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+    getting.restype = ctypes.c_ssize_t
+    n = listing(fd, None, 0, 0)
+    require(n >= 0, 'flistxattr failed')
+    names = ctypes.create_string_buffer(n)
+    require(listing(fd, names, n, 0) == n, 'flistxattr changed')
+    result = {}
+    for name in names.raw.split(b'\0'):
+        if not name:
+            continue
+        size = getting(fd, name, None, 0, 0, 0)
+        require(size >= 0, 'fgetxattr size failed')
+        data = ctypes.create_string_buffer(size)
+        require(getting(fd, name, data, size, 0, 0) == size, 'fgetxattr changed')
+        result[os.fsdecode(name)] = base64.b64encode(data.raw).decode()
+    return result
+
+
+def expected_meta(row):
+    return {k: v for k, v in row.items() if k not in ('sha256', 'xattrs_base64')}
+
+
+def inventory_fd(fd, prefix='.'):
+    result = {}
+    require(os.fstat(fd).st_uid == os.geteuid(), f'foreign-owned member {prefix}')
+    before = fd_meta(fd)
+    require(before['kind'] in ('file', 'directory'), 'special file refused')
+    row = dict(before, xattrs_base64=fattrs(fd))
+    if before['kind'] == 'file':
+        require(before['nlink'] == 1, 'multiply linked file refused')
+        h = hashlib.sha256()
+        os.lseek(fd, 0, os.SEEK_SET)
+        while chunk := os.read(fd, 4 * 1024 * 1024):
+            h.update(chunk)
+        row['sha256'] = h.hexdigest()
+    else:
+        with os.scandir(fd) as scan:
+            names = sorted(e.name for e in scan)
+        for name in names:
+            s = os.stat(name, dir_fd=fd, follow_symlinks=False)
+            require(stat.S_ISREG(s.st_mode) or stat.S_ISDIR(s.st_mode), f'nonregular member {name}')
+            flags = OPEN_DIR if stat.S_ISDIR(s.st_mode) else OPEN_FILE
+            child = os.open(name, flags, dir_fd=fd)
+            try:
+                require((s.st_dev, s.st_ino) == (os.fstat(child).st_dev, os.fstat(child).st_ino), 'child changed while opening')
+                relative = name if prefix == '.' else prefix + '/' + name
+                result.update(inventory_fd(child, relative))
+            finally:
+                os.close(child)
+        with os.scandir(fd) as scan:
+            require(names == sorted(e.name for e in scan), 'directory membership changed during inventory')
+    require(fd_meta(fd) == before, f'metadata changed during inventory {prefix}')
+    result[prefix] = row
+    return result
+
+
+def verify_root_path(path, expected):
+    require(path.is_absolute() and path.is_relative_to(B), 'root outside WORK')
+    current = path
+    while current != B.parent:
+        s = current.lstat()
+        require(stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode), f'symlink/nondirectory ancestor {current}')
+        current = current.parent
+    fd = os.open(path, OPEN_DIR)
+    try:
+        require(os.fstat(fd).st_uid == os.geteuid(), f'foreign-owned root {path}')
+        require(fd_meta(fd) == expected_meta(expected), f'root identity/metadata changed {path}')
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def fd_records(data):
+    process = {}
+    record = None
+    rows = []
+    for line in data.splitlines():
+        if not line:
+            continue
+        key, value = line[0], line[1:]
+        if key == 'p':
+            process = {'pid': int(value)}
+            record = None
+        elif key == 'c':
+            process['command'] = value
+        elif key == 'f':
+            record = dict(process, fd=value)
+            rows.append(record)
+        elif record is not None:
+            record[key] = value
+    return rows
+
+
+def recorded(out, label, argv, allowed=(0,)):
+    prefix = out / label
+    wrapper = subprocess.run([str(PYTHON), '-IB', str(RECORDER), str(prefix), *argv], capture_output=True)
+    (out / (label + '.recorder.stdout')).write_bytes(wrapper.stdout)
+    (out / (label + '.recorder.stderr')).write_bytes(wrapper.stderr)
+    record = json.loads(prefix.with_suffix('.process.json').read_bytes())
+    require(record['argv'] == argv, 'raw recorder argv mismatch')
+    for suffix in ('stdout', 'stderr'):
+        require(digest(prefix.with_suffix('.' + suffix)) == record[suffix + '_sha256'], 'raw recorder stream mismatch')
+    require(record['returncode'] in allowed, f'command refused {label}')
+    require(prefix.with_suffix('.stderr').read_bytes() == b'', f'command stderr {label}')
+    return prefix.with_suffix('.stdout').read_text(errors='replace'), record
+
+
+def ownership(out, label, plan):
+    text, record = recorded(out, label + '-lsof', ['/usr/sbin/lsof', '-nP', '-FpcftDins'])
+    rows = fd_records(text)
+    identities = {(m['device'], m['inode']) for c in plan['candidates'] for m in c['inventory'].values()}
+    roots = [c['path'] for c in plan['candidates']]
+    matches = []
+    for row in rows:
+        name = row.get('n', '')
+        identity = None
+        try:
+            identity = (int(row['D'], 16), int(row['i']))
+        except (KeyError, ValueError):
+            pass
+        path_match = any(name == p or name.startswith(p + '/') for p in roots)
+        cwd_owner = row['fd'] == 'cwd' and any(p.startswith(name.rstrip('/') + '/') and name.startswith(str(B / g)) for p in roots for g in GENERATIONS)
+        # This process owns read-only verification FDs by design; no foreign process may match.
+        if row['pid'] != os.getpid() and (path_match or identity in identities or cwd_owner):
+            matches.append(row)
+    require(not matches, f'active candidate FD/cwd owner {matches}')
+    ps, psrecord = recorded(out, label + '-known-pids', ['/bin/ps', '-p', ','.join(map(str, sorted(KNOWN))), '-o', 'pid=,lstart=,comm='], allowed=(1,))
+    require(ps == '', 'old owner PID still exists')
+    return {'lsof_raw': record, 'known_pid_ps_raw': psrecord, 'foreign_matches': matches,
+            'visibility': 'actual lsof/ps-visible host processes; no privileged universal visibility claim'}
+
+
+def static_contract(plan):
+    require(plan['schema'] == 'ariadna-exact-closed-artificial-consumer-recovery-plan-v1', 'plan schema')
+    require(plan['candidate_count'] == 26 and len(plan['candidates']) == 26, 'wrong candidate count')
+    expected = [str(B / g / 'pytest/pytest-of-agrudin/pytest-0' / f'test_actual_cold_preflight_rej{i}' / 'repo') for g in GENERATIONS for i in range(13)]
+    require([c['path'] for c in plan['candidates']] == expected, 'not the exact26 namespace')
+    require(len(plan['groups']) == 2, 'wrong group count')
+    observed = {}
+    for group, generation in zip(plan['groups'], GENERATIONS):
+        require(group['generation'] == generation, 'wrong generation')
+        require(group['anchor_keep'] == str(B / generation / 'pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo'), 'wrong recovery anchor')
+        for item in group['lifecycle_keep']:
+            pin(item)
+        completion = json.loads((B / generation / 'owner-completion.json').read_bytes())
+        require(completion['cancelled'] is False and completion['power_assertion_released'] is True, 'unclean old completion')
+        require(completion['success'] is False, 'unexpected successful-native generation')
+        for identity in (completion['native_owner'], completion['controller'], *completion['known'].values()):
+            observed[identity['pid']] = identity['birth']
+    require(observed == KNOWN, 'saved old birth identity mismatch')
+    for item in plan['protected_q_intent_no_candidate_reference']:
+        path = pin(item)
+        require(all(p not in path.read_text() for p in expected), 'candidate referenced by protected Q/intent')
+    pin(plan['source'])
+    source_map_path = pin({'path': str(SOURCE_MAP), 'sha256': SOURCE_MAP_SHA})
+    source_map = json.loads(source_map_path.read_bytes())
+    require(len(source_map) == 184, 'production source count changed')
+    for relative, expected_sha in source_map.items():
+        require(relative.startswith('src/space_nav/') and '..' not in Path(relative).parts, 'invalid production source relative path')
+        pin({'path': str(Path('/Users/agrudin/dev/my/ariadna') / relative), 'sha256': expected_sha})
+    return expected
+
+
+def restore_proof(plan, bound_roots):
+    anchors = {}
+    for group in plan['groups']:
+        anchor = Path(group['anchor_keep'])
+        fd = verify_root_path(anchor, group['anchor_inventory']['.'])
+        try:
+            actual = inventory_fd(fd)
+        finally:
+            os.close(fd)
+        require(actual == group['anchor_inventory'], 'recovery template changed')
+        anchors[group['generation']] = actual
+    expected_members = {m['member']: m for m in plan['overlay_members']}
+    require(len(expected_members) == len(plan['overlay_members']), 'duplicate saved overlay name')
+    with zipfile.ZipFile(OVERLAY) as archive:
+        require(set(archive.namelist()) == set(expected_members), 'overlay namespace mismatch')
+        require(len(archive.infolist()) == len(expected_members), 'duplicate ZIP members')
+        for name, saved in expected_members.items():
+            require(not Path(name).is_absolute() and '..' not in Path(name).parts, 'unsafe overlay member')
+            data = archive.read(name)
+            require(len(data) == saved['bytes'] and hashlib.sha256(data).hexdigest() == saved['sha256'], 'overlay decompressed bytes mismatch')
+        for c, fd in zip(plan['candidates'], bound_roots):
+            current = inventory_fd(fd)
+            require(current == c['inventory'], f'candidate bytes/member/metadata changed {c["path"]}')
+            require(not c['missing_from_template'] and not c['surplus_to_template'], 'unexpected namespace overlay')
+            base = anchors[c['generation']]
+            require(set(base) == set(current), 'template/candidate namespace mismatch')
+            for rel, item in current.items():
+                require(item['kind'] == base[rel]['kind'], 'member kind mismatch')
+                if item['kind'] != 'file':
+                    continue
+                if rel in c['different_file_overlay_members']:
+                    member = c['generation'] + '/' + Path(c['path']).parent.name + '/' + rel
+                    require(member in expected_members, 'differing byte overlay missing')
+                    recovered = expected_members[member]
+                else:
+                    recovered = base[rel]
+                require(item['sha256'] == recovered['sha256'] and item['bytes'] == recovered['bytes'], 'exact restoration byte proof failed')
+            pin(c['parent_wrapper_keep'])
+    return {'templates_fully_verified': 2, 'consumers_fully_verified': 26,
+            'candidate_files': sum(sum(m['kind'] == 'file' for m in c['inventory'].values()) for c in plan['candidates']),
+            'exact_namespace_and_all_bytes_restorable': True, 'all_modes_mtimes_xattrs_recorded': True,
+            'overlay': descriptor(OVERLAY)}
+
+
+def append(journal, event):
+    journal.write(json.dumps(dict(time_ns=time.time_ns(), **event), sort_keys=True) + '\n')
+    journal.flush()
+
+
+def remove_payload(fd, inventory, journal, candidate, prefix='.'):
+    expected_names = sorted(rel.rsplit('/', 1)[-1] for rel in inventory if rel != '.' and (rel.rsplit('/', 1)[0] if '/' in rel else '.') == prefix)
+    with os.scandir(fd) as entries:
+        require(sorted(e.name for e in entries) == expected_names, f'concurrent namespace change {candidate}/{prefix}')
+    for name in expected_names:
+        rel = name if prefix == '.' else prefix + '/' + name
+        expected = inventory[rel]
+        child = os.open(name, OPEN_DIR if expected['kind'] == 'directory' else OPEN_FILE, dir_fd=fd)
+        try:
+            require(fd_meta(child) == expected_meta(expected), f'changed deletion operand {candidate}/{rel}')
+            require(fattrs(child) == expected['xattrs_base64'], 'changed deletion xattrs')
+            if expected['kind'] == 'directory':
+                remove_payload(child, inventory, journal, candidate, rel)
+            live = os.stat(name, dir_fd=fd, follow_symlinks=False)
+            require((live.st_dev, live.st_ino) == (expected['device'], expected['inode']), 'name changed before fd-bound removal')
+            append(journal, {'phase': 'before_remove', 'candidate': candidate, 'relative': rel, 'expected': expected_meta(expected)})
+            if expected['kind'] == 'directory':
+                os.rmdir(name, dir_fd=fd)
+            else:
+                os.unlink(name, dir_fd=fd)
+            try:
+                os.stat(name, dir_fd=fd, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                raise RuntimeError('name unexpectedly exists after removal')
+            append(journal, {'phase': 'removed', 'candidate': candidate, 'relative': rel,
+                             'kind': expected['kind'], 'bytes': expected['bytes']})
+        finally:
+            os.close(child)
+    with os.scandir(fd) as entries:
+        require(not list(entries), 'directory not empty after bounded removal')
+
+
+def available_kib(text):
+    rows = [line.split() for line in text.splitlines() if line.startswith('/dev/')]
+    require(len(rows) == 1 and len(rows[0]) >= 4, 'unexpected native df shape')
+    return int(rows[0][3])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--execute', action='store_true', help='perform only the prevalidated exact26 fd-bound payload removals')
+    args = parser.parse_args()
+    out = args.output
+    require(out.is_absolute() and out.parent == B and not out.exists() and not out.is_symlink(), 'output must be fresh direct WORK child')
+    require(Path(sys.executable) == PYTHON, 'use the pinned host Python')
+    pin({'path': str(PLAN), 'sha256': PLAN_SHA})
+    pin({'path': str(OVERLAY), 'sha256': OVERLAY_SHA})
+    pin({'path': str(RECORDER), 'sha256': RECORDER_SHA})
+    plan = json.loads(PLAN.read_bytes())
+    static_contract(plan)
+    out.mkdir(mode=0o700)
+    bound = []
+    began = time.time_ns()
+    completed = []
+    with (out / 'operations.jsonl').open('x') as journal:
+        try:
+            for c in plan['candidates']:
+                bound.append(verify_root_path(Path(c['path']), c['root_identity']))
+            before_ownership = ownership(out, 'before', plan)
+            proof = restore_proof(plan, bound)
+            # Refresh ownership immediately after all payload reads, before the first unlink.
+            admission = ownership(out, 'admission', plan)
+            df_before, raw_before = recorded(out, 'df-before', ['/bin/df', '-k', str(B)])
+            write_json(out / 'admission.json', {'plan': descriptor(PLAN), 'overlays': descriptor(OVERLAY),
+                       'before_ownership': before_ownership, 'ownership': admission, 'restore_proof': proof,
+                       'execute_requested': args.execute, 'all_before_mutation_guards_passed': True,
+                       'df_before': df_before, 'df_before_raw': raw_before})
+            if args.execute:
+                # All26 have passed complete byte recovery proof before any payload mutation.
+                for c, fd in zip(plan['candidates'], bound):
+                    require(fd_meta(fd) == expected_meta(c['root_identity']), 'root changed after admission')
+                    pathstat = Path(c['path']).lstat()
+                    require((pathstat.st_dev, pathstat.st_ino) == (c['root_identity']['device'], c['root_identity']['inode']), 'root name changed')
+                    append(journal, {'phase': 'root_begin', 'candidate': c['path'], 'root': fd_meta(fd)})
+                    remove_payload(fd, c['inventory'], journal, c['path'])
+                    os.fsync(journal.fileno())
+                    result = {'candidate': c['path'], 'empty_root_retained': True, 'root_after': fd_meta(fd)}
+                    completed.append(result)
+                    append(journal, {'phase': 'root_complete', **result})
+                # Protected source/Q/receipt bytes and original recovery template names stay untouched.
+                static_contract(plan)
+                for group in plan['groups']:
+                    check = verify_root_path(Path(group['anchor_keep']), group['anchor_inventory']['.'])
+                    try:
+                        require(inventory_fd(check) == group['anchor_inventory'], 'recovery anchor changed after cleanup')
+                    finally:
+                        os.close(check)
+            df_after, raw_after = recorded(out, 'df-after', ['/bin/df', '-k', str(B)])
+            after_ownership = ownership(out, 'after', plan)
+            write_json(out / 'result.json', {'schema': 'ariadna-exact26-closed-artificial-payload-cleanup-v1',
+                       'success': True, 'execute_requested': args.execute, 'cleanup_performed': args.execute,
+                       'started_at_ns': began, 'finished_at_ns': time.time_ns(), 'completed_roots': completed,
+                       'all26_empty_root_directories_retained': args.execute and len(completed) == 26,
+                       'plan': descriptor(PLAN), 'overlays': descriptor(OVERLAY), 'journal': descriptor(out / 'operations.jsonl'),
+                       'df_before': df_before, 'df_after': df_after, 'df_before_raw': raw_before, 'df_after_raw': raw_after,
+                       'available_before_kib': available_kib(df_before), 'available_after_kib': available_kib(df_after),
+                       'actual_net_available_change_bytes': (available_kib(df_after) - available_kib(df_before)) * 1024,
+                       'after_ownership': after_ownership,
+                       'capacity_note': 'Only actual df change is observable; concurrent APFS/host activity prevents assigning every capacity change causally to this cleanup'})
+        except BaseException as exc:
+            append(journal, {'phase': 'failure', 'exception': type(exc).__name__, 'message': str(exc), 'completed_root_count': len(completed)})
+            os.fsync(journal.fileno())
+            write_json(out / 'failure.json', {'success': False, 'execute_requested': args.execute,
+                       'completed_roots': completed, 'exception': type(exc).__name__, 'message': str(exc),
+                       'started_at_ns': began, 'finished_at_ns': time.time_ns(), 'remaining_objects_preserved': True})
+            raise
+        finally:
+            for fd in bound:
+                os.close(fd)
+
+
+if __name__ == '__main__':
+    main()

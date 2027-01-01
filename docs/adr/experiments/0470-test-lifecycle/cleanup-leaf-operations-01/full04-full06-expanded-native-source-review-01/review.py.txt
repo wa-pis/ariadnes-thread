@@ -1,0 +1,103 @@
+"""Source-only native expanded-member dependency note; no archive I/O."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+checks = []
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def desc(path):
+    data = path.read_bytes()
+    return {'path': str(path), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def functions(path):
+    return {n.name: n for n in ast.parse(path.read_text()).body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
+
+
+graph_path = B / 'scientific-lineage-dependency-review-01/dependency-graph.json'
+need(desc(graph_path)['sha256'] == '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482', 'original loader graph unchanged')
+graph = json.loads(graph_path.read_bytes())
+retainers = {item['qualification_number']: item['retainer'] for item in graph['full04_full06_historical_native_fixture_operands']}
+for row in retainers.values():
+    need(desc(Path(row['path'])) == row, 'exact historical retainer source pin')
+a, b = [functions(Path(retainers[k]['path'])) for k in ('0465', '0467')]
+for name in ('fixture', 'package', 'retain_package', 'completed_owner'):
+    need(ast.dump(a[name]) == ast.dump(b[name]), 'Full04/06 relevant source function AST identical: ' + name)
+source = Path(retainers['0467']['path']).read_text()
+package = ast.get_source_segment(source, b['package'])
+need(all(term in package for term in ("('descriptor',", "('audit',", "('archive',", "('manifest',", "('process',"))
+     and not any(term in package for term in ('rglob(', 'iterdir(', 'extract', 'audit_controls(')), 'historical package() reads exactly five named files, not original expanded members')
+fixture = ast.get_source_segment(source, b['fixture'])
+need("temporary.glob('pytest-of-*/pytest-*/' + pattern + '/' + name)" in fixture
+     and 'generation is None or path.parent == generation' in fixture, 'fixture discovery names retained descriptors and exact pytest generation only')
+qualification = R / 'src/space_nav/research_native_epoch/ignition_qualification.py'
+dynamic = R / 'src/space_nav/research_native_epoch/continuation_qualification.py'
+entry = R / 'src/space_nav/research_e47/native_entry.py'
+producer = B / 'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+for path in (qualification, dynamic, entry):
+    expected = next(row for row in graph['source_evidence'] if row['path'] == str(path))
+    need(desc(path)['sha256'] == expected['sha256'], 'current qualified loader source exact: ' + path.name)
+need(desc(producer)['sha256'] == '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5', 'actual reviewed derived producer source pin')
+qtext = qualification.read_text()
+need('with tempfile.TemporaryDirectory(' in qtext and 'root = scratch/"raw"' in qtext
+     and 'with tarfile.open(archive, mode="r|gz")' in qtext and 'reached == set(manifest["files"]) | {"manifest.json"}' in qtext,
+     'saved_pack authenticates canonical chunks and reconstructs every member into independent scratch')
+need('with saved_pack(repo, descriptor) as (root, manifest):' in dynamic.read_text()
+     and 'verdict = audit_controls(root, manifest, bundle, expected, authority)' in qtext,
+     'both native auditors consume scratch root, not original pytest extraction pathname')
+etext = entry.read_text()
+need('auditor(repo, q[key + "_evidence"], bundle, expected, authority)' in etext,
+     'NativeBoundary native evidence receives Q canonical archive descriptors')
+worker = ast.get_source_segment(producer.read_text(), functions(producer)['historical_worker'])
+need('module.fixture(' in worker and 'module.completed_owner(' in worker
+     and 'module.package(' not in worker and 'rglob(' not in worker, 'derived historical worker replays owner/raw/generation and does not enumerate original expanded members')
+packages = []
+for item in graph['full04_full06_historical_native_fixture_operands']:
+    keep = item['minimum_explicit_retainer_package_operands']
+    need(len(keep) == 5 and len({x['path'] for x in keep}) == 5, 'five exact preserved original package operands')
+    prefix = 'native-controls' if item['role'] == 'fixed_fixture' else 'dynamic-native-controls'
+    root = Path(item['root'])
+    need({x['path'] for x in keep} == {str(root / name) for name in (prefix + '-pack.json', prefix + '-audit.json', prefix + '.tar.gz',
+           prefix + '/manifest.json', prefix + '/process.json')}, 'exact five-file namespace derived from source and saved graph')
+    packages.append({'qualification': item['qualification_number'], 'fixture_root': str(root), 'expanded_root': str(root / prefix),
+                     'keep_exact_operands': keep, 'possible_future_scope_formula': 'Only actual regular indexed members under expanded_root other than manifest.json/process.json, each separately proved byte-recoverable; not a current deletion list.',
+                     'saved_inner_manifest_members': item['inner_manifest_member_count'], 'saved_inner_manifest_logical_bytes': item['inner_manifest_logical_bytes']})
+report = {'schema': 'ariadna-expanded-native-original-path-source-exclusion-v1', 'reviewed': True,
+          'source_only_conditional_exclusion_supported': True, 'deletion_ready': False, 'cleanup_authorized': False,
+          'finding': 'The reviewed current native receipt/auditors reconstruct archived native evidence into fresh scratch. Original Full04/06 retainer package() opens five exact original operands; fixture discovery and reviewed historical producer do not reopen other original expanded member pathnames. Keeping those five files preserves these reviewed original-path edges. This does not yet prove every live extracted file is recoverable or that no uncatalogued consumer exists.',
+          'graph': desc(graph_path), 'packages': packages,
+          'canonical_archive_parts_keep': graph['native_runtime_parts'],
+          'source_evidence': [dict(retainers['0465'], line_evidence=['301-309 exact fixture descriptor discovery', '312-353 five named original package reads', '356-374 original archive retention']),
+                              dict(retainers['0467'], line_evidence=['264-282 saved owner verification', '301-309 fixture generation', '312-353 package', '356-374 canonical parts']),
+                              dict(desc(entry), line_evidence=['108-112 native evidence from Q', '213-254 actual receipt native replay']),
+                              dict(desc(qualification), line_evidence=['27-110 canonical chunk authentication and full scratch extraction', '114-121 audit scratch root']),
+                              dict(desc(dynamic), line_evidence=['114-135 dynamic saved_pack scratch replay']),
+                              dict(desc(producer), line_evidence=['486-551 original owner/raw/full generation provenance; no original extracted-member reads'])],
+          'mandatory_future_recovery_and_safety_proof': [
+              'Authenticate the retained original archive bytes/descriptor and all current canonical chunks. The manifest is an index, not the backup.',
+              'Stream the actual archive once through a strict complete regular-member verifier: canonical first manifest, safe relative names, no duplicate/symlink/missing/extra members, and every member actual bytes+SHA matching the index.',
+              'Compare an exact bounded live candidate inventory with those actual verified archive members. Preserve every unindexed/surplus/unique file and all manifest/process/descriptor/audit/archive operands; never delete an entire fixture subtree by a broad pattern.',
+              'Capture any required original modes/mtime/flags/ACL/xattrs and directories not exactly recoverable from the archive, with an explicit restoration recipe. Inode/ctime changes need an explicit historical cleanup transition, not a claim of preserved identity.',
+              'Independently check closed original Full04/06 births and fresh candidate/archive FD/cwd/inode ownership; protect all scientific parents/Q/claims/current source and active Full08/support.',
+              'Root must review exact finite candidate paths, actual complete recovery proof, current guards and append-only transition before any action. No native recollection, scientific reconstruction or altered qualification claims are substitutes for missing bytes.'
+          ],
+          'limits': ['Only the cited maintained/source-bound call chain is assessed; omitted external tools are not proved absent.',
+                     'No archive, manifest payload/index file, expanded member, native API or parent store was opened/executed in this source-only review.',
+                     'Saved expanded manifest totals are not fresh current inventory or exclusive physical allocation. No reclaim amount is promised.',
+                     'All existing original/archived evidence remains unchanged; no filesystem deletion or mutation is authorized by this report.'],
+          'checks_passed': len(checks), 'archive_payload_reads': 0, 'filesystem_walks': 0, 'project_api_execution': False,
+          'canonical_writes': False, 'cleanup_executed': False}
+target = OUT / 'report.json'
+target.write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(target), 'source_only_conditional_exclusion_supported': True, 'deletion_ready': False, 'checks': len(checks)}))

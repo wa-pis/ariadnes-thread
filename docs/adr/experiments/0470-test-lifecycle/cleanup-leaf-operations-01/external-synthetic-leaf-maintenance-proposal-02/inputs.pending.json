@@ -1,0 +1,33 @@
+{
+  "admission32": null,
+  "admission42": null,
+  "canonical_writes": 0,
+  "dependency_review32": null,
+  "dependency_review42": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-04/exact42-leaf-dependency-exclusion.json",
+    "sha256": "72509d333817f105853c9f130022b3643daf7dea46b2e765d127ae3f0a4cfa82"
+  },
+  "production_dry_run32": null,
+  "production_dry_run42": null,
+  "production_execute32": null,
+  "production_execute42": null,
+  "qualification_authority": false,
+  "runner": {
+    "bytes": 24677,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-02/run-cleanup.py",
+    "sha256": "8925b9a86b412a0c62c36c435dced59874085f6153b8f20fde51414ff40ddfd0"
+  },
+  "source_plan32": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+    "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+  },
+  "source_plan42": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+    "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+  },
+  "tests": {
+    "bytes": 24383,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-02/test-guards.py",
+    "sha256": "8340ed56bd55d0b4eca8d4529738ac23ec8aa60aed6073cf04dcb084097f2c8f"
+  }
+}

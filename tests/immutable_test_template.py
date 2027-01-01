@@ -12,6 +12,7 @@ import stat
 import sys
 
 _CLONE_MIN_BYTES = 8 * 1024 * 1024
+_mutable_consumers: dict[Path, tuple[int, int]] = {}
 
 
 def _clone_file(source: Path, destination: Path) -> None:
@@ -88,4 +89,41 @@ def copy_template(source: Path, destination: Path) -> Path:
     parent, target = source.resolve(strict=True), destination.resolve()
     if parent == target or target.is_relative_to(parent) or parent.is_relative_to(target):
         raise ValueError("template and consumer must be disjoint")
-    return Path(shutil.copytree(source, destination, copy_function=_copy_template_file))
+    copied = Path(shutil.copytree(source, destination, copy_function=_copy_template_file))
+    metadata = copied.lstat()
+    _mutable_consumers[copied.resolve(strict=True)] = (metadata.st_dev, metadata.st_ino)
+    return copied
+
+
+def finish_template_consumers(root: Path, *, successful: bool) -> None:
+    """Release only registered function-temp copies after every test phase passes."""
+    root = Path(os.path.abspath(root))
+    consumers = {path: identity for path, identity in _mutable_consumers.items()
+                 if path.is_relative_to(root)}
+    for path in consumers:
+        del _mutable_consumers[path]
+    if not successful:
+        return
+    for path, identity in consumers.items():
+        if any(parent.is_symlink() for parent in (path, *path.parents)):
+            raise AssertionError("mutable template cleanup refused linked path: " + str(path))
+        if not shutil.rmtree.avoids_symlink_attacks:
+            raise AssertionError("mutable template cleanup needs fd-safe rmtree")
+        try:
+            directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        except FileNotFoundError:
+            continue  # The test already removed its own copy.
+        try:
+            metadata = os.fstat(directory)
+            if not stat.S_ISDIR(metadata.st_mode) or (metadata.st_dev, metadata.st_ino) != identity:
+                raise AssertionError("mutable template cleanup refused replaced root: " + str(path))
+            # Anchor every removal to the authenticated owned inode. Keep its tiny
+            # empty directory: unlinking the top path could race a replacement.
+            with os.scandir(directory) as entries:
+                for entry in entries:
+                    if entry.is_dir(follow_symlinks=False):
+                        shutil.rmtree(entry.name, dir_fd=directory)
+                    else:
+                        os.unlink(entry.name, dir_fd=directory)
+        finally:
+            os.close(directory)

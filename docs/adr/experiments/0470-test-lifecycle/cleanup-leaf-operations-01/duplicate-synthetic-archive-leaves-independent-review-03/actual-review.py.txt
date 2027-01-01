@@ -1,0 +1,166 @@
+"""Saved raw/journal plus current small metadata review; no payload rehash."""
+import ast
+import base64
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D = B/'duplicate-synthetic-archive-leaves-independent-review-03'
+P = B/'duplicate-synthetic-archive-leaves-preparation-03'
+O = B/'duplicate-synthetic-archive-leaves-batch03-actual-01'
+PY = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def pin(row):
+    p = Path(row['path'])
+    assert p.is_file() and not any(x.is_symlink() for x in (p, *p.parents))
+    assert sha(p) == row['sha256']
+    if 'bytes' in row:
+        assert p.stat().st_size == row['bytes']
+    return p
+
+
+def raw(p, expected=None):
+    x = read(p)
+    assert x['raw_wait_status'] == x['returncode'] == 0
+    prefix = p.name.removesuffix('.process.json')
+    for key in ('stdout', 'stderr'):
+        stream = p.with_name(prefix+'.'+key)
+        assert sha(stream) == x[key+'_sha256']
+    assert p.with_name(prefix+'.stderr').read_bytes() == b''
+    if expected is not None:
+        assert x['argv'] == expected
+    return x
+
+
+executor = P/'cleanup-leaves.py'
+verifier = B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+assert sha(executor) == '76687008c69602fd6f3a978f46e633e7f01dd34c5c53473200dd508ca833b4cc'
+assert sha(verifier) == '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+plan = read(pin({'path': str(P/'plan.json'), 'sha256': 'a32a065daee600448acf1b4aa4abfbc473067f37fa37c754877a8d796c150a91'}))
+dep = B/'duplicate-synthetic-archive-leaves-dependency-review-03/exact24-leaf-dependency-exclusion.json'
+argv = [PY, '-IB', str(executor), '--output', str(O), '--dependency-review', str(dep), '--dependency-review-sha256', '623ee9ff3fcd3fcb5b37987a13ccabd5c4797c2de7578ce70aa36af5d46f0c54', '--execute']
+capture = B/'duplicate-synthetic-archive-leaves-batch03-actual-command-01.process.json'
+process = raw(capture, argv)
+stdout = read(B/'duplicate-synthetic-archive-leaves-batch03-actual-command-01.stdout')
+result_path = pin(stdout['result'])
+assert result_path == O/'result.json'
+result = read(result_path)
+assert result['success'] is result['cleanup_performed'] is True and result['mode'] == 'execute'
+assert not (O/'failure.json').exists()
+admission = read(pin(result['admission']))
+assert admission['execute'] is admission['actual_anchors_and_all24_bytes_rehashed'] is True
+for value in (result['plan'], result['dependency_review'], admission['plan'], admission['dependency_review'], admission['verifier']):
+    pin(value)
+expected = [x['path'] for x in plan['candidates']]
+assert len(expected) == len(set(expected)) == result['removed_count'] == 24
+assert result['removed'] == expected and stdout['removed_count'] == 24
+rows = [json.loads(x) for x in (O/'journal.jsonl').read_text().splitlines()]
+assert len(rows) == 48
+for index, candidate in enumerate(plan['candidates']):
+    before, after = rows[index*2:index*2+2]
+    assert before['phase'] == 'before_unlink' and after['phase'] == 'unlinked'
+    assert before['path'] == after['path'] == candidate['path'] and before['file'] == candidate['file']
+    p = Path(candidate['path'])
+    assert not p.exists() and not p.is_symlink()
+    parent = candidate['parent']
+    s = p.parent.lstat()
+    assert stat.S_ISDIR(s.st_mode) and not any(x.is_symlink() for x in (p.parent, *p.parent.parents))
+    assert (s.st_dev, s.st_ino, s.st_uid, stat.S_IMODE(s.st_mode)) == tuple(parent[k] for k in ('device', 'inode', 'uid', 'mode'))
+    for neighbor in candidate['neighbors_keep']:
+        pin(neighbor)
+
+# Only the previously reviewed read-only xattr function is extracted, never a helper main.
+functions = [x for x in ast.parse(verifier.read_text()).body if isinstance(x, ast.FunctionDef) and x.name == 'fattrs']
+assert len(functions) == 1
+def require(value, message):
+    assert value, message
+namespace = {'ctypes': ctypes, 'base64': base64, 'os': os, 'require': require}
+exec(compile(ast.Module(body=functions, type_ignores=[]), str(verifier), 'exec'), namespace)
+anchors = []
+for group in plan['groups']:
+    anchor = group['anchor_keep']
+    p = Path(anchor['path'])
+    assert not any(x.is_symlink() for x in (p, *p.parents))
+    fd = os.open(p, os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        s = os.fstat(fd)
+        actual = (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, stat.S_IMODE(s.st_mode), s.st_uid, s.st_gid, s.st_flags, s.st_nlink)
+        assert actual == tuple(anchor[k] for k in ('device', 'inode', 'bytes', 'mtime_ns', 'mode', 'uid', 'gid', 'flags', 'nlink'))
+        assert namespace['fattrs'](fd) == anchor['xattrs_base64']
+    finally:
+        os.close(fd)
+    anchors.append({'path': str(p), 'metadata_and_xattrs_match': True, 'payload_rehashed_by_this_review': False})
+    for value in group['lifecycle_and_template_metadata_keep']:
+        pin(value)
+assert len(plan['excluded_pack_bytes_variants_keep']) == 2
+for value in plan['excluded_pack_bytes_variants_keep']:
+    p = pin(value)
+    assert p.stat().st_size == 22
+for value in plan['protected_q_and_intent']+[plan['source']]:
+    pin(value)
+
+owner_rows = []
+for label, owner in [('before', admission['ownership_before']), ('ready', admission['ownership_ready']), ('after', result['ownership_after'])]:
+    assert owner['foreign_matches'] == []
+    p = pin(owner['known_birth_absence'])
+    births = read(p)
+    assert births['all_original_known_processes_absent'] is True and len(births['rows']) == 13
+    assert all(x['state'] in ('ESRCH', 'PID_reused_after_historical_terminal') for x in births['rows'])
+    lp = pin(owner['visible_lsof'])
+    raw(lp, ['/usr/sbin/lsof', '-nP', '-FpcftDins'])
+    owner_rows.append({'phase': label, 'births': desc(p), 'lsof_capture': desc(lp), 'matches': 0})
+for row in (admission['df_before_raw'], result['df_after_raw']):
+    raw(pin(row), ['/bin/df', '-k', str(B)])
+before = result['df_before_available_bytes']
+after = result['df_after_available_bytes']
+assert after-before == result['observed_net_available_delta_bytes'] == stdout['observed_net_available_delta_bytes']
+assert sum(x['file']['bytes'] for x in plan['candidates']) == result['logical_bytes_unlinked'] == 13255611840
+
+extra_births = []
+for phase in ('before', 'ready', 'after'):
+    p = O/('extra-births-'+phase+'.json')
+    value = read(p)
+    assert value['all_original_known_processes_absent'] is True and len(value['rows']) == 10
+    assert all(x['state'] in ('ESRCH', 'PID_reused_after_terminal') for x in value['rows'])
+    extra_births.append(desc(p))
+graph = read(B/'scientific-lineage-dependency-review-01/dependency-graph.json')
+assert len(graph['permanent_claims']) == 5
+for value in graph['permanent_claims']:
+    pin(value)
+
+report = {'schema': 'ariadna-exact24-cleanup-independent-actual-review-v1', 'reviewed': True, 'passed': True,
+    'executor': desc(executor), 'verifier': desc(verifier), 'plan': desc(P/'plan.json'),
+    'source_review': desc(D/'source-report.json'), 'actual_capture': desc(capture), 'result': desc(result_path), 'journal': desc(O/'journal.jsonl'),
+    'raw_returncode': process['returncode'], 'raw_wait_status': process['raw_wait_status'], 'elapsed_s': process['elapsed_s'],
+    'exact_removed_count': 24, 'journal_rows': 48, 'current_absent_leaves': 24, 'preserved_parent_identities': 24,
+    'neighbor_content_descriptors_rehashed': 96, 'anchors': anchors, 'owner_checks': owner_rows,
+    'protected_q_intent_source_unchanged': True, 'permanent_claims_unchanged': 5, 'excluded_damaged22B_variants_preserved': 2, 'extra10_birth_captures': extra_births, 'logical_bytes_unlinked': 13255611840,
+    'df_before_available_bytes': before, 'df_after_available_bytes': after, 'observed_net_available_delta_bytes': after-before,
+    'limitations': ['Candidate and anchor payload equality is authenticated through the raw0 execution of pinned executor/verifier and exact admission/journal, not another13.3GB hash.',
+        'Two surviving anchors have fresh independent metadata/xattr identity checks;96 small neighboring diagnostic bytes and declared protected records were independently rehashed.',
+        'No independent fresh global lsof run: all three genuine executor lsof/birth captures and streams were reauthenticated. Visibility remains limited to the recorded host-visible scope.',
+        'Observed native host df delta is not a guaranteed exclusive reclaim attribution; concurrent Full08/APFS/system allocation continues.',
+        'The executor uses disclosed cooperative closed-temp ownership; no adversarial inode-conditional unlink guarantee is claimed.'],
+    'canonical_or_claim_mutation_by_reviewer': False, 'scientific_execution_authorized': False}
+p = D/'actual-report.json'
+assert not p.exists()
+p.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
+print(json.dumps({'report': desc(p), 'passed': True, 'removed': 24, 'current_absent': 24, 'observed_delta_bytes': after-before}))

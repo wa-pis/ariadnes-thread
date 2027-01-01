@@ -1,0 +1,163 @@
+"""Finite selection of exact named CI760 roots; never copies or stages evidence."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+HERE = Path(__file__).resolve().parent
+CANONICAL = 'docs/adr/experiments/0469/ci760'
+MAX_BYTES = 10 * 1024 * 1024
+rows = []
+source_keys = set()
+targets = set()
+skipped_duplicate_sources = []
+excluded = []
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def add(path, target, group):
+    need(path.is_relative_to(B) and not path.is_relative_to(HERE), 'exact external source required')
+    for parent in (path, *path.parents):
+        if parent == B.parent:
+            break
+        need(not parent.is_symlink(), 'linked source or ancestor refused: ' + str(parent))
+    before = path.lstat()
+    need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1, 'regular unlinked source required: ' + str(path))
+    need(before.st_size <= MAX_BYTES, 'member exceeds 10MiB: ' + str(path))
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        while chunk := stream.read(1024 * 1024):
+            h.update(chunk)
+    after = path.lstat()
+    need((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) ==
+         (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
+         'source changed during selection: ' + str(path))
+    digest = h.hexdigest()
+    key = (str(path), digest)
+    if key in source_keys:
+        skipped_duplicate_sources.append({'path': str(path), 'sha256': digest})
+        return
+    code = path.suffix in ('.py', '.pyi', '.sh', '.bash', '.zsh', '.m', '.c', '.h', '.cpp')
+    if code:
+        target += '.txt'
+    relative = PurePosixPath(target)
+    need(not relative.is_absolute() and '..' not in relative.parts and target not in targets,
+         'relative exclusive target required: ' + target)
+    source_keys.add(key)
+    targets.add(target)
+    rows.append({'source': {'path': str(path), 'sha256': digest}, 'target': target,
+                 'bytes': before.st_size, 'role': 'inert-source-copy' if code else 'retained-evidence',
+                 'group': group})
+
+
+def flat(name, target, group):
+    root = B / name
+    need(root.is_dir() and not root.is_symlink(), 'exact regular root required: ' + name)
+    for path in sorted(root.iterdir()):
+        need(not path.is_dir(), 'unexpected nested member in exact flat root: ' + str(path))
+        add(path, target + '/' + path.name, group)
+
+
+def capture(prefix, target, group):
+    for suffix in ('process.json', 'stdout', 'stderr'):
+        add(B / (prefix + '.' + suffix), target + '.' + suffix, group)
+
+
+flat('ci760-failed-shard3-01', 'failed-shard3-01', 'original-failed-shard')
+flat('ci760-portable-baseline-failure-analysis-01', 'baseline-failure-analysis-01', 'independent-cause-and-ids-repair')
+flat('ci760-errno-baseline-rebinding-actual-01', 'baseline-rebinding-actual-01', 'actual-baseline-rebinding')
+
+app = 'ci760-errno-fix-application-01'
+for prefix in ('check-01', 'apply-01', 'focused-01', 'ruff-01', 'collect-01', 'baseline-apply-01'):
+    capture(app + '/' + prefix, 'application-01/' + prefix, 'actual-application-and-checks')
+add(B / app / 'baseline-adoption.json', 'application-01/baseline-adoption.json', 'actual-application-and-checks')
+excluded.append({'path': str(B / app / 'pytest'), 'reason': 'Entire pytest basetemp deliberately excluded; no traversal.'})
+collections = B / app / 'collections'
+allowed_dirs = {'collect-' + lane + '.after' for lane in ('all', 'portable', 'live', 'archive')}
+need({p.name for p in collections.iterdir() if p.is_dir()} == allowed_dirs, 'exact four named collection directories')
+for path in sorted(collections.iterdir()):
+    if path.is_dir():
+        need(path.name in allowed_dirs, 'unexpected collection directory')
+        for member in sorted(path.iterdir()):
+            need(not member.is_dir(), 'collection nested tree refused')
+            add(member, 'application-01/collections/' + path.name + '/' + member.name, 'genuine-four-collections')
+    else:
+        add(path, 'application-01/collections/' + path.name, 'genuine-four-collections')
+
+publication_prefixes = (
+    'full06-final-publication-remote-before-01', 'full06-final-y-stage-01',
+    'full06-final-y-staged-review-01', 'full06-final-y-commit-01',
+    'full06-final-y-head-01', 'full06-final-y-clean-01',
+    'full06-final-y-actual-remote-01', 'full06-final-y-push-01',
+    'full06-final-y-ci-discovery-01', 'full06-final-y-ci-watch-01')
+for prefix in publication_prefixes:
+    capture(prefix, 'published-y/' + prefix, 'actual-published-y-and-ci-discovery')
+for name in ('full06-final-y-prestage-01.json', 'full06-final-y-stage-paths-01.nul'):
+    add(B / name, 'published-y/' + name, 'actual-published-y-and-ci-discovery')
+
+for suffix in ('json', 'process.json', 'stdout', 'stderr'):
+    name = 'science-preflight-0467-actual-01.' + suffix
+    add(B / name, 'preflight/' + name, 'actual-zeroarc-preflight')
+flat('full06-published-y-preflight-operational-review-01', 'preflight/operational-review-01', 'preflight-operational-review')
+add(B / 'full06-published-y-continuation-checkpoint-09.json',
+    'published-y/full06-published-y-continuation-checkpoint-09.json', 'historical-operational-checkpoint')
+
+ci = 'ci-seven-job-admission-preparation-01'
+add(B / ci / 'actual-head.json', 'ci-observations/actual-head.json', 'actual-ci760-observations')
+for index in range(1, 8):
+    label = f'{index:04d}'
+    flat(ci + '/observation-' + label, 'ci-observations/observation-' + label, 'actual-ci760-observations')
+    if index <= 6:
+        capture(ci + '/observe-' + label, 'ci-observations/observe-' + label, 'actual-ci760-observer-captures')
+        for suffix in ('stdout', 'stderr'):
+            name = 'watch-recorder-' + label + '.' + suffix
+            add(B / ci / name, 'ci-observations/' + name, 'actual-ci760-observer-captures')
+    else:
+        capture('ci760-observe-0007', 'ci-observations/observe-0007', 'actual-ci760-observer-captures')
+excluded.extend([
+    {'path': str(B / ci / 'observe.py'), 'reason': 'Source already canonical; not duplicated.'},
+    {'path': str(B / ci / 'watch.py'), 'reason': 'Source already canonical; not duplicated.'},
+    {'path': str(B / ci / 'admit-actual-ci.py'), 'reason': 'Existing source not selected; no CI admission issued.'},
+])
+
+counts, sizes = Counter(), Counter()
+for row in rows:
+    counts[row['group']] += 1
+    sizes[row['group']] += row['bytes']
+need(len(rows) == len(source_keys) == len(targets), 'one unique row per original path+SHA and exclusive destination')
+manifest = {'schema': 'ariadna-ci760-explicit-evidence-selection-v1',
+            'canonical_root': CANONICAL, 'members': rows,
+            'file_count': len(rows), 'total_bytes': sum(r['bytes'] for r in rows),
+            'original_descriptor_paths_rebased': False, 'copy_executed': False}
+observations = []
+for index in range(1, 8):
+    p = B / ci / f'observation-{index:04d}/observation.json'
+    d = json.loads(p.read_bytes())
+    observations.append({'number': index, 'source': str(p),
+                         'keys': sorted(d),
+                         'historical_observation_only': True})
+report = {'schema': 'ariadna-ci760-explicit-evidence-selection-report-v1',
+          'selected_file_count': len(rows), 'selected_bytes': manifest['total_bytes'],
+          'group_counts': dict(counts), 'group_bytes': dict(sizes),
+          'max_member_bytes': max(r['bytes'] for r in rows),
+          'deduplication_policy': 'Only identical original source path AND SHA; different original paths retained even if bytes match.',
+          'same_source_duplicates_skipped': skipped_duplicate_sources,
+          'excluded': excluded, 'observation_scope': observations,
+          'limitations': ['Selection only; no canonical copy, staging or index changes.',
+           'Original descriptor bytes/paths are copied verbatim; source-like copies have inert .py.txt suffixes.',
+           'Observations 0001..0007 and checkpoint09 are partial historical operational states, not final seven-job CI approval.',
+           'CI760 failed baseline admission before assigned shard tests; fixed baseline review does not certify CI/full qualification success.',
+           'Future root doc proposals/support actuals and this curation packet are deliberately outside their own manifest; root may append explicit later evidence.',
+           'No pytest basetemp, protected scientific/native payloads or unrelated WORK directories were walked.'],
+          'canonical_copy_executed': False, 'ci_admission_or_physical_authority': False}
+for name, value in [('selection-manifest.json', manifest), ('report.json', report)]:
+    with (HERE / name).open('x') as stream:
+        stream.write(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n')
+print(json.dumps({'file_count': len(rows), 'total_bytes': manifest['total_bytes'],
+                  'group_counts': dict(counts), 'copy_executed': False}, sort_keys=True))

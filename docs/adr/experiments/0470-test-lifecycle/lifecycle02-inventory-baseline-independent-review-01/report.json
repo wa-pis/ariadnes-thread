@@ -1,0 +1,638 @@
+{
+  "added_nodes": [
+    "tests/test_immutable_test_template.py::test_fallback_collection_ids_are_stable_across_platform_errno_values",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_releases_only_successful_function_copies_after_all_phases",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_refuses_substituted_clone_roots[root]",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_refuses_substituted_clone_roots[root-link]",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_refuses_substituted_clone_roots[ancestor-link]",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_refuses_substituted_clone_roots[root-open-race]",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_keeps_partial_enospc_copy_and_propagates_the_error",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_keeps_copies_outside_function_temp_including_dot_dot"
+  ],
+  "changed_baseline_fields": [
+    "baseline_portable_count",
+    "baseline_portable_sorted_sha256"
+  ],
+  "check_count": 190,
+  "checked_bytes": 54968178,
+  "checked_file_count": 73,
+  "checks": [
+    "regular: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "pin: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "359 unchanged scheduling weights",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.process.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.process.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.process.json",
+    "actual collection natural raw0",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stderr",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stderr",
+    "actual collection stderr empty",
+    "actual collection isolated Python command",
+    "actual saved ci_runner entry and output",
+    "regular: /Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+    "pin: /Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+    "regular: /Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/all.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/all.after",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/nodeids.txt",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.result.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.result.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stderr",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stderr",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/summary.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/all.after",
+    "all inventory equals raw nodeids",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.result.json",
+    "all actual successful collect-only status",
+    "all honest collect-only, no execution claim",
+    "all summary exact ordered inventory",
+    "all exact maintained selection flags",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.stderr",
+    "all collection stderr empty",
+    "all unique nonempty nodes",
+    "all all previous nodes preserved",
+    "all previous relative ordering preserved",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/portable.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/portable.after",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/nodeids.txt",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.result.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.result.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stderr",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stderr",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/summary.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/portable.after",
+    "portable inventory equals raw nodeids",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.result.json",
+    "portable actual successful collect-only status",
+    "portable honest collect-only, no execution claim",
+    "portable summary exact ordered inventory",
+    "portable exact maintained selection flags",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.stderr",
+    "portable collection stderr empty",
+    "portable unique nonempty nodes",
+    "portable all previous nodes preserved",
+    "portable previous relative ordering preserved",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/live.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/live.after",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/nodeids.txt",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.result.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.result.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stderr",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stderr",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/summary.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/live.after",
+    "live inventory equals raw nodeids",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.result.json",
+    "live actual successful collect-only status",
+    "live honest collect-only, no execution claim",
+    "live summary exact ordered inventory",
+    "live exact maintained selection flags",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.stderr",
+    "live collection stderr empty",
+    "live unique nonempty nodes",
+    "live all previous nodes preserved",
+    "live previous relative ordering preserved",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/archive.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/archive.after",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/nodeids.txt",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.result.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.result.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stderr",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stderr",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/summary.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/archive.after",
+    "archive inventory equals raw nodeids",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after/nodeids.txt",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after/summary.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.result.json",
+    "archive actual successful collect-only status",
+    "archive honest collect-only, no execution claim",
+    "archive summary exact ordered inventory",
+    "archive exact maintained selection flags",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.stderr",
+    "archive collection stderr empty",
+    "archive unique nonempty nodes",
+    "archive all previous nodes preserved",
+    "archive previous relative ordering preserved",
+    "exact maintained four-inventory partition",
+    "exact eight declared additions only",
+    "live and archive unchanged",
+    "actual counts",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collections.after.json",
+    "saved collection verdict independently reconstructed",
+    "original baseline authenticates previous actual portable inventory",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+    "exact saved Linux and Darwin errno bijections",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+    "seven original OEM identities bijective",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+    "all original CI758 portable nodes preserved through exact seven OEM renames",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+    "all official saved Linux member exact",
+    "all darwin exact bijective ordered preservation",
+    "all linux exact bijective ordered preservation",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+    "portable official saved Linux member exact",
+    "portable darwin exact bijective ordered preservation",
+    "portable linux exact bijective ordered preservation",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+    "live official saved Linux member exact",
+    "live darwin exact bijective ordered preservation",
+    "live linux exact bijective ordered preservation",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+    "archive official saved Linux member exact",
+    "archive darwin exact bijective ordered preservation",
+    "archive linux exact bijective ordered preservation",
+    "all 59 reviewed additions since original CI758 retained",
+    "regular: /Users/agrudin/dev/my/ariadna/tests/immutable_test_template.py",
+    "pin: /Users/agrudin/dev/my/ariadna/tests/immutable_test_template.py",
+    "regular: /Users/agrudin/dev/my/ariadna/tests/conftest.py",
+    "pin: /Users/agrudin/dev/my/ariadna/tests/conftest.py",
+    "regular: /Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template_lifecycle.py",
+    "pin: /Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template_lifecycle.py",
+    "regular: /Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+    "pin: /Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+    "pin: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+    "existing immutable-template tests AST unchanged; sole added ID-regression function",
+    "new actual full-node digest",
+    "only count and full-node digest fields changed",
+    "all 359 weights and complete historical metadata unchanged",
+    "same scheduling algorithm produces disjoint complete three-shard union",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/original-weights.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/reviewed-weights.json",
+    "regular: /Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/baseline-count-digest.patch",
+    "canonical baseline unchanged by independent review"
+  ],
+  "collection_process": {
+    "bytes": 820,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.process.json",
+    "sha256": "5dc2b3eb1e4108cd8354e0b08c8c36d9cf78b80a543f464933cfcb36487f88c6"
+  },
+  "counts": {
+    "all": 13489,
+    "archive": 53,
+    "live": 532,
+    "portable": 12957
+  },
+  "inputs": [
+    {
+      "bytes": 60092,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+      "sha256": "78f4f0e10c7d1a076ecea1ce4ce091735211c4f483b0c2fde867f65779f51acc"
+    },
+    {
+      "bytes": 820,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.process.json",
+      "sha256": "5dc2b3eb1e4108cd8354e0b08c8c36d9cf78b80a543f464933cfcb36487f88c6"
+    },
+    {
+      "bytes": 447,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stdout",
+      "sha256": "94f7e558453030fc962c8f67dd794060c1454b1c5b018ac26a14a18930faf49c"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-four-inventories-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 22945,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
+    },
+    {
+      "bytes": 12032,
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+      "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+    },
+    {
+      "bytes": 2065560,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/all.after",
+      "sha256": "890282466f82bbd6f50e3cbaedc03b8df086808547de118a349edbd013bfb758"
+    },
+    {
+      "bytes": 2065560,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/nodeids.txt",
+      "sha256": "890282466f82bbd6f50e3cbaedc03b8df086808547de118a349edbd013bfb758"
+    },
+    {
+      "bytes": 6094,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.result.json",
+      "sha256": "8c9de3ab59579a10f7e328acd471b3edb8eeb8efa612a3da1da80f765053024f"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2065592,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stdout",
+      "sha256": "6fa4be1bab0de3a32858f6cb4d0a4b64bb9742e3276575d9b62057e1ed689698"
+    },
+    {
+      "bytes": 4320517,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/summary.json",
+      "sha256": "462e5f567a94129da70aaaf4ad9b725abd0ca681fe5923623bbf68948d739e4c"
+    },
+    {
+      "bytes": 2066489,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/all.after",
+      "sha256": "1e227fc75298db15828595c9d735bb17da3dd08c31aaa7e2e015bddf2f798d24"
+    },
+    {
+      "bytes": 2066489,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after/nodeids.txt",
+      "sha256": "1e227fc75298db15828595c9d735bb17da3dd08c31aaa7e2e015bddf2f798d24"
+    },
+    {
+      "bytes": 4322487,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after/summary.json",
+      "sha256": "fdff69e45f87092780087ed9179ec95b7c9ea9292215f1a8cb4abce58997b32b"
+    },
+    {
+      "bytes": 6084,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.result.json",
+      "sha256": "1df64f240987525ce177c4f688e22089eb5fd1ba8d32be42868a4a3ab9552dbe"
+    },
+    {
+      "bytes": 2066521,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.stdout",
+      "sha256": "e67ce0732af22b7950b91c4f3e4773899be86b5d32e1b04b795fc6d62c20b9b2"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-all.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2007885,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/portable.after",
+      "sha256": "283d0bd0c40ec7d8b0f36540ac5f0f791ad9b6848324c93ee1ef87494da5c3b5"
+    },
+    {
+      "bytes": 2007885,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/nodeids.txt",
+      "sha256": "283d0bd0c40ec7d8b0f36540ac5f0f791ad9b6848324c93ee1ef87494da5c3b5"
+    },
+    {
+      "bytes": 6134,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.result.json",
+      "sha256": "2aa55aa3415a169450fb903f62ff3d6531848e5ef2db40666d48a5f1d91d7070"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2007940,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stdout",
+      "sha256": "688c0b6d74825a5c71a59f691c73fb5335a2a0e539ce886a3b3f238472a1657c"
+    },
+    {
+      "bytes": 4197695,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/summary.json",
+      "sha256": "327b9214195312592298823a84330c65f7ba1d97f2bef37135bf6d5f9a29f534"
+    },
+    {
+      "bytes": 2008814,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/portable.after",
+      "sha256": "e8d91fded40888aec52b2237e759821ecbe3da00207e4e95935f6dfbe3375c5d"
+    },
+    {
+      "bytes": 2008814,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after/nodeids.txt",
+      "sha256": "e8d91fded40888aec52b2237e759821ecbe3da00207e4e95935f6dfbe3375c5d"
+    },
+    {
+      "bytes": 4199665,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after/summary.json",
+      "sha256": "5a0c2074b3c6b26383c6e05685cfa883feea4a311908e4263f94c809bfc766da"
+    },
+    {
+      "bytes": 6111,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.result.json",
+      "sha256": "d49d07334c7f387ad03bf520d34dea7a4d264ed1c8dc782164ba75e46a284385"
+    },
+    {
+      "bytes": 2008869,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.stdout",
+      "sha256": "f17f6221869c97d32c30d9443488681f028f7e878317ca6fdad7357d349e5ddf"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-portable.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 57675,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "bytes": 57675,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/nodeids.txt",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "bytes": 6131,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.result.json",
+      "sha256": "9b0b4ca436784f3dabbe7f170a7e2588aaa765dee6a3de7ea541de9075289952"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 57730,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stdout",
+      "sha256": "314ea288c70446f398aa8e8fabfc7cd9a9c4962191ccafda1d99e3d68f05d829"
+    },
+    {
+      "bytes": 122951,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/summary.json",
+      "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
+    },
+    {
+      "bytes": 57675,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "bytes": 57675,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after/nodeids.txt",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "bytes": 122951,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after/summary.json",
+      "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
+    },
+    {
+      "bytes": 6151,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.result.json",
+      "sha256": "b5d63621a74e9bfc6b0115662f29040ade69e8d92d4ad459a8a0960c2672907c"
+    },
+    {
+      "bytes": 57730,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.stdout",
+      "sha256": "2d62128da1e316f41ee70fd7248a3e07f6d6cf82785281c602b628e5fa4a2205"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-live.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4395,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "bytes": 4395,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/nodeids.txt",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "bytes": 6176,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.result.json",
+      "sha256": "d741070e425669c43ef40d8dfd51590d1b90e49c40d590f4453b733a534c7999"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4449,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stdout",
+      "sha256": "0f77cc26f18323bce2550b6a3c792d081880f16b4ecd48aa5a5c7bef3fa38a35"
+    },
+    {
+      "bytes": 9661,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/summary.json",
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+    },
+    {
+      "bytes": 4395,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "bytes": 4395,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after/nodeids.txt",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "bytes": 9661,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after/summary.json",
+      "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+    },
+    {
+      "bytes": 6163,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.result.json",
+      "sha256": "d30f2c152c2d25a3d0a9bfe8629e0753f7e4faa9f3790700cc54a2d60984e62e"
+    },
+    {
+      "bytes": 4449,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.stdout",
+      "sha256": "135c15661c5042fdfe5f6a8c94e220e7b6b19fc9020824e76ad2eee565871456"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collect-archive.after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 133,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01/collections.after.json",
+      "sha256": "e85659b887cad34e8d03ba49fbe62dc9012c2bb2d2b3bd55ae07c451d2068067"
+    },
+    {
+      "bytes": 2066,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+      "sha256": "4df9b53b243b7ae5536dc798de597f45c90524680b3715a76e31a99949a1b2a3"
+    },
+    {
+      "bytes": 2007278,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+      "sha256": "7ec7843c5f71c928084ebd59ea215c9a3e8a0e823e7a3099c953e225eb706be0"
+    },
+    {
+      "bytes": 4008632,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+      "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
+    },
+    {
+      "bytes": 14192,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+      "sha256": "4a2df2b1ece2cb9b358a63e12fe70af5527218f3fde4bf85f6d353eb285ffe53"
+    },
+    {
+      "bytes": 2344341,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+      "sha256": "8353555e64d75efa83f5957f9338e22925a91c2eedce669c4b9b2b0ab3c9c7cd"
+    },
+    {
+      "bytes": 713,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+      "sha256": "4b236a5642a846e26552ae0164e4cca03dc8bfcb554820fe57873d2530c8a412"
+    },
+    {
+      "bytes": 2065544,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+      "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
+    },
+    {
+      "bytes": 2007869,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+      "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
+    },
+    {
+      "bytes": 57675,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    {
+      "bytes": 4395,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    {
+      "bytes": 5760,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/immutable_test_template.py",
+      "sha256": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb"
+    },
+    {
+      "bytes": 17524,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/conftest.py",
+      "sha256": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec"
+    },
+    {
+      "bytes": 9119,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template_lifecycle.py",
+      "sha256": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92"
+    },
+    {
+      "bytes": 16982,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+      "sha256": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4"
+    },
+    {
+      "bytes": 15067,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+      "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+    },
+    {
+      "bytes": 60092,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/original-weights.json",
+      "sha256": "78f4f0e10c7d1a076ecea1ce4ce091735211c4f483b0c2fde867f65779f51acc"
+    },
+    {
+      "bytes": 60092,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/reviewed-weights.json",
+      "sha256": "961d6435aa4fdee3c7c1deb5df94f29c19185739d356678ce576ddf1e5fe71bf"
+    },
+    {
+      "bytes": 680,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/baseline-count-digest.patch",
+      "sha256": "96d84e149f8f279f9c98b996e4c73efb508bfce55f1916816558b25d0b310b94"
+    }
+  ],
+  "limitations": [
+    "No collection, tests, scientific/native execution, network or canonical writes occurred in this reviewer.",
+    "Saved historical Linux/Darwin inventories and CI758 bijections establish coverage preservation, not execution of eight new tests on Linux.",
+    "This is no hosted-CI success, full-qualification result or scientific launch authority.",
+    "Historical baseline metadata is preserved verbatim; this separate report binds the new eight-node extension."
+  ],
+  "new_portable_sorted_sha256": "d1f8401011bc20eb4d361352d5f60c8b3e3bba886e1562af3589eb8c35753abc",
+  "original_baseline": {
+    "bytes": 60092,
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "sha256": "78f4f0e10c7d1a076ecea1ce4ce091735211c4f483b0c2fde867f65779f51acc"
+  },
+  "outputs": {
+    "baseline-count-digest.patch": {
+      "bytes": 680,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/baseline-count-digest.patch",
+      "sha256": "96d84e149f8f279f9c98b996e4c73efb508bfce55f1916816558b25d0b310b94"
+    },
+    "original-weights.json": {
+      "bytes": 60092,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/original-weights.json",
+      "sha256": "78f4f0e10c7d1a076ecea1ce4ce091735211c4f483b0c2fde867f65779f51acc"
+    },
+    "reviewed-weights.json": {
+      "bytes": 60092,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/reviewed-weights.json",
+      "sha256": "961d6435aa4fdee3c7c1deb5df94f29c19185739d356678ce576ddf1e5fe71bf"
+    }
+  },
+  "partition_counts": [
+    4340,
+    4304,
+    4313
+  ],
+  "passed": true,
+  "saved_coverage": {
+    "ci758_original_portable": 12898,
+    "ci760_linux_portable": 12949,
+    "darwin_prior_portable": 12949,
+    "previous_current_portable": 12949
+  },
+  "scheduling_weight_totals_only_s": [
+    5709.267604515987,
+    5709.267837760047,
+    5709.267097606095
+  ],
+  "schema": "ariadna-lifecycle02-actual-inventory-baseline-review-v1",
+  "scope": "Saved genuine collect-only evidence and exact two-field baseline proposal",
+  "unchanged_scheduling_weights": 359
+}

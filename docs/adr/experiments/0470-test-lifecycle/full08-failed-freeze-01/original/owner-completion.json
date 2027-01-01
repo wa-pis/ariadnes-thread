@@ -1,0 +1,185 @@
+{
+  "cancelled": false,
+  "cleanup": [
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.paretoqualification08.work"
+    },
+    {
+      "bootout_returncode": null,
+      "print_after": 113,
+      "print_before": 113,
+      "target": "gui/501/org.ariadna.e47.paretoqualification08.power"
+    }
+  ],
+  "completed_time_ns": 1798809873300291000,
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/intent.json",
+      "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2"
+    ],
+    "birth": [
+      1798797529,
+      37916
+    ],
+    "coalitions": [
+      106498,
+      106499
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 23666,
+    "ppid": 23665
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/supervisor/plan.json"
+      ],
+      "birth": [
+        1798797529,
+        223908
+      ],
+      "coalitions": [
+        106500,
+        106501
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 23671,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "23671"
+      ],
+      "birth": [
+        1798797529,
+        345223
+      ],
+      "coalitions": [
+        106502,
+        106503
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 23676,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/intent.json",
+        "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2"
+      ],
+      "birth": [
+        1798797529,
+        314528
+      ],
+      "coalitions": [
+        106500,
+        106501
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 23673,
+      "ppid": 23671
+    }
+  },
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/intent.json",
+      "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2"
+    ],
+    "birth": [
+      1798797528,
+      927000
+    ],
+    "coalitions": [
+      106498,
+      106499
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 23665,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "receipt": {
+    "max_rss_bytes": 1692483584,
+    "monotonic_ns": 236036229474416,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/supervisor/plan.json"
+      ],
+      "birth": [
+        1798797529,
+        223908
+      ],
+      "coalitions": [
+        106500,
+        106501
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 23671,
+      "ppid": 1
+    },
+    "raw_wait_status": 512,
+    "returncode": 2,
+    "system_cpu_s": 929.278649,
+    "time_ns": 1798809873193488000,
+    "user_cpu_s": 10998.147917,
+    "worker_pid": 23673,
+    "worker_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "ariadna-finite-owner-completion-v1",
+  "success": false,
+  "worker_result": {
+    "cancelled_signals": [],
+    "command": [
+      "make",
+      "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+      "ENV=space-nav",
+      "check"
+    ],
+    "cpu_system_s": 921.039688,
+    "cpu_user_s": 10985.976567,
+    "diagnostic_lifecycle_frozen": true,
+    "elapsed_s": 12327.835384124977,
+    "exit_code": 0,
+    "frozen_checkout": false,
+    "intent_sha256": "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2",
+    "log_sha256": {
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "798996ca2d5f59b993ab5911faa8564e694ac03eda4b4a692e178d4800fdae7b"
+    },
+    "maxrss_bytes": 1692483584,
+    "mode": "full",
+    "raw_wait_status": 0,
+    "schema": "ariadna-full-qualification-work-result-v1",
+    "source_count": 184,
+    "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+    "success": false
+  }
+}

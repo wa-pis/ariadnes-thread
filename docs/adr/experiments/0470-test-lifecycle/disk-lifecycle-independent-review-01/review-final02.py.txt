@@ -1,0 +1,198 @@
+"""Independent stdlib source/raw review; no project/native/test execution."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import time
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+R = Path("/Users/agrudin/dev/my/ariadna")
+OUT = Path(__file__).parent
+PACK = B / "disk-lifecycle-source-review-01/lifecycle-proposal-02"
+PROPOSED = PACK / "proposed/tests"
+ORIGINAL = B / "disk-lifecycle-source-review-01/lifecycle-proposal-01/original/tests"
+checks = []
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+    checks.append(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def pin(path):
+    need(path.is_file() and not path.is_symlink(), "regular review operand: " + str(path))
+    return {"path": str(path), "sha256": sha(path), "bytes": path.stat().st_size}
+
+
+def put(name, value):
+    with (OUT / name).open("x") as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+
+
+def defs(path):
+    return {node.name: ast.dump(node, include_attributes=False)
+            for node in ast.parse(path.read_text()).body
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))}
+
+
+def lines(path, snippets):
+    source = path.read_text().splitlines()
+    result = {}
+    for snippet in snippets:
+        found = [i for i, line in enumerate(source, 1) if snippet in line]
+        need(bool(found), "source evidence located: " + snippet)
+        result[snippet] = found
+    return {"source": pin(path), "lines": result}
+
+
+def raw(prefix):
+    process = Path(str(prefix) + ".process.json")
+    stdout, stderr = Path(str(prefix) + ".stdout"), Path(str(prefix) + ".stderr")
+    value = json.loads(process.read_bytes())
+    need(value["returncode"] == value["raw_wait_status"] == 0, "actual raw0: " + str(prefix))
+    need(value["stdout_sha256"] == sha(stdout) and value["stderr_sha256"] == sha(stderr),
+         "actual raw streams: " + str(prefix))
+    need(stderr.read_bytes() == b"", "empty actual stderr: " + str(prefix))
+    return {"process": pin(process), "stdout": pin(stdout), "stderr": pin(stderr),
+            "elapsed_s": value["elapsed_s"], "cpu_s": value["cpu_s_host_recorder"],
+            "argv": value["argv"]}
+
+
+manifest_path = PACK / "final-manifest.json"
+need(sha(manifest_path) == "0be637bf674547a0adf936ba90fd340ec5042d61a1308526186b299b39644c0b",
+     "held final02 manifest exact")
+manifest = json.loads(manifest_path.read_bytes())
+expected = {
+    "tests/immutable_test_template.py": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb",
+    "tests/conftest.py": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec",
+    "tests/test_immutable_test_template_lifecycle.py": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92",
+}
+need({row["path"]: row["proposed_sha256"] for row in manifest["files"]} == expected,
+     "exact three test-only proposed operands")
+source_pins = [pin(manifest_path)]
+for row in manifest["files"]:
+    path = Path(row["proposed_path"])
+    need(sha(path) == expected[row["path"]] and path.stat().st_size == row["proposed_bytes"],
+         "held source bytes: " + row["path"])
+    source_pins.append(pin(path))
+need(sha(Path(manifest["patch"]["path"])) == manifest["patch"]["sha256"]
+     == "f9fd95fb8334436793310e8670a5ee7db580d2b59b5779e77f12e8b7e49660af",
+     "final three-file patch exact")
+source_pins.append(pin(Path(manifest["patch"]["path"])))
+need(manifest["actual_full_result"] is manifest["actual_qualification"] is manifest["publication"] is None,
+     "future full/Q/publication authority remains null")
+old_helper, new_helper = defs(ORIGINAL / "immutable_test_template.py"), defs(PROPOSED / "immutable_test_template.py")
+unchanged = [name for name in old_helper if name != "copy_template"]
+need(all(old_helper[name] == new_helper[name] for name in unchanged),
+     "all original clone/fallback/inventory/template guard functions AST unchanged")
+old_conftest, new_conftest = defs(ORIGINAL / "conftest.py"), defs(PROPOSED / "conftest.py")
+need(all(old_conftest[name] == new_conftest[name] for name in old_conftest),
+     "all original conftest functions and native/offline/classification guards AST unchanged")
+need(sha(PROPOSED / "test_immutable_test_template.py")
+     == manifest["unchanged_original_27_case_test_module_sha256"]
+     == "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4",
+     "original 27-case errno-stable fixture test module unchanged")
+helper_text = (PROPOSED / "immutable_test_template.py").read_text()
+hook_text = (PROPOSED / "conftest.py").read_text()
+tests_text = (PROPOSED / "test_immutable_test_template_lifecycle.py").read_text()
+need(helper_text.index("copied = Path(shutil.copytree") < helper_text.index("_mutable_consumers[copied.resolve(strict=True)]"),
+     "copy registered only after complete successful copytree")
+need('root = Path(os.path.abspath(root))' in helper_text
+     and "if path.is_relative_to(root)" in helper_text,
+     "normalized function owner and resolved consumer path scope")
+need(helper_text.index("if not successful:") < helper_text.index("directory = os.open"),
+     "failed/skipped/xfail/incomplete phases return before deletion")
+need("os.O_DIRECTORY | os.O_NOFOLLOW" in helper_text
+     and helper_text.index("metadata = os.fstat(directory)") < helper_text.index("with os.scandir(directory)")
+     and "(metadata.st_dev, metadata.st_ino) != identity" in helper_text,
+     "opened root fd authenticated against registry before payload traversal")
+need("shutil.rmtree(entry.name, dir_fd=directory)" in helper_text
+     and "os.unlink(entry.name, dir_fd=directory)" in helper_text
+     and "shutil.rmtree(path)" not in helper_text and "os.rmdir(" not in helper_text,
+     "all child removal fd-anchored and empty top root retained")
+need("os.close(directory)" in helper_text and "shutil.rmtree.avoids_symlink_attacks" in helper_text,
+     "root fd closes and fd-safe recursive removal required")
+need("@pytest.hookimpl(wrapper=True, tryfirst=True)" in hook_text
+     and 'report.passed and not hasattr(report, "wasxfail")' in hook_text
+     and '"setup": True, "call": True, "teardown": True' in hook_text,
+     "outer report wrapper requires exact three final successful phases and excludes xfail/XPASS")
+need('report.outcome = "failed"' in hook_text
+     and 'report.longrepr = "mutable template cleanup failed: "' in hook_text,
+     "cleanup refusal remains a reported teardown failure")
+for marker in ('"xfail", "xpass"', '"root-open-race"', '"ancestor-link"', '"root-link"',
+               'errno.ENOSPC', 'outside-dot-dot', 'native-controls.tar.gz',
+               'dynamic-native-controls.tar.gz', 'shared.json'):
+    need(marker in tests_text, "meaningful real-session regression operand: " + marker)
+focused = raw(PACK / "focused-01")
+need("34 passed" in Path(focused["stdout"]["path"]).read_text(), "actual final02 focused34 passed")
+lint = raw(PACK / "ruff-01")
+runner = Path("/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/runner.py")
+junit = runner.with_name("junitxml.py")
+ci_report = R / "scripts/ci_report.py"
+sources = [
+    lines(PROPOSED / "immutable_test_template.py", ["copied.resolve(strict=True)", "if not successful:",
+                                                   "os.open(path", "os.fstat(directory)", "with os.scandir(directory)",
+                                                   "shutil.rmtree(entry.name", "os.unlink(entry.name"]),
+    lines(PROPOSED / "conftest.py", ["@pytest.hookimpl(wrapper=True, tryfirst=True)",
+                                   "phases[report.when]", 'report.outcome = "failed"']),
+    lines(runner, ["report: TestReport = ihook.pytest_runtest_makereport", "ihook.pytest_runtest_logreport(report=report)"]),
+    lines(junit, ["def pytest_runtest_logreport", 'if report.when == "teardown":']),
+    lines(ci_report, ["def pytest_runtest_logreport", '_reports.setdefault(report.nodeid, {})[report.when] = report.outcome']),
+    lines(R / "tests/test_research_ignition_native.py", ["def test_frozen_ignition_clock_origin", 'root = tmp_path / "native-controls"']),
+    lines(R / "tests/test_e46_inventory.py", ["def test_dynamic_native_prefix_origin", 'root = tmp_path / "dynamic-native-controls"']),
+]
+for path, name in ((R / "tests/test_research_ignition_native.py", "test_frozen_ignition_clock_origin_and_actual_controller_qualification"),
+                   (R / "tests/test_e46_inventory.py", "test_dynamic_native_prefix_origin_transition_and_final_partial")):
+    tree = ast.parse(path.read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+    need(not any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "copy_template"
+                 for n in ast.walk(node)), "formal native collector unregistered: " + name)
+intent = json.loads((B / "numerical-ci-qualification-20270101-07/intent.json").read_bytes())
+need(len(intent["sources"]) == 184 and all(sha(R / name) == digest for name, digest in intent["sources"].items()),
+     "current scientific184 exactly matches frozen Full07 source map")
+original_witness = json.loads((OUT / "root-replacement-witness-02.json").read_bytes())
+need(original_witness["unregistered_replacement_contents_deleted"]
+     and original_witness["registered_original_survives_moved"]
+     and original_witness["fd_safe_rmtree"], "original01 concrete manufactured boundary failure preserved")
+report = {
+    "schema": "ariadna-artificial-fixture-lifecycle-independent-source-review-v1",
+    "review_passed": True, "verdict": "CONDITIONAL_SOURCE_PASS_FOR_HELD02",
+    "held_manifest": pin(manifest_path), "source_pins": source_pins,
+    "checks": len(checks), "checks_file": str(OUT / "final02-checks.json"),
+    "reviewed_scope": "Exact three-file test-only lifecycle patch; existing clone/fallback/scientific/offline criteria unchanged.",
+    "safety": [
+        "Only complete copy_template consumers registered by resolved root and dev/inode are eligible.",
+        "Only consumers lexically below the normalized already-requested function tmp_path are considered.",
+        "All setup/call/teardown final reports must pass, excluding xfail/XPASS. Any failure, skip or missing phase preserves consumer payload.",
+        "Root symlink/ancestor/static replacement and open-boundary replacement are refused before payload traversal.",
+        "Authenticated root fd anchors all removals; symlink children are unlinked, external targets survive. Top empty directory is retained.",
+        "Partial ENOSPC copies are unregistered and preserved; ENOSPC clone fallback rules unchanged.",
+        "Module/session templates and formal unregistered fixed/dynamic native collector outputs remain outside cleanup."
+    ],
+    "reporting": "Installed pytest runner invokes logreport only after makereport returns. CI collector and JUnit consume that final outcome; cleanup refusal is a visible teardown error.",
+    "source_evidence": sources, "actual_focused": focused, "actual_lint": lint,
+    "old01_witness": pin(OUT / "root-replacement-witness-02.json"),
+    "old01_witness_raw": pin(OUT / "root-replacement-process-02.process.json"),
+    "preserved_harness_attempt01": "Read-only witness failed its own scope assertion because unresolved temporary /var alias did not match resolved registration. Corrected own root resolution/wrapper attribute in distinct02; no actual helper/input gate relaxed.",
+    "limitations": [
+        "Source/raw review reuses author's genuine34 focused passes and Ruff, without rerunning the suite.",
+        "Fresh integrated collection/full/native qualification and updated frozen test inventory remain root-owned future gates.",
+        "This test-only cleanup does not remove any existing historical fixture directory or confer scientific/publication authority.",
+        "Cleanup runs in makereport after teardown duration capture; process totals still include cleanup, but pytest teardown phase duration excludes it.",
+        "Function scope is path ownership under tmp_path; module/session consumers made with tmp_path_factory are outside that path."
+    ],
+    "actions": {"canonical_or_index_writes": 0, "scientific_or_native_runs": 0,
+                "repeated_focused_suite_runs": 0, "historical_fixture_deletions": 0,
+                "manufactured_boundary_witnesses": 2},
+    "future_full_or_Q_authority": False, "time_ns": time.time_ns()
+}
+put("final02-checks.json", {"checks": checks})
+put("report.json", report)
+print(json.dumps({"report": pin(OUT / "report.json"), "checks": len(checks),
+                  "verdict": report["verdict"], "future_full_or_Q_authority": False}, sort_keys=True))

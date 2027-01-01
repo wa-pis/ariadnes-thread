@@ -1,0 +1,160 @@
+"""Verify completed exact26 cleanup receipts and bounded current metadata."""
+import ast
+import base64
+import ctypes
+from collections import Counter
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+D = B / "closed-cold-preflight-cleanup-actual-01"
+OUT = Path(__file__).parent
+pins = {}
+
+
+def pin(path, expected=None):
+    path = Path(path)
+    assert path.is_file() and not path.is_symlink()
+    data = path.read_bytes()
+    value = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
+             "bytes": len(data)}
+    assert expected is None or value["sha256"] == expected
+    pins[str(path)] = value
+    return value
+
+
+def bound(value):
+    return pin(value["path"], value["sha256"])
+
+
+def read(path):
+    pin(path)
+    return json.loads(Path(path).read_bytes())
+
+
+def metadata(path):
+    s = path.lstat()
+    assert not stat.S_ISLNK(s.st_mode)
+    return {"device": s.st_dev, "inode": s.st_ino, "mode": stat.S_IMODE(s.st_mode),
+            "mtime_ns": s.st_mtime_ns, "bytes": s.st_size, "nlink": s.st_nlink,
+            "flags": s.st_flags, "allocated_bytes_st_blocks": s.st_blocks * 512,
+            "kind": "file" if stat.S_ISREG(s.st_mode) else "directory"}
+
+
+source = pin(B / "closed-cold-preflight-cleanup-executor-preparation-01/cleanup.py",
+             "5d7a51057fa33ff479f3f55d2808e362593dffc74c534c8a6a47e89bb2d7565a")
+raw_path = B / "closed-cold-preflight-cleanup-actual-command-01.process.json"
+raw = read(raw_path)
+assert raw["raw_wait_status"] == raw["returncode"] == 0
+assert raw["argv"][2] == source["path"] and raw["argv"][-1] == "--execute"
+for stream in ("stdout", "stderr"):
+    value = pin(B / ("closed-cold-preflight-cleanup-actual-command-01." + stream),
+                raw[stream + "_sha256"])
+    assert value["bytes"] == 0
+pin(D / "result.json", "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b")
+result = read(D / "result.json")
+assert result["success"] and result["execute_requested"] and result["cleanup_performed"]
+assert result["all26_empty_root_directories_retained"]
+for key in ("plan", "overlays", "journal"):
+    bound(result[key])
+plan = read(result["plan"]["path"])
+assert plan["candidate_count"] == 26 and len(plan["candidates"]) == 26
+assert plan["exact_all_file_byte_comparison_to_actual_preserved_templates"]
+assert plan["all_different_surplus_file_bytes_saved_and_replayed"]
+admission = read(D / "admission.json")
+assert admission["all_before_mutation_guards_passed"] and admission["execute_requested"]
+assert admission["plan"] == result["plan"] and admission["overlays"] == result["overlays"]
+proof = admission["restore_proof"]
+assert proof["exact_namespace_and_all_bytes_restorable"]
+assert proof["templates_fully_verified"] == 2 and proof["consumers_fully_verified"] == 26
+assert proof["all_modes_mtimes_xattrs_recorded"]
+bound(proof["overlay"])
+assert not result["after_ownership"]["foreign_matches"]
+for phase in ("before", "admission", "after"):
+    for kind in ("lsof", "known-pids"):
+        capture = read(D / (phase + "-" + kind + ".process.json"))
+        for stream in ("stdout", "stderr"):
+            pin(D / (phase + "-" + kind + "." + stream), capture[stream + "_sha256"])
+        if kind == "lsof":
+            assert capture["raw_wait_status"] == capture["returncode"] == 0
+        else:
+            assert capture["returncode"] == 1
+            assert (D / (phase + "-" + kind + ".stdout")).read_bytes() == b""
+candidates = {row["path"]: row for row in plan["candidates"]}
+assert len(result["completed_roots"]) == len(candidates) == 26
+for completed in result["completed_roots"]:
+    path = Path(completed["candidate"])
+    assert str(path) in candidates and completed["empty_root_retained"]
+    assert path.is_dir() and not path.is_symlink() and list(path.iterdir()) == []
+    current = metadata(path)
+    assert current == completed["root_after"]
+    original = candidates[str(path)]["root_identity"]
+    assert all(current[key] == original[key] for key in ("device", "inode", "mode", "flags"))
+rows = [json.loads(line) for line in Path(result["journal"]["path"]).read_text().splitlines()]
+assert Counter(row["phase"] for row in rows) == {
+    "root_begin": 26, "before_remove": 6136, "removed": 6136, "root_complete": 26}
+for path, candidate in candidates.items():
+    events = [row for row in rows if row["candidate"] == path]
+    assert events[0]["phase"] == "root_begin" and events[-1]["phase"] == "root_complete"
+    expected_names = set(candidate["inventory"]) - {"."}
+    for phase in ("before_remove", "removed"):
+        names = [row["relative"] for row in events if row["phase"] == phase]
+        assert len(names) == len(set(names)) and set(names) == expected_names
+# Use only the already pinned reviewed fd-only xattr reader, never its main.
+fattr_node = next(node for node in ast.parse(Path(source["path"]).read_text()).body
+                  if isinstance(node, ast.FunctionDef) and node.name == "fattrs")
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+xattr_namespace = {"ctypes": ctypes, "base64": base64, "os": os, "require": require}
+exec(compile(ast.Module(body=[fattr_node], type_ignores=[]), source["path"], "exec"), xattr_namespace)
+template_metadata_entries = 0
+for group in plan["groups"]:
+    anchor = Path(group["anchor_keep"])
+    assert anchor.is_dir() and not anchor.is_symlink()
+    for relative, expected in group["anchor_inventory"].items():
+        path = anchor if relative == "." else anchor / relative
+        assert metadata(path) == {k: v for k, v in expected.items()
+                                  if k not in ("sha256", "xattrs_base64")}
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            actual_attrs = xattr_namespace["fattrs"](fd)
+        finally:
+            os.close(fd)
+        assert actual_attrs == expected["xattrs_base64"]
+        template_metadata_entries += 1
+bound(plan["source"])
+for protected in plan["protected_q_intent_no_candidate_reference"]:
+    bound(protected)
+assert result["actual_net_available_change_bytes"] == (
+    result["available_after_kib"] - result["available_before_kib"]) * 1024 == 13759868928
+for phase in ("before", "after"):
+    capture = read(D / ("df-" + phase + ".process.json"))
+    assert capture["returncode"] == capture["raw_wait_status"] == 0
+    assert capture == result["df_" + phase + "_raw"]
+    for stream in ("stdout", "stderr"):
+        pin(D / ("df-" + phase + "." + stream), capture[stream + "_sha256"])
+report = {
+    "schema": "ariadna-exact26-cleanup-independent-actual-review-v1", "passed": True,
+    "actual_raw_process": pins[str(raw_path)], "executor_source": source,
+    "completed_empty_roots": 26, "removed_namespace_entries_in_actual_journal": 6136,
+    "current_preserved_template_metadata_xattr_entries": template_metadata_entries,
+    "actual_df_net_change_bytes": result["actual_net_available_change_bytes"],
+    "planned_logical_bytes": plan["logical_bytes"],
+    "planned_st_blocks_upper_bound_bytes": plan["st_blocks_bytes_upper_bound_not_reclaim_guarantee"],
+    "original_recovery_overlay": result["overlays"], "pinned_inputs": list(pins.values()),
+    "limitations": [
+        "Current checks read only the exact26 empty roots, original2 fixed template metadata/xattrs, small protected source/Q/intent pins and actual saved raw receipts.",
+        "Deleted payloads were not rehashed; actual reviewed executor fully checked all candidate bytes against preserved templates plus exact overlay before unlink, and rechecked templates after cleanup.",
+        "No original large template/archive payload was rehashed by this reviewer; current byte identity rests on authenticated completed raw proof plus unchanged exact metadata/xattrs.",
+        "Actual df net gain13759868928B is concurrent host observation, not an exclusive causal reclaim claim.",
+        "lsof/ps absence is actual visible-host evidence, not privileged universal visibility.",
+        "No cleanup/process mutation/canonical write/API/native/scientific operation occurred in this reviewer."
+    ],
+}
+path = OUT / "report.json"
+path.write_text(json.dumps(report, sort_keys=True, indent=2) + "\n")
+print(json.dumps({"passed": True, "report": pin(path)}, sort_keys=True))

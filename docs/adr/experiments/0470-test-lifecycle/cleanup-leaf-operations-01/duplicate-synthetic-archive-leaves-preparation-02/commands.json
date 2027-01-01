@@ -1,0 +1,41 @@
+{
+  "actual": {
+    "actual_receipt": null,
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-command-01",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/cleanup-leaves.py",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d",
+      "--execute"
+    ],
+    "root_review_required": true
+  },
+  "dryrun": {
+    "actual_receipt": null,
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-command-01",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/cleanup-leaves.py",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-01",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d"
+    ],
+    "root_review_required": true
+  }
+}

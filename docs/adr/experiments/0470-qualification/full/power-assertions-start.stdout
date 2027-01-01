@@ -1,0 +1,23 @@
+2027-01-01 18:27:54 +0400 
+Assertion status system-wide:
+   BackgroundTask                 1
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             1
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 76275(caffeinate): [0x00039dfb00079d9b] 00:00:33 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 76274)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 76309(caffeinate): [0x00039e1d00019da3] 00:00:00 PreventUserIdleSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of Process ID 76304
+	Created for PID: 76304. 
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 384(dasd): [0x00039a7a000b9d15] 00:15:30 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+	Created for PID: 2327. 
+No kernel assertions.

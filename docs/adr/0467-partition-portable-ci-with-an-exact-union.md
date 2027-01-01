@@ -2,7 +2,7 @@
 
 Date: 2026-12-31
 Decision status: accepted
-Implementation: integrated; focused checks and Full06 frozen full pass; base and derived qualification retained; publication and hosted CI pending
+Implementation: published Full06/base and derived Q0467 retained; Full08 frozen-checkout failure preserved; Full09 full/frozen/native-audit gates and base Q0470 retention pass; derived Q0470/publication pending
 Scope / milestone: E47.7 CI repair and subsequent authorized campaign continuation
 Base revision: `0b47656641fd924956f07073c8f34a38424b8657`; subsequent reviewed auxiliary changes are not qualified by that revision alone
 Related OpenSpec: [active requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-exact-e47-regression-coverage-across-portable-shards)
@@ -125,11 +125,19 @@ raw0/empty stderr in575.620968792s wall/558.717343s CPU, replayed saved receipts
 and consumed zero claims, with no scientific imports, native recollection or
 mission dispatch. Its last frozen gate preceded the first canonical write.
 Derived all-seven [Q0467](experiments/0467-qualification.json)
-`a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52` is newly retained after genuine producer and independent
-candidate PASS, preserving the original Q0465/6f accepted parent and distinct
-Q0466 authority. Publication/actual remote, all seven exact-head hosted jobs,
-fresh scientific preflight and new all-seven measurements remain pending.
-Full04/Q0465, Q0466 and its successful zero-arc preflight retain their original
-identities and authority scope. Failed Full05 remains preserved separately.
-E47.7/E47.7h and actual unreset closure remain open; continue the selected
-all-seven validation automatically after the remaining gates.
+`a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52` is retained. The genuine producer returned raw0
+in 1812.502956 s monotonic/1754.715088 s CPU. Independent candidate review
+checked all 52807 parent files, 64 outer-owner files, five claim entries and ten
+custody snapshots; actual-retention review checked17585 files with only nine
+old Markdown documents changed. Original Q0465/6f accepted-parent, Q0466
+and failed Full05 authority remain distinct.
+
+Full06/Q0467 and published `1b5dfd01…` retain their original scope; CI760 ended FAILURE after the portable inventory refused platform-dependent errno IDs. [ADR0469](0469-stabilize-portable-errno-test-identities.md) retains the symbolic repair. [ADR0470](0470-bound-artificial-test-consumer-lifetimes.md) records the actual-target ID regression and bounded successful artificial-clone lifetime. Focused 34/Ruff and the adopted 12957-node baseline's 190-check review remain valid for unchanged source/test/baseline bytes: 13489 all/12957 portable/532 live/53 archive nodes, all 359 weights/historical metadata unchanged and exact 4340/4304/4313 partition union.
+
+[Full08 failed-freeze evidence](experiments/0470-test-lifecycle/full08-failed-freeze-01/formal-release.json) records raw0/exit0: 12904 portable passes/53 historical skips/532 deselections in 10988.68 s, then 532 live passes/12957 deselections in 1298.81 s. Its final result nevertheless has `success=false` and `frozen_checkout=false`; the saved before/after comparison differs only in the Git index, with subtype and actor unknown. Passing suites do not admit this failed qualification. Natural failed-owner closeout and the maintained audit (`success=false`, `cleanup_complete=true`, raw0) are complete; all six recorded PIDs and both exact jobs are absent. Full07 never launched. Full09 completed 12904 portable passes/53 historical skips/532 deselections in 10872.46 s and 532 live passes/12957 deselections in 1279.29 s. Make returned raw0/exit0 in 12190.170201083994 s wall/11575.235544 s CPU with peak RSS 1,595,998,208 bytes, `success=true`, `frozen_checkout=true` and `diagnostic_lifecycle_frozen=true`; natural native cleanup and the maintained completion/root audits pass. Base [Q0470-base](experiments/0470-base-qualification.json) `166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273` is retained from the genuine `postfull-retention-readiness-09/retainer-process-03` raw0/empty-stderr completion (889.1799820830056 s); owned Git marker release then returned raw0 with unchanged index bytes. Derived Q0470 and current publication/hosted/preflight admission remain pending. Scientific source184 `a2dbd04c…`, workflow `4255118e…`, tests and baseline are unchanged.
+
+The [added-metadata incident](experiments/0470-test-lifecycle/full09-added-metadata-01/retention-map.json) preserves both failed base attempts01/02, quarantine01 refusal, quarantine02 success followed by seven recreated caches, and the unknown writer/mechanism. Combined source04/quarantine03 returned raw0: 61 added caches backed up (381,172 bytes), original scientific names restored, no scientific-member mutations or payload reads. Six scoped native open-file samples found no matching handles; that does not identify or exclude a writer. Three process/log samples at 18:45:57–18:46:01 UTC showed no active qualification or science in the diagnostic scope; the final same diagnostic found all 61 cache paths absent and four observation inventories canonical. No inventory guard was relaxed; actual base03 success and marker release are distinct from the preserved failures.
+
+Ten authenticated cleanup stages emptied 26 closed artificial-copy roots and removed 221 additional synthetic archive leaves: 133,317,718,392 logical bytes. The sum of ten short observed `df` deltas is 87,299,354,624 bytes, neither exclusive physical reclamation nor a continuous free-space change. Thirteen completed current Full08 cold-preflight clone roots were observed empty, providing direct lifecycle evidence. Four original Full04/06 native-expanded recovery proofs and independent review `903cad35…` pass; no expanded-native deletion is admitted or executed. The [903 compact cleanup-evidence copies](experiments/0470-test-lifecycle/cleanup-leaf-operations-01/retention-map.json), [45 Full09 index-freeze/prelaunch records](experiments/0470-test-lifecycle/full09-index-freeze-01/retention-map.json) and [142 added-metadata incident files](experiments/0470-test-lifecycle/full09-added-metadata-01/retention-map.json) are now retained through explicit maps after actual base03 success and owned-marker release.
+
+Original Q0465/6f, Q0466/Q0467, scientific custody and consumed rights stay immutable. Require distinct derived qualification, publication/actual remote, all seven real successful exact-head hosted jobs and fresh zero-arc preflight before new all-seven measurements. No all-seven validation has executed. Continue automatically after actual gates without another confirmation or arbitrary quota; E47.7/f/g/h, physical validation, actual unreset closure and M3/task3.9 remain open. Schedules stay PAUSED.

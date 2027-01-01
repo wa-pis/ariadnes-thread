@@ -1,0 +1,356 @@
+"""Explicit closed-synthetic pytest leaf maintenance; dry-run unless --execute.
+
+External macOS maintenance only. No discovery, directory removal, project API,
+qualification authority or automatic retry. Cooperative closed ownership is
+required; inode-conditional unlink against an adversarial writer is not claimed.
+"""
+import argparse
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+import time
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+CANONICAL = Path('/Users/agrudin/dev/my/ariadna')
+SCIENCE = Path('/Users/agrudin/ariadna/e47-science-20261230')
+UTILITY = WORK / 'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+UTILITY_SHA = '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+GENERATION = re.compile(r'(numerical-ci-qualification-\d{8}-\d{2}|continuous-qualification-\d{8}(-retry\d{2})?)')
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def utilities():
+    require(sys.platform == 'darwin', 'external maintenance requires macOS')
+    require(digest(UTILITY) == UTILITY_SHA, 'utility source changed')
+    spec = importlib.util.spec_from_file_location('leaf_maintenance_utilities', UTILITY)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    # Use only generic file/hash/xattr/recorder/lsof parsing/BSD definitions.
+    # Never call this utility's main(), births() or fixed-generation owner_check().
+    require(digest(module.REC) == module.REC_SHA, 'recorder source changed')
+    return module
+
+
+def path_value(value):
+    require(isinstance(value, str), 'path must be a string')
+    path = Path(value)
+    require(path.is_absolute() and '..' not in path.parts and str(path) == value,
+            'absolute normalized path required; traversal refused')
+    current = path
+    while True:
+        try:
+            row = current.lstat()
+        except FileNotFoundError:
+            pass
+        else:
+            require(not stat.S_ISLNK(row.st_mode), 'symlink path refused: ' + str(current))
+        if current == current.parent:
+            break
+        current = current.parent
+    return path
+
+
+def pin(operand):
+    path = path_value(operand['path'])
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(fd)
+        require(stat.S_ISREG(before.st_mode), 'nonregular pinned operand')
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            actual = hashlib.file_digest(stream, 'sha256').hexdigest()
+        after = os.fstat(fd)
+        require((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+                == (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns),
+                'pinned operand changed while hashing')
+        named = path.lstat()
+        require((named.st_dev, named.st_ino) == (before.st_dev, before.st_ino),
+                'pinned operand replaced')
+        require(actual == operand['sha256'] and before.st_size == operand['bytes'],
+                'pinned operand bytes changed: ' + str(path))
+    finally:
+        os.close(fd)
+    return path
+
+
+def load(operand):
+    return json.loads(pin(operand).read_bytes())
+
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+
+
+def put(path, value):
+    with path.open('x') as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def birth(pid, utility):
+    library = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
+    library.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64,
+                                     ctypes.c_void_p, ctypes.c_int]
+    library.proc_pidinfo.restype = ctypes.c_int
+    require(ctypes.sizeof(utility.BSD) == 136, 'native process ABI differs')
+    row = utility.BSD()
+    ctypes.set_errno(0)
+    size = library.proc_pidinfo(pid, 3, 0, ctypes.byref(row), ctypes.sizeof(row))
+    error = ctypes.get_errno()
+    if size == 136:
+        return [int(row.start_sec), int(row.start_usec)]
+    require(size == 0 and error == 3, 'native PID query inconclusive')
+    return None
+
+
+def ownership(label, plan, utility):
+    text, raw = utility.raw(label + '-lsof', ['/usr/sbin/lsof', '-nP', '-FpcftDins'])
+    identities = {(c['file']['device'], c['file']['inode']) for c in plan['candidates']}
+    paths = {c['path'] for c in plan['candidates']}
+    parents = [Path(c['path']).parent for c in plan['candidates']]
+    matches = []
+    for row in utility.fd_records(text):
+        name = row.get('n', '')
+        try:
+            identity = (int(row['D'], 16), int(row['i']))
+        except (KeyError, ValueError):
+            identity = None
+        cwd = row['fd'] == 'cwd' and name.startswith(str(WORK) + '/') and any(
+            str(parent) == name or str(parent).startswith(name.rstrip('/') + '/')
+            for parent in parents)
+        if row['pid'] != os.getpid() and (name in paths or identity in identities or cwd):
+            matches.append(row)
+    require(not matches, 'active candidate FD/cwd owner')
+    births = []
+    for known in plan['known_processes']:
+        pid, expected, terminal = known['pid'], known['birth'], known['terminal_seconds']
+        require(type(pid) is int and pid > 0 and len(expected) == 2
+                and all(type(x) is int for x in expected)
+                and expected[0] <= terminal <= int(time.time()), 'invalid closed owner facts')
+        current = birth(pid, utility)
+        require(current != expected, 'original known process still active')
+        require(current is None or current[0] > terminal, 'unexplained pre-terminal process')
+        births.append({'pid': pid, 'expected_birth': expected, 'current_birth': current,
+                       'terminal_seconds': terminal})
+    proof = {'time_ns': time.time_ns(), 'lsof_raw': raw, 'known_births': births,
+             'foreign_matches': matches, 'scope': 'host-visible lsof and exact native births only'}
+    put(utility.OUT / (label + '-ownership.json'), proof)
+    return descriptor(utility.OUT / (label + '-ownership.json'))
+
+
+def overlap(path, other):
+    return path == other or path.is_relative_to(other) or other.is_relative_to(path)
+
+
+def static_contract(plan, review, plan_pin, protection):
+    require(plan['schema'] == 'ariadna-external-synthetic-leaf-plan-v1', 'plan schema')
+    require(plan['mode'] in ('postqualification', 'abandoned'), 'maintenance mode')
+    require(review['schema'] == 'ariadna-external-synthetic-leaf-review-v1'
+            and review['plan'] == plan_pin, 'independent review scope differs')
+    require(all(review[k] is True for k in ('reviewed', 'passed', 'independent',
+            'owners_closed', 'retained_mapping_verified', 'synthetic_only'))
+            and review['mandatory_dependency_found'] is False, 'independent cold proof missing/refused')
+    candidates = plan['candidates']
+    paths = [path_value(c['path']) for c in candidates]
+    require(paths and len(paths) == len(set(paths)), 'empty/duplicate candidate scope')
+    require(review['candidate_paths'] == [str(p) for p in paths], 'candidate review differs')
+    roots = [path_value(p) for p in plan['generation_roots']]
+    require(roots and len(roots) == len(set(roots)), 'missing/duplicate generation roots')
+    require(all(p.parent == WORK and GENERATION.fullmatch(p.name) for p in roots),
+            'only declared WORK qualification generation roots allowed')
+    require(protection['schema'] == 'ariadna-maintenance-protection-v1', 'protection schema')
+    age = time.time_ns() - protection['observed_at_ns']
+    require(0 <= age <= 300 * 10**9, 'active/support protection observation is stale')
+    protected_roots = [CANONICAL, SCIENCE] + [path_value(p) for p in
+            protection['active_roots'] + protection['protected_roots']]
+    require(protection['protected_roots'] and protection['observations'],
+            'active/support protection proof missing')
+    protected_pins = [*plan['protected_keep'], *plan['closed_owner_proofs'], plan['protection']]
+    require(plan['known_processes'] and plan['closed_owner_proofs']
+            and plan['retained_mapping'] and plan['protected_keep'],
+            'closed owner/retained mapping/protected pins missing')
+    for item in plan['retained_mapping']:
+        require(item['original']['sha256'] == item['retained']['sha256']
+                and item['original']['bytes'] == item['retained']['bytes'],
+                'retained mapping does not preserve exact bytes')
+        protected_pins += [item['original'], item['retained']]
+    protected_pins += protection['observations']
+    for c, path in zip(candidates, paths):
+        require(c['classification'] in ('D', 'E', 'F', 'D/F') and c['synthetic'] is True,
+                'candidate is not reviewed synthetic data')
+        require(any(path.is_relative_to(root / 'pytest') for root in roots),
+                'candidate outside declared synthetic pytest namespace')
+        require(c['file']['path'] == str(path) and c['parent']['path'] == str(path.parent),
+                'candidate/file/parent paths differ')
+        backup = path_value(c['backup']['path'])
+        require(backup.is_relative_to(WORK) and backup not in paths
+                and c['backup']['sha256'] == c['file']['sha256']
+                and c['backup']['bytes'] == c['file']['bytes']
+                and (c['backup']['device'], c['backup']['inode'])
+                != (c['file']['device'], c['file']['inode']), 'independent actual backup required')
+        require(not any(overlap(path, p) for p in protected_roots)
+                and not any(backup.is_relative_to(path_value(p)) for p in protection['active_roots']),
+                'active/canonical/scientific/support namespace overlap')
+        require(c['neighbors_keep'], 'neighbor diagnostics pins required')
+        protected_pins += c['neighbors_keep']
+    protected_paths = [path_value(p['path']) for p in protected_pins]
+    protected_paths += [Path(__file__).resolve(), UTILITY]
+    require(not any(overlap(path, p) for path in paths for p in protected_paths),
+            'candidate intersects retained/protected/source operand')
+    return protected_pins
+
+
+def parent_identity(fd, expected, path):
+    row = os.fstat(fd)
+    named = path_value(str(path)).lstat()
+    want = tuple(expected[k] for k in ('device', 'inode', 'uid', 'mode'))
+    require(stat.S_ISDIR(row.st_mode) and stat.S_ISDIR(named.st_mode)
+            and (row.st_dev, row.st_ino, row.st_uid, stat.S_IMODE(row.st_mode)) == want
+            and (named.st_dev, named.st_ino) == (row.st_dev, row.st_ino)
+            and row.st_uid == os.geteuid(), 'parent path no longer bound owned inode')
+
+
+def append(journal, value):
+    journal.write(json.dumps(dict(time_ns=time.time_ns(), **value), sort_keys=True) + '\n')
+    journal.flush()
+    os.fsync(journal.fileno())
+
+
+def available(text):
+    rows = [line.split() for line in text.splitlines() if line.startswith('/dev/')]
+    require(len(rows) == 1 and len(rows[0]) >= 4, 'unexpected native df shape')
+    return int(rows[0][3]) * 1024
+
+
+def run(plan_pin, review_pin, output, execute=False, utility=None):
+    utility = utility or utilities()
+    require(Path(sys.executable) == utility.PY, 'use pinned host Python')
+    out = path_value(str(output))
+    require(out.parent == WORK and not out.exists(), 'fresh direct WORK output required')
+    plan, review = load(plan_pin), load(review_pin)
+    protection = load(plan['protection'])
+    keep = static_contract(plan, review, plan_pin, protection)
+    keep += [plan_pin, review_pin]
+    require(not any(Path(c['path']) == Path(p['path']) for c in plan['candidates'] for p in keep),
+            'candidate intersects operational input')
+    out.mkdir(mode=0o700)
+    utility.OUT = out
+    bound, removed = [], []
+    try:
+        for operand in keep:
+            pin(operand)
+        before_owner = ownership('before', plan, utility)
+        backups = {c['backup']['path']: c['backup'] for c in plan['candidates']}
+        for expected in backups.values():
+            require(utility.checked_file(path_value(expected['path'])) == expected,
+                    'actual backup bytes/metadata changed')
+        for c in plan['candidates']:
+            path = Path(c['path'])
+            fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            bound.append((c, fd))
+            parent_identity(fd, c['parent'], path.parent)
+            require(utility.checked_file(path) == c['file'], 'candidate bytes/metadata changed')
+        ready_owner = ownership('ready', plan, utility)
+        before_df, before_df_raw = utility.raw('df-before', ['/bin/df', '-k', str(WORK)])
+        put(out / 'admission.json', {'plan': plan_pin, 'review': review_pin,
+                'protection': plan['protection'], 'before_ownership': before_owner,
+                'ready_ownership': ready_owner, 'all_actual_backups_and_leaves_hashed': True,
+                'execute': execute, 'df_before_raw': before_df_raw})
+        with (out / 'journal.jsonl').open('x') as journal:
+            if execute:
+                for c, fd in bound:
+                    path, expected = Path(c['path']), c['file']
+                    # Check the live parent path immediately before each unlink.
+                    parent_identity(fd, c['parent'], path.parent)
+                    row = os.stat(path.name, dir_fd=fd, follow_symlinks=False)
+                    require(stat.S_ISREG(row.st_mode) and row.st_uid == os.geteuid()
+                            and row.st_nlink == 1 and
+                            (row.st_dev, row.st_ino, row.st_size, row.st_mtime_ns,
+                             stat.S_IMODE(row.st_mode), row.st_flags) ==
+                            tuple(expected[k] for k in ('device', 'inode', 'bytes',
+                                    'mtime_ns', 'mode', 'flags')), 'leaf replaced/changed after admission')
+                    append(journal, {'phase': 'before_unlink', 'path': str(path), 'file': expected})
+                    # Journal ENOSPC/refusal above leaves this candidate intact.
+                    parent_identity(fd, c['parent'], path.parent)
+                    row = os.stat(path.name, dir_fd=fd, follow_symlinks=False)
+                    require(stat.S_ISREG(row.st_mode) and row.st_uid == os.geteuid()
+                            and row.st_nlink == 1 and
+                            (row.st_dev, row.st_ino, row.st_size, row.st_mtime_ns,
+                             stat.S_IMODE(row.st_mode), row.st_flags) ==
+                            tuple(expected[k] for k in ('device', 'inode', 'bytes',
+                                    'mtime_ns', 'mode', 'flags')), 'leaf replaced after write-ahead')
+                    os.unlink(path.name, dir_fd=fd)
+                    removed.append(str(path))  # Record truth even if the following fsync fails.
+                    os.fsync(fd)
+                    append(journal, {'phase': 'unlinked', 'path': str(path)})
+                    try:
+                        os.stat(path.name, dir_fd=fd, follow_symlinks=False)
+                    except FileNotFoundError:
+                        pass
+                    else:
+                        raise RuntimeError('unlinked leaf unexpectedly present')
+        for operand in keep:
+            pin(operand)
+        for c, fd in bound:
+            parent_identity(fd, c['parent'], Path(c['path']).parent)
+        for expected in backups.values():
+            require(utility.checked_file(Path(expected['path'])) == expected, 'preserved backup changed')
+        after_owner = ownership('after', plan, utility)
+        after_df, after_df_raw = utility.raw('df-after', ['/bin/df', '-k', str(WORK)])
+        result = {'schema': 'ariadna-external-synthetic-leaf-result-v1', 'success': True,
+                'cleanup_performed': execute, 'removed': removed, 'removed_count': len(removed),
+                'logical_bytes_unlinked': sum(c['file']['bytes'] for c in plan['candidates']) if execute else 0,
+                'plan': plan_pin, 'review': review_pin, 'after_ownership': after_owner,
+                'df_before_available_bytes': available(before_df),
+                'df_after_available_bytes': available(after_df), 'df_after_raw': after_df_raw,
+                'capacity_scope': 'observed native df; concurrent APFS/host activity; no exclusive reclaim guarantee',
+                'qualification_authority': False, 'no_automatic_retry': True}
+        put(out / 'result.json', result)
+        return result
+    except BaseException as error:
+        failure = {'success': False, 'exception': type(error).__name__, 'message': str(error),
+                   'completed_removed': removed, 'no_automatic_retry': True}
+        try:
+            put(out / 'failure.json', failure)
+        except BaseException as receipt_error:
+            print('failure receipt could not be persisted: ' + repr(receipt_error), file=sys.stderr)
+        raise
+    finally:
+        for _, fd in bound:
+            os.close(fd)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('plan', 'dependency-review'):
+        parser.add_argument('--' + name, type=Path, required=True)
+        parser.add_argument('--' + name + '-sha256', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--execute', action='store_true')
+    args = parser.parse_args()
+    plan_pin, review_pin = descriptor(args.plan), descriptor(args.dependency_review)
+    require(plan_pin['sha256'] == args.plan_sha256
+            and review_pin['sha256'] == args.dependency_review_sha256, 'CLI operand SHA differs')
+    result = run(plan_pin, review_pin, args.output, args.execute)
+    print(json.dumps({'result': descriptor(args.output / 'result.json'),
+                      'removed_count': result['removed_count'], 'qualification_authority': False}))
+
+
+if __name__ == '__main__':
+    main()

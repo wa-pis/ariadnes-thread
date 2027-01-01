@@ -1,0 +1,45 @@
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = W / 'full09-added-metadata-quarantine-source-review-01'
+SOURCE = W / 'quarantine-proven-added-metadata-01.py'
+PLAN = W / 'full09-retainer-inventory-diagnosis-01/proven-added-metadata.json'
+def pin(p):
+    raw = p.read_bytes()
+    return {'path': str(p), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+source = SOURCE.read_bytes()
+assert pin(SOURCE)['sha256'] == '6fc3cd2674c630041d4d5e3715f98104bc958d1bdf4b4e2fb52ef2e32021319e'
+assert pin(PLAN)['sha256'] == '7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e'
+ast.parse(source)
+plan = json.loads(PLAN.read_bytes())
+assert len(plan['proven_nonmembers']) == len({row['path'] for row in plan['proven_nonmembers']}) == 16
+capabilities = {name: hasattr(os, name) for name in ('listxattr', 'getxattr')}
+assert capabilities == {'listxattr': False, 'getxattr': False}
+with (OUT / 'quarantine-source-01.py.txt').open('xb') as f:
+    f.write(source)
+report = {
+    'schema': 'ariadna-addressed-metadata-quarantine-source-review-v1',
+    'verdict': 'BLOCKED', 'source': pin(SOURCE), 'plan': pin(PLAN),
+    'blocker': {'lines': [111, 112], 'capabilities': capabilities,
+                'finding': 'The maintained Python exposes neither os.listxattr nor os.getxattr; the first metadata read raises AttributeError before any unlink.'},
+    'reviewed_source_properties': [
+        'Exact pinned16 nonmember rows, exhaustive membership maps and dev/inode identity admission.',
+        'Owned regular nlink1 candidates; fresh full identity and bytes rechecked before unlink.',
+        'All16 exclusive fsynced payload backups and metadata JSON precede first unlink.',
+        'Exact candidate/backup-only lsof absence refusal; no broad process action.',
+        'Owned index marker/raw index guard, failed base raw1, absent new base/output.',
+        'Write-ahead fsynced per-leaf journal, fd-relative unlink, exclusive output and no retry.',
+        'Final three-run names-only comparison; no scientific payload rehash or new authority.'
+    ],
+    'source_executed': False, 'native_probe_executed': False,
+    'original_mutations': False, 'canonical_writes': False,
+    'remaining_limitation': 'Concurrent hostile pathname replacement is not an atomic compare-and-unlink guarantee; no such actor is established.'
+}
+with (OUT / 'report-01.json').open('x') as f:
+    json.dump(report, f, sort_keys=True, indent=2)
+    f.write('\n')
+print(json.dumps({'report': pin(OUT / 'report-01.json'), 'verdict': report['verdict']}, sort_keys=True))

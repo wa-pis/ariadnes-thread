@@ -1,0 +1,7 @@
+Source03 operational admission drafts for exact 13 CI756 and 15 continuous synthetic archive leaves.
+
+Both drafts pin the unchanged original plans, saved genuine terminal/source receipts, exact original generation/pytest namespaces, retained tiny diagnostics, and three already existing canonical selected-retention pairs. The retained mapping is a selected audit/history mapping; generation-specific originals remain protected in place.
+
+The 13 old wrappers recorded no native birth or absolute terminal time: all three PIDs use birth:null, require_absent:true, terminal_seconds:null. The 15-leaf draft preserves the two actual observer births and authentic terminal seconds, uses strict PID absence for four original workers/power owners whose births were not saved, and birth:null/require_absent:true/terminal_seconds:null for the nested cold PID. No focused PID or timestamp is invented. Saved absence checks are provenance, not a fresh ownership observation.
+
+Root must create a distinct actual admission with fresh protection snapshot02/current active Full08 protection, independently review it, and set approvals before using the pending dry-run argv. This packet leaves reviewed=false, root_approval=null, retained_mapping_verified=false, protection=null, and actual admission/results=null. The runner must freshly enforce ownership and backup guards. No archives were read, no runner source/API/main or native query executed, and no canonical bytes changed here. Full08 authority is unchanged.

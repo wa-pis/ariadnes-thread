@@ -1,0 +1,277 @@
+"""Tiny owned-file tests of the external runner, never project/old cleanup plans."""
+import copy
+import errno
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('external_leaf_runner', HERE / 'run-cleanup.py')
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+OBSERVED = []
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return path
+
+
+class Guards(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        utility = runner.utilities()
+        child = subprocess.Popen([sys.executable, '-IB', '-c',
+            "import time; print('ready',flush=True); time.sleep(30)"], stdout=subprocess.PIPE)
+        try:
+            assert child.stdout.readline() == b'ready\n'
+            cls.dead_birth = runner.birth(child.pid, utility)
+            cls.dead_pid = child.pid
+        finally:
+            child.terminate()
+            child.wait()
+            child.stdout.close()
+        cls.terminal = int(time.time())
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='tiny-owned-', dir=HERE)
+        self.base = Path(self.temporary.name).resolve()
+        self.patch_work = patch.object(runner, 'WORK', self.base)
+        self.patch_work.start()
+        self.utility = runner.utilities()
+        self.utility.B = self.base  # Isolated fixture root only; production WORK is unchanged on disk.
+        self.generation = self.base / 'numerical-ci-qualification-20990101-01'
+        self.parent = self.generation / 'pytest/pytest-of-unit/pytest-0/test_synthetic0/repo'
+        self.leaves = [write(self.parent / f'controls-{i}.tar.gz', b'tiny synthetic archive\n' + bytes([i]))
+                       for i in range(2)]
+        self.backups = [write(self.generation / f'pytest/template/anchor-{i}.tar.gz', p.read_bytes())
+                        for i, p in enumerate(self.leaves)]
+        self.neighbor = write(self.parent / 'fixture.json', b'{"artificial":true}\n')
+        self.original = write(self.base / 'evidence-original.json', b'{"failure":false}\n')
+        self.retained = write(self.base / 'evidence-retained.json', self.original.read_bytes())
+        self.closed = write(self.base / 'closed-owner.json', b'{"tiny_owned_child_exited":true}\n')
+        self.support = write(self.base / 'support/source.txt', b'protected source\n')
+        self.protection = {'schema': 'ariadna-maintenance-protection-v1',
+            'observed_at_ns': time.time_ns(), 'active_roots': [],
+            'protected_roots': [str(self.base / 'support')],
+            'observations': [runner.descriptor(self.closed)]}
+        self.protection_path = self.base / 'protection.json'
+        self.plan = {'schema': 'ariadna-external-synthetic-leaf-plan-v1',
+            'mode': 'postqualification', 'generation_roots': [str(self.generation)],
+            'known_processes': [{'pid': self.dead_pid, 'birth': self.dead_birth,
+                                  'terminal_seconds': self.terminal}],
+            'closed_owner_proofs': [runner.descriptor(self.closed)],
+            'protected_keep': [runner.descriptor(self.support)],
+            'retained_mapping': [{'original': runner.descriptor(self.original),
+                                   'retained': runner.descriptor(self.retained)}], 'candidates': []}
+        for path, backup in zip(self.leaves, self.backups):
+            row = path.parent.stat()
+            self.plan['candidates'].append({'path': str(path), 'classification': 'D/F',
+                'synthetic': True, 'file': self.utility.checked_file(path),
+                'backup': self.utility.checked_file(backup),
+                'parent': {'path': str(path.parent), 'device': row.st_dev, 'inode': row.st_ino,
+                           'uid': row.st_uid, 'mode': row.st_mode & 0o7777},
+                'neighbors_keep': [runner.descriptor(self.neighbor)]})
+        self.review_changes = {}
+        self.output_number = 0
+        self.commit()
+
+    def commit(self):
+        self.protection_path.write_text(json.dumps(self.protection))
+        self.plan['protection'] = runner.descriptor(self.protection_path)
+        self.plan_path = self.base / 'plan.json'
+        self.plan_path.write_text(json.dumps(self.plan))
+        self.plan_pin = runner.descriptor(self.plan_path)
+        review = {'schema': 'ariadna-external-synthetic-leaf-review-v1', 'plan': self.plan_pin,
+            'candidate_paths': [c['path'] for c in self.plan['candidates']],
+            'reviewed': True, 'passed': True, 'independent': True, 'owners_closed': True,
+            'retained_mapping_verified': True, 'synthetic_only': True,
+            'mandatory_dependency_found': False, **self.review_changes}
+        self.review_path = self.base / 'review.json'
+        self.review_path.write_text(json.dumps(review))
+        self.review_pin = runner.descriptor(self.review_path)
+
+    def run_owned(self, execute=True):
+        self.output_number += 1
+        self.output = self.base / f'output-{self.output_number}'
+        return runner.run(self.plan_pin, self.review_pin, self.output, execute, self.utility)
+
+    def intact(self):
+        self.assertTrue(all(path.is_file() for path in self.leaves))
+        self.assertEqual(self.original.read_bytes(), self.retained.read_bytes())
+        self.assertEqual(self.neighbor.read_bytes(), b'{"artificial":true}\n')
+
+    def tearDown(self):
+        OBSERVED.append({'case': self.id(), 'scope': 'tiny owned temporary files only',
+                         'production_plan_used': False, 'qualification_authority': False})
+        self.patch_work.stop()
+        self.temporary.cleanup()
+
+    def test_dry_run_then_actual_success_preserves_roots_backups_evidence(self):
+        dry = self.run_owned(False)
+        self.assertFalse(dry['cleanup_performed'])
+        self.assertEqual(dry['removed_count'], 0)
+        self.intact()
+        result = self.run_owned(True)
+        self.assertEqual(result['removed_count'], 2)
+        self.assertFalse(result['qualification_authority'])
+        self.assertTrue(self.parent.is_dir())
+        self.assertFalse(any(path.exists() for path in self.leaves))
+        for backup, expected in zip(self.backups, self.plan['candidates']):
+            self.assertEqual(self.utility.checked_file(backup), expected['backup'])
+        self.assertEqual(self.original.read_bytes(), self.retained.read_bytes())
+
+    def test_actual_native_birth_refuses_active_original_owner(self):
+        self.plan['known_processes'] = [{'pid': os.getpid(),
+            'birth': runner.birth(os.getpid(), self.utility), 'terminal_seconds': int(time.time())}]
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, 'original known process still active'):
+            self.run_owned()
+        self.intact()
+
+    def test_actual_open_foreign_fd_refuses(self):
+        child = subprocess.Popen([sys.executable, '-IB', '-c',
+            "import sys,time; f=open(sys.argv[1],'rb'); print('ready',flush=True); time.sleep(30)",
+            str(self.leaves[0])], stdout=subprocess.PIPE)
+        try:
+            self.assertEqual(child.stdout.readline(), b'ready\n')
+            with self.assertRaisesRegex(RuntimeError, 'active candidate FD/cwd owner'):
+                self.run_owned()
+            self.intact()
+        finally:
+            child.terminate()
+            child.wait()
+            child.stdout.close()
+
+    def test_leaf_replaced_after_writeahead_is_preserved(self):
+        original_append = runner.append
+        old = self.leaves[0].with_name('owned-original-kept')
+        def replace(journal, event):
+            original_append(journal, event)
+            if event['phase'] == 'before_unlink':
+                self.leaves[0].rename(old)
+                self.leaves[0].write_bytes(b'unregistered replacement')
+        with patch.object(runner, 'append', replace):
+            with self.assertRaisesRegex(RuntimeError, 'leaf replaced after write-ahead'):
+                self.run_owned()
+        self.assertEqual(self.leaves[0].read_bytes(), b'unregistered replacement')
+        self.assertEqual(old.read_bytes(), self.backups[0].read_bytes())
+        self.assertEqual(json.loads((self.output / 'failure.json').read_text())['completed_removed'], [])
+
+    def test_parent_replaced_after_writeahead_is_preserved(self):
+        original_append = runner.append
+        old = self.parent.with_name('repo-original-kept')
+        def replace(journal, event):
+            original_append(journal, event)
+            if event['phase'] == 'before_unlink':
+                self.parent.rename(old)
+                write(self.leaves[0], b'unregistered parent content')
+        with patch.object(runner, 'append', replace):
+            with self.assertRaisesRegex(RuntimeError, 'parent path no longer bound owned inode'):
+                self.run_owned()
+        self.assertEqual(self.leaves[0].read_bytes(), b'unregistered parent content')
+        self.assertEqual((old / self.leaves[0].name).read_bytes(), self.backups[0].read_bytes())
+
+    def test_missing_actual_backup_refuses(self):
+        self.backups[0].unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.run_owned()
+        self.intact()
+
+    def test_writeahead_enospc_propagates_before_unlink(self):
+        def full(journal, event):
+            raise OSError(errno.ENOSPC, 'injected tiny journal ENOSPC')
+        with patch.object(runner, 'append', full):
+            with self.assertRaises(OSError) as raised:
+                self.run_owned()
+        self.assertEqual(raised.exception.errno, errno.ENOSPC)
+        self.intact()
+        failure = json.loads((self.output / 'failure.json').read_text())
+        self.assertEqual(failure['completed_removed'], [])
+        self.assertTrue(failure['no_automatic_retry'])
+
+    def test_after_unlink_enospc_reports_honest_partial(self):
+        original_append = runner.append
+        def full(journal, event):
+            if event['phase'] == 'unlinked':
+                raise OSError(errno.ENOSPC, 'injected post-unlink ENOSPC')
+            original_append(journal, event)
+        with patch.object(runner, 'append', full):
+            with self.assertRaises(OSError) as raised:
+                self.run_owned()
+        self.assertEqual(raised.exception.errno, errno.ENOSPC)
+        self.assertFalse(self.leaves[0].exists())
+        self.assertTrue(self.leaves[1].exists())
+        failure = json.loads((self.output / 'failure.json').read_text())
+        self.assertEqual(failure['completed_removed'], [str(self.leaves[0])])
+        self.assertTrue(failure['no_automatic_retry'])
+        self.assertFalse((self.output / 'result.json').exists())
+        self.assertEqual(self.backups[0].read_bytes(), b'tiny synthetic archive\n\x00')
+
+    def test_scope_and_cold_proof_refusals(self):
+        original_plan, original_protection = copy.deepcopy(self.plan), copy.deepcopy(self.protection)
+        cases = ('active_root', 'traversal', 'canonical', 'missing_cold', 'missing_mapping',
+                 'protected_overlap', 'stale_protection', 'support_namespace')
+        for case in cases:
+            with self.subTest(case=case):
+                self.plan, self.protection = copy.deepcopy(original_plan), copy.deepcopy(original_protection)
+                self.review_changes = {}
+                if case == 'active_root':
+                    self.protection['active_roots'] = [str(self.generation)]
+                elif case == 'traversal':
+                    self.plan['candidates'][0]['path'] = str(self.parent) + '/../outside'
+                elif case == 'canonical':
+                    self.plan['candidates'][0]['path'] = str(runner.CANONICAL / 'controls.tar.gz')
+                elif case == 'missing_cold':
+                    self.review_changes['owners_closed'] = False
+                elif case == 'missing_mapping':
+                    self.plan['retained_mapping'] = []
+                elif case == 'protected_overlap':
+                    self.plan['protected_keep'].append(runner.descriptor(self.leaves[0]))
+                elif case == 'stale_protection':
+                    self.protection['observed_at_ns'] = time.time_ns() - 301 * 10**9
+                else:
+                    self.plan['generation_roots'] = [str(self.base / 'support')]
+                self.commit()
+                with self.assertRaises(RuntimeError):
+                    self.run_owned()
+                self.intact()
+
+    def test_symlink_and_hardlink_leaf_refusals(self):
+        link = self.parent / 'extra-hardlink'
+        os.link(self.leaves[0], link)
+        with self.assertRaisesRegex(RuntimeError, 'independent file'):
+            self.run_owned()
+        link.unlink()
+        old = self.leaves[0].with_name('original-kept')
+        self.leaves[0].rename(old)
+        self.leaves[0].symlink_to(self.backups[0])
+        with self.assertRaisesRegex(RuntimeError, 'symlink path refused'):
+            self.run_owned()
+        self.assertEqual(self.backups[0].read_bytes(), old.read_bytes())
+        self.assertTrue(self.leaves[0].is_symlink())
+
+
+if __name__ == '__main__':
+    began = time.monotonic()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Guards)
+    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
+    packet = {'scope': 'external tiny owned-file maintenance guards, no project tests/API',
+              'tests_run': result.testsRun, 'success': result.wasSuccessful(),
+              'failures': len(result.failures), 'errors': len(result.errors),
+              'elapsed_s': time.monotonic() - began, 'observations': OBSERVED,
+              'runner': runner.descriptor(HERE / 'run-cleanup.py'),
+              'test_source': runner.descriptor(Path(__file__)), 'qualification_authority': False}
+    report = HERE / 'unit-observations.json'
+    with report.open('x') as stream:
+        json.dump(packet, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+    raise SystemExit(0 if result.wasSuccessful() else 1)

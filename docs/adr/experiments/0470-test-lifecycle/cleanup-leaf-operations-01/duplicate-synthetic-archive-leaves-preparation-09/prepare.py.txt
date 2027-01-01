@@ -1,0 +1,132 @@
+"""Read-only exact38 portable artificial archive consumers in closed E46 qualification."""
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229');R=Path('/Users/agrudin/dev/my/ariadna')
+E=Path('/Users/agrudin/ariadna/e46-recovery-20261228');OUT=Path(__file__).parent
+TMP=E/'qualification-pytest-01/pytest-of-agrudin/pytest-1';FULL=E/'qualification-full-02'
+HELPER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+HELPER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+PUBLISHED='9e74fa07831fad3b283495308df186c7b9173f86';TESTED_HEAD='16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c'
+SOURCES=('tests/test_native_ignition_entry.py','tests/test_e46_entry.py','tests/ignition_entry_data.py')
+CASES=(['continuation-complete-entry0','ignition-complete-cold0','test_authenticated_saved_right0']
+       +[f'test_actual_cold_audit_refuses{i}' for i in range(2)]
+       +[f'test_actual_cold_preflight_rej{i}' for i in range(13)]
+       +[f'test_authority_refusal_precede{i}' for i in range(28,41) if i!=38]
+       +[f'test_first_failure_has_exact_p{i}' for i in range(4)]
+       +[f'test_original_cancellation_is_{i}' for i in range(2)]
+       +[f'test_preflight_applies_dispatc{i}' for i in range(2)])
+ANCHORS=('continuation-qualified-template0','ignition-qualified-template0','ignition-qualified-template1')
+
+
+def require(value,message):
+    if not value:raise RuntimeError(message)
+
+
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):return json.loads(path.read_bytes())
+
+
+def put(path,value):
+    with path.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+
+
+def owner(h,label,items):
+    result=h.owner_check(label,items)
+    rows=h.fd_records((OUT/(label+'-lsof.stdout')).read_text())
+    roots=[str(Path(x['path']).parent) for x in items]
+    matches=[r for r in rows if r['pid']!=os.getpid() and r['fd'] in ('cwd','rtd')
+             and r.get('n','').startswith(str(E))
+             and any(root==r['n'] or root.startswith(r['n'].rstrip('/')+'/') for root in roots)]
+    require(not matches,'foreign E46 candidate ancestor cwd/root owner')
+    result['e46_candidate_cwd_rtd_matches']=matches
+    output,pid_receipt=h.raw(label+'-original-pids',['/bin/ps','-p','49958,49989','-o','pid=,lstart=,comm='],(1,))
+    require(output=='','old E46 runner/Make PID exists or reused; separate review required')
+    result['original_runner_make_pid_absence']=pid_receipt
+    return result
+
+
+def main():
+    require(sha(HELPER)==HELPER_SHA,'read-only verifier changed')
+    spec=importlib.util.spec_from_file_location('readonly_leaf_verifier',HELPER);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);h.OUT=OUT
+    before=read(FULL/'snapshot-before.json');after=read(FULL/'snapshot-after.json');started=read(FULL/'started.json');result=read(FULL/'result.json')
+    require(before==after and result['checkout_and_index_identical'] is True and result['exit_code']==0
+            and result['interruption'] is None and result['complete_ordered_portable_and_live_summaries'] is True,
+            'original full E46 not naturally completed/frozen')
+    require(before['head']==started['qualified_local_head']==TESTED_HEAD and before['checkout_clean'] is False
+            and started['runner_pid']==49958 and started['make_pid']==49989,'old tested-head/lifecycle facts differ')
+    require(result['native_fixture_directories']==[str(TMP.parent/'pytest-2/test_frozen_ignition_clock_ori0')],
+            'native original fixture namespace differs')
+    require(read(E/'publication-01.json')['head']==PUBLISHED,'old published source head differs')
+    historical=[]
+    for i,relative in enumerate(SOURCES,1):
+        prefix=OUT/f'historical-source-{i:02d}';p=read(prefix.with_suffix('.process.json'));source=prefix.with_suffix('.stdout')
+        require(p['raw_wait_status']==p['returncode']==0 and not prefix.with_suffix('.stderr').read_bytes(), 'historical source GET failed')
+        require(p['argv']==['/usr/bin/git','--no-optional-locks','-C',str(R),'show',PUBLISHED+':'+relative]
+                and sha(source)==before['files'][relative], 'actual historical published source differs from tested snapshot')
+        historical.append({'relative':relative,'frozen_sha256':before['files'][relative],
+                           'source':h.descriptor(source),'source_process':h.descriptor(prefix.with_suffix('.process.json')),
+                           'source_published_head':PUBLISHED,'tested_head':TESTED_HEAD})
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',
+               R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json',
+               R/'docs/adr/experiments/0458-qualification.json',R/'docs/adr/experiments/0458-qualification/suite-summary.json']
+    pins=[h.descriptor(p) for p in protected]
+    paths=[TMP/case/'repo/controls.tar.gz' for case in CASES]
+    require(len(paths)==len(set(paths))==38,'wrong exact portable namespace')
+    ownership_before=owner(h,'ownership-before',[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths])
+    anchors={};groups=[]
+    raw_keep=[FULL/n for n in ('snapshot-before.json','snapshot-after.json','started.json','result.json','complete.json','make.stdout','make.stderr','observer.py')]+[E/'publication-01.json']
+    for name in ANCHORS:
+        path=TMP/name/'repo/controls.tar.gz';item=h.checked_file(path);q=read(path.parent/'qualification.json')
+        require(q['controlled_evidence']['parts']==[{'path':'controls.tar.gz','bytes':item['bytes'],'sha256':item['sha256']}], 'actual retained module archive descriptor differs')
+        anchors[name]=item
+        groups.append({'generation':'e46-recovery-20261228/qualification-pytest-01/pytest-1','generation_root':str(E),
+                       'pytest_root':str(TMP),'anchor_name':name,'anchor_keep':item,'frozen_head':TESTED_HEAD,
+                       'published_source_head':PUBLISHED,'tested_checkout_clean':False,
+                       'lifecycle_and_template_metadata_keep':[h.descriptor(p) for p in raw_keep+[path.parent/'fixture.json',path.parent/'qualification.json']],
+                       'status':'actual full02 Make exit0; before==after; tested dirty historical head distinct from later published exact source bytes',
+                       'no_scientific_qualification_authority_claimed':True})
+    candidates=[]
+    for case,path in zip(CASES,paths):
+        item=h.checked_file(path);match=next((x for x in anchors.values() if x['bytes']==item['bytes'] and x['sha256']==item['sha256']),None)
+        require(match is not None and item['bytes']==523782749,'archive differs from every actual preserved module anchor')
+        require(read(path.parent/'qualification.json')['controlled_evidence']['parts']==[{'path':'controls.tar.gz','bytes':item['bytes'],'sha256':item['sha256']}], 'candidate archive descriptor differs')
+        require((item['device'],item['inode'])!=(match['device'],match['inode']),'archive hardlinks retained anchor')
+        s=path.parent.lstat();require(s.st_uid==os.geteuid() and path.parent.is_dir() and not path.parent.is_symlink(),'foreign or symlink repository')
+        keep=[path.parent/n for n in ('fixture.json','qualification.json','committed-qualification.json')]
+        candidates.append({'path':str(path),'generation':'e46-recovery-20261228/qualification-pytest-01/pytest-1',
+                           'case_relative_repo':case+'/repo','file':item,'restore_from':match['path'],
+                           'parent':{'path':str(path.parent),'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode&0o7777,'uid':s.st_uid},
+                           'neighbors_keep':[h.descriptor(p) for p in keep],
+                           'classification':'D/F: duplicate artificial archive in closed portable pytest-1; not science-01/run or native pytest-2; all unique neighboring case/claim/raw metadata preserved'})
+        print(json.dumps({'verified':str(path),'sha256':item['sha256']}),flush=True)
+    variants=[TMP/f'test_repinned_pack_still_requi{i}/repo/controls.tar.gz' for i in range(2)]
+    variants += [TMP/'test_authority_refusal_precede38/repo/controls.tar.gz']
+    variants_pins=[h.descriptor(p) for p in variants]
+    require(set(variants).isdisjoint(paths),'variant selected')
+    ownership_after=owner(h,'ownership-after',[c['file'] for c in candidates])
+    for item in list(anchors.values())+[c['file'] for c in candidates]:
+        s=Path(item['path']).lstat();require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==tuple(item[k] for k in ('device','inode','bytes','mtime_ns','mode','uid','gid')),'archive changed during proof')
+    for p,pin in zip(protected,pins):require(h.descriptor(p)==pin,'protected Q/suite/activeFull08 intent changed')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),
+          'source':h.descriptor(R/'tests/test_native_ignition_entry.py'),'source_roles':[h.descriptor(R/n) for n in SOURCES],
+          'historical_source_roles':historical,'preparer':h.descriptor(Path(__file__)),'read_only_shared_verifier':h.descriptor(HELPER),
+          'groups':groups,'candidates':candidates,'candidate_count':38,'logical_bytes':sum(c['file']['bytes'] for c in candidates),
+          'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),
+          'ownership_before':ownership_before,'ownership_after':ownership_after,'protected_q_and_intent':pins,
+          'excluded_pack_bytes_variants_keep':variants_pins,'cleanup_performed':False,'root_action_required':True,
+          'transitive_dependency_review_required_before_unlink':True,
+          'restore_recipe':'Copy the actual matching preserved anchor to each exact former leaf path with independent inode; restore original mode/mtime/xattrs and rehash. No neighboring source/case/claim/raw or original scientific/native fixture is selected.',
+          'preserve':['all3 actual module anchors','all2 repinned archive variants and actual damaged archive38','all neighboring case/qualification/raw/cancellation/claim metadata','E46 science-01 whole namespace and original native pytest-2 fixtures','all scientific ancestors/Q/native inputs/claims/canonical/support/activeFull08'],
+          'root_preconditions':['exact leaf dependency exclusion bound to plan','fresh host FD/cwd/owner/original PID absence','rehash actual anchors and candidate leaves with owned nofollow identity guards','root-owned leaf-only unlink and measured native df before/after'],
+          'limits':['Historical tested head16c was dirty and its exact snapshot is preserved; later published9e74 source blobs match tested byte hashes. These heads are not equated.','Original full result records waited exit0 without separate native birth/raw_wait fields; no missing facts are invented.','Visible host lsof scope is not universal privileged visibility; APFS physical reclaim is not promised.']}
+    put(OUT/'plan.json',plan);print(json.dumps({'plan':h.descriptor(OUT/'plan.json'),'candidate_count':38,'logical_bytes':plan['logical_bytes'],'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':main()

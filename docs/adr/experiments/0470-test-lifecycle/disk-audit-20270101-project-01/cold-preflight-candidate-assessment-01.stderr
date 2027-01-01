@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/assess-cold-preflight-candidates.py", line 171, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/assess-cold-preflight-candidates.py", line 123, in main
+    assert p.stat().st_size < 1_000_000
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

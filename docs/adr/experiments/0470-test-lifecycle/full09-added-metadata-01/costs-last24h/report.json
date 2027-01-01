@@ -1,0 +1,508 @@
+{
+  "category_accounting_limits": {
+    "documentation": "Human/agent editing time was not timed by these fixed receipts; unknown.",
+    "hashing_and_copying": "Selected complete recorder durations shown, including mixed-purpose recovery/retention. No invented hash-versus-copy split or exclusive total.",
+    "independent_reviews": "No exhaustive timed inventory or exclusive UTC union is available; no measured total is asserted.",
+    "qualification": "Four exact UTC control intervals are merged. Monotonic result elapsed additionally includes the after-snapshot and differs in clock scope.",
+    "science": "Zero overlap for these three inspected campaign workers; not an exhaustive host-wide scientific process census.",
+    "unit_tests": "Seven pytest sessions inside four full runs plus one individually measured focused sample. Session totals are nested, not additional wall time.",
+    "waiting": "Only two recorded OS sleep subintervals are quantified. Unallocated time is not classified as idle or waiting."
+  },
+  "full_qualifications": [
+    {
+      "exit_time_ns": 1798768823510152000,
+      "frozen_checkout": true,
+      "generation": "numerical-ci-qualification-20261231-05",
+      "make_exit_code": 2,
+      "make_raw_wait_status": 512,
+      "make_wait4_cpu_s": 14343.487656,
+      "maximum_rss_bytes": 2340945920,
+      "owner_completion_utc": "2027-01-01T02:00:35.472240+00:00",
+      "owner_success": false,
+      "power_released": true,
+      "pytest_sessions": [
+        {
+          "pytest_reported_elapsed_s": 14445.6,
+          "summary": "8 failed, 12801 passed, 53 skipped, 532 deselected, 72 errors in 14445.60s (4:00:45)"
+        }
+      ],
+      "qualification_success": false,
+      "result_monotonic_elapsed_s": 14462.648395666998,
+      "start_time_ns": 1798753327061714000,
+      "start_utc": "2026-12-31T21:42:07.061714+00:00",
+      "utc_control_interval_s": 15496.448437929153,
+      "workload_exit_utc": "2027-01-01T02:00:23.510152+00:00"
+    },
+    {
+      "exit_time_ns": 1798784757765684000,
+      "frozen_checkout": true,
+      "generation": "numerical-ci-qualification-20261231-06",
+      "make_exit_code": 0,
+      "make_raw_wait_status": 0,
+      "make_wait4_cpu_s": 12270.404029000001,
+      "maximum_rss_bytes": 1867415552,
+      "owner_completion_utc": "2027-01-01T06:26:08.452357+00:00",
+      "owner_success": true,
+      "power_released": true,
+      "pytest_sessions": [
+        {
+          "pytest_reported_elapsed_s": 11079.21,
+          "summary": "12896 passed, 53 skipped, 532 deselected in 11079.21s (3:04:39)"
+        },
+        {
+          "pytest_reported_elapsed_s": 1234.93,
+          "summary": "532 passed, 12949 deselected in 1234.93s (0:20:34)"
+        }
+      ],
+      "qualification_success": true,
+      "result_monotonic_elapsed_s": 12350.609510207985,
+      "start_time_ns": 1798771557595439000,
+      "start_utc": "2027-01-01T02:45:57.595439+00:00",
+      "utc_control_interval_s": 13200.170244693756,
+      "workload_exit_utc": "2027-01-01T06:25:57.765684+00:00"
+    },
+    {
+      "exit_time_ns": 1798809861641890000,
+      "frozen_checkout": false,
+      "generation": "numerical-ci-qualification-20270101-08",
+      "make_exit_code": 0,
+      "make_raw_wait_status": 0,
+      "make_wait4_cpu_s": 11907.016255,
+      "maximum_rss_bytes": 1692483584,
+      "owner_completion_utc": "2027-01-01T13:24:33.300291+00:00",
+      "owner_success": false,
+      "power_released": true,
+      "pytest_sessions": [
+        {
+          "pytest_reported_elapsed_s": 10988.68,
+          "summary": "12904 passed, 53 skipped, 532 deselected in 10988.68s (3:03:08)"
+        },
+        {
+          "pytest_reported_elapsed_s": 1298.81,
+          "summary": "532 passed, 12957 deselected in 1298.81s (0:21:38)"
+        }
+      ],
+      "qualification_success": false,
+      "result_monotonic_elapsed_s": 12327.835384124977,
+      "start_time_ns": 1798797545186304000,
+      "start_utc": "2027-01-01T09:59:05.186304+00:00",
+      "utc_control_interval_s": 12316.455585956573,
+      "workload_exit_utc": "2027-01-01T13:24:21.641890+00:00"
+    },
+    {
+      "exit_time_ns": 1798825864507279000,
+      "frozen_checkout": true,
+      "generation": "numerical-ci-qualification-20270101-09",
+      "make_exit_code": 0,
+      "make_raw_wait_status": 0,
+      "make_wait4_cpu_s": 11575.235544000001,
+      "maximum_rss_bytes": 1595998208,
+      "owner_completion_utc": "2027-01-01T17:51:15.797931+00:00",
+      "owner_success": true,
+      "power_released": true,
+      "pytest_sessions": [
+        {
+          "pytest_reported_elapsed_s": 10872.46,
+          "summary": "12904 passed, 53 skipped, 532 deselected in 10872.46s (3:01:12)"
+        },
+        {
+          "pytest_reported_elapsed_s": 1279.29,
+          "summary": "532 passed, 12957 deselected in 1279.29s (0:21:19)"
+        }
+      ],
+      "qualification_success": true,
+      "result_monotonic_elapsed_s": 12190.170201083994,
+      "start_time_ns": 1798813685278862000,
+      "start_utc": "2027-01-01T14:28:05.278862+00:00",
+      "utc_control_interval_s": 12179.228417158127,
+      "workload_exit_utc": "2027-01-01T17:51:04.507279+00:00"
+    }
+  ],
+  "limitations": [
+    "No nested observer/wrapper/recorder CPU or elapsed value is added to its descendant Make value.",
+    "UTC start/exit fields bound observed Make process lifetime; wait4 CPU is a different resource measure.",
+    "Result elapsed_s is monotonic, measured around Make wait plus after-snapshot before result construction; it is not exact UTC lifetime.",
+    "Individual recorder samples lack absolute execution timestamps; their durations are disclosed individually, not summed or assigned exclusive portions of the24h window.",
+    "No file birth/mtime proxy is used as an exact execution timestamp.",
+    "The unallocated residual includes other work and gaps; it does not prove a hang, inactivity, or review overhead.",
+    "No scientific payload, archive payload, large model JSON, new test, qualification, project API, native integration or mutation was performed."
+  ],
+  "make_wait4_cpu_s_total_four_disjoint_make_processes": 50096.143484,
+  "measured_qualification_utc_union_24h": {
+    "intervals": [
+      {
+        "end_utc": "2027-01-01T02:00:23.510152+00:00",
+        "seconds": 15496.448437929153,
+        "start_utc": "2026-12-31T21:42:07.061714+00:00"
+      },
+      {
+        "end_utc": "2027-01-01T06:25:57.765684+00:00",
+        "seconds": 13200.170244693756,
+        "start_utc": "2027-01-01T02:45:57.595439+00:00"
+      },
+      {
+        "end_utc": "2027-01-01T13:24:21.641890+00:00",
+        "seconds": 12316.455585956573,
+        "start_utc": "2027-01-01T09:59:05.186304+00:00"
+      },
+      {
+        "end_utc": "2027-01-01T17:51:04.507279+00:00",
+        "seconds": 12179.228417158127,
+        "start_utc": "2027-01-01T14:28:05.278862+00:00"
+      }
+    ],
+    "seconds": 53192.30268573761
+  },
+  "measured_qualification_utc_union_last10h": {
+    "intervals": [
+      {
+        "end_utc": "2027-01-01T13:24:21.641890+00:00",
+        "seconds": 12316.455585956573,
+        "start_utc": "2027-01-01T09:59:05.186304+00:00"
+      },
+      {
+        "end_utc": "2027-01-01T17:51:04.507279+00:00",
+        "seconds": 12179.228417158127,
+        "start_utc": "2027-01-01T14:28:05.278862+00:00"
+      }
+    ],
+    "seconds": 24495.6840031147
+  },
+  "nested_pytest_NOT_added_to_qualification_total": true,
+  "nested_pytest_reported_elapsed_s_total": 51198.979999999996,
+  "nested_pytest_session_count": 7,
+  "not_allocated_by_exact_workload_intervals_24h_s": 33207.69731426239,
+  "not_allocated_by_exact_workload_intervals_last10h_s": 11504.3159968853,
+  "raw_receipt_operation_samples_NOT_summed_into_wall_union": [
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/retain-e47.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retention-config.final.json"
+      ],
+      "cpu_s": 558.717343,
+      "elapsed_s": 575.6209687920054,
+      "not_added_to_wall_union": true,
+      "operation": "qualification cold retention",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 767,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-06/retainer-process.process.json",
+        "sha256": "47510148c70044583bc98e37cdac8f96ed021086f6af83b5bf4fb28eed745e98"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json"
+      ],
+      "cpu_s": 90.450869,
+      "elapsed_s": 104.63683079101611,
+      "not_added_to_wall_union": true,
+      "operation": "failed cold retention attempt01",
+      "raw_wait_status": 256,
+      "receipt": {
+        "bytes": 769,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process.process.json",
+        "sha256": "7837986a25d25c43fc7ea218c9eb44ec0b3756ecdbdc4157724adc08eaa59c21"
+      },
+      "returncode": 1
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json"
+      ],
+      "cpu_s": 6.046413,
+      "elapsed_s": 8.213142208987847,
+      "not_added_to_wall_union": true,
+      "operation": "failed cold retention attempt02",
+      "raw_wait_status": 256,
+      "receipt": {
+        "bytes": 766,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-02.process.json",
+        "sha256": "af804e94f35aa38ef03b614100c045577f40e18b4c4fee9e993747ee2561420f"
+      },
+      "returncode": 1
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/test_immutable_test_template.py",
+        "-q",
+        "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/pytest"
+      ],
+      "cpu_s": 0.727622,
+      "elapsed_s": 0.8585692500055302,
+      "not_added_to_wall_union": true,
+      "operation": "focused pytest after errno-ID fix",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 720,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/focused-01.process.json",
+        "sha256": "b6289e9fd888ac364aefc0369c532df362f2e0a9c358c89d4b557c38aaefde32"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-B",
+        "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+        "collect",
+        "--output",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections"
+      ],
+      "cpu_s": 16.740501000000002,
+      "elapsed_s": 17.423822916985955,
+      "not_added_to_wall_union": true,
+      "operation": "four genuine collections after errno-ID fix",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 735,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collect-01.process.json",
+        "sha256": "369feb82b3250a01b896d418a5479f273f22759723e1bbad57d9229a31c633e8"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+        "check",
+        "tests/test_immutable_test_template.py"
+      ],
+      "cpu_s": 0.019972,
+      "elapsed_s": 0.06333770797937177,
+      "not_added_to_wall_union": true,
+      "operation": "focused Ruff after errno-ID fix",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 577,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/ruff-01.process.json",
+        "sha256": "2b574aa4be137c253db5c84157ab0c0d27e607fdcba5f47bb2c36142343960d8"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/usr/bin/nice",
+        "-n",
+        "10",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-native-recovery-preparation-01/verify-recovery.py",
+        "--config",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-native-recovery-preparation-01/inputs.pending.json",
+        "--config-sha256",
+        "296fea7379ce2960206c80b63b3a8891c6e0a7479c27a2c14d4811a105da8094",
+        "--output",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-native-recovery-actual-01"
+      ],
+      "cpu_s": 150.68299000000002,
+      "elapsed_s": 201.13856220801244,
+      "not_added_to_wall_union": true,
+      "operation": "streamed native archive/member recovery proof",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 1058,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-native-recovery-actual-command-01.process.json",
+        "sha256": "a28ac9bef3a3c3ad8b22be5f65299bb2cbec9a5a9b9ac9aae4aff2f20475440e"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-executor-preparation-01/cleanup.py",
+        "--output",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01",
+        "--execute"
+      ],
+      "cpu_s": 10.218186,
+      "elapsed_s": 11.42057487499551,
+      "not_added_to_wall_union": true,
+      "operation": "26 closed synthetic consumer cleanup",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 790,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-command-01.process.json",
+        "sha256": "ae3fb64d8b66e0d9e8277e4de17e427bef1603e04b10cce26ea1d49b85aec611"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py"
+      ],
+      "cpu_s": 3.1091219999999997,
+      "elapsed_s": 3.735232625011122,
+      "not_added_to_wall_union": true,
+      "operation": "cache quarantine attempt01",
+      "raw_wait_status": 256,
+      "receipt": {
+        "bytes": 644,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.process.json",
+        "sha256": "754c511b3fb521cf74ce9d6327e6ff14f40bbe76fac78c7c3f9bf3df408dab03"
+      },
+      "returncode": 1
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-03.py"
+      ],
+      "cpu_s": 3.112878,
+      "elapsed_s": 3.371172083017882,
+      "not_added_to_wall_union": true,
+      "operation": "cache quarantine attempt02",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 632,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-02.process.json",
+        "sha256": "aa68b3e2e484c1b6020c2508407548b0a1d3ae0c08f056a827c96e724ee0c6cf"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py"
+      ],
+      "cpu_s": 21.076121,
+      "elapsed_s": 45.21606987499399,
+      "not_added_to_wall_union": true,
+      "operation": "combined61 cache quarantine",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 633,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-03.process.json",
+        "sha256": "0ebbc85dceec4ad392db4e887c59e95b963cfedbe1fe0c8ed0dcc99e2fd332a6"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/source-check.py"
+      ],
+      "cpu_s": 0.025679,
+      "elapsed_s": 0.04340025002602488,
+      "not_added_to_wall_union": true,
+      "operation": "finite combined-source AST/core check",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 656,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/source-check-01.process.json",
+        "sha256": "a6e0f6becb6b7d7f95bf278452ff711fae7342a5f32199f78ddc099589d3c5bd"
+      },
+      "returncode": 0
+    },
+    {
+      "absolute_execution_interval_in_receipt": null,
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/e46-original-namespace-cache-diagnosis-01/compare-names.py"
+      ],
+      "cpu_s": 4.385138,
+      "elapsed_s": 6.169802541990066,
+      "not_added_to_wall_union": true,
+      "operation": "E46 original-manifest and names-only diagnosis",
+      "raw_wait_status": 0,
+      "receipt": {
+        "bytes": 652,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/e46-original-namespace-cache-diagnosis-01/names-comparison-01.process.json",
+        "sha256": "a4a2a04ae4b5ee96e3230618dc1f972fb7306234302dbac9f68dd04b0ac85f83"
+      },
+      "returncode": 0
+    }
+  ],
+  "recorded_OS_sleep_subintervals_NOT_added_to_wall_union": [
+    {
+      "end_recorded": "2027-01-01 03:51:22.270073+0400",
+      "generation": "full05-observation-gap-independent-review-01",
+      "scope": "Recorded OS sleep inside an already-counted full workload interval; not additional elapsed time.",
+      "seconds": 1045.344588,
+      "start_recorded": "2027-01-01 03:33:56.925485+0400"
+    },
+    {
+      "end_recorded": "2027-01-01 07:48:08.405222+0400",
+      "generation": "full06-observation-gap-independent-review-01",
+      "scope": "Recorded OS sleep inside an already-counted full workload interval; not additional elapsed time.",
+      "seconds": 860.02537,
+      "start_recorded": "2027-01-01 07:33:48.379852+0400"
+    }
+  ],
+  "repeat_counts_and_limits": {
+    "all_other_repeated_checks": "Not exhaustively enumerated by this deliberately bounded report.",
+    "base09": "Two immutable failed cold-retainer receipts:104.636830791s and8.213142209s. These are not repeated physical integrations.",
+    "failed_full05": "Make2; failed portable suite. Existing failure investigation identifies storage exhaustion. No live suite ran.",
+    "failed_full08": "Both pytest suites passed and Make0, but strict frozen_checkout=false; result is not qualification success.",
+    "full07": "No workload interval included; historical preparation was never launched according to parent operational evidence.",
+    "full09": "Genuine full success with frozen_checkout=true, retained as valid; no new full rerun is included or requested by this report.",
+    "full_workloads_started_and_completed_in_window": 4,
+    "make_exit0_count": 3,
+    "strict_full_success_count": 2
+  },
+  "result_monotonic_elapsed_s_total_four_disjoint_full_runs": 51331.263491083955,
+  "schema": "ariadna-fixed-receipt-last24h-cost-report-v1",
+  "science_workers_checked": [
+    {
+      "end_utc": "2026-12-29T23:38:28.627217+00:00",
+      "overlap_with_24h_window_s": 0,
+      "run": "first-01",
+      "scope": "Entire scientific worker including custody/preparation; not isolated physical solver time.",
+      "start_utc": "2026-12-29T23:13:54.029865+00:00",
+      "worker_control_interval_s": 1474.5973517894745
+    },
+    {
+      "end_utc": "2026-12-30T09:24:20.334813+00:00",
+      "overlap_with_24h_window_s": 0,
+      "run": "scoped-01",
+      "scope": "Entire scientific worker including custody/preparation; not isolated physical solver time.",
+      "start_utc": "2026-12-30T08:58:04.008453+00:00",
+      "worker_control_interval_s": 1576.3263597488403
+    },
+    {
+      "end_utc": "2026-12-31T12:34:30.598080+00:00",
+      "overlap_with_24h_window_s": 0,
+      "run": "pareto-01",
+      "scope": "Entire scientific worker including custody/preparation; not isolated physical solver time.",
+      "start_utc": "2026-12-31T12:01:47.311644+00:00",
+      "worker_control_interval_s": 1963.2864360809326
+    }
+  ],
+  "window": {
+    "end_basis": "clock__curr_time actual observation 2027-01-01 18:39:24 UTC",
+    "end_utc": "2027-01-01T18:39:24+00:00",
+    "last10h_start_utc": "2027-01-01T08:39:24+00:00",
+    "start_utc": "2026-12-31T18:39:24+00:00"
+  }
+}

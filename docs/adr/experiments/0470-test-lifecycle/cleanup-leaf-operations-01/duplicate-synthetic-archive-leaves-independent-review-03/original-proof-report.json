@@ -1,0 +1,75 @@
+{
+  "schema": "ariadna-closed-cow-proof-after-explicit-leaf-transition-v1",
+  "reviewed": true,
+  "passed": true,
+  "original_canonical_proof_files_rehashed": 274,
+  "original_canonical_proof_bytes_rehashed": 2365820,
+  "frozen_basis": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/before.json",
+    "sha256": "0b348b07e2e93e370a05bdd56f083e049d1f663c7d8a034434c6140807af6673"
+  },
+  "six_original_saved_resource_results": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-01/control-01/result.json",
+      "sha256": "f828966d1c1153f8f202b9a0e495f7813dde21046cc588c9e74adb703201a401",
+      "bytes": 7421,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-01/control-process-01.process.json",
+        "sha256": "f03918833b17d20cb914716d0a13107648fdf9192b989701e821498920524985"
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-01/bulk-01/result.json",
+      "sha256": "49f80d227b3fb0f47c6d1a9d0ab044e62b126ccd0d2cd527ff94156a7935e866",
+      "bytes": 9724,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-01/bulk-process-01.process.json",
+        "sha256": "cf736a05c0fd591a7e050fd38758065a19ee0ae8bbb4ad09f890c3edea33bda1"
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-02/control-01/result.json",
+      "sha256": "39f692c136abd28e691018921cc74ec796a1e37ce5ed2c1b7ce6d3993da982aa",
+      "bytes": 17769,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-02/control-process-01.process.json",
+        "sha256": "2603ced704b6fd410c746c67e1646e5d7bb45c9cddb62920d44c5eba60b0a26d"
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-02/bulk-01/result.json",
+      "sha256": "38489a3676df932c694f84c361963b2726d97cb73e776cf80ab2e7bcf9821150",
+      "bytes": 26077,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full03-temp-archive-assessment-01/cohort-02/bulk-process-01.process.json",
+        "sha256": "ebbb1e0fa819684d9160fb43e7acdb86d109dc4be055930d488c04779ab28b15"
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-01/result.json",
+      "sha256": "70aec4a6688445d6c18a4109d23d99728681eef63762c6a5c8249fc0a49e6ad7",
+      "bytes": 9724,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-01/bulk-process-01.process.json",
+        "sha256": "0a9884fba2de5dad53357206c5cd766ecd7f4d39d8e1b04e4282aa546c4c66c2"
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-01/result.json",
+      "sha256": "89169db9379b419e113b985f03f90022e3140819eda6cb424463d78a77ad021d",
+      "bytes": 26077,
+      "raw_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-closed-fixture-cow-preparation-01/cohort-02/bulk-process-01.process.json",
+        "sha256": "774d103ee14d36b218b89cf375102acbc5d29ac35128d9ab8952d9804513cd84"
+      }
+    }
+  ],
+  "explicit_cleanup_transition": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch03-actual-01/result.json",
+    "sha256": "14f568bdf1b1f7dccaa65b3a7af8ccbe24e39490bd30419183925480b0d129c5"
+  },
+  "interpretation": "Original saved completed empirical proof bytes remain unchanged. The later exact leaf cleanup is explicitly journaled. Old after_pins describe their historical time, not current presence after removal.",
+  "archive_payloads_rehashed": false,
+  "original_resource_helper_rerun": false,
+  "canonical_or_claim_mutation": false
+}

@@ -1,0 +1,17 @@
+{
+  "active_source": {
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+    "sha256": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4"
+  },
+  "canonical_writes": false,
+  "helper": {
+    "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6",
+    "source": "/Users/agrudin/dev/my/ariadna/tests/immutable_test_template.py"
+  },
+  "normalized_ast_equal_after_removing_that_keyword": true,
+  "only_change": "Remove the existing fallback parametrize ids keyword; keep the new actual-target regression.",
+  "witness_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/test_immutable_test_template.py",
+    "sha256": "22af4d4d7a418af1ebd7d5563e06e66d98a6a178decc54ce67ab2df133abd2be"
+  }
+}

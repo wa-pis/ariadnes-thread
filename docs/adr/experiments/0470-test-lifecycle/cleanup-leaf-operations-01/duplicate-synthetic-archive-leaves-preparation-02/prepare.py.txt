@@ -1,0 +1,123 @@
+"""Read-only proof of exact15 additional synthetic archive leaves. Never removes data."""
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R=Path('/Users/agrudin/dev/my/ariadna')
+OUT=Path(__file__).parent
+HELPER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+HELPER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+GENS=('numerical-ci-qualification-20261230-02','continuous-qualification-20261230','continuous-qualification-20261230-retry01','numerical-ci-qualification-20261230-03','numerical-ci-qualification-20261231-05')
+CASES=('continuation-complete-entry0','test_actual_cold_audit_refuses0','test_actual_cold_audit_refuses1')
+
+
+def require(value,message):
+    if not value:raise RuntimeError(message)
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        while block:=f.read(4*1024*1024):h.update(block)
+    return h.hexdigest()
+
+
+def put(path,value):
+    with path.open('x') as f:json.dump(value,f,sort_keys=True,indent=2);f.write('\n')
+
+
+def read(path):return json.loads(path.read_bytes())
+
+
+def extra_births(helper):
+    lib=ctypes.CDLL('/usr/lib/libproc.dylib',use_errno=True)
+    lib.proc_pidinfo.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_uint64,ctypes.c_void_p,ctypes.c_int]
+    lib.proc_pidinfo.restype=ctypes.c_int
+    require(ctypes.sizeof(helper.BSD)==136,'native process ABI mismatch')
+    rows=[]
+    for gen in GENS[-2:]:
+        c=read(B/gen/'owner-completion.json')
+        require(c['success'] is False and c['cancelled'] is False and c['power_assertion_released'] is True,'old failed generation not released')
+        for original in (c['native_owner'],c['controller'],*c['known'].values()):
+            value=helper.BSD();ctypes.set_errno(0)
+            count=lib.proc_pidinfo(original['pid'],3,0,ctypes.byref(value),136);error=ctypes.get_errno()
+            if count==136:
+                current=[int(value.start_sec),int(value.start_usec)]
+                require(current!=original['birth'] and current[0]>c['completed_time_ns']//1_000_000_000,'original or unexplained old process alive')
+                state='PID_reused_after_terminal'
+            else:
+                require(count==0 and error==3,'unknown native process query status')
+                current=None;state='ESRCH'
+            rows.append({'pid':original['pid'],'expected_birth':original['birth'],'current_birth':current,'generation':gen,'state':state})
+    return {'all_original_known_processes_absent':True,'rows':rows,'time_ns':time.time_ns()}
+
+
+def main():
+    require(sha(HELPER)==HELPER_SHA,'pinned verifier changed')
+    spec=importlib.util.spec_from_file_location('readonly_leaf_verifier',HELPER)
+    h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);h.OUT=OUT
+    require(h.digest(h.REC)==h.REC_SHA,'recorder changed')
+    source=R/'tests/test_e46_entry.py';require(sha(source)==h.SOURCE_SHA,'test source changed')
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json']
+    protected_pins=[h.descriptor(p) for p in protected]
+    paths=[B/g/'pytest/pytest-of-agrudin/pytest-0'/case/'repo/controls.tar.gz' for g in GENS for case in CASES]
+    provisional=[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths]
+    owners_before=h.owner_check('ownership-before',provisional)
+    extra_before=extra_births(h);put(OUT/'extra-births-before.json',extra_before)
+    groups=[];candidates=[]
+    for gen in GENS:
+        root=B/gen;before=read(root/'before.json')
+        require(before['files']['tests/test_e46_entry.py']['sha256']==h.SOURCE_SHA,'historical test source differs')
+        temporary=root/'pytest/pytest-of-agrudin/pytest-0'
+        anchor_path=temporary/'continuation-qualified-template0/repo/controls.tar.gz'
+        anchor=h.checked_file(anchor_path)
+        q=read(anchor_path.parent/'qualification.json');parts=q['controlled_evidence']['parts']
+        require(parts==[{'path':'controls.tar.gz','bytes':anchor['bytes'],'sha256':anchor['sha256']}],'retained anchor descriptor differs')
+        keep=[root/'before.json',anchor_path.parent/'qualification.json',anchor_path.parent/'fixture.json']
+        if gen in GENS[-2:]:
+            result=read(root/'result.json');c=read(root/'owner-completion.json')
+            require(result['exit_code']==2 and result['raw_wait_status']==512 and result['success'] is False,'unexpected old full result')
+            require(c['success'] is False and c['power_assertion_released'] is True,'old owner cleanup missing')
+            keep += [root/name for name in ('after.json','result.json','owner-completion.json','native-owner-terminal.json')]
+            status='failed native-owner full Make raw512/exit2; cleanup released'
+        else:
+            terminal=read(root/'supervisor/observer-exit.json')
+            expected=(15,-15) if gen.startswith('numerical-') else (512,2)
+            require((terminal['raw_wait_status'],terminal['returncode'])==expected,'unexpected historical observer terminal')
+            keep += [root/name for name in ('supervisor/observer-exit.json','supervisor/observer-start.json','supervisor/worker-spawn.json','child.json')]
+            status='interrupted raw15/-15' if gen.startswith('numerical-') else 'failed Make raw512/exit2'
+        groups.append({'generation':gen,'anchor_keep':anchor,'frozen_head':before['head'],'lifecycle_and_template_metadata_keep':[h.descriptor(p) for p in keep],'status':status,'no_successful_qualification_authority_claimed':True})
+        for case in CASES:
+            parent=temporary/case;repo=parent/'repo';path=repo/'controls.tar.gz'
+            require((parent/'cold.py').is_file() and (parent/'run/process.json').is_file(),'synthetic invocation provenance missing')
+            if case.startswith('continuation-'):require((parent/'run-audit.json').is_file(),'complete synthetic fixture receipt absent')
+            else:require(not (parent/'run-audit.json').exists(),'audit-refusal fixture unexpectedly admitted')
+            require(read(repo/'qualification.json')['controlled_evidence']['parts']==parts,'candidate archive descriptor differs')
+            item=h.checked_file(path)
+            require(item['bytes']==520022004 and item['sha256']==anchor['sha256'],'archive differs from retained original')
+            require((item['device'],item['inode'])!=(anchor['device'],anchor['inode']),'archive shares retained anchor inode')
+            parent_stat=repo.lstat()
+            require(parent_stat.st_uid==os.geteuid() and repo.is_dir() and not repo.is_symlink(),'foreign or symlink repo')
+            keep_neighbors=[parent/'cold.py',repo/'fixture.json',repo/'qualification.json',repo/'committed-qualification.json',parent/'run/process.json',parent/'run/request.json']
+            if (parent/'run-audit.json').is_file():keep_neighbors.append(parent/'run-audit.json')
+            candidates.append({'path':str(path),'generation':gen,'case_name':case,'file':item,'parent':{'path':str(repo),'device':parent_stat.st_dev,'inode':parent_stat.st_ino,'mode':parent_stat.st_mode&0o7777,'uid':parent_stat.st_uid},'restore_from':str(anchor_path),'neighbors_keep':[h.descriptor(p) for p in keep_neighbors],'classification':'D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched'})
+            print(json.dumps({'verified':str(path),'sha256':item['sha256']}),flush=True)
+    owners_after=h.owner_check('ownership-after',[c['file'] for c in candidates])
+    extra_after=extra_births(h);put(OUT/'extra-births-after.json',extra_after)
+    for item in [g['anchor_keep'] for g in groups]+[c['file'] for c in candidates]:
+        s=Path(item['path']).lstat()
+        require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==tuple(item[k] for k in ('device','inode','bytes','mtime_ns','mode','uid','gid')),'archive changed during proof')
+    for p,pin in zip(protected,protected_pins):
+        require(h.descriptor(p)==pin,'protected Q/intent changed')
+        require(all(c['path'] not in p.read_text() for c in candidates),'protected Q directly references candidate')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),'source':h.descriptor(source),'preparer':h.descriptor(Path(__file__)),'read_only_shared_verifier':h.descriptor(HELPER),'groups':groups,'candidates':candidates,'candidate_count':15,'logical_bytes':sum(c['file']['bytes'] for c in candidates),'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),'ownership_before':owners_before,'ownership_after':owners_after,'extra_births_before':h.descriptor(OUT/'extra-births-before.json'),'extra_births_after':h.descriptor(OUT/'extra-births-after.json'),'protected_q_and_intent':protected_pins,'cleanup_performed':False,'root_action_required':True,'transitive_dependency_review_required_before_unlink':True,'restore_recipe':'Copy the generation-specific existing matching archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. All original run/diagnostic files remain in place.','preserve':['all five actual template anchors','all neighboring JSON/logs/wrappers and synthetic run trees','all scientific ancestors/Q/claims/receipts','Full02 pytest-3 and Full04/06 qualified native fixtures','all canonical/support/active Full08 paths'],'root_preconditions':['exact leaf dependency exclusion bound to this plan','fresh actual native-host open-FD/cwd and old native process-birth checks','rehash actual retained anchors and candidate files before unlink','owned nofollow parent/file identity and metadata guards','leaf-only unlink; no tree deletion; measure actual df before and after']}
+    put(OUT/'plan.json',plan)
+    print(json.dumps({'plan':h.descriptor(OUT/'plan.json'),'candidate_count':15,'logical_bytes':plan['logical_bytes'],'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':main()

@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py", line 727, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py", line 598, in main
+    cold_root, seed_root, actual_seed, proposal_path = successor_inputs(repo, full, config, inventory, boundary, bundle)
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py", line 508, in successor_inputs
+    store, initial = boundary.store(readonly, repo, bundle, base, boundary.archive(repo), None,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py", line 160, in store
+    parent = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py", line 139, in parent_store
+    older = NativeBoundary.parent_store(Path(lineage["parent_run"]), repo, bundle, archive,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py", line 141, in parent_store
+    return seed.open_seed(parent_root, bundle, parent_base, archive, None, repo=repo,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py", line 322, in open_seed
+    return SeededObservations(root, bundle, base, archive, manifest, repo=repo,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py", line 217, in __init__
+    super().__init__(root, rebound, base, archive, manifest, repo=repo,
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py", line 225, in __init__
+    require([path.name for path in paths] == [f"case-{i:08d}" for i in range(len(paths))],
+  File "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e37/inputs.py", line 34, in require
+    raise ValueError(f"E37: {message}")
+ValueError: E37: E46 observation dispatch inventory is not canonical and contiguous

@@ -1,0 +1,51 @@
+{
+  "admission": {
+    "bytes": 2935,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-01/admission.json",
+    "sha256": "79ae35c423c60343f64ef9e6d9aeaa336c23a76aadb09f2ddc80ef4b1f2ab8fc"
+  },
+  "capacity_scope": "actual native host df; concurrent APFS/COW/system changes may contribute; logical bytes are not guaranteed exclusive allocation",
+  "cleanup_performed": false,
+  "completed_time_ns": 1798799058536058000,
+  "dependency_review": {
+    "bytes": 6470,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json",
+    "sha256": "fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d"
+  },
+  "df_after_available_bytes": 58230378496,
+  "df_after_raw": {
+    "bytes": 546,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-01/df-after.process.json",
+    "sha256": "e8c4cdb81b80c2c80a527e12cd131ce3e8c2d57de44885703d0b522bfb8f5ec2"
+  },
+  "df_before_available_bytes": 58233954304,
+  "logical_bytes_unlinked": 0,
+  "mode": "dry-run",
+  "observed_net_available_delta_bytes": -3575808,
+  "ownership_after": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-01/admission-after-known-births.json",
+      "sha256": "33aaf5f5e5c91b1eef500824cf80390e64bf9b15129e84869532045ae3af41cf"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-dryrun-01/admission-after-lsof.process.json",
+      "sha256": "bd5515f55b3d6ee16c0131770910b845690b8dd9d3b440074192ebb6cb66916e"
+    }
+  },
+  "plan": {
+    "bytes": 76776,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+    "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60"
+  },
+  "preserved_all_neighbor_descriptors": true,
+  "preserved_anchors": 5,
+  "recovery": "generation-specific original archive anchors remain present; restore exact leaf path from anchor then apply recorded mode/mtime/xattrs and rehash",
+  "removed": [],
+  "removed_count": 0,
+  "schema": "ariadna-exact15-archive-leaf-cleanup-result-v1",
+  "success": true
+}

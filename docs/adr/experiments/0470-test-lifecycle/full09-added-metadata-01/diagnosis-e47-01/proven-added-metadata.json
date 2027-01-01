@@ -1,0 +1,477 @@
+{
+  "actual_diagnosis_process": {
+    "bytes": 644,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/diagnose-01.process.json",
+    "sha256": "c93ec4a5f013654837f04350e19ad0f229134c01701bcefda5148a3c57aa4ad3"
+  },
+  "all_original_case_names_present": true,
+  "all_original_scientific_file_names_present": true,
+  "automatic_quarantine_or_retry_authorized": false,
+  "cause_or_actor": null,
+  "diagnosis_report": {
+    "bytes": 52819,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/report.json",
+    "sha256": "1849c1a006bcfba974204e913621aa8d7e73d934f59217898d200e2da868aaf5"
+  },
+  "mutation_performed": false,
+  "not_proven_by_exhaustive_owner_map_and_excluded": [
+    {
+      "identity": {
+        "ctime_ns": 1798826654191117189,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128646,
+        "mode": 33188,
+        "mtime_ns": 1798826654191117189,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": false,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/.DS_Store",
+      "proof_scope": "metadata-only, no exhaustive owner-map claim",
+      "relative_to_owner": ".DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654168203064,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128632,
+        "mode": 33188,
+        "mtime_ns": 1798826654168203064,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": false,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/.DS_Store",
+      "proof_scope": "metadata-only, no exhaustive owner-map claim",
+      "relative_to_owner": ".DS_Store"
+    }
+  ],
+  "original_outer64_map": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto01-cold-independent-review-01/outer-owner-files.json",
+    "sha256": "652f37462be2bfcdd38036f51e6cddd71a66b46a128398a3b15a821c7d875a4d"
+  },
+  "original_run_map_descriptors": {
+    "first-01": {
+      "after_digest_only": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/after.json",
+        "sha256": "5596bb6d24dfc13b7308c3c958fbd46f68f6c9ff587ea9deadf9ca7066c5d899"
+      },
+      "before": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/before.json",
+        "sha256": "5596bb6d24dfc13b7308c3c958fbd46f68f6c9ff587ea9deadf9ca7066c5d899"
+      },
+      "ds_store_absent_from_original_exhaustive_map": true,
+      "files": 52804,
+      "original_case_names": [
+        "case-00000000",
+        "case-00000001"
+      ],
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/parent-check-01/receipt.json",
+        "sha256": "69adec6852817d1a5c7d309b79527bb859959b9bc9517dac579d19bbaa26883c"
+      }
+    },
+    "pareto-01": {
+      "after_digest_only": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/after.json",
+        "sha256": "ff646ff0e0058612154028a16db6c9e160286bec7c81307a31bbcb3e63225bb3"
+      },
+      "before": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/before.json",
+        "sha256": "ff646ff0e0058612154028a16db6c9e160286bec7c81307a31bbcb3e63225bb3"
+      },
+      "ds_store_absent_from_original_exhaustive_map": true,
+      "files": 52807,
+      "original_case_names": [
+        "case-00000000",
+        "case-00000001"
+      ],
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/parent-check-01/receipt.json",
+        "sha256": "0c32d7de019a5f97de7ad22f5e3c3b48b250adc9c407000b343f9f6c987992a7"
+      }
+    },
+    "scoped-01": {
+      "after_digest_only": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/after.json",
+        "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+      },
+      "before": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/before.json",
+        "sha256": "e75d9abe91880cbbf4f5722c406fbd27e1940c6057b8086b715f994a0d10da25"
+      },
+      "ds_store_absent_from_original_exhaustive_map": true,
+      "files": 26462,
+      "original_case_names": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011"
+      ],
+      "receipt": {
+        "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/parent-check-01/receipt.json",
+        "sha256": "047cb876637c5d084c2b9962361213467de39dced81d4a91363cb634f58189ad"
+      }
+    }
+  },
+  "proven_nonmember_count": 16,
+  "proven_nonmember_stat_bytes": 98368,
+  "proven_nonmembers": [
+    {
+      "identity": {
+        "ctime_ns": 1798826654191329691,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128652,
+        "mode": 33188,
+        "mtime_ns": 1798826654191329691,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654172495395,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127655,
+        "mode": 33188,
+        "mtime_ns": 1798826654172495395,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826418993745616,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128635,
+        "mode": 33188,
+        "mtime_ns": 1798826418993745616,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000001/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000001/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826367469037400,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127657,
+        "mode": 33188,
+        "mtime_ns": 1798826367469037400,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000001/left/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000001/left/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826362455336963,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127555,
+        "mode": 33188,
+        "mtime_ns": 1798826362455336963,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/left/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000000/left/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654185623598,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128633,
+        "mode": 33188,
+        "mtime_ns": 1798826654185623598,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654185840849,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128634,
+        "mode": 33188,
+        "mtime_ns": 1798826654185840849,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826418996972729,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128636,
+        "mode": 33188,
+        "mtime_ns": 1798826418996972729,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/case-00000000/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000000/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826367463750144,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127653,
+        "mode": 33188,
+        "mtime_ns": 1798826367463750144,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/case-00000000/left/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000000/left/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654189178463,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128637,
+        "mode": 33188,
+        "mtime_ns": 1798826654189178463,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": true,
+      "original_run_map_nonmember": false,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/.DS_Store",
+      "proof_scope": "original outer64 map",
+      "relative_to_owner": ".DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654190910437,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128638,
+        "mode": 33188,
+        "mtime_ns": 1798826654190910437,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826654185398845,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127651,
+        "mode": 33188,
+        "mtime_ns": 1798826654185398845,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826418980334786,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128630,
+        "mode": 33188,
+        "mtime_ns": 1798826418980334786,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000001/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000001/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826367461175787,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127650,
+        "mode": 33188,
+        "mtime_ns": 1798826367461175787,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000001/left/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000001/left/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826418983297938,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128631,
+        "mode": 33188,
+        "mtime_ns": 1798826418983297938,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000000/.DS_Store"
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798826367462842510,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127652,
+        "mode": 33188,
+        "mtime_ns": 1798826367462842510,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "original_outer64_map_nonmember": false,
+      "original_run_map_nonmember": true,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/left/.DS_Store",
+      "proof_scope": "exhaustive original run file map",
+      "relative_to_owner": "run/observations/case-00000000/left/.DS_Store"
+    }
+  ],
+  "root_operation_requirements": "Any separately authorized quarantine must revalidate exact nofollow regular inode/stat/uid/nlink and preserve full bytes+metadata with exclusive fsynced backup/journal before addressed unlink. This list is a saved names/metadata proof, not a current open-file or byte-recovery assertion.",
+  "run_name_comparisons": {
+    "first-01": {
+      "extra_current_file_names": [
+        ".DS_Store",
+        "observations/.DS_Store",
+        "observations/case-00000000/left/.DS_Store",
+        "observations/case-00000001/.DS_Store",
+        "observations/case-00000001/left/.DS_Store"
+      ],
+      "missing_original_file_names": [],
+      "owner": "/Users/agrudin/ariadna/e47-science-20261230/first-01",
+      "owner_directories_enumerated": 92,
+      "owner_links_or_other_types": [],
+      "owner_regular_files_enumerated": 53487,
+      "run_current_regular_files": 52809,
+      "sealed_original_regular_files": 52804
+    },
+    "pareto-01": {
+      "extra_current_file_names": [
+        ".DS_Store",
+        "observations/.DS_Store",
+        "observations/case-00000000/.DS_Store",
+        "observations/case-00000000/left/.DS_Store",
+        "observations/case-00000001/.DS_Store",
+        "observations/case-00000001/left/.DS_Store"
+      ],
+      "missing_original_file_names": [],
+      "owner": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01",
+      "owner_directories_enumerated": 36,
+      "owner_links_or_other_types": [],
+      "owner_regular_files_enumerated": 53069,
+      "run_current_regular_files": 52813,
+      "sealed_original_regular_files": 52807
+    },
+    "scoped-01": {
+      "extra_current_file_names": [
+        ".DS_Store",
+        "observations/.DS_Store",
+        "observations/case-00000000/.DS_Store",
+        "observations/case-00000000/left/.DS_Store"
+      ],
+      "missing_original_file_names": [],
+      "owner": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01",
+      "owner_directories_enumerated": 60,
+      "owner_links_or_other_types": [],
+      "owner_regular_files_enumerated": 26808,
+      "run_current_regular_files": 26466,
+      "sealed_original_regular_files": 26462
+    }
+  },
+  "schema": "ariadna-proven-added-metadata-nonmembers-v1",
+  "scientific_payload_bytes_read": 0,
+  "scope": "exact three E47 original run namespaces and original Pareto outer64 namespace only"
+}

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-08/review.py", line 75, in <module>
+    need('manufactured' in text and 'tudatpy' in text and 'spiceypy' in text, 'actual old source explicitly manufactured/native guard')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-08/review.py", line 20, in need
+    raise RuntimeError(label)
+RuntimeError: actual old source explicitly manufactured/native guard

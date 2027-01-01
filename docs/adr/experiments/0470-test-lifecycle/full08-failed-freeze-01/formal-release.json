@@ -1,0 +1,67 @@
+{
+  "actual_intent_sha256": "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2",
+  "actual_terminal_absence_captures": {
+    "power-job": {
+      "bytes": 564,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-terminal-power-job-absence-command-01.process.json",
+      "sha256": "9253240d37cd03734f35545396f261d8557938a6a937b275fcd201a4d0f8311c"
+    },
+    "process": {
+      "bytes": 565,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-terminal-process-absence-command-01.process.json",
+      "sha256": "ebfb77a5bf8b68f6c6ab2bd6a6bda07ebf6d8953eb6fb5a3dddd3887197eb2cf"
+    },
+    "work-job": {
+      "bytes": 549,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-terminal-work-job-absence-command-01.process.json",
+      "sha256": "bcd5a177e3529b35a9564fc30df7229600b3ae80718d9d55187a8e248c694be8"
+    }
+  },
+  "after": {
+    "bytes": 9758545,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/after.json",
+    "sha256": "349164b6fef32bdac07392916986ee55f12bebbfc658f223e9739f3ca6fb48fb"
+  },
+  "all_other_snapshot_fields_identical": true,
+  "base_or_derived_qualification_created": false,
+  "before": {
+    "bytes": 9758545,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/before.json",
+    "sha256": "0b348b07e2e93e370a05bdd56f083e049d1f663c7d8a034434c6140807af6673"
+  },
+  "both_actual_test_suites_passed": true,
+  "canonical_namespace_0470_unused": true,
+  "freeze_scope_ended_for_remediation_after_natural_failed_terminal": true,
+  "generation": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08",
+  "index_after": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+  "index_before": "cb619705e844739035756ce9077d057807c67f6219489b5f403bfdbf8b23b8fd",
+  "maintained_failed_audit": {
+    "bytes": 639,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-maintained-failed-completion-audit-command-01.stdout",
+    "sha256": "e80c6ea6d353edcd01969dfcaa21649fcf6a3ee4e2f7f85c6d06585b264ecafa"
+  },
+  "native_owner_terminal": {
+    "bytes": 115,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/native-owner-terminal.json",
+    "sha256": "f06bc26a703818e8abdae9aa57285db554c4a7d108c90fc20abd8f19f52c62ea"
+  },
+  "native_power_released": true,
+  "next_required": "Fresh Full09 strict whole qualification with raw index protected; preserve all Full08 test/native/failure evidence. No waiver, no relabelling or inherited Full08 qualification.",
+  "only_snapshot_difference": "index_sha256",
+  "original_results_relabelled_or_modified": false,
+  "owner_completion": {
+    "bytes": 5645,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/owner-completion.json",
+    "sha256": "bc337f535209c547c6c759b9033c75bdead10e721ac9efda1f7cff5cd6a06fa0"
+  },
+  "qualification_passed": false,
+  "raw_index_change_subtype_and_actor": "unknown; equal ls-files -s is not full raw-index equivalence",
+  "result": {
+    "bytes": 868,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/result.json",
+    "sha256": "a15e2032ae79851310bc899dd77a3239e1121e47572f8b57ad079bbf9e2a7cc8"
+  },
+  "schema": "ariadna-failed-qualification-freeze-release-v1",
+  "scientific_dispatch_authorized_by_this_release": false,
+  "time_ns": 1798813012848517000
+}

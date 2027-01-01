@@ -1,0 +1,742 @@
+{
+  "admitted_prepared_plans": [
+    {
+      "candidate_count": 39,
+      "logical_bytes": 20280858156,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+      "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2"
+    },
+    {
+      "candidate_count": 15,
+      "logical_bytes": 7800330060,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+      "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60"
+    },
+    {
+      "candidate_count": 24,
+      "logical_bytes": 13255611840,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/plan.json",
+      "sha256": "a32a065daee600448acf1b4aa4abfbc473067f37fa37c754877a8d796c150a91"
+    },
+    {
+      "candidate_count": 42,
+      "logical_bytes": 23197320720,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+      "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+    },
+    {
+      "candidate_count": 32,
+      "logical_bytes": 17875015008,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+      "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+    },
+    {
+      "candidate_count": 13,
+      "logical_bytes": 7261724847,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+      "sha256": "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c"
+    },
+    {
+      "candidate_count": 15,
+      "logical_bytes": 8341259535,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+      "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+    }
+  ],
+  "all_remaining_unadmitted_or_preserved": true,
+  "classes": {
+    "ci756_linux_vm": {
+      "count": 12,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-green-02/pytest/test_persisted_recursive_store1/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/linux-root/runs/linux-red-02/pytest/test_persisted_recursive_store1/repo/controls.tar.gz",
+          "saved_bytes": 558594299,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        }
+      ],
+      "reason": "Host proof insufficient for VM ownership; inspected linux-green-02 had stdout/stderr without adjacent process receipt; no admitted closure/source tuple.",
+      "saved_logical_bytes": 6703131588
+    },
+    "final183_three_consumers_plus_kept_anchor": {
+      "count": 4,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        }
+      ],
+      "reason": "Exactly3 consumers (1,668,251,907B) plus1 actual module anchor to preserve. Completed artificial raw0/source seals exist; independent original-Q/native operand exclusion for the3 consumers is pending. No deletion admitted.",
+      "saved_logical_bytes": 2224335876
+    },
+    "historical_projection": {
+      "count": 1,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/historical-projection-check/repo/controls.tar.gz",
+          "saved_bytes": 537928997,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 537931776
+        }
+      ],
+      "reason": "No proven separate byte-identical retained original and lifecycle/dependency exclusion.",
+      "saved_logical_bytes": 537928997
+    },
+    "old_e46_recovery_qualification": {
+      "count": 41,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/continuation-complete-entry0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-complete-cold0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej10/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej11/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej12/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej2/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej3/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej4/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej5/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej6/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej7/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej8/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej9/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authenticated_saved_right0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede28/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede29/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede30/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede31/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede32/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede33/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede34/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede35/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede36/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede37/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede39/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede40/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc1/repo/controls.tar.gz",
+          "saved_bytes": 523782749,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        }
+      ],
+      "reason": "Under actual scientific ancestor recovery root; no per-leaf current mandatory-input exclusion/source/closure proof for these paths.",
+      "saved_logical_bytes": 21475092709
+    },
+    "old_main_checks": {
+      "count": 21,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/ignition-complete-cold0/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authenticated_saved_right0/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede28/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede29/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede30/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede31/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede32/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede33/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede34/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede35/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede36/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede37/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede39/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_authority_refusal_precede40/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_original_cancellation_is_0/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_original_cancellation_is_1/repo/controls.tar.gz",
+          "saved_bytes": 504542401,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        }
+      ],
+      "reason": "No authenticated old per-test source, owner closure and retained recovery anchor proof yet; size alone insufficient.",
+      "saved_logical_bytes": 10595390421
+    },
+    "older_continuous_attempt05": {
+      "count": 3,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 558239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558239744
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558239744
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-validation-entry-attempt-05/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+          "saved_bytes": 558239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558239744
+        }
+      ],
+      "reason": "Exact temporary root has no adjacent completed result/source seal in bounded inspection; later fixture-copy receipt may reference original operands. Preserve pending distinct provenance.",
+      "saved_logical_bytes": 1674717954
+    },
+    "older_native_entry_preparation": {
+      "count": 3,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-entry-01/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 537928997,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 537931776
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-entry-01/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 537928997,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 537931776
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/native-entry-02/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 531866367,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 531869696
+        }
+      ],
+      "reason": "No complete current closed-owner/source/dependency proof; some may be sole recovery templates.",
+      "saved_logical_bytes": 1607724361
+    },
+    "older_persisted_loader": {
+      "count": 4,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-persisted-loader-attempt-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-persisted-loader-attempt-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-persisted-loader-attempt-01/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-persisted-loader-attempt-01/pytest/test_persisted_recursive_store1/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        }
+      ],
+      "reason": "Authentic completed manufactured-only raw0 exists, but actual test source hashes7ad8/5755 differ from current preserved development1ad9/49de; original source bytes not located. Do not infer semantic equivalence.",
+      "saved_logical_bytes": 2168957272
+    },
+    "other_unadmitted": {
+      "count": 4,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-historical-first-attempt-01/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 558239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558239744
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/continuous-historical-first-attempt-01/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558239744
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-cold-complete-attempt-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 542239318,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 542240768
+        }
+      ],
+      "reason": "Two older attempt roots: continuous-historical-first-attempt-01 and native-entry-cold-complete-attempt-01, each1 consumer+1 anchor. Prior failure/custody role not yet separately bound; preserve all4. No size-only admission.",
+      "saved_logical_bytes": 2200957272
+    },
+    "preserved_actual_recovery_anchors": {
+      "count": 17,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594219,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594219,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594219,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 520022004,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 520024064
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 520022004,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 520024064
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 556083969,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 556085248
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 520022004,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 520024064
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 558594219,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 520022004,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 520024064
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 552317160,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template1/repo/controls.tar.gz",
+          "saved_bytes": 552317160,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 520022004,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 520024064
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+          "saved_bytes": 552317160,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template1/repo/controls.tar.gz",
+          "saved_bytes": 552317160,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        }
+      ],
+      "reason": "Actual byte-authenticated preserved anchors required by frozen cleanup plans; keep.",
+      "saved_logical_bytes": 9268091412
+    },
+    "unique_repinned_variants": {
+      "count": 10,
+      "paths": [
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+          "saved_bytes": 523782685,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+          "saved_bytes": 523782778,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 523784192
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+          "saved_bytes": 558594185,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+          "saved_bytes": 558593846,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 558596096
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+          "saved_bytes": 552317161,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+          "saved_bytes": 552317133,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+          "saved_bytes": 552317161,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+          "saved_bytes": 552317133,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 552321024
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+          "saved_bytes": 504542386,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        },
+        {
+          "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+          "saved_bytes": 504542485,
+          "saved_st_blocks_bytes_not_reclaim_guarantee": 504545280
+        }
+      ],
+      "reason": "Different byte lengths or altered archive semantics; no exact recovery duplicate admitted.",
+      "saved_logical_bytes": 5383106953
+    }
+  },
+  "cleanup_performed": false,
+  "current_remaining_saved_path_count": 120,
+  "limits": [
+    "Plans04..07 are queued for root-owned generic maintenance; a preparation plan and dependency exclusion are not an execution receipt.",
+    "APFS st_blocks and apparent bytes are not promised reclaim.",
+    "Unique failed .cow.tmp, damaged22B variants, scientific/raw/native/claims and all active Full08 paths are excluded from cleanup selection.",
+    "A separate dependency question for final183 exact3 remains pending; no further obvious already-proven cohort has been omitted."
+  ],
+  "method": "Stream one existing single-scan JSONL; deduplicate exact paths; existence-only check of saved controls.tar.gz names. No filesystem walk, payload reads, hashing, owner or scientific work. Counts use original saved lengths, not a fresh allocation scan.",
+  "prepared_time_ns": 1798800645711891000,
+  "root_execution_separate": true,
+  "saved_metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/large-files.jsonl",
+    "sha256": "2a22c705bd096fcfbdab84b5616a64b042d54b74344dd3561f8da286534ae46b"
+  },
+  "schema": "ariadna-synthetic-archive-leaf-finite-remainder-v1"
+}

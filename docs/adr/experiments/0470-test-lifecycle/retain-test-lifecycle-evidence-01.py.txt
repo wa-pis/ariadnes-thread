@@ -1,0 +1,108 @@
+"""Retain selected actual test/storage evidence, without raw global FD listings."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+DEST = R / 'docs/adr/experiments/0470-test-lifecycle'
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def main() -> None:
+    selected: set[Path] = set()
+
+    def top(name: str) -> None:
+        selected.update(p for p in (W / name).iterdir() if p.is_file())
+
+    top('disk-audit-20270101-project-01')
+    selected.difference_update(W / 'disk-audit-20270101-project-01' / name for name in (
+        'scan-result.json', 'directories.jsonl', 'large-files.jsonl',
+        'visible-open-files-post-verification-01.stdout',
+    ))
+    for folder in (
+        'disk-lifecycle-source-review-01',
+        'disk-lifecycle-source-review-01/lifecycle-proposal-01',
+        'disk-lifecycle-source-review-01/lifecycle-proposal-02',
+        'disk-lifecycle-source-review-01/old-auto-id-witness-01',
+        'disk-lifecycle-source-review-01/old-lifecycle-witness-01',
+        'disk-lifecycle-independent-review-01',
+        'lifecycle02-inventory-baseline-independent-review-01',
+        'closed-cold-preflight-cleanup-executor-preparation-01',
+        'closed-cold-preflight-cleanup-dryrun-01',
+        'closed-cold-preflight-cleanup-actual-01',
+        'full08-support-preparation-01',
+    ):
+        top(folder)
+    selected = {p for p in selected if not ('lsof' in p.name and p.name.endswith('.stdout'))}
+    for folder in (
+        'disk-lifecycle-source-review-01/original',
+        'disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed',
+        'disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed',
+        'disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests',
+        'lifecycle02-genuine-collection-01',
+    ):
+        selected.update(p for p in (W / folder).rglob('*') if p.is_file())
+    selected.update((W / 'disk-lifecycle-source-review-01/old-auto-id-witness-01').rglob('inventory-*.json'))
+    for prefix in (
+        'lifecycle02-actual-focused-01', 'lifecycle02-actual-ruff-01',
+        'lifecycle02-genuine-four-inventories-01',
+        'closed-cold-preflight-cleanup-dryrun-command-01',
+        'closed-cold-preflight-cleanup-actual-command-01',
+    ):
+        selected.update(W / (prefix + suffix) for suffix in ('.process.json', '.stdout', '.stderr'))
+    selected.update(W / name for name in (
+        'lifecycle02-root-guarded-apply-01.json',
+        'lifecycle02-root-baseline-adoption-01.json',
+        'full07-unexecuted-plan-supersession-01.json',
+        'full07-old-passive-observer-retirement-01.json',
+    ))
+    for name in ('report.md', 'report.json', 'top30-nonoverlap.json', 'delivery.json',
+                 'df.stdout', 'df.json', 'data-info.stdout', 'data-info.json',
+                 'data-snapshots.stdout', 'data-snapshots.json',
+                 'system-snapshots.stdout', 'system-snapshots.json',
+                 'tmutil-snapshots.stdout', 'tmutil-snapshots.json', 'swap.stdout', 'swap.json'):
+        selected.add(W / 'disk-audit-20270101-system-01' / name)
+    selected.add(Path(__file__))
+    targets: list[tuple[Path, Path, bytes]] = []
+    for source in sorted(selected):
+        assert source.is_file() and not any(p.is_symlink() for p in (source, *source.parents)), source
+        relative = source.relative_to(W)
+        if relative.suffix == '.py':
+            relative = relative.with_suffix('.py.txt')
+        targets.append((source, relative, source.read_bytes()))
+    assert len({str(t[1]) for t in targets}) == len(targets)
+    assert not DEST.exists(), 'Preserve prior retention; use a distinct destination.'
+    DEST.mkdir()
+    members = []
+    for source, relative, raw in targets:
+        target = DEST / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream:
+            stream.write(raw)
+        assert target.read_bytes() == raw == source.read_bytes()
+        members.append({'source': str(source), 'destination': str(target.relative_to(R)),
+                        'bytes': len(raw), 'sha256': sha(raw)})
+    manifest = {
+        'schema': 'ariadna-selected-test-lifecycle-evidence-retention-v1',
+        'files': members, 'count': len(members), 'bytes': sum(m['bytes'] for m in members),
+        'originals_preserved': True,
+        'selection': 'Actual project source/proofs, old-source failures, reviewed inventories, '
+                     'exact26 recovery overlays/cleanup receipts, and compact disk facts. '
+                     'Large scan metadata and raw global FD/path listings remain at their original external paths.',
+        'future_full_qualification_or_science_authority': False,
+    }
+    with (DEST / 'retention-map.json').open('x') as stream:
+        json.dump(manifest, stream, indent=2, sort_keys=True)
+        stream.write('\n')
+    print(json.dumps({'count': manifest['count'], 'bytes': manifest['bytes'],
+                      'manifest_sha256': sha((DEST / 'retention-map.json').read_bytes())}))
+
+
+if __name__ == '__main__':
+    main()

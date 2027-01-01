@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/observe-full07.py",
+      "--intent-sha256",
+      "2b1a0526bcf71d3e2b8955de6c278d39134a081e8613399fa5e4c33f50fcad03",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full07-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "birth": [
+      1798792558,
+      147772
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 91896,
+    "ppid": 91895
+  },
+  "reason": "Only old Full07 passive observer; no qualification/science workload ever started. Intent explicitly superseded before new lifecycle source.",
+  "schema": "ariadna-superseded-unexecuted-plan-passive-observer-retirement-v1",
+  "signal": "SIGINT",
+  "time_ns": 1798796267544214000
+}

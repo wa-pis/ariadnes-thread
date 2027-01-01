@@ -1,0 +1,55 @@
+{
+  "actual_anchors_and_all15_bytes_rehashed": true,
+  "dependency_review": {
+    "bytes": 6470,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json",
+    "sha256": "fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d"
+  },
+  "df_before": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   971350180 888897156  56721152    95% 9827560 567211520    2%   /System/Volumes/Data\n",
+  "df_before_raw": {
+    "bytes": 534,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/df-before.process.json",
+    "sha256": "e7d518582b7b35092e2f5daf0926c56486ee981b5e507c844fe8feb7dc4d8e30"
+  },
+  "execute": true,
+  "ownership_before": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/admission-before-known-births.json",
+      "sha256": "0e4d6b85866061ed5339a1f5e2d203e2f34a56d0dfbb410ac5b45c0aa0716eee"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 512,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/admission-before-lsof.process.json",
+      "sha256": "c13bc73442765d4e29a2608951a466cfb4a4c0d008a022d1d579aa94fd29c7a5"
+    }
+  },
+  "ownership_ready": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/admission-ready-known-births.json",
+      "sha256": "792c2b0102157dc41ece4869fda53caff19c1c5abb2497f87590444f9318d8ea"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/admission-ready-lsof.process.json",
+      "sha256": "19d2e4fd1f8fd1ce974e7730fa418aec04975598ea6ed60317c9b8eadc650f06"
+    }
+  },
+  "plan": {
+    "bytes": 76776,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+    "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60"
+  },
+  "schema": "ariadna-exact15-archive-leaf-cleanup-admission-v1",
+  "time_ns": 1798799088430018000,
+  "verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  }
+}

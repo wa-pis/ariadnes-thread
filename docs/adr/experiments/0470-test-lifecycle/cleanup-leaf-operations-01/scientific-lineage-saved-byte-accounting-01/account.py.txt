@@ -1,0 +1,168 @@
+"""Saved-metadata accounting only: no walk, archive reads, or live qualification."""
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+checks = []
+
+
+def need(ok, text):
+    if not ok:
+        raise RuntimeError(text)
+    checks.append(text)
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(path.stat().st_size <= 25_000_000 and path.is_file() and not path.is_symlink(), 'small saved metadata input')
+    data = path.read_bytes()
+    need(len(data) == row.get('bytes', len(data)) and hashlib.sha256(data).hexdigest() == row['sha256'], 'exact saved metadata SHA/size')
+    return path
+
+
+def descriptor(path):
+    data = path.read_bytes()
+    return {'path': str(path), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+graph_path = pin({'path': str(B / 'scientific-lineage-dependency-review-01/dependency-graph.json'),
+                  'sha256': '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482'})
+graph = load(graph_path)
+roots = [Path(row['root']) for row in graph['scientific_chain']]
+scan_path = pin({'path': str(B / 'disk-audit-20270101-project-01/directories.jsonl'), 'bytes': 22496399,
+                 'sha256': '7d14f890b64766c3efa583fad63897afbe057d4913329bee2590c25d7a606e9a'})
+scientific = []
+with scan_path.open() as stream:
+    for line in stream:
+        row = json.loads(line)
+        if Path(row['path']) in roots:
+            scientific.append(row)
+need(len(scientific) == 4 and sum(x['files'] for x in scientific) == 809818
+     and sum(x['logical_bytes'] for x in scientific) == 23090491726, 'four exact saved scientific roots/counts; not all scientific storage')
+
+named = {}
+excluded_run_paths = set()
+
+
+def add(row, purpose):
+    path = Path(row.get('absolute_path', row['path']))
+    if not path.is_absolute():
+        path = R / path
+    if any(path.is_relative_to(root) for root in roots):
+        excluded_run_paths.add(str(path))
+        return
+    need('bytes' in row and 'sha256' in row, 'exact named historical descriptor')
+    existing = named.get(str(path))
+    if existing is not None:
+        need(existing['bytes'] == row['bytes'] and existing['sha256'] == row['sha256'], 'same pathname deduplicates with consistent descriptor')
+        existing['purposes'].append(purpose)
+        return
+    info = path.lstat()
+    need(stat.S_ISREG(info.st_mode) and info.st_size == row['bytes'], 'named historical file current size/presence; no payload hash')
+    named[str(path)] = {'path': str(path), 'bytes': row['bytes'], 'sha256': row['sha256'], 'purposes': [purpose]}
+
+
+add(graph['qualification'], 'current qualified artifact')
+for row in graph['q0467_current_lineage_operands'].values():
+    add(row, 'accepted selection input admitted by current qualification')
+q33 = load(pin(graph['q0467_retained33']))
+need(q33['count'] == len(q33['files']) == 33 and sum(x['bytes'] for x in q33['files']) == q33['logical_bytes'], 'saved Q33 exact descriptor inventory')
+for row in q33['files']:
+    add(row, 'mandatory Q33 historical/static admission input')
+for item in graph['scientific_chain']:
+    for row in item['authority_files']:
+        add(row, 'original scientific authority')
+    for row in item.get('seed_operands', {}).values():
+        add(row, 'original parent accepted seed/prefix/review')
+for item in graph['checked_parent_receipts']:
+    add(item['receipt'], 'original recursive parent audit receipt')
+    for row in item['operands']:
+        path = Path(row['path'])
+        if str(path).startswith('/opt/') or path.is_relative_to(R / 'src'):
+            continue
+        add(row, 'original recursive parent audit operand')
+for item in graph['native_runtime_parts']:
+    for row in item['parts']:
+        add(row, 'canonical native replay archive part')
+for item in graph['full04_full06_historical_native_fixture_operands']:
+    for key in ('summary', 'configuration', 'retainer'):
+        add(item[key], 'original native full-retainer provenance')
+    for row in item['minimum_explicit_retainer_package_operands']:
+        add(row, 'five original native package operands opened by completed retainer')
+for row in [graph['e45_published_baseline']['report'], *graph['e45_published_baseline']['members']]:
+    add(row, 'named E45 baseline admission member')
+for row in graph['q0467_extra_descriptors'].values():
+    add(row, 'separate saved qualification provenance; not implicitly native-receipt authenticated')
+for row in graph['permanent_claims']:
+    add(row, 'permanent consumed scientific claim')
+
+inputs_path = pin({'path': str(B / 'disk-cleanup-consolidation-preparation-01/inputs.actual.json'),
+                    'sha256': 'd82999df82cc052afde697b724c0abefae4baa6dc41b71708fa6854497ddeebe'})
+inputs = load(inputs_path)
+leaves, cleared_roots, stages = set(), [], []
+leaf_bytes = root_bytes = root_files = stage_delta = 0
+for stage in inputs['stages']:
+    result = load(pin(stage['result']))
+    plan = load(pin(stage['plan']))
+    raw_path = pin(stage['raw'])
+    raw = load(raw_path)
+    need(result['success'] is result['cleanup_performed'] is True and raw['raw_wait_status'] == raw['returncode'] == 0, 'genuine completed cleanup stage, not future plan')
+    prefix = raw_path.name.removesuffix('.process.json')
+    for ext in ('stdout', 'stderr'):
+        need(hashlib.sha256(raw_path.with_name(prefix + '.' + ext).read_bytes()).hexdigest() == raw[ext + '_sha256'], 'original cleanup raw stream SHA')
+    if stage['kind'] == 'roots':
+        need(result['all26_empty_root_directories_retained'] is True and len(result['completed_roots']) == 26, 'actual exact26 empty-root receipt')
+        cleared_roots = [Path(x['candidate']) for x in result['completed_roots']]
+        root_bytes = plan['logical_bytes']
+        root_files = sum(x['scan']['files'] for x in plan['candidates'])
+        delta = result['actual_net_available_change_bytes']
+    else:
+        selected = [c['path'] for c in plan['candidates']]
+        need(result['removed'] == selected and len(selected) == result['removed_count'] and not leaves.intersection(selected), 'all exact archive leaf sets disjoint')
+        leaves.update(selected)
+        leaf_bytes += result['logical_bytes_unlinked']
+        delta = result['df_after_available_bytes'] - result['df_before_available_bytes']
+    stage_delta += delta
+    stages.append({'label': stage['label'], 'kind': stage['kind'], 'plan': stage['plan'], 'result': stage['result'], 'raw': stage['raw'], 'observed_df_delta_bytes': delta})
+need(len(stages) == 10 and len(leaves) == 221 and root_files == 5200
+     and not any(Path(p).is_relative_to(root) for p in leaves for root in cleared_roots), 'ten cleanup stages;221 leaves do not overlap26 emptied roots')
+need(not any(Path(p).is_relative_to(root) for p in [*leaves, *map(str, cleared_roots)] for root in roots), 'no selected scientific run namespace')
+need(leaf_bytes + root_bytes == 133317718392 and stage_delta == 87299354624, 'exact logical and observed-window totals; never exclusive APFS reclaim')
+manifest_inventory = [{'qualification': x['qualification_number'], 'role': x['role'], 'root': x['root'],
+                       'saved_indexed_files': x['inner_manifest_member_count'], 'saved_indexed_logical_bytes': x['inner_manifest_logical_bytes']}
+                      for x in graph['full04_full06_historical_native_fixture_operands']]
+rows = sorted(named.values(), key=lambda x: x['path'])
+catalog_path = OUT / 'named-catalog.json'
+catalog_path.write_text(json.dumps({'scope': 'explicit named C-history lower bound outside four original scientific run roots; deduplicated by pathname only', 'files': rows}, indent=2) + '\n')
+report = {'schema': 'ariadna-saved-scientific-history-and-synthetic-byte-accounting-v1', 'reviewed': True,
+          'scope': 'saved metadata only; exact named mandatory-history lower bound and completed synthetic cleanup receipts; no global rescan',
+          'graph': descriptor(graph_path), 'saved_scan': descriptor(scan_path),
+          'scientific_four_roots': {'rows': scientific, 'files': 809818, 'logical_bytes': 23090491726, 'global_unique_scientific_total': False},
+          'C_known_named_history_outside_four_runs': {'catalog': descriptor(catalog_path), 'files': len(rows), 'logical_bytes': sum(x['bytes'] for x in rows),
+                                                    'exhaustive': False, 'deduplication': 'identical absolute pathname only; not content/APFS dedup'},
+          'historical_native_expanded_manifest_inventory_separate': {'rows': manifest_inventory, 'files': sum(x['saved_indexed_files'] for x in manifest_inventory),
+                                                                    'logical_bytes': sum(x['saved_indexed_logical_bytes'] for x in manifest_inventory),
+                                                                    'added_to_C_named_union': False, 'reason': 'Original expanded members are not all five explicit loader pathnames. Potential overlap with the five names is deliberately not added, and deletability requires a separate complete recovery proof.'},
+          'D_E_F_completed_reproducible_cleanup_subset': {'stages': stages, 'emptied_roots': len(cleared_roots), 'regular_files_in_roots': root_files,
+                                                        'archive_leaves': len(leaves), 'archive_leaf_logical_bytes': leaf_bytes, 'root_payload_logical_bytes': root_bytes,
+                                                        'total_logical_bytes_removed': leaf_bytes + root_bytes, 'sum_ten_observed_df_deltas': stage_delta,
+                                                        'exclusive_causal_reclaim_bytes': None, 'global_remaining_D_E_F_total': None},
+          'checks_passed': len(checks), 'fresh_scans': 0, 'archive_payload_reads': 0, 'cleanup_executed': False, 'canonical_writes': False,
+          'limits': ['C is a source-grounded exact named-file lower bound, not an exhaustive transitive closure or permission to remove anything omitted.',
+                     'Four run roots are exact saved project-scan measurements, not all unique scientific/input data; other original inputs and parent audit namespaces remain preserved.',
+                     'C/B/D roles can overlap by purpose. Only pathname duplicates are collapsed; equal hashes, hard links and APFS shared extents are not counted as exclusive physical allocation.',
+                     'Native expanded member aggregates are saved original manifest inventory, separately displayed and not relabelled as mandatory original pathname loads.',
+                     'Ten df-window deltas are not a continuous host net or exclusive cleanup saving; Full08 and APFS concurrently allocate/reclaim space.',
+                     'No archive, parent-store, native, scientific or qualification replay occurred.']}
+target = OUT / 'report.json'
+target.write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': descriptor(target), 'C_files': len(rows), 'C_named_logical_bytes': sum(x['bytes'] for x in rows),
+                  'deleted_known_logical_bytes': leaf_bytes + root_bytes, 'checks': len(checks)}))

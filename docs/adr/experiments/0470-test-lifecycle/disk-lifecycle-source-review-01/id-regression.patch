@@ -1,0 +1,43 @@
+--- a/tests/test_immutable_test_template.py
++++ b/tests/test_immutable_test_template.py
+@@ -318,3 +318,40 @@
+     assert "3 passed" in process.stdout
+     assert (tmp_path / "builder-calls.txt").read_text() == "built\n"
+     assert ("immutable template changed: controls.bin" in process.stdout) is tamper
++
++
++def test_fallback_collection_ids_are_stable_across_platform_errno_values(tmp_path: Path) -> None:
++    """Collect the real four cases with different platform constants, without running them."""
++    import json
++
++    target = str(Path(__file__).resolve()) + "::test_archive_clone_fallback_uses_ordinary_independent_copy"
++    config = tmp_path / "pytest.ini"
++    config.write_text("[pytest]\n")
++    launcher = """
++import errno, json, sys
++from pathlib import Path
++import pytest
++errno.ENOTSUP, errno.ENOSYS = int(sys.argv[1]), int(sys.argv[2])
++class Inventory:
++    def pytest_collection_finish(self, session):
++        Path(sys.argv[4]).write_text(json.dumps({
++            "nodeids": [item.nodeid for item in session.items],
++            "codes": [item.callspec.params["code"] for item in session.items]}))
++raise SystemExit(pytest.main(["--noconftest", "--collect-only", "-q", "-c", sys.argv[3], sys.argv[5]],
++                            plugins=[Inventory()]))
++"""
++    environment = dict(os.environ, PYTEST_DISABLE_PLUGIN_AUTOLOAD="1", PYTEST_ADDOPTS="",
++                       PYTHONDONTWRITEBYTECODE="1")
++    environment.pop("PYTEST_PLUGINS", None)
++    inventories = []
++    for enotsup, enosys in ((45, 78), (95, 38)):
++        output = tmp_path / f"inventory-{enotsup}-{enosys}.json"
++        process = subprocess.run([sys.executable, "-IB", "-c", launcher, str(enotsup), str(enosys),
++                                  str(config), str(output), target], cwd=tmp_path, env=environment,
++                                 capture_output=True, text=True, timeout=30.)
++        assert process.returncode == 0, process.stdout + process.stderr
++        inventory = json.loads(output.read_text())
++        assert len(inventory["nodeids"]) == len(set(inventory["nodeids"])) == 4
++        assert inventory["codes"][1:3] == [enotsup, enosys]
++        inventories.append(inventory["nodeids"])
++    assert inventories[0] == inventories[1]

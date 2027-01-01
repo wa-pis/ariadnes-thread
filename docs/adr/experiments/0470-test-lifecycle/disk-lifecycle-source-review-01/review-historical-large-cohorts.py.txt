@@ -1,0 +1,98 @@
+"""Bounded historical source/JSON provenance review; never read archive payloads."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+O = W / 'disk-lifecycle-source-review-01'
+A = Path('/Users/agrudin/ariadna')
+
+
+def descriptor(path):
+    raw = path.read_bytes()
+    return {'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+
+
+def functions(path, names):
+    text = path.read_text()
+    nodes = [node for node in ast.parse(text).body if isinstance(node, ast.FunctionDef) and node.name in names]
+    assert len(nodes) == len(names)
+    return [{'name': node.name, 'line': node.lineno, 'end_line': node.end_lineno,
+             'source': ast.get_source_segment(text, node)} for node in nodes]
+
+
+def package(path):
+    value = json.loads(path.read_bytes())
+    pack = value['controlled_evidence']
+    part = pack['parts'][0]
+    archive = path.parent / part['path']
+    # Saved manifest first; only lstat size of the huge payload, never hash/open it.
+    assert len(pack['parts']) == 1 and part['path'] == 'controls.tar.gz'
+    assert archive.lstat().st_size == part['bytes']
+    return {'qualification': descriptor(path), 'controlled_evidence': pack,
+            'archive_payload_read': False, 'archive_lstat_bytes_matches_saved_descriptor': True,
+            'repo_top_names': sorted(p.name for p in path.parent.iterdir()),
+            'repo_has_git_directory': (path.parent / '.git').exists()}
+
+
+snapshot = A / 'main-checks-20261225T063000Z/full-02/snapshot.before.json'
+saved = json.loads(snapshot.read_bytes())
+main_builder = O / 'main-checks-historical-builder-01.stdout'
+main_pack = O / 'main-checks-historical-pack-builder-01.stdout'
+for path, relative in ((main_builder, 'tests/test_native_ignition_entry.py'),
+                       (main_pack, 'tests/ignition_entry_data.py')):
+    assert descriptor(path)['sha256'] == saved['files'][relative]['sha256']
+old_pack_source = functions(main_pack, {'build_pack'})[0]['source']
+assert 'for relative in ("manifest.json", *sorted(manifest["files"])):' in old_pack_source
+assert 'stream.addfile(member, io.BytesIO(value))' in old_pack_source
+assert 'archive = repo/"controls.tar.gz"' in old_pack_source
+
+performance = []
+for name in ('source', 'continued-source'):
+    root = A / 'ci-performance-20261228' / name
+    builder = root / 'tests/test_native_ignition_entry.py'
+    pack = root / 'tests/ignition_entry_data.py'
+    selected = {'ignition_template'} if name == 'source' else {'build_ignition_template'}
+    body = functions(builder, selected)[0]['source']
+    assert 'shutil.copytree(REPO/"src", repo/"src"' in body
+    assert 'for name in COLLECTORS:' in body and 'build_pack(temporary/"raw-controls", repo' in body
+    performance.append({'root': str(root), 'git_head_file': descriptor(root / '.git/HEAD'),
+                        'current_local_branch_head': (root / '.git/refs/heads/fix/ci-performance').read_text().strip(),
+                        'builder': descriptor(builder), 'builder_function': functions(builder, selected),
+                        'pack_builder': descriptor(pack), 'pack_function': functions(pack, {'build_pack'}),
+                        'conclusion': 'This is a full development source checkout including docs and Git history. Its fixture builder copies only src plus explicit collectors, then manufactures a separate manifest-first package. No per-test history-copy recursion established.'})
+
+repair = W / 'ci756-runtime-fixture-repair-01'
+v3 = repair / 'candidate-v3/tests'
+repair_builder = functions(v3 / 'test_native_ignition_entry.py', {'build_ignition_template'})
+assert 'shutil.copytree(REPO/"src", repo/"src"' in repair_builder[0]['source']
+mac_case = repair / 'runs/mac-green-01/pytest/test_actual_cold_persisted_cov0/repo/qualification.json'
+mac_parent = repair / 'runs/mac-green-01/pytest/e47-native-entry0/repo/qualification.json'
+main_parent = A / 'main-checks-20261225T063000Z/tmp/pytest-of-agrudin/pytest-4/ignition-qualified-template0/repo/qualification.json'
+
+report = {'schema': 'ariadna-historical-large-cohort-bounded-source-review-v1',
+    'canonical_writes': False, 'archive_payloads_opened': 0,
+    'main_checks': {'snapshot': descriptor(snapshot), 'snapshot_head': saved['head'],
+        'both_local_git_show_sources_match_exact_saved_full_snapshot_sha256': True,
+        'builder': descriptor(main_builder), 'builder_function': functions(main_builder, {'ignition_template'}),
+        'pack_builder': descriptor(main_pack), 'pack_functions': functions(main_pack, {'synthetic_bundle', 'build_pack'}),
+        'saved_parent_package': package(main_parent),
+        'conclusion': 'Already by the exact 2026-12-25 saved source, the fixture copied only src plus explicit collectors. The tar writer admits manifest.json and explicit manufactured manifest files only; output repo is separate from raw-controls input. No full-history or self-nested archive copy.'},
+    'ci_performance': performance,
+    'ci756_runtime': {'preparation': descriptor(repair / 'preparation.json'),
+        'saved_v3_builder': descriptor(v3 / 'test_native_ignition_entry.py'), 'builder_function': repair_builder,
+        'saved_v3_pack_builder': descriptor(v3 / 'ignition_entry_data.py'),
+        'pack_function': functions(v3 / 'ignition_entry_data.py', {'build_pack'}),
+        'saved_module_parent': package(mac_parent), 'saved_function_consumer': package(mac_case),
+        'conclusion': 'Saved V3 source is bounded src/collector copying plus manufactured manifest-only tar. Recursive persisted-parent JSON models lineage; it does not recursively copy project Git/history archives.'},
+    'classification': {'current_and_reviewed_historical_fixture_copies': 'Repeated independent artificial package consumers, retained by pytest in distinct owned roots; not nested history archives.',
+        'performance_full_source_checkouts': 'Two explicit project/history checkout copies; ownership and recovery use must be authenticated separately before deletion.',
+        'native_package_outputs': 'Preserve actual fixed/dynamic collector outputs and qualification custody; they are outside copy_template cleanup registration.',
+        'scope_limit': 'This finite review covers the named largest historical cohorts and current shared-template paths. It does not declare every unknown unique file in all project generations disposable.'}}
+path = O / 'historical-large-cohort-source-review-01.json'
+with path.open('x') as stream:
+    json.dump(report, stream, sort_keys=True, indent=2)
+    stream.write('\n')
+print(json.dumps({'report': descriptor(path), 'archive_payloads_opened': 0,
+                  'reviewed_main_saved_head': saved['head'], 'all_named_fixture_builders_bounded': True}, sort_keys=True))

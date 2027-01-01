@@ -1,0 +1,36 @@
+{
+  "actual_inputs": {
+    "bytes": 24130,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/inputs.actual.json",
+    "sha256": "d82999df82cc052afde697b724c0abefae4baa6dc41b71708fa6854497ddeebe"
+  },
+  "actual_stages": 10,
+  "additional_archive_leaves": 221,
+  "archive_payload_hashing": false,
+  "canonical_writes": false,
+  "emptied_payload_roots": 26,
+  "fresh_filesystem_scan": false,
+  "full08_qualification_verdict": null,
+  "historical_reports_unchanged": true,
+  "last_included_df_available_bytes": 111821381632,
+  "logical_bytes_unlinked": 133317718392,
+  "pending_inputs_preserved": {
+    "bytes": 23157,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/inputs.pending.json",
+    "sha256": "2c340a1ea55220ed52b40d0070f03d94d2e6f620130b45c38f7438ac66505a56"
+  },
+  "physical_scope": "sum of 10 observed short windows; not exclusive reclaim or continuous net",
+  "regular_files_in_emptied_roots": 5200,
+  "schema": "ariadna-saved-disk-cleanup-consolidation-delivery-v1",
+  "single_final_addendum": {
+    "bytes": 18168,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/full-generations-comparison-consolidated-actual-03.md",
+    "sha256": "f0b3348f1b41d37530665850ece9f81be9071293404b605929068883935b21de"
+  },
+  "source": {
+    "bytes": 20115,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/render-addendum.py",
+    "sha256": "0983206b7c8757dd5c10db895b0a859d382b719860af240cfb587a12697f29ca"
+  },
+  "sum_observed_df_stage_deltas": 87299354624
+}

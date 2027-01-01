@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-03",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py"
+  ],
+  "executed_by_preparation_agent": false,
+  "expected_operation": "Back up all61 exact cache bytes/native metadata and fsync before addressed unlink; then one names-only walk per four original run roots.",
+  "failure_policy": "Preserve backup/intent/journal and stop on changed identity, visible open FD, index change, missing/extra scientific names, new unselected cache, or any error. No wildcard cleanup/retry.",
+  "next_base_capture_if_genuine_success_later": "postfull-retention-readiness-09/retainer-process-03; old01+02 remain failed and immutable.",
+  "output": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-03",
+  "plan": {
+    "bytes": 42915,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/combined-plan.json",
+    "sha256": "b87f23269dd55c195eeedaddc546c60bd3dfc0a877d7611ebf0415209789002b"
+  },
+  "root_execution_only": true,
+  "schema": "ariadna-combined-added-metadata-quarantine-commands-v1",
+  "source": {
+    "bytes": 14158,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py",
+    "sha256": "64465c3190bef647eba810af6a635230cea53dc29cd494172e146f52846d14fd"
+  }
+}

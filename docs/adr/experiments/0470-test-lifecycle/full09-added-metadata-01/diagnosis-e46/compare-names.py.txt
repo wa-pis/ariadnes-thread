@@ -1,0 +1,150 @@
+"""One read-only filename comparison; never opens run payload files."""
+from pathlib import Path, PurePosixPath
+import gzip
+import hashlib
+import json
+import os
+import re
+import stat
+import time
+
+OUT = Path(__file__).absolute().parent
+DOC = Path('/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0459-interruption')
+RUN = Path('/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run')
+MANIFEST = DOC / 'members.jsonl.gz'
+MANIFEST_SHA = '508b2c00e9cd471fe3a911a0e5ac2343876d658a0769de7387b2058db29ece66'
+
+
+def sha(path):
+    value = hashlib.sha256()
+    with path.open('rb') as stream:
+        for data in iter(lambda: stream.read(1024 * 1024), b''):
+            value.update(data)
+    return value.hexdigest()
+
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def save(name, value):
+    with (OUT / name).open('x') as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+
+
+def main():
+    started = time.time_ns()
+    custody_desc = descriptor(DOC / 'custody.json')
+    custody = json.loads((DOC / 'custody.json').read_bytes())
+    assert custody['source'] == str(RUN)
+    assert custody['source_files'] == custody['verified_files'] == 677745
+    assert custody['source_directories'] == custody['verified_directories'] == 188
+    assert custody['lossless_archive_verified'] is True
+    assert custody['member_manifest'] == {
+        'path': 'members.jsonl.gz', 'bytes': 31108663, 'sha256': MANIFEST_SHA}
+    manifest_desc = descriptor(MANIFEST)
+    assert manifest_desc['sha256'] == MANIFEST_SHA
+    assert manifest_desc['bytes'] == 31108663
+    root_before = os.lstat(RUN)
+    assert stat.S_ISDIR(root_before.st_mode) and not stat.S_ISLNK(root_before.st_mode)
+    expected = {}
+    files = directories = logical_bytes = 0
+    with gzip.open(MANIFEST, 'rt', encoding='utf-8') as stream:
+        for line in stream:
+            row = json.loads(line)
+            name, kind = row['path'], row['type']
+            pure = PurePosixPath(name)
+            assert name and str(pure) == name and not pure.is_absolute()
+            assert '..' not in pure.parts and name not in expected
+            assert kind in ('file', 'directory')
+            if kind == 'file':
+                assert type(row['bytes']) is int and row['bytes'] >= 0
+                assert re.fullmatch('[0-9a-f]{64}', row['sha256'])
+                files += 1
+                logical_bytes += row['bytes']
+            else:
+                directories += 1
+            expected[name] = kind
+    assert files == 677745 and directories == 188
+    assert logical_bytes == custody['source_bytes'] == 19197909813
+    original_cache_names = sorted(name for name in expected if PurePosixPath(name).name == '.DS_Store')
+    remaining = set(expected)
+    extras, mismatches, nonregular = [], [], []
+    current_files = current_directories = 0
+    stack = [(RUN, '')]
+    while stack:
+        directory, prefix = stack.pop()
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                relative = prefix + entry.name
+                if entry.is_symlink():
+                    kind = 'symlink'
+                elif entry.is_dir(follow_symlinks=False):
+                    kind = 'directory'
+                    current_directories += 1
+                    stack.append((Path(entry.path), relative + '/'))
+                elif entry.is_file(follow_symlinks=False):
+                    kind = 'file'
+                    current_files += 1
+                else:
+                    kind = 'other'
+                if kind not in ('file', 'directory'):
+                    nonregular.append({'path': relative, 'type': kind})
+                old_kind = expected.get(relative)
+                if old_kind is None:
+                    extras.append({'path': relative, 'type': kind})
+                else:
+                    remaining.remove(relative)
+                    if old_kind != kind:
+                        mismatches.append({'path': relative, 'original_type': old_kind, 'current_type': kind})
+    root_after = os.lstat(RUN)
+    assert (root_before.st_dev, root_before.st_ino) == (root_after.st_dev, root_after.st_ino)
+    cache_rows = []
+    for row in sorted(extras, key=lambda x: x['path']):
+        if PurePosixPath(row['path']).name != '.DS_Store':
+            continue
+        path = RUN / row['path']
+        item = os.lstat(path)
+        assert stat.S_ISREG(item.st_mode) and not stat.S_ISLNK(item.st_mode)
+        cache_rows.append({
+            'path': str(path), 'relative': row['path'], 'original_namespace_member': False,
+            'bytes': item.st_size, 'dev': item.st_dev, 'inode': item.st_ino,
+            'mode': stat.S_IMODE(item.st_mode), 'uid': item.st_uid, 'gid': item.st_gid,
+            'nlink': item.st_nlink, 'mtime_ns': item.st_mtime_ns, 'ctime_ns': item.st_ctime_ns,
+            'flags': getattr(item, 'st_flags', None),
+            'birthtime_s': getattr(item, 'st_birthtime', None)})
+    assert descriptor(MANIFEST) == manifest_desc
+    assert descriptor(DOC / 'custody.json') == custody_desc
+    extras.sort(key=lambda x: x['path'])
+    missing = sorted(remaining)
+    save('extras.json', extras)
+    save('missing.json', missing)
+    save('cache-nonmembers.json', cache_rows)
+    report = {
+        'schema': 'ariadna-e46-original-namespace-cache-diagnosis-v1',
+        'read_only': True, 'run': str(RUN), 'started_time_ns': started,
+        'completed_time_ns': time.time_ns(), 'manifest': manifest_desc,
+        'custody': custody_desc, 'source': descriptor(Path(__file__).absolute()),
+        'original_files': files, 'original_directories': directories,
+        'original_logical_bytes': logical_bytes, 'original_cache_names': original_cache_names,
+        'current_files': current_files, 'current_directories': current_directories,
+        'extras': extras, 'missing': missing, 'type_mismatches': mismatches,
+        'nonregular': nonregular, 'extra_cache_count': len(cache_rows),
+        'all_original_names_present_with_original_types': not missing and not mismatches,
+        'all_extras_are_regular_ds_store': bool(extras) and len(extras) == len(cache_rows),
+        'run_payload_files_opened_or_hashed': 0, 'archive_payloads_opened_or_hashed': 0,
+        'manifest_streams_read': 1, 'names_only_namespace_scans': 1,
+        'quarantine_or_deletion_authorized_by_this_report': False,
+        'limitations': ['Names/type comparison does not reauthenticate original payload bytes.',
+                        'New cache bytes are not read; lstat records only their current metadata.',
+                        'This report performs no retry, quarantine, deletion or project/native import.']}
+    save('report.json', report)
+    print(json.dumps({key: report[key] for key in (
+        'original_files', 'original_directories', 'current_files', 'current_directories',
+        'extra_cache_count', 'all_original_names_present_with_original_types',
+        'all_extras_are_regular_ds_store', 'extras', 'missing', 'type_mismatches')}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

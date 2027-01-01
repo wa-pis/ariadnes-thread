@@ -1,0 +1,114 @@
+{
+  "canonical_or_original_writes_by_reviewer": false,
+  "e46_caches": 54,
+  "e46_diagnosis": {
+    "bytes": 6646,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/e46-original-namespace-cache-diagnosis-01/report.json",
+    "sha256": "222591f46ac93739c8004b64058446d030ca448b8e7682768a125bf7b0306109"
+  },
+  "e47_run_caches": 6,
+  "exact_AST_unchanged": [
+    "sha",
+    "verify",
+    "identity",
+    "descriptor",
+    "put",
+    "sync",
+    "guard",
+    "backup fd/native metadata/exclusive payload tail",
+    "entire write-ahead journal/finalidentity/unlink block"
+  ],
+  "inputs": [
+    {
+      "bytes": 14158,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py",
+      "sha256": "64465c3190bef647eba810af6a635230cea53dc29cd494172e146f52846d14fd"
+    },
+    {
+      "bytes": 9947,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+      "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+    },
+    {
+      "bytes": 42915,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/combined-plan.json",
+      "sha256": "b87f23269dd55c195eeedaddc546c60bd3dfc0a877d7611ebf0415209789002b"
+    },
+    {
+      "bytes": 16850,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/proven-added-metadata.json",
+      "sha256": "7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e"
+    },
+    {
+      "bytes": 13289,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-02/proven-added-metadata.json",
+      "sha256": "00a7f0bef46a8e1f79c67da28c7e9173aa89894d8b42a20efbdbe4ad7c4a8b2b"
+    },
+    {
+      "bytes": 25922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/e46-original-namespace-cache-diagnosis-01/cache-nonmembers.json",
+      "sha256": "5b16e237b6cb48e767c03a3a5ee378b2931bbb8fd62464ed8412de69cf94840f"
+    },
+    {
+      "bytes": 6646,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/e46-original-namespace-cache-diagnosis-01/report.json",
+      "sha256": "222591f46ac93739c8004b64058446d030ca448b8e7682768a125bf7b0306109"
+    },
+    {
+      "bytes": 644,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-user-window-close-01.json",
+      "sha256": "be3e5b9c0857aa4c308054d03c6cd892ca32ae1e29092a4441121afda03865e3"
+    },
+    {
+      "bytes": 769,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process.process.json",
+      "sha256": "7837986a25d25c43fc7ea218c9eb44ec0b3756ecdbdc4157724adc08eaa59c21"
+    },
+    {
+      "bytes": 766,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-02.process.json",
+      "sha256": "af804e94f35aa38ef03b614100c045577f40e18b4c4fee9e993747ee2561420f"
+    }
+  ],
+  "known_absent": 10,
+  "known_union": 71,
+  "limits": [
+    "Source-only; no quarantine/retainer import or main/native/probe executed and no runtime success is implied.",
+    "Full original map/manifest and scientific payload bytes are not independently replayed by this source review; exact compact descriptors and reader logic are checked.",
+    "Current lstat facts are the author-recorded71 known paths; this reviewer does not repeat namespace enumeration or current PID/FD checks.",
+    "A preparatory rg --files WORK filename enumeration outside fixed source roots was disclosed to root; it read no payloads and was not repeated."
+  ],
+  "manual_source_checks": [
+    "Pinned E46 gzip manifest streamed to safe unique file+directory name sets with exact677745/188 and19197909813B counts; no scientific payload access.",
+    "Original three parent snapshots plus original outer64 remain separately authenticated; per-file relative paths must be nonmembers.",
+    "All61 exclusive fsynced byte+lossless fd metadata backups precede any unlink; scoped lsof uses actual61+61 and truthful dynamic label.",
+    "Both genuine failed base captures/user closure/index marker/raw index/no-Q-output gates precede operation; no retry or lock release.",
+    "One post-operation names walk per four exact roots; E46 expected directories are also compared; extra/missing names refuse completion."
+  ],
+  "pareto_outer_cache": 1,
+  "plan": {
+    "bytes": 42915,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/combined-plan.json",
+    "sha256": "b87f23269dd55c195eeedaddc546c60bd3dfc0a877d7611ebf0415209789002b"
+  },
+  "qualification_or_science_authority": false,
+  "reviewed_prior_source": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+    "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+  },
+  "schema": "ariadna-combined-cache-quarantine-source-review-v1",
+  "selected_caches": 61,
+  "source": {
+    "bytes": 14158,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py",
+    "sha256": "64465c3190bef647eba810af6a635230cea53dc29cd494172e146f52846d14fd"
+  },
+  "total_stat_bytes": 381172,
+  "user_confirmation": {
+    "bytes": 644,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-user-window-close-01.json",
+    "sha256": "be3e5b9c0857aa4c308054d03c6cd892ca32ae1e29092a4441121afda03865e3"
+  },
+  "verdict": "PASS_SOURCE_AND_PINNED_PLAN_ONLY"
+}

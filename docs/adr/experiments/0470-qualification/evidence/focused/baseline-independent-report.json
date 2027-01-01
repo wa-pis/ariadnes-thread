@@ -1,0 +1,202 @@
+{
+  "OEM_entire_module_AST_unchanged_except_sole_ids_keyword": true,
+  "all_old_mapped_nodes_preserved": true,
+  "bijection": {
+    "bytes": 2007278,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+    "sha256": "7ec7843c5f71c928084ebd59ea215c9a3e8a0e823e7a3099c953e225eb706be0"
+  },
+  "canonical_writes": 0,
+  "current_counts": {
+    "all": 13466,
+    "archive": 53,
+    "live": 532,
+    "portable": 12934
+  },
+  "exact_disjoint_whole_file_union": true,
+  "genuine_collection_inputs": {
+    "all": [
+      {
+        "bytes": 2064012,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/all.after",
+        "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+      },
+      {
+        "bytes": 6094,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after.result.json",
+        "sha256": "d56d3a988b92465a90334489f7fc3eda6ba1f53fc112c323422d9e71c764fd23"
+      },
+      {
+        "bytes": 4317211,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/summary.json",
+        "sha256": "a4a7f58ed4d37c4a7984b7d3b1fb237e5af7495f39b2a1fafab16fb766cb56b0"
+      },
+      {
+        "bytes": 2064012,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/nodeids.txt",
+        "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+      }
+    ],
+    "archive": [
+      {
+        "bytes": 4395,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/archive.after",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      },
+      {
+        "bytes": 6160,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after.result.json",
+        "sha256": "5285d728bfd81da6fd64527d778215c6180d34cac98f3a612cb8884cac102db2"
+      },
+      {
+        "bytes": 9661,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/summary.json",
+        "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+      },
+      {
+        "bytes": 4395,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/nodeids.txt",
+        "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+      }
+    ],
+    "live": [
+      {
+        "bytes": 57675,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/live.after",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      },
+      {
+        "bytes": 6152,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after.result.json",
+        "sha256": "a2f716c741c50a0aa79cae39d0ffa8777bd0ec2cb11bfad668701d94c3a4b22a"
+      },
+      {
+        "bytes": 122951,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/summary.json",
+        "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
+      },
+      {
+        "bytes": 57675,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/nodeids.txt",
+        "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+      }
+    ],
+    "portable": [
+      {
+        "bytes": 2006337,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/portable.after",
+        "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+      },
+      {
+        "bytes": 6121,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after.result.json",
+        "sha256": "e13fb1486e8e3c7fe9594eecb9b59943a17d5ddd6884cb0778e1385ad67426f0"
+      },
+      {
+        "bytes": 4194389,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/summary.json",
+        "sha256": "51a5800ddd99b6dbe814b22ade3319c3bf7504ad73ecb63d1bc978c840fc670b"
+      },
+      {
+        "bytes": 2006337,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/nodeids.txt",
+        "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+      }
+    ]
+  },
+  "helper": {
+    "bytes": 7330,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/rebind-portable-baseline-02.py",
+    "sha256": "4e376cca5e4b7c4f0d160e66abd3460ca1801cd447a692e93a564b0c20c737ce"
+  },
+  "manufactured_controls_total_including_two_existing_workflow_tests": 38,
+  "new_CI_or_scientific_authority": false,
+  "new_portable_nodes": 36,
+  "original_git_source": {
+    "process.json": {
+      "bytes": 608,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-baseline-independent-review-01/original-oem-source-01.process.json",
+      "sha256": "58b0ac7de257a3d843b2cd89f9fe32b64f475ee5b1eca7fe25d94958d472a51f"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-baseline-independent-review-01/original-oem-source-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 12012,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-baseline-independent-review-01/original-oem-source-01.stdout",
+      "sha256": "1e6df59fe6f72a8ee101a30a69b3563828e2d0ce376b9aaef6f173b495e2c836"
+    }
+  },
+  "partition_files": [
+    121,
+    119,
+    120
+  ],
+  "partition_nodes": [
+    3907,
+    4473,
+    4554
+  ],
+  "passed": true,
+  "project_or_test_or_native_execution_by_review": false,
+  "raw_collection": {
+    "process.json": {
+      "bytes": 735,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.process.json",
+      "sha256": "ec77236250ab213d29c08df0b16c6c995a24b7d555c03ca8782900bcfc795f3d"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 447,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.stdout",
+      "sha256": "64ae4e48120017143ffac9d4e1fb82ceaa4af5c1b53d93d38b5deb0441b3a899"
+    }
+  },
+  "raw_focused182": {
+    "process.json": {
+      "bytes": 928,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.process.json",
+      "sha256": "a0935ca9858d35581fcdf9758517c4f279bdabb49a8a2203ada983181406763f"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 260,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/focused-01.stdout",
+      "sha256": "937a73ef035d2644d53b16bf602a8715278d777beb6f94379e04bec46ac3c86a"
+    }
+  },
+  "raw_rebind": {
+    "process.json": {
+      "bytes": 1564,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-01.process.json",
+      "sha256": "666642bbbffaacd54bc43bddb9d7c5fe06ae019e48f3da2bd1f21c237d1466c2"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 354,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/baseline-rebind-01.stdout",
+      "sha256": "62fba802fb839be0a6aecd5e5a4fb009b3072e5468bd14dba017071d60678ab0"
+    }
+  },
+  "schema": "ariadna-genuine-portable-baseline-independent-review-v1",
+  "unchanged_scheduling_weights_and_provenance": true,
+  "weights": {
+    "bytes": 33200,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/reviewed-weights.json",
+    "sha256": "2065a6b77075589814179ee836974127cfd9556fb1d0cfe99a3561abb5918d27"
+  }
+}

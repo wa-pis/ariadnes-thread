@@ -1,0 +1,40 @@
+{
+  "all": {
+    "darwin_only": [
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]"
+    ],
+    "linux_only": [
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[38]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[95]"
+    ],
+    "ordered_different_indices": [
+      3038,
+      3039
+    ]
+  },
+  "archive": {
+    "darwin_only": [],
+    "linux_only": [],
+    "ordered_different_indices": []
+  },
+  "live": {
+    "darwin_only": [],
+    "linux_only": [],
+    "ordered_different_indices": []
+  },
+  "portable": {
+    "darwin_only": [
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]"
+    ],
+    "linux_only": [
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[38]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[95]"
+    ],
+    "ordered_different_indices": [
+      2982,
+      2983
+    ]
+  }
+}

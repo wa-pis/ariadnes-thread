@@ -1,0 +1,200 @@
+"""Quarantine only the 16 independently proven additions; preserve scientific members."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import time
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+SCI = Path('/Users/agrudin/ariadna/e47-science-20261230')
+PLAN = W / 'full09-retainer-inventory-diagnosis-01/proven-added-metadata.json'
+PLAN_SHA = '7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e'
+OUT = W / 'full09-added-metadata-quarantine-01'
+FIELDS = ('dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'size', 'mtime_ns', 'ctime_ns')
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def verify(d: dict) -> Path:
+    p = Path(d['path'])
+    assert sha(p.read_bytes()) == d['sha256'], p
+    return p
+
+
+def identity(s: os.stat_result) -> dict:
+    return {k: getattr(s, 'st_' + k) for k in FIELDS}
+
+
+def descriptor(p: Path) -> dict:
+    b = p.read_bytes()
+    return {'path': str(p), 'bytes': len(b), 'sha256': sha(b)}
+
+
+def put(p: Path, value: object) -> None:
+    with p.open('xb') as f:
+        f.write((json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode())
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def sync(p: Path) -> None:
+    fd = os.open(p, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def guard() -> None:
+    receipt = json.loads((W / 'full09-index-freeze-protection-actual-01/receipt.json').read_bytes())
+    p = Path(receipt['lock'])
+    assert identity(p.lstat()) == receipt['lock_identity']
+    assert sha(p.read_bytes()) == receipt['lock_sha256']
+    assert sha((R / '.git/index').read_bytes()) == receipt['index_sha256']
+
+
+def main() -> None:
+    assert sha(PLAN.read_bytes()) == PLAN_SHA
+    plan = json.loads(PLAN.read_bytes())
+    assert plan['schema'] == 'ariadna-proven-added-metadata-nonmembers-v1'
+    assert plan['all_original_scientific_file_names_present'] is True
+    assert plan['all_original_case_names_present'] is True
+    assert plan['proven_nonmember_count'] == len(plan['proven_nonmembers']) == 16
+    failed = json.loads((W / 'postfull-retention-readiness-09/retainer-process.process.json').read_bytes())
+    assert failed['raw_wait_status'] == 256 and failed['returncode'] == 1
+    assert not (R / 'docs/adr/experiments/0470-qualification').exists()
+    assert not (R / 'docs/adr/experiments/0470-base-qualification.json').exists()
+    maps = {}
+    for name, row in plan['original_run_map_descriptors'].items():
+        before = verify(row['before'])
+        verify(row['receipt'])
+        assert row['before']['sha256'] == row['after_digest_only']['sha256']
+        maps[name] = json.loads(before.read_bytes())['parent_custody']['files']
+        assert len(maps[name]) == row['files']
+    outer = json.loads(verify(plan['original_outer64_map']).read_bytes())
+    assert len(outer) == 64
+    guard()
+    OUT.mkdir(mode=0o700)
+    payloads = OUT / 'payloads'
+    payloads.mkdir(mode=0o700)
+    rows = []
+    for i, row in enumerate(plan['proven_nonmembers']):
+        p = Path(row['path'])
+        rel = p.relative_to(SCI)
+        assert rel.parts[0] in maps and p.name == '.DS_Store'
+        assert not any(q.is_symlink() for q in (p, *p.parents))
+        if row['original_run_map_nonmember']:
+            assert rel.parts[1] == 'run'
+            assert str(Path(*rel.parts[2:])) not in maps[rel.parts[0]]
+        else:
+            assert row['original_outer64_map_nonmember'] is True
+            assert rel.parts == ('pareto-01', '.DS_Store') and '.DS_Store' not in outer
+        fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+        try:
+            s = os.fstat(fd)
+            ident = identity(s)
+            assert stat.S_ISREG(s.st_mode) and s.st_uid == os.getuid() and s.st_nlink == 1
+            assert (s.st_dev, s.st_ino) == (row['identity']['dev'], row['identity']['ino'])
+            raw = b''
+            while part := os.read(fd, 65536):
+                raw += part
+            assert len(raw) == s.st_size and raw.startswith(b'\x00\x00\x00\x01Bud1')
+            attrs = {n: os.getxattr(p, n, follow_symlinks=False).hex()
+                     for n in os.listxattr(p, follow_symlinks=False)}
+            acl = subprocess.run(['/bin/ls', '-lde', str(p)], capture_output=True, check=False)
+            assert acl.returncode == 0 and not acl.stderr
+            assert identity(os.fstat(fd)) == identity(p.lstat()) == ident
+        finally:
+            os.close(fd)
+        dest = payloads / f'{i:04d}.bin'
+        with dest.open('xb') as f:
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+        assert dest.read_bytes() == raw
+        rows.append({'source': str(p), 'diagnostic_identity': row['identity'], 'current_identity': ident,
+                     'source_sha256': sha(raw), 'backup': descriptor(dest),
+                     'metadata': {'atime_ns_before_read': s.st_atime_ns,
+                                  'birthtime_s': s.st_birthtime, 'flags': s.st_flags,
+                                  'xattrs_hex': attrs, 'acl_ls_stdout_hex': acl.stdout.hex()}})
+    sync(payloads)
+    put(OUT / 'backups-and-metadata.json', {'schema': 'ariadna-added-metadata-backups-v1',
+         'plan': descriptor(PLAN), 'files': rows, 'scientific_payloads_read': 0,
+         'inode_or_ctime_reproduction_claimed': False})
+    sync(OUT)
+    probe = subprocess.run(['/usr/sbin/lsof', '-nP', '-Fpcfni',
+                            *[r['source'] for r in rows],
+                            *[r['backup']['path'] for r in rows]], capture_output=True, check=False)
+    for n, raw in (('open-files.stdout', probe.stdout), ('open-files.stderr', probe.stderr)):
+        with (OUT / n).open('xb') as f:
+            f.write(raw)
+            f.flush()
+            os.fsync(f.fileno())
+    put(OUT / 'open-files.json', {'argv_scope': 'the exact 16 candidates and 16 extant backups',
+         'returncode': probe.returncode, 'universal_privileged_visibility_claimed': False})
+    assert probe.returncode == 1 and not probe.stdout and not probe.stderr, 'Open-file probe did not prove absence'
+    guard()
+    put(OUT / 'intent.json', {'schema': 'ariadna-added-metadata-quarantine-intent-v1',
+         'time_ns': time.time_ns(), 'backups': descriptor(OUT / 'backups-and-metadata.json'),
+         'operation': 'addressed unlink of proven nonmember caches only',
+         'automatic_retry_or_rollback': False, 'scientific_member_mutations': 0})
+    sync(OUT)
+    with (OUT / 'journal.jsonl').open('xb') as journal:
+        def append(v: dict) -> None:
+            journal.write((json.dumps(v, sort_keys=True) + '\n').encode())
+            journal.flush()
+            os.fsync(journal.fileno())
+        for i, row in enumerate(rows):
+            p = Path(row['source'])
+            directory = os.open(p.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            fd = os.open(p.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=directory)
+            try:
+                assert identity(os.fstat(fd)) == row['current_identity']
+                raw = b''
+                while part := os.read(fd, 65536):
+                    raw += part
+                assert sha(raw) == row['source_sha256']
+                assert identity(os.fstat(fd)) == row['current_identity']
+                assert identity(os.stat(p.name, dir_fd=directory, follow_symlinks=False)) == row['current_identity']
+                verify(row['backup'])
+                append({'phase': 'before_unlink', 'index': i, 'source': str(p),
+                        'identity': row['current_identity'], 'backup': row['backup']})
+                os.unlink(p.name, dir_fd=directory)
+                os.fsync(directory)
+                append({'phase': 'after_unlink', 'index': i, 'source': str(p)})
+            finally:
+                os.close(fd)
+                os.close(directory)
+    restored = {}
+    for name, expected in maps.items():
+        root = SCI / name / 'run'
+        names = {str((Path(folder) / file).relative_to(root))
+                 for folder, dirs, files in os.walk(root, followlinks=False) for file in files}
+        restored[name] = {'expected_files': len(expected), 'actual_files': len(names),
+                          'missing': sorted(set(expected) - names), 'extra': sorted(names - set(expected))}
+    put(OUT / 'restored-names.json', restored)
+    assert all(not r['missing'] and not r['extra'] for r in restored.values())
+    assert all(not Path(r['source']).exists() for r in rows)
+    guard()
+    result = {'schema': 'ariadna-added-metadata-quarantine-result-v1', 'complete': True,
+              'quarantined_files': len(rows), 'backed_up_bytes': sum(r['backup']['bytes'] for r in rows),
+              'scientific_member_mutations': 0, 'scientific_payload_bytes_read': 0,
+              'original_run_file_names_restored': True, 'scientific_payload_rehash_claimed': False,
+              'source_guards_changed': False, 'canonical_writes': False,
+              'backups': descriptor(OUT / 'backups-and-metadata.json'),
+              'restored_names': descriptor(OUT / 'restored-names.json'),
+              'failed_base_attempt_relabelled': False, 'new_qualification_or_science_authority': False}
+    put(OUT / 'result.json', result)
+    sync(OUT)
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

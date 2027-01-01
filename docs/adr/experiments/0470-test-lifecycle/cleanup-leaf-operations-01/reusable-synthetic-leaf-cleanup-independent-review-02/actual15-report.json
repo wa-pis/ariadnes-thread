@@ -1,0 +1,96 @@
+{
+  "schema": "ariadna-reusable-synthetic-leaf-independent-actual-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "count": 15,
+  "runner": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+    "bytes": 28460,
+    "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+  },
+  "plan": {
+    "bytes": 67396,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+    "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+  },
+  "binding": {
+    "bytes": 27361,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission15.json",
+    "sha256": "682f1cfc36bee975030ca02fe3cfdc2d7ccce00f55a2b4af3cb16799900b0b0f"
+  },
+  "dependency_review": {
+    "bytes": 8872,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+    "sha256": "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa"
+  },
+  "actual_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-command-01.process.json",
+    "bytes": 1547,
+    "sha256": "704781383e1583c347124fe9b9d4235f3a85f6e6dc095ede6969d6da2cc252fd"
+  },
+  "actual_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/result.json",
+    "bytes": 4373,
+    "sha256": "b0dd1efda6065cad540b85ab25a4c491f2292ca66af6608a7be6e04066b1d1d3"
+  },
+  "journal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/journal.jsonl",
+    "bytes": 15162,
+    "sha256": "9da5d1c1539f335d66985ef98e044a3c5d68d6d3dfacb5d1d1571e03191e2005"
+  },
+  "actual_elapsed_s": 6.442960000014864,
+  "current_absent_leaves": 15,
+  "journal_rows": 30,
+  "current_preserved_parent_identities": 15,
+  "unique_neighbor_descriptors_rehashed": 50,
+  "fresh_metadata_xattr_anchors": 4,
+  "anchor_payload_rehashed_by_this_review": false,
+  "anchor_payload_hashed_before_and_after_by_actual_reviewed_runner": true,
+  "owner_receipts_and_independent_raw_lsof_replay": [
+    {
+      "phase": "before",
+      "record": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/before-ownership.json",
+        "bytes": 1577,
+        "sha256": "3c4dd138cdee6e3f0330ba043536b9b03f762e946217cec13d38192926271ee2"
+      },
+      "original_birth_count": 7,
+      "foreign_matches": 0
+    },
+    {
+      "phase": "ready",
+      "record": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/ready-ownership.json",
+        "bytes": 1576,
+        "sha256": "a91bd341c478fec59b19d9161dd6b54c3ca2293c4f429cf9bbfef180096e59c3"
+      },
+      "original_birth_count": 7,
+      "foreign_matches": 0
+    },
+    {
+      "phase": "after",
+      "record": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/after-ownership.json",
+        "bytes": 1576,
+        "sha256": "ebff5b10a5ac83a61cbd08a99419f84fd83526f4160266b8a36ecbd9bde6ed54"
+      },
+      "original_birth_count": 7,
+      "foreign_matches": 0
+    }
+  ],
+  "permanent_claims_unchanged": 5,
+  "logical_bytes_unlinked": 8341259535,
+  "observed_df_delta_bytes": 8339030016,
+  "checks_passed": 870,
+  "small_files_rehashed": 157,
+  "small_bytes_rehashed": 74395426,
+  "large_payload_reads": 0,
+  "limits": [
+    "Saved genuine executor kernelbirth/lsof/raw are independently authenticated/replayed; reviewer did not repeat global OS query.",
+    "Original anchor/leaf payload equality and post-anchor hash are authenticated by raw0 execution of pinned reviewed source; only current metadata/xattrs and small evidence are freshly read here.",
+    "Logical size and observed host df delta differ under APFS CoW/concurrent Full08 allocations; no exclusive physical reclaim attribution.",
+    "Old empirical CoW/fixture receipts remain historical records; exact cleanup journal is a later explicit input-removal/recovery transition."
+  ],
+  "canonical_claim_or_process_mutation_by_reviewer": false,
+  "scientific_execution_authorized": false
+}

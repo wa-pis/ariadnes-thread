@@ -1,0 +1,270 @@
+{
+  "actions": {
+    "canonical_or_index_writes": 0,
+    "historical_fixture_deletions": 0,
+    "manufactured_boundary_witnesses": 2,
+    "repeated_focused_suite_runs": 0,
+    "scientific_or_native_runs": 0
+  },
+  "actual_focused": {
+    "argv": [
+      "/usr/bin/env",
+      "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+      "PYTEST_ADDOPTS=",
+      "PYTEST_PLUGINS=",
+      "PYTHONDONTWRITEBYTECODE=1",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+      "-IB",
+      "-m",
+      "pytest",
+      "-q",
+      "--offline",
+      "-c",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/pytest.ini",
+      "--confcutdir=/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed",
+      "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/focused-temp-01",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template_lifecycle.py"
+    ],
+    "cpu_s": 1.704014,
+    "elapsed_s": 1.870778833021177,
+    "process": {
+      "bytes": 1463,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/focused-01.process.json",
+      "sha256": "ef40e4ee7fa10d1aa33ccc79c06db72e125dc9eba7e3b67783726ae884422733"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/focused-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 99,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/focused-01.stdout",
+      "sha256": "2a9d58da0e15d986cc305e126ad0fad3034b687ac4ae2dbc539d0b0a3eccc844"
+    }
+  },
+  "actual_lint": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/ruff",
+      "check",
+      "--config",
+      "/Users/agrudin/dev/my/ariadna/pyproject.toml",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/immutable_test_template.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/conftest.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template_lifecycle.py"
+    ],
+    "cpu_s": 0.021612,
+    "elapsed_s": 0.059743082994828,
+    "process": {
+      "bytes": 1060,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/ruff-01.process.json",
+      "sha256": "513a07e96ca24e6637d0952341f7b35da111ec27c26a9997b80ff450a0c8b25f"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/ruff-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 19,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/ruff-01.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  },
+  "checks": 77,
+  "checks_file": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-independent-review-01/final02-checks.json",
+  "future_full_or_Q_authority": false,
+  "held_manifest": {
+    "bytes": 3550,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/final-manifest.json",
+    "sha256": "0be637bf674547a0adf936ba90fd340ec5042d61a1308526186b299b39644c0b"
+  },
+  "limitations": [
+    "Source/raw review reuses author's genuine34 focused passes and Ruff, without rerunning the suite.",
+    "Fresh integrated collection/full/native qualification and updated frozen test inventory remain root-owned future gates.",
+    "This test-only cleanup does not remove any existing historical fixture directory or confer scientific/publication authority.",
+    "Cleanup runs in makereport after teardown duration capture; process totals still include cleanup, but pytest teardown phase duration excludes it.",
+    "Function scope is path ownership under tmp_path; module/session consumers made with tmp_path_factory are outside that path."
+  ],
+  "old01_witness": {
+    "bytes": 769,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-independent-review-01/root-replacement-witness-02.json",
+    "sha256": "a242de926ed20e44d4c8be02c48eddf801d67e598ef7b15d6ffca5cac48859e6"
+  },
+  "old01_witness_raw": {
+    "bytes": 663,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-independent-review-01/root-replacement-process-02.process.json",
+    "sha256": "440dcba949f86abb819f67f2fe40bfbbae83ed7a4564e2954c39891898ee73fa"
+  },
+  "preserved_harness_attempt01": "Read-only witness failed its own scope assertion because unresolved temporary /var alias did not match resolved registration. Corrected own root resolution/wrapper attribute in distinct02; no actual helper/input gate relaxed.",
+  "reporting": "Installed pytest runner invokes logreport only after makereport returns. CI collector and JUnit consume that final outcome; cleanup refusal is a visible teardown error.",
+  "review_passed": true,
+  "reviewed_scope": "Exact three-file test-only lifecycle patch; existing clone/fallback/scientific/offline criteria unchanged.",
+  "safety": [
+    "Only complete copy_template consumers registered by resolved root and dev/inode are eligible.",
+    "Only consumers lexically below the normalized already-requested function tmp_path are considered.",
+    "All setup/call/teardown final reports must pass, excluding xfail/XPASS. Any failure, skip or missing phase preserves consumer payload.",
+    "Root symlink/ancestor/static replacement and open-boundary replacement are refused before payload traversal.",
+    "Authenticated root fd anchors all removals; symlink children are unlinked, external targets survive. Top empty directory is retained.",
+    "Partial ENOSPC copies are unregistered and preserved; ENOSPC clone fallback rules unchanged.",
+    "Module/session templates and formal unregistered fixed/dynamic native collector outputs remain outside cleanup."
+  ],
+  "schema": "ariadna-artificial-fixture-lifecycle-independent-source-review-v1",
+  "source_evidence": [
+    {
+      "lines": {
+        "copied.resolve(strict=True)": [
+          94
+        ],
+        "if not successful:": [
+          105
+        ],
+        "os.fstat(directory)": [
+          117
+        ],
+        "os.open(path": [
+          113
+        ],
+        "os.unlink(entry.name": [
+          127
+        ],
+        "shutil.rmtree(entry.name": [
+          125
+        ],
+        "with os.scandir(directory)": [
+          122
+        ]
+      },
+      "source": {
+        "bytes": 5760,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/immutable_test_template.py",
+        "sha256": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb"
+      }
+    },
+    {
+      "lines": {
+        "@pytest.hookimpl(wrapper=True, tryfirst=True)": [
+          272
+        ],
+        "phases[report.when]": [
+          277
+        ],
+        "report.outcome = \"failed\"": [
+          288
+        ]
+      },
+      "source": {
+        "bytes": 17524,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/conftest.py",
+        "sha256": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec"
+      }
+    },
+    {
+      "lines": {
+        "ihook.pytest_runtest_logreport(report=report)": [
+          250
+        ],
+        "report: TestReport = ihook.pytest_runtest_makereport": [
+          248
+        ]
+      },
+      "source": {
+        "bytes": 19543,
+        "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/runner.py",
+        "sha256": "10f2433cca73efa0f9772c6cc190119a6e85d67f5ac61f181549c14e4e6438cf"
+      }
+    },
+    {
+      "lines": {
+        "def pytest_runtest_logreport": [
+          531
+        ],
+        "if report.when == \"teardown\":": [
+          225,
+          560,
+          594
+        ]
+      },
+      "source": {
+        "bytes": 25441,
+        "path": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/lib/python3.12/site-packages/_pytest/junitxml.py",
+        "sha256": "51ea93fb20122b8aa5f2c412b9cf946b6daf719cde470f6ca2c50430bed4135d"
+      }
+    },
+    {
+      "lines": {
+        "_reports.setdefault(report.nodeid, {})[report.when] = report.outcome": [
+          95
+        ],
+        "def pytest_runtest_logreport": [
+          93
+        ]
+      },
+      "source": {
+        "bytes": 5191,
+        "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_report.py",
+        "sha256": "226a0a9008b5344363a4d573a21819f550905fb89de152ffd5bb2e6126fef00d"
+      }
+    },
+    {
+      "lines": {
+        "def test_frozen_ignition_clock_origin": [
+          758
+        ],
+        "root = tmp_path / \"native-controls\"": [
+          767
+        ]
+      },
+      "source": {
+        "bytes": 44133,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_research_ignition_native.py",
+        "sha256": "ed2915565787be6b019b3d37f9fba0f4b5f6574cd5d6d90400b2498138562b75"
+      }
+    },
+    {
+      "lines": {
+        "def test_dynamic_native_prefix_origin": [
+          145
+        ],
+        "root = tmp_path / \"dynamic-native-controls\"": [
+          171
+        ]
+      },
+      "source": {
+        "bytes": 28692,
+        "path": "/Users/agrudin/dev/my/ariadna/tests/test_e46_inventory.py",
+        "sha256": "03598fe581d5a1bc094d4232966b8337d7678b1ac1d0e03502bfd1b541c33d1f"
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "bytes": 3550,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/final-manifest.json",
+      "sha256": "0be637bf674547a0adf936ba90fd340ec5042d61a1308526186b299b39644c0b"
+    },
+    {
+      "bytes": 5760,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/immutable_test_template.py",
+      "sha256": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb"
+    },
+    {
+      "bytes": 17524,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/conftest.py",
+      "sha256": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec"
+    },
+    {
+      "bytes": 9119,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template_lifecycle.py",
+      "sha256": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92"
+    },
+    {
+      "bytes": 13463,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/lifecycle-final.patch",
+      "sha256": "f9fd95fb8334436793310e8670a5ee7db580d2b59b5779e77f12e8b7e49660af"
+    }
+  ],
+  "time_ns": 1798796189489775000,
+  "verdict": "CONDITIONAL_SOURCE_PASS_FOR_HELD02"
+}

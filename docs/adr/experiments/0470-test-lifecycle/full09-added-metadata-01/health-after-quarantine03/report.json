@@ -1,0 +1,373 @@
+{
+  "attachment_sha256": "d05b5924b5592ef32065e8b12a0dbecf2e03bdecc36fe9933c24546cb2a6f35f",
+  "cache_path_count": 61,
+  "cache_reappeared": [],
+  "df": {
+    "argv": [
+      "/bin/df",
+      "-k",
+      "/Users/agrudin/ariadna/e47-implementation-20261229"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Filesystem   1024-blocks      Used Available Capacity  iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180 816195848 129422464    87% 10207896 1294224640    1%   /System/Volumes/Data\n"
+  },
+  "ended_utc": "2027-01-01T18:46:01.516878+00:00",
+  "index_sha256": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+  "lock": {
+    "ctime_ns": 1798813521107581941,
+    "dev": 16777232,
+    "ino": 135183655,
+    "mode": 33152,
+    "mtime_ns": 1798813521107581941,
+    "path": "/Users/agrudin/dev/my/ariadna/.git/index.lock",
+    "size": 663
+  },
+  "memory": {
+    "argv": [
+      "/usr/bin/vm_stat"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   348245.\nPages active:                                 736783.\nPages inactive:                               781831.\nPages speculative:                             16797.\nPages throttled:                                   0.\nPages wired down:                             231761.\nPages purgeable:                               55792.\n\"Translation faults\":                     2380632046.\nPages copy-on-write:                       166714510.\nPages zero filled:                        2342504711.\nPages reactivated:                          20587398.\nPages purged:                               11023315.\nFile-backed pages:                            414358.\nAnonymous pages:                             1121053.\nPages stored in compressor:                   461000.\nPages occupied by compressor:                 187317.\nDecompressions:                              9162759.\nCompressions:                               14091474.\nPageins:                                   235729443.\nPageouts:                                     118043.\nSwapins:                                        2273.\nSwapouts:                                      15588.\n"
+  },
+  "observation_names": [
+    {
+      "added_cache": false,
+      "observation_entries": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011",
+        "case-00000012",
+        "case-00000013",
+        "case-00000014",
+        "case-00000015",
+        "case-00000016",
+        "case-00000017",
+        "case-00000018",
+        "case-00000019",
+        "case-00000020",
+        "case-00000021",
+        "case-00000022",
+        "case-00000023",
+        "case-00000024",
+        "case-00000025",
+        "case-00000026",
+        "case-00000027",
+        "case-00000028",
+        "case-00000029",
+        "case-00000030",
+        "case-00000031",
+        "case-00000032",
+        "case-00000033",
+        "case-00000034",
+        "case-00000035",
+        "case-00000036",
+        "case-00000037"
+      ],
+      "root": "/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run"
+    },
+    {
+      "added_cache": false,
+      "observation_entries": [
+        "case-00000000",
+        "case-00000001"
+      ],
+      "root": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run"
+    },
+    {
+      "added_cache": false,
+      "observation_entries": [
+        "case-00000000",
+        "case-00000001",
+        "case-00000002",
+        "case-00000003",
+        "case-00000004",
+        "case-00000005",
+        "case-00000006",
+        "case-00000007",
+        "case-00000008",
+        "case-00000009",
+        "case-00000010",
+        "case-00000011"
+      ],
+      "root": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run"
+    },
+    {
+      "added_cache": false,
+      "observation_entries": [
+        "case-00000000",
+        "case-00000001"
+      ],
+      "root": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run"
+    }
+  ],
+  "owned_lock_sha256_matches": true,
+  "samples": [
+    {
+      "files": [
+        {
+          "ctime_ns": 1798825875531494979,
+          "dev": 16777232,
+          "ino": 138121331,
+          "mode": 33188,
+          "mtime_ns": 1798825875531494979,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/result.json",
+          "size": 866
+        },
+        {
+          "ctime_ns": 1798825843178802482,
+          "dev": 16777232,
+          "ino": 135184006,
+          "mode": 33188,
+          "mtime_ns": 1798825843178802482,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stdout",
+          "size": 17658
+        },
+        {
+          "ctime_ns": 1798813685275213327,
+          "dev": 16777232,
+          "ino": 135184007,
+          "mode": 33188,
+          "mtime_ns": 1798813685275189119,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stderr",
+          "size": 0
+        },
+        {
+          "ctime_ns": 1798825875798221102,
+          "dev": 16777232,
+          "ino": 138121350,
+          "mode": 33188,
+          "mtime_ns": 1798825875798221102,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/owner-completion.json",
+          "size": 5639
+        },
+        {
+          "ctime_ns": 1798826385541372139,
+          "dev": 16777232,
+          "ino": 138128024,
+          "mode": 33188,
+          "mtime_ns": 1798826385541372139,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process.process.json",
+          "size": 769
+        },
+        {
+          "ctime_ns": 1798827661445380589,
+          "dev": 16777232,
+          "ino": 138179681,
+          "mode": 33188,
+          "mtime_ns": 1798827661445380589,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-02.process.json",
+          "size": 766
+        },
+        {
+          "ctime_ns": 1798828491417388403,
+          "dev": 16777232,
+          "ino": 138230814,
+          "mode": 33188,
+          "mtime_ns": 1798828491417388403,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-03/result.json",
+          "size": 956
+        }
+      ],
+      "process_name_match_counts_in_memory_only": {
+        " gh ": 1,
+        " git ": 1,
+        "/make": 0,
+        "caffeinate": 0,
+        "conda": 0,
+        "pytest": 0,
+        "python": 12
+      },
+      "processes": [
+        "39643 83206 Fri Jan  1 22:45:57 2027           00:00   0:00.00   0.0   2864 Ss   /bin/zsh -lc GIT_OPTIONAL_LOCKS=0 git status --short\\012GIT_OPTIONAL_LOCKS=0 git worktree list --porcelain\\012GIT_OPTIONAL_LOCKS=0 git log -3 --format='%H %cI %s'\\012/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/session-health-20270101-remote-01 git ls-remote --exit-code origin refs/heads/dev\\012/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/session-health-20270101-github-01 gh run list --repo wa-pis/ariadnes-thread --branch dev --limit 8 --json databaseId,headSha,status,conclusion,createdAt,updatedAt,displayTitle,url"
+      ],
+      "utc": "2027-01-01T18:45:57.441666+00:00"
+    },
+    {
+      "files": [
+        {
+          "ctime_ns": 1798825875531494979,
+          "dev": 16777232,
+          "ino": 138121331,
+          "mode": 33188,
+          "mtime_ns": 1798825875531494979,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/result.json",
+          "size": 866
+        },
+        {
+          "ctime_ns": 1798825843178802482,
+          "dev": 16777232,
+          "ino": 135184006,
+          "mode": 33188,
+          "mtime_ns": 1798825843178802482,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stdout",
+          "size": 17658
+        },
+        {
+          "ctime_ns": 1798813685275213327,
+          "dev": 16777232,
+          "ino": 135184007,
+          "mode": 33188,
+          "mtime_ns": 1798813685275189119,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stderr",
+          "size": 0
+        },
+        {
+          "ctime_ns": 1798825875798221102,
+          "dev": 16777232,
+          "ino": 138121350,
+          "mode": 33188,
+          "mtime_ns": 1798825875798221102,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/owner-completion.json",
+          "size": 5639
+        },
+        {
+          "ctime_ns": 1798826385541372139,
+          "dev": 16777232,
+          "ino": 138128024,
+          "mode": 33188,
+          "mtime_ns": 1798826385541372139,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process.process.json",
+          "size": 769
+        },
+        {
+          "ctime_ns": 1798827661445380589,
+          "dev": 16777232,
+          "ino": 138179681,
+          "mode": 33188,
+          "mtime_ns": 1798827661445380589,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-02.process.json",
+          "size": 766
+        },
+        {
+          "ctime_ns": 1798828491417388403,
+          "dev": 16777232,
+          "ino": 138230814,
+          "mode": 33188,
+          "mtime_ns": 1798828491417388403,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-03/result.json",
+          "size": 956
+        }
+      ],
+      "process_name_match_counts_in_memory_only": {
+        " gh ": 3,
+        " git ": 0,
+        "/make": 0,
+        "caffeinate": 0,
+        "conda": 0,
+        "pytest": 0,
+        "python": 13
+      },
+      "processes": [
+        "39643 83206 Fri Jan  1 22:45:57 2027           00:02   0:00.02   1.5  15152 Ss   /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/session-health-20270101-github-01 gh run list --repo wa-pis/ariadnes-thread --branch dev --limit 8 --json databaseId,headSha,status,conclusion,createdAt,updatedAt,displayTitle,url"
+      ],
+      "utc": "2027-01-01T18:45:59.480329+00:00"
+    },
+    {
+      "files": [
+        {
+          "ctime_ns": 1798825875531494979,
+          "dev": 16777232,
+          "ino": 138121331,
+          "mode": 33188,
+          "mtime_ns": 1798825875531494979,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/result.json",
+          "size": 866
+        },
+        {
+          "ctime_ns": 1798825843178802482,
+          "dev": 16777232,
+          "ino": 135184006,
+          "mode": 33188,
+          "mtime_ns": 1798825843178802482,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stdout",
+          "size": 17658
+        },
+        {
+          "ctime_ns": 1798813685275213327,
+          "dev": 16777232,
+          "ino": 135184007,
+          "mode": 33188,
+          "mtime_ns": 1798813685275189119,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/make.stderr",
+          "size": 0
+        },
+        {
+          "ctime_ns": 1798825875798221102,
+          "dev": 16777232,
+          "ino": 138121350,
+          "mode": 33188,
+          "mtime_ns": 1798825875798221102,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/owner-completion.json",
+          "size": 5639
+        },
+        {
+          "ctime_ns": 1798826385541372139,
+          "dev": 16777232,
+          "ino": 138128024,
+          "mode": 33188,
+          "mtime_ns": 1798826385541372139,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process.process.json",
+          "size": 769
+        },
+        {
+          "ctime_ns": 1798827661445380589,
+          "dev": 16777232,
+          "ino": 138179681,
+          "mode": 33188,
+          "mtime_ns": 1798827661445380589,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-02.process.json",
+          "size": 766
+        },
+        {
+          "ctime_ns": 1798828491417388403,
+          "dev": 16777232,
+          "ino": 138230814,
+          "mode": 33188,
+          "mtime_ns": 1798828491417388403,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-03/result.json",
+          "size": 956
+        }
+      ],
+      "process_name_match_counts_in_memory_only": {
+        " gh ": 0,
+        " git ": 0,
+        "/make": 0,
+        "caffeinate": 0,
+        "conda": 0,
+        "pytest": 0,
+        "python": 11
+      },
+      "processes": [],
+      "utc": "2027-01-01T18:46:01.516878+00:00"
+    }
+  ],
+  "schema": "ariadna-readonly-session-health-v1",
+  "started_utc": "2027-01-01T18:45:57.441666+00:00",
+  "statvfs": {
+    "available_bytes": 132528603136
+  },
+  "swap": {
+    "argv": [
+      "/usr/sbin/sysctl",
+      "vm.swapusage"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "vm.swapusage: total = 1024.00M  used = 211.56M  free = 812.44M  (encrypted)\n"
+  },
+  "uncreated_q_targets": [
+    true,
+    true
+  ]
+}

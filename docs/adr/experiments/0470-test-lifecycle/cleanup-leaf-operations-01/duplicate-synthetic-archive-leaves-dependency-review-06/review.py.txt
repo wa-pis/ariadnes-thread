@@ -1,0 +1,136 @@
+"""Saved-source-only exact13 CI756 dependency review; no archive payload reads."""
+import hashlib
+import json
+from pathlib import Path
+import stat
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+ROOT = B / 'ci756-runtime-fixture-repair-01'
+OUT = Path(__file__).parent
+PLAN = B / 'duplicate-synthetic-archive-leaves-preparation-06/plan.json'
+EXPECTED = 'bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c'
+GRAPH = B / 'scientific-lineage-dependency-review-01/dependency-graph.json'
+GRAPH_SHA = '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482'
+CASES = {
+    'mac-legacy-neighbors-01': ['test_authority_refusal_precede0/repo', 'test_preflight_applies_dispatc0/repo'],
+    'mac-green-01': ['e47-native-entry0/repo', 'test_actual_cold_persisted_cov0/repo', 'test_actual_cold_persisted_cov1/repo',
+                     'test_fully_rehashed_wrong_runt0/wrong-runtime-repo', 'test_persisted_recursive_store0/repo', 'test_persisted_recursive_store1/repo'],
+    'mac-v3-multimodule-01': ['e47-native-entry0/repo', 'e47-native-entry1/repo', 'test_fully_rehashed_wrong_runt0/wrong-runtime-repo',
+                            'test_persisted_recursive_store0/repo', 'test_persisted_recursive_store1/repo'],
+}
+checks = []
+read_files = {}
+
+
+def need(value, message):
+    if not value:
+        raise RuntimeError(message)
+    checks.append(message)
+
+
+def sha(path):
+    data = path.read_bytes()
+    read_files[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink(), 'regular saved operand: ' + path.name)
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size),
+         'saved bytes match: ' + path.name)
+    return path
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+need(sha(PLAN) == EXPECTED, 'exact immutable13 plan')
+need(sha(GRAPH) == GRAPH_SHA, 'previously reviewed maintained-loader graph')
+plan, graph = read(PLAN), read(GRAPH)
+expected_paths = [str(ROOT / 'runs' / run / 'pytest' / case / 'controls.tar.gz') for run, cases in CASES.items() for case in cases]
+need(plan['candidate_count'] == len(plan['candidates']) == len(expected_paths) == 13, 'exact13 count')
+need([c['path'] for c in plan['candidates']] == expected_paths and len(set(expected_paths)) == 13, 'exact13 ordered paths')
+need(plan['logical_bytes'] == sum(c['file']['bytes'] for c in plan['candidates']) == 7261724847, 'exact13 logical bytes')
+graph_paths = [Path(s) for s in strings(graph) if s.startswith('/')]
+for path in map(Path, expected_paths):
+    need(all(path != other and not path.is_relative_to(other) and not other.is_relative_to(path) for other in graph_paths),
+         'no loaded scientific/native/parent namespace overlap: ' + path.parent.parent.name)
+for row in plan['protected_q_and_intent']:
+    operand = pin(row)
+    need(not any(path in operand.read_text() for path in expected_paths), 'no exact candidate reference in actual Q/active intent: ' + operand.name)
+for row in plan['source_roles']:
+    pin(row)
+wrapper = (ROOT / 'run-focused.py').read_text()
+need("{'tudatpy', 'spiceypy'}" in wrapper and 'raise ImportError' in wrapper
+     and "assert forbidden == []" in wrapper, 'actual wrapper refuses scientific native imports')
+need("'manufactured_only': True" in wrapper and "'native_imports': forbidden" in wrapper,
+     'actual wrapper publishes truthful manufactured completion fields')
+sources = {Path(row['path']): Path(row['path']).read_text() for row in plan['source_roles']}
+need(all('synthetic_bundle' in text and 'artificial_arc' in text for path, text in sources.items() if path.name == 'test_native_ignition_entry.py'),
+     'actual frozen candidate factory is synthetic/artificial')
+need(all('data and evaluator are manufactured' in text and 'manufactured-physical' in text for path, text in sources.items() if path.name == 'test_e47_native_entry.py'),
+     'candidate and candidate-v3 native-entry data/evaluator are manufactured')
+need(all('all stores, OS and Git facts are manufactured' in text for path, text in sources.items() if path.name == 'test_e47_validation_entry.py'),
+     'actual persisted-validation test state is manufactured')
+raws = []
+for group in plan['groups']:
+    run = Path(group['generation_root']).name
+    need(group['generation_root'] == str(ROOT / 'runs' / run) and run in CASES, 'actual known CI756 run scope: ' + run)
+    raw_path = pin(group['original_wrapper_raw'])
+    raw = read(raw_path)
+    need(raw['returncode'] == raw['raw_wait_status'] == 0, 'original focused wrapper raw0: ' + run)
+    stdout = ROOT / (run + '.stdout')
+    stderr = ROOT / (run + '.stderr')
+    need(sha(stdout) == raw['stdout_sha256'] and sha(stderr) == raw['stderr_sha256']
+         and stderr.stat().st_size == 0, 'original focused streams: ' + run)
+    completed = json.loads(stdout.read_text().splitlines()[-1])
+    expected_source = ROOT / ('candidate-v3' if run == 'mac-v3-multimodule-01' else 'candidate')
+    need(completed == {'manufactured_only': True, 'native_imports': [], 'project_source': str(expected_source), 'pytest_returncode': 0},
+         'original manufactured-only completion: ' + run)
+    need(str(expected_source) in raw['argv'] and group['generation_root'] in raw['argv'], 'original argv binds source/output: ' + run)
+    raws.append(descriptor(raw_path))
+need(len({c['restore_from'] for c in plan['candidates']}) == 3, 'three distinct preserved matching actual anchors')
+owner_map = B / 'pareto01-cold-independent-review-01/owner-files.json'
+# Original scientific owner is outside CI756; the reviewed graph binds its namespace.
+need(all(not Path(path).is_relative_to(Path('/Users/agrudin/ariadna/e47-science-20261230')) for path in expected_paths),
+     'no actual scientific outer-owner/run overlap')
+result = {'schema': 'ariadna-exact-synthetic-leaf-dependency-exclusion-v1',
+          'reviewed': True, 'passed': True, 'observed_time_ns': time.time_ns(),
+          'plan': {'path': str(PLAN), 'sha256': EXPECTED}, 'candidate_count': 13, 'candidate_paths': expected_paths,
+          'generations': [g['generation'] for g in plan['groups']], 'logical_bytes': plan['logical_bytes'],
+          'mandatory_runtime_or_parent_audit_edge_found': False,
+          'classification': ['D completed native-import-blocked manufactured CI756 fixture input', 'E temporary consumer input archive', 'F matching retained anchors per separate actual preparer proof'],
+          'reason': 'Exact13 input archives are outside maintained scientific parent namespaces, Q retained/native-part descriptors and Full04/06 qualified fixture roots. Actual wrapper source blocks Tudat/SPICE; three original raw0 streams explicitly attest manufactured_only and native_imports[]. All unique source/raw/JUnit/simulated state remains preserved.',
+          'graph': {'path': str(GRAPH), 'sha256': GRAPH_SHA}, 'original_wrapper_raw': raws,
+          'source_roles': plan['source_roles'], 'preserved_anchors': sorted({c['restore_from'] for c in plan['candidates']}),
+          'preserve': ['all three matching original module archives and qualification/fixture descriptors',
+                       'all original candidate/candidate-v3 source, baselines, raw receipts/JUnit, simulated runs/claims/failure records',
+                       'all scientific parents/Q/grants/permanent claims; Full04/06 native fixtures; active Full08/support/canonical checkout'],
+          'limits': ['Dependency exclusion only; actual independent backup/leaf equality, current FD/cwd/owner closure and executor guards remain separate root gates.',
+                     'Original focused wrapper records do not contain exact native birth fields or whole-source before/after seals. None is invented; current saved PID-absence checks are narrower facts.',
+                     'Generic runner02 only admits direct-WORK numerical/continuous roots and therefore refuses this nested CI756 namespace until an explicit reviewed adapter exists.',
+                     'No candidate/anchor payload rehash, project/API/native import, cleanup or canonical mutation by reviewer.',
+                     'Old self-checks can be rerun only after restoring the exact saved archive bytes; logical duplicate size is not a physical APFS reclaim guarantee.'],
+          'checks_passed': len(checks), 'fresh_small_files_read': len(read_files), 'fresh_small_bytes_read': sum(read_files.values()),
+          'large_payload_reads': 0, 'cleanup_executed': False, 'scientific_execution_authorized': False}
+(OUT / 'exact13-leaf-dependency-exclusion.json').write_text(json.dumps(result, indent=2) + '\n')
+print(json.dumps({'report': descriptor(OUT / 'exact13-leaf-dependency-exclusion.json'), 'passed': True, 'checks': len(checks)}))

@@ -1,0 +1,90 @@
+{
+  "actual_matching_pid_executable_or_fd_type": null,
+  "all_six_lsof_raw_wait_status": 256,
+  "all_six_lsof_returncode": 1,
+  "all_six_stdout_stderr_empty": true,
+  "candidate_identity_or_mtime_changes_during_window": [],
+  "canonical_and_index_writes": false,
+  "directory_window_closure_fact": "User closure is separately retained; this observation does not identify a writer.",
+  "full_observation_report": {
+    "bytes": 49234,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-dsstore-targeted-writer-observation-01/report.json",
+    "sha256": "ee0ec7c4c6aedd4f9a08ddb37ecb31d4ad00bcaa074d6983bf7e767a1509ebfd"
+  },
+  "known_leaf_count": 12,
+  "matching_fd_records": [],
+  "native_lsof_samples": 6,
+  "no_payload_read_walk_mutation_process_control_or_os_settings": true,
+  "no_universal_fd_visibility_claim": true,
+  "no_writer_identity_or_absence_inferred": true,
+  "observation_elapsed_s": 5.9374246670049615,
+  "observed_utc_start": "2027-01-01T18:27:13.681749+00:00",
+  "present_count_after": 7,
+  "present_count_before": 7,
+  "present_leaves": [
+    {
+      "ctime_ns": 1798827731448250252,
+      "dev": 16777232,
+      "ino": 138180217,
+      "mtime_ns": 1798827731448250252,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827725613463594,
+      "dev": 16777232,
+      "ino": 138180214,
+      "mtime_ns": 1798827725613463594,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827731442862282,
+      "dev": 16777232,
+      "ino": 138180215,
+      "mtime_ns": 1798827731442862282,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827725615065901,
+      "dev": 16777232,
+      "ino": 138180216,
+      "mtime_ns": 1798827725615065901,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827736467240369,
+      "dev": 16777232,
+      "ino": 138180254,
+      "mtime_ns": 1798827736467240369,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827731427030169,
+      "dev": 16777232,
+      "ino": 138180252,
+      "mtime_ns": 1798827731427030169,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/.DS_Store",
+      "size": 6148
+    },
+    {
+      "ctime_ns": 1798827736466723656,
+      "dev": 16777232,
+      "ino": 138180253,
+      "mtime_ns": 1798827736466723656,
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/.DS_Store",
+      "size": 6148
+    }
+  ],
+  "qualification_or_base_q_authority": false,
+  "schema": "ariadna-exact-dsstore-writer-observation-summary-v1",
+  "source": {
+    "bytes": 5084,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-dsstore-targeted-writer-observation-01/observe.py",
+    "sha256": "cfb6f9432910996033cdfe685fc1bcc987a9573ded87b891e18b944a0a230fb8"
+  },
+  "verdict": "NO_MATCHING_OPEN_HANDLES_IN_SHORT_BOUNDED_SAMPLE; WRITER_UNKNOWN"
+}

@@ -1,0 +1,69 @@
+{
+  "actual_selected_rows": [
+    {
+      "bytes": 58642,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/disk-lifecycle-source-review-01/historical-large-cohort-source-review-01.json",
+      "sha256": "f1867309517865b42934b223d7229a4415d31538abdf349aab85919f865b8b38",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/historical-large-cohort-source-review-01.json"
+    },
+    {
+      "bytes": 4587,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/disk-lifecycle-source-review-01/source-lifecycle-review.md",
+      "sha256": "3fb72864e9e3e312d9e06fd0954e4b6d2320bc4fed125492810cd206611e2996",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/source-lifecycle-review.md"
+    },
+    {
+      "bytes": 17567,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/closed-cold-preflight-cleanup-actual-01/result.json",
+      "sha256": "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/result.json"
+    }
+  ],
+  "archive_payload_hashing": false,
+  "artificial_copies_created": false,
+  "scope": "existing canonical selected lifecycle/history/cleanup evidence; original generation-specific terminal/proof files remain protected in place",
+  "self_mapping": false,
+  "source_retention_map": {
+    "bytes": 119188,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-test-lifecycle/retention-map.json",
+    "sha256": "bf094decaf8f6b5a62b164086bad2708a5edbebd3c5449e21168f1b6a146724f"
+  },
+  "verified_actual_pairs": [
+    {
+      "original": {
+        "bytes": 58642,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/historical-large-cohort-source-review-01.json",
+        "sha256": "f1867309517865b42934b223d7229a4415d31538abdf349aab85919f865b8b38"
+      },
+      "retained": {
+        "bytes": 58642,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-test-lifecycle/disk-lifecycle-source-review-01/historical-large-cohort-source-review-01.json",
+        "sha256": "f1867309517865b42934b223d7229a4415d31538abdf349aab85919f865b8b38"
+      }
+    },
+    {
+      "original": {
+        "bytes": 4587,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/source-lifecycle-review.md",
+        "sha256": "3fb72864e9e3e312d9e06fd0954e4b6d2320bc4fed125492810cd206611e2996"
+      },
+      "retained": {
+        "bytes": 4587,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-test-lifecycle/disk-lifecycle-source-review-01/source-lifecycle-review.md",
+        "sha256": "3fb72864e9e3e312d9e06fd0954e4b6d2320bc4fed125492810cd206611e2996"
+      }
+    },
+    {
+      "original": {
+        "bytes": 17567,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/result.json",
+        "sha256": "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b"
+      },
+      "retained": {
+        "bytes": 17567,
+        "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-test-lifecycle/closed-cold-preflight-cleanup-actual-01/result.json",
+        "sha256": "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b"
+      }
+    }
+  ]
+}

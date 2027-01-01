@@ -1,0 +1,590 @@
+{
+  "base_gate": {
+    "base_configuration": {
+      "bytes": 41090,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json",
+      "sha256": "00fd61bfc60994a02938f7d18ac912c207b9176198d7a41485d9a553fe8602d9"
+    },
+    "base_qualification": {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-base-qualification.json",
+      "sha256": "166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273"
+    },
+    "base_retainer_process": {
+      "bytes": 767,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retainer-process-03.process.json",
+      "sha256": "327a0bcca13bc48541f90d0fa307c5afe6056615167341c27376c8f876d4165e"
+    },
+    "expected_base_retainer_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/retain-e47.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-09/retention-config.final.json"
+    ],
+    "pending_only": false,
+    "schema": "ariadna-full09-cleanup-copy-after-base-gate-v1",
+    "source_readiness_does_not_authorize_copy": true
+  },
+  "excludes_own_selfhash": true,
+  "members": [
+    {
+      "retained": {
+        "bytes": 5188,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/protection/acquire-index-lock.py.txt",
+        "sha256": "c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4"
+      },
+      "source": {
+        "bytes": 5188,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-preparation-01/acquire-index-lock.py",
+        "sha256": "c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 663,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/protection/intent.json",
+        "sha256": "0d9f06762735bccdeb80a992497c99d1a33f68899a70683f7929bac392012d04"
+      },
+      "source": {
+        "bytes": 663,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-actual-01/intent.json",
+        "sha256": "0d9f06762735bccdeb80a992497c99d1a33f68899a70683f7929bac392012d04"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 163,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/protection/created-inode.json",
+        "sha256": "d56c85bcd32761e82f9f78e160080be8f159e93a23bfa236ec09676b9e3da22d"
+      },
+      "source": {
+        "bytes": 163,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-actual-01/created-inode.json",
+        "sha256": "d56c85bcd32761e82f9f78e160080be8f159e93a23bfa236ec09676b9e3da22d"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 1884,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/protection/receipt.json",
+        "sha256": "52df5e6a448fda79c321fbc0b252a3935ac982d46f1104671073ccd3c8e4cb31"
+      },
+      "source": {
+        "bytes": 1884,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-actual-01/receipt.json",
+        "sha256": "52df5e6a448fda79c321fbc0b252a3935ac982d46f1104671073ccd3c8e4cb31"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 675,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/acquisition/full09-index-freeze-acquisition-command-01.process.json",
+        "sha256": "7d1decf79b4967a19466615b7e829fc99092f24f13263d8fa970da5bdfc20010"
+      },
+      "source": {
+        "bytes": 675,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-acquisition-command-01.process.json",
+        "sha256": "7d1decf79b4967a19466615b7e829fc99092f24f13263d8fa970da5bdfc20010"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 247,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/acquisition/full09-index-freeze-acquisition-command-01.stdout",
+        "sha256": "12dac71787750a27da8874e755f32b91550fe81597ae484120803992374ee105"
+      },
+      "source": {
+        "bytes": 247,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-acquisition-command-01.stdout",
+        "sha256": "12dac71787750a27da8874e755f32b91550fe81597ae484120803992374ee105"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/acquisition/full09-index-freeze-acquisition-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-acquisition-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 3410,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/report.json",
+        "sha256": "12b5c4088ea1b0027e51082d783aaf4191346d6b0e2c0f94b0ffe78a4cb648ce"
+      },
+      "source": {
+        "bytes": 3410,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-lock-independent-source-review-01/report.json",
+        "sha256": "12b5c4088ea1b0027e51082d783aaf4191346d6b0e2c0f94b0ffe78a4cb648ce"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 4231,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/review.py.txt",
+        "sha256": "368ab3eda189e577174e65b9cb2c4cdcdb2d444fa367bf7e5f179b3213b16181"
+      },
+      "source": {
+        "bytes": 4231,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-lock-independent-source-review-01/review.py",
+        "sha256": "368ab3eda189e577174e65b9cb2c4cdcdb2d444fa367bf7e5f179b3213b16181"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 652,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/source-review-01.process.json",
+        "sha256": "2dfba1577f70239cdae8998eb4148a76d1aa6d8252ec66c7c191736cacbc9128"
+      },
+      "source": {
+        "bytes": 652,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-lock-independent-source-review-01/source-review-01.process.json",
+        "sha256": "2dfba1577f70239cdae8998eb4148a76d1aa6d8252ec66c7c191736cacbc9128"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 241,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/source-review-01.stdout",
+        "sha256": "534a6b8dee8d7764143c7907afb5797124fce4134791dc183a11ebb0c23d9e39"
+      },
+      "source": {
+        "bytes": 241,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-lock-independent-source-review-01/source-review-01.stdout",
+        "sha256": "534a6b8dee8d7764143c7907afb5797124fce4134791dc183a11ebb0c23d9e39"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/source-review-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-lock-independent-source-review-01/source-review-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 9749,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/source-review/tiny-git-cooperative-proof.json",
+        "sha256": "bb35099f3cbb80082f3744f6ff56a8279afaedb16644a948be1f3617ffb72e44"
+      },
+      "source": {
+        "bytes": 9749,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/tiny-proof.json",
+        "sha256": "bb35099f3cbb80082f3744f6ff56a8279afaedb16644a948be1f3617ffb72e44"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 35037,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/report.json",
+        "sha256": "8dca93ff59eaca1c40e9502bb0323c1736372b7c08afd6d8ece8d4c246b41cd0"
+      },
+      "source": {
+        "bytes": 35037,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/report.json",
+        "sha256": "8dca93ff59eaca1c40e9502bb0323c1736372b7c08afd6d8ece8d4c246b41cd0"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 11696,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/review-02.py.txt",
+        "sha256": "03bd877bd50fb5a0f505875ad802b65f2a42859c59cffbbcbec05c9225860f3f"
+      },
+      "source": {
+        "bytes": 11696,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-02.py",
+        "sha256": "03bd877bd50fb5a0f505875ad802b65f2a42859c59cffbbcbec05c9225860f3f"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 663,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/review-02.process.json",
+        "sha256": "b972f8f349d797f5240d74747b2fda3b8884525bbaa5e4a86c7e87ceafc116d2"
+      },
+      "source": {
+        "bytes": 663,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-02.process.json",
+        "sha256": "b972f8f349d797f5240d74747b2fda3b8884525bbaa5e4a86c7e87ceafc116d2"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 314,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/review-02.stdout",
+        "sha256": "93a0813302d64253651e771632501190bb6f126a595478ee0d4b10734c37288b"
+      },
+      "source": {
+        "bytes": 314,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-02.stdout",
+        "sha256": "93a0813302d64253651e771632501190bb6f126a595478ee0d4b10734c37288b"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/review-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-02.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 674,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/preserved-failed01/review-01.process.json",
+        "sha256": "28aa4606f5727fbfff0697864900cde5a64101d1b68ea580acfe7382e05d7a6c"
+      },
+      "source": {
+        "bytes": 674,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-01.process.json",
+        "sha256": "28aa4606f5727fbfff0697864900cde5a64101d1b68ea580acfe7382e05d7a6c"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/preserved-failed01/review-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 483,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/actual-590-review/preserved-failed01/review-01.stderr",
+        "sha256": "95f5441b63986791c3a6d31ee7b2914f682cae0773ef18fc56c98a773b4bb36c"
+      },
+      "source": {
+        "bytes": 483,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review-01.stderr",
+        "sha256": "95f5441b63986791c3a6d31ee7b2914f682cae0773ef18fc56c98a773b4bb36c"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 361,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/document-application/result.json",
+        "sha256": "2de69fee43dd9b3c0cad6c5c0dcb56740219f8b8065691fecb38a21ed8bfc828"
+      },
+      "source": {
+        "bytes": 361,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-document-application-actual-01/result.json",
+        "sha256": "2de69fee43dd9b3c0cad6c5c0dcb56740219f8b8065691fecb38a21ed8bfc828"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 832,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-application/full09-current-document-application-command-01.process.json",
+        "sha256": "792e2996585d5fa7a09c1b36ede2fc949cd2e45fac023c09d939d826cf18c12d"
+      },
+      "source": {
+        "bytes": 832,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-document-application-command-01.process.json",
+        "sha256": "792e2996585d5fa7a09c1b36ede2fc949cd2e45fac023c09d939d826cf18c12d"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 343,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-application/full09-current-document-application-command-01.stdout",
+        "sha256": "d9ef0cfe3046ed40ea37e23badf689cb6287127319330606e851c54fa3507299"
+      },
+      "source": {
+        "bytes": 343,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-document-application-command-01.stdout",
+        "sha256": "d9ef0cfe3046ed40ea37e23badf689cb6287127319330606e851c54fa3507299"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-application/full09-current-document-application-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-document-application-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 522,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-openspec-strict-command-01.process.json",
+        "sha256": "11fab1b61869b100b45156cbd5fb3ef88de1a6314af367867e47e9a296ddb5a8"
+      },
+      "source": {
+        "bytes": 522,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-openspec-strict-command-01.process.json",
+        "sha256": "11fab1b61869b100b45156cbd5fb3ef88de1a6314af367867e47e9a296ddb5a8"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 219,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-openspec-strict-command-01.stdout",
+        "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+      },
+      "source": {
+        "bytes": 219,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-openspec-strict-command-01.stdout",
+        "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 1182,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-openspec-strict-command-01.stderr",
+        "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970"
+      },
+      "source": {
+        "bytes": 1182,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-openspec-strict-command-01.stderr",
+        "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 602,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-doc-diff-check-command-01.process.json",
+        "sha256": "443f7fb642da9efca23337883734724e243250d34f69ec8b5a27735b94e7162a"
+      },
+      "source": {
+        "bytes": 602,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-doc-diff-check-command-01.process.json",
+        "sha256": "443f7fb642da9efca23337883734724e243250d34f69ec8b5a27735b94e7162a"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-doc-diff-check-command-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-doc-diff-check-command-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/document-checks/full09-doc-diff-check-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-doc-diff-check-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 1055,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/prelaunch/requester-observation.json",
+        "sha256": "f1f20b2a1444f794a105190e2cf9f2729b0b99da1f64ad8b39775e9ab4ef6758"
+      },
+      "source": {
+        "bytes": 1055,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-requester-binding-actual-01/requester-observation.json",
+        "sha256": "f1f20b2a1444f794a105190e2cf9f2729b0b99da1f64ad8b39775e9ab4ef6758"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 4835,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/prelaunch/power-observation.json",
+        "sha256": "28971f50bb508fe9f332cf54ee096ee710c299b986dfb0950f976e4e510e912b"
+      },
+      "source": {
+        "bytes": 4835,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-power-observation-01.json",
+        "sha256": "28971f50bb508fe9f332cf54ee096ee710c299b986dfb0950f976e4e510e912b"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 598,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-root-actual-remote-command-01.process.json",
+        "sha256": "2d46588bb3204dae0ca9c043e1cb2a08381d6b682bb8b3a9e8c549009427aafe"
+      },
+      "source": {
+        "bytes": 598,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-root-actual-remote-command-01.process.json",
+        "sha256": "2d46588bb3204dae0ca9c043e1cb2a08381d6b682bb8b3a9e8c549009427aafe"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 56,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-root-actual-remote-command-01.stdout",
+        "sha256": "0470bf9146a55e4e932c4969d0c5424672338e0ea1f010973a88e4bd915a2b91"
+      },
+      "source": {
+        "bytes": 56,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-root-actual-remote-command-01.stdout",
+        "sha256": "0470bf9146a55e4e932c4969d0c5424672338e0ea1f010973a88e4bd915a2b91"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-root-actual-remote-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-root-actual-remote-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 730,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-power-command-01.process.json",
+        "sha256": "4c9b69946ca520b8504ddfb53cd5e6bd7c453e78d8820489b4e8ca14cd9fe194"
+      },
+      "source": {
+        "bytes": 730,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-power-command-01.process.json",
+        "sha256": "4c9b69946ca520b8504ddfb53cd5e6bd7c453e78d8820489b4e8ca14cd9fe194"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 1174,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-power-command-01.stdout",
+        "sha256": "2a6af7b9ebab5d57d3084811e3f686be319b9e8738c4d86beabdd17a5bdc74f8"
+      },
+      "source": {
+        "bytes": 1174,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-power-command-01.stdout",
+        "sha256": "2a6af7b9ebab5d57d3084811e3f686be319b9e8738c4d86beabdd17a5bdc74f8"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-power-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-power-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 494,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-AC-command-01.process.json",
+        "sha256": "c98448e7e4d4aaffd788768b388a68aabfb07d3213d23c2b375287b322c1af9d"
+      },
+      "source": {
+        "bytes": 494,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-AC-command-01.process.json",
+        "sha256": "c98448e7e4d4aaffd788768b388a68aabfb07d3213d23c2b375287b322c1af9d"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 107,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-AC-command-01.stdout",
+        "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+      },
+      "source": {
+        "bytes": 107,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-AC-command-01.stdout",
+        "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-AC-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-AC-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 526,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-df-command-01.process.json",
+        "sha256": "f16cd5d5ccdfa6c3bd9a0c09a5957afd88ad6c6705c1ed1341b7e0d3a22b8a1b"
+      },
+      "source": {
+        "bytes": 526,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-df-command-01.process.json",
+        "sha256": "f16cd5d5ccdfa6c3bd9a0c09a5957afd88ad6c6705c1ed1341b7e0d3a22b8a1b"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 190,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-df-command-01.stdout",
+        "sha256": "b6c372a77e5d305aced0a9e4b10b18fe0a0ed6eef0b5c87e01146b7fa05f0516"
+      },
+      "source": {
+        "bytes": 190,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-df-command-01.stdout",
+        "sha256": "b6c372a77e5d305aced0a9e4b10b18fe0a0ed6eef0b5c87e01146b7fa05f0516"
+      }
+    },
+    {
+      "retained": {
+        "bytes": 0,
+        "path": "docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/raw/prelaunch/full09-prelaunch-df-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 0,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-prelaunch-df-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "new_qualification_or_science_authority": false,
+  "schema": "ariadna-full09-small-passive-retention-map-v1",
+  "selection_controls": [
+    {
+      "bytes": 21054,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-passive-retention-preparation-01/selection.json",
+      "sha256": "0e8a27bd3caf4933df6dff63e0a8556181e739605029c685386fd9d8e4448fe3"
+    },
+    {
+      "bytes": 63631,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-retention-preparation-01/selection.json",
+      "sha256": "52ed7eff7e86cfad51dd35b7f222e1df030a716194eb6054230ee246ac063ee4"
+    },
+    {
+      "bytes": 19181,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-retention-preparation-01/supplement-01.json",
+      "sha256": "64665417f61817a21c5daea42e0603978f2399d75b4ab2cb59421dac0b23c945"
+    }
+  ]
+}

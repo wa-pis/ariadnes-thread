@@ -1,0 +1,48 @@
+{
+  "actual_admissions": null,
+  "actual_results": null,
+  "canonical_writes": false,
+  "final_tests": {
+    "observations": {
+      "bytes": 7144,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/unit-observations.json",
+      "sha256": "8daa2f460d36f08b6e81c32f63c7c13bc442db17c6d75a649a56aec1998fbdc2"
+    },
+    "raw": {
+      "bytes": 657,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/unit-run-02.process.json",
+      "sha256": "efcee45aef9e65a09d1010b699f46981f887e876bd3bc04c37fd7c0de719ac07"
+    },
+    "success": true,
+    "tests_run": 24
+  },
+  "inputs_pending": {
+    "bytes": 2349,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/inputs.pending.json",
+    "sha256": "86a75c1b2d66222fe4069b6e7b77de513d7a50ad916bc8c8f7b223773a5be70f"
+  },
+  "members": {
+    "bytes": 3674,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/members.json",
+    "sha256": "674eda559afd6cc4bd842e3f81738a882e8260119535881c69d427893cb01309"
+  },
+  "project_cleanup_executed": false,
+  "qualification_authority": false,
+  "revision": 4,
+  "schema": "ariadna-external-synthetic-leaf-maintenance-source-preparation-v1",
+  "source": {
+    "bytes": 33582,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/run-cleanup.py",
+    "sha256": "b33fb7cf25d0eadcd838875c9e43adbf2a9cf926014efaa71d46c5e3057cbd22"
+  },
+  "source03_preserved": {
+    "bytes": 28460,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+    "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+  },
+  "test_source": {
+    "bytes": 44851,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/test-guards.py",
+    "sha256": "0ee5437b18296c7d1deb451e36caef60c7f11bfb4c327f811644312ed47ce911"
+  }
+}

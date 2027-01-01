@@ -1,0 +1,39 @@
+"""Summarize already saved audit bytes; no scientific namespace access."""
+import hashlib
+import json
+from pathlib import Path
+D=Path(__file__).parent
+W=D.parent
+def pin(p):
+ b=Path(p).read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+preliminary=json.loads((D/'report.json').read_bytes())
+assert pin(D/'report.json')['sha256']=='0fc4cf5c673ae160b79faaf20aa1a070f33145a7fee13298d82ceacea2b1b780'
+raw02=json.loads((D/'review-02.process.json').read_bytes())
+assert raw02['raw_wait_status']==256 and raw02['returncode']==1
+assert pin(D/'review-02.stdout')['sha256']==raw02['stdout_sha256']
+assert pin(D/'review-02.stderr')['sha256']==raw02['stderr_sha256']
+assert 'New cache appeared after saved successful operation' in (D/'review-02.stderr').read_text()
+assert preliminary['fresh_absent_count']==5
+present=[row for row in preliminary['fresh_exact12_lstat'] if not row['absent']]
+assert len(present)==7
+metadata_path=Path(preliminary['backups']['path'])
+assert pin(metadata_path)==preliminary['backups']
+backups=json.loads(metadata_path.read_bytes())
+old={row['source']:row['current_identity'] for row in backups['files']}
+for row in present:
+ row['old_quarantined_inode']=old[row['path']]['ino']
+ row['new_inode']=(row['dev'],row['ino'])!=(old[row['path']]['dev'],old[row['path']]['ino'])
+ assert row['new_inode']
+report={'schema':'ariadna-added-metadata-quarantine-actual-review-summary-v1',
+ 'verdict':'SAVED_QUARANTINE_AUTHENTICATED_CURRENT_NAMESPACE_RECREATED',
+ 'actual_operation':{'source':preliminary['source'],'process':preliminary['actual_process'],'result':preliminary['actual_result'],'raw_wait_status':0,'returncode':0,'quarantined_files':12,'validated_backup_bytes':73776,'validated_backup_files':12,'validated_journal_rows':24,'saved_restored_original_file_names':preliminary['saved_restored_original_file_names']},
+ 'source_review':{'exact_reversible_bindings':4,'reviewed_original_source':preliminary['reviewed_original_source'],'plan':preliminary['plan'],'user_confirmation':preliminary['user_confirmation']},
+ 'saved_fd_probe':preliminary['saved_candidate_and_backup_probe'],
+ 'current_exact12_lstat_from_preserved_raw02':{'present':7,'absent':5,'present_rows':present,'all_present_have_new_inode':True,'fresh_walk_or_payload_access_by_this_summary':False},
+ 'current_namespace_stability_proved':False,'original_scientific_missing_names_in_saved_operation_table':0,
+ 'actor_or_mechanism':None,
+ 'limits':['Successful saved quarantine is preserved; it is not evidence that caches stayed absent.','The seven current lstat records are from one12-path check; no new whole-run walk or case payload read occurred.','Raw02 fails exactly its current-absence assertion after all backup/metadata/journal/source/result checks; it is a genuine new-current-state finding.','Initial raw01 failed an overbroad os.stat_result equality including atime; distinct reader02 changed only that own-reader assumption to stable fields.','Original failed base attempt, later base attempt, and qualification authority are separate; no admission, retry, lock release, process control or guard relaxation is performed.'],
+ 'preliminary_report_preserved':pin(D/'report.json'),'audit_raw01':{s:pin(D/('review-01.'+s)) for s in ('process.json','stdout','stderr')},'audit_raw02':{s:pin(D/('review-02.'+s)) for s in ('process.json','stdout','stderr')},
+ 'backup_metadata':preliminary['backups'],'scientific_payload_bytes_read':0,'scientific_payload_integrity_replayed':False,'canonical_or_original_writes_by_reviewer':False,'new_namespace_scan_by_summary':False}
+with (D/'report-final.json').open('x') as f:json.dump(report,f,sort_keys=True,indent=2);f.write('\n')
+print(json.dumps({'report':pin(D/'report-final.json'),'verdict':report['verdict'],'current_present':7},sort_keys=True))

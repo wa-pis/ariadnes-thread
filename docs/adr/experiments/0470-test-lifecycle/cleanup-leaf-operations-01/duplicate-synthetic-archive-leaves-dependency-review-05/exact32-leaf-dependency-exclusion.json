@@ -1,0 +1,147 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-exclusion-v1",
+  "reviewed": true,
+  "passed": true,
+  "observed_time_ns": 1798799738680436000,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+    "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+  },
+  "candidate_count": 32,
+  "candidate_paths": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/ignition-complete-cold0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authenticated_saved_right0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede28/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede29/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede30/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede31/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede32/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede33/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede34/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede35/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede36/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede37/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede39/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede40/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_original_cancellation_is_0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_original_cancellation_is_1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_preflight_applies_dispatc1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz"
+  ],
+  "generations": [
+    "numerical-ci-qualification-20261230-02"
+  ],
+  "logical_bytes": 17875015008,
+  "mandatory_runtime_or_parent_audit_edge_found": false,
+  "classification": [
+    "D synthetic completed artificial entry/cancellation/failure/persisted-validation/refusal fixture input",
+    "E temporary consumer input archive",
+    "F anchor-identical saved payload per separate actual preparer proof"
+  ],
+  "reason": "Exact32 old Full02 input archive leaves are outside maintained original scientific-parent namespaces, canonical retained/native-part descriptors and Full04/06 qualified fixture roots. Historical source, not changed current tests, was independently authenticated from actual raw git-show EA captures against Full02 before. Those source bytes explicitly construct synthetic_bundle/artificial_arc, manufacture E47 data/evaluators/persisted facts and deny Tudat/SPICE; neighboring unique manufactured runs/claims remain preserved.",
+  "historical_source_evidence": [
+    {
+      "frozen_sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+      "raw_capture": {
+        "bytes": 652,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.process.json",
+        "sha256": "6282c643be6d6b07c2348fe138cf4e1386fb96d5e13782754950679de2423a6f"
+      },
+      "relative": "tests/test_native_ignition_entry.py",
+      "source": {
+        "bytes": 24175,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.stdout",
+        "sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48"
+      }
+    },
+    {
+      "frozen_sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80",
+      "raw_capture": {
+        "bytes": 635,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.process.json",
+        "sha256": "0f4115ce1e74c7caea025c2904df0c7836bb87050f1c21eeeeb41d17272baee0"
+      },
+      "relative": "tests/test_e47_native_entry.py",
+      "source": {
+        "bytes": 24802,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.stdout",
+        "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+      }
+    },
+    {
+      "frozen_sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825",
+      "raw_capture": {
+        "bytes": 651,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.process.json",
+        "sha256": "5344fc7c0f645fe2c3a1fc69c5cef18a143c3902a4f3ec645a3308bfa5bc7c36"
+      },
+      "relative": "tests/test_e47_validation_entry.py",
+      "source": {
+        "bytes": 25325,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.stdout",
+        "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+      }
+    }
+  ],
+  "current_tests_used_as_historical_substitute": false,
+  "source_lines": {
+    "test_native_ignition_entry.py": [
+      "30-34 synthetic imports",
+      "39-95 artificial evaluator",
+      "119-123 denied scientific imports",
+      "140-181 synthetic immutable template",
+      "289-318 authority refusal before preparation/native"
+    ],
+    "test_e47_native_entry.py": [
+      "1 manufactured data/evaluator contract",
+      "106-139 manufactured observations",
+      "cold EntryBoundary injection and Tudat/SPICE denial",
+      "native_fixture copies synthetic ignition template"
+    ],
+    "test_e47_validation_entry.py": [
+      "63-81 manufactured process/owner facts",
+      "107-156 artificial old parent facts",
+      "206 actual auditors on manufactured immutable parents",
+      "426-446 manufactured solver/dispatch"
+    ]
+  },
+  "graph": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/dependency-graph.json",
+    "sha256": "33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482"
+  },
+  "preserved_anchors": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+  ],
+  "cohort_counts": {
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz": 32
+  },
+  "preserve": [
+    "Actual matching Full02 ignition-qualified-template0 anchor and original metadata/qualification descriptors",
+    "All neighboring manufactured runs/events/claims/observations/cancellation/failure/cold/source variants/JSON/logs",
+    "22B pack-bytes damaged archive and failed.cow.tmp artifacts, none included in exact32",
+    "Full02 live pytest-3/native fixtures; original scientific roots; canonical Q retained inputs/native parts; permanent claims; active Full08/support"
+  ],
+  "limits": [
+    "Dependency exclusion only; actual anchor equality/recovery/closed birth and open-FD checks/leaf-only executor remain separate root gates.",
+    "No candidate/anchor payload rehash, helper main, scientific/API/native execution, cleanup or canonical mutation by reviewer.",
+    "This does not claim old fixture self-checks can be rerun after input removal without restoring the exact saved bytes.",
+    "Historical CoW/fixture receipts remain unchanged; later removal requires an explicit cleanup/recovery transition rather than treating old after_pins as current.",
+    "Logical duplicate size does not establish physical APFS reclaim."
+  ],
+  "cleanup_executed": false,
+  "scientific_execution_authorized": false
+}

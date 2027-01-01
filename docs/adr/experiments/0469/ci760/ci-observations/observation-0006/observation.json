@@ -1,0 +1,155 @@
+{
+  "all_required_job_names_observed": false,
+  "expected_head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+  "jobs": [
+    {
+      "completed_at": "2027-01-01T08:08:24Z",
+      "conclusion": "failure",
+      "id": 164463036996,
+      "name": "portable shard 3 regression",
+      "required_step_success_pending": [
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "id": 164463037237,
+      "name": "live regression",
+      "required_step_success_pending": [
+        "Collect and verify all four test inventories",
+        "Run complete required lane",
+        "Verify mandatory completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "in_progress"
+    },
+    {
+      "completed_at": "2027-01-01T08:08:43Z",
+      "conclusion": "success",
+      "id": 164463037286,
+      "name": "Python quality",
+      "required_step_success_pending": [],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "id": 164463037320,
+      "name": "portable shard 2 regression",
+      "required_step_success_pending": [
+        "Collect and verify all four test inventories",
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "in_progress"
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "id": 164463037327,
+      "name": "portable shard 1 regression",
+      "required_step_success_pending": [
+        "Collect and verify all four test inventories",
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "in_progress"
+    }
+  ],
+  "jobs_metadata": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/jobs.stdout",
+      "sha256": "5fcb3efaa12e37d43d5f3825c1d346c167e4ebff5f55c1e6df6a8f6b372d9716"
+    }
+  ],
+  "mandatory_job_names": [
+    "Python quality",
+    "live regression",
+    "portable shard 1 regression",
+    "portable shard 2 regression",
+    "portable shard 3 regression",
+    "portable complete union",
+    "Python quality and scientific tests"
+  ],
+  "mandatory_step_refusals": [
+    "portable shard 3 regression"
+  ],
+  "observed_end_time_ns": 1798790951711918000,
+  "observed_nonsuccess_jobs": [
+    "portable shard 3 regression"
+  ],
+  "observed_start_time_ns": 1798790949708610000,
+  "observer": {
+    "bytes": 11328,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observe.py",
+    "sha256": "0956ec8641a45309494a8177e9c8077c20a016c0caaa45821db321f2df1041d4"
+  },
+  "repository": "wa-pis/ariadnes-thread",
+  "requests": {
+    "jobs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/jobs.stdout",
+        "sha256": "5fcb3efaa12e37d43d5f3825c1d346c167e4ebff5f55c1e6df6a8f6b372d9716"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/53110471414/attempts/1/jobs?per_page=100&page=1",
+      "process": {
+        "bytes": 751,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/jobs.process.json",
+        "sha256": "df768f146a4c7f1edb453f1a44310d0a5ce9c660dfb9cb9ec0733af540ffa759"
+      }
+    },
+    "run": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/run.stdout",
+        "sha256": "1e5aaa697c4be491f34b86df5308d1fe129680fb69ce529b419c8fa4674570f2"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/53110471414",
+      "process": {
+        "bytes": 727,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/run.process.json",
+        "sha256": "4640980554bbdf79cd9be4d1a6776dfcfbe2177d3cf75cc157eae50a83faacb0"
+      }
+    },
+    "runs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/runs.stdout",
+        "sha256": "9cfc60183e75355d8746f020c1c5018ff352cc938913ffab9b87d105fe41d7e3"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/workflows/ci.yml/runs?branch=dev&event=push&head_sha=1b5dfd0166abb38ab37a3045c886111d21beb6d3&per_page=100&page=1",
+      "process": {
+        "bytes": 812,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/runs.process.json",
+        "sha256": "37040c95d33da5bd3adf958d3088ab15b3c072cc5758369fd76d0653abec0cac"
+      }
+    }
+  },
+  "root_review_issued": false,
+  "root_verdict_issued": false,
+  "run_attempt": 1,
+  "run_conclusion": null,
+  "run_id": 53110471414,
+  "run_metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0006/run.stdout",
+    "sha256": "1e5aaa697c4be491f34b86df5308d1fe129680fb69ce529b419c8fa4674570f2"
+  },
+  "run_status": "in_progress",
+  "schema": "ariadna-e47-read-only-ci-observation-v1",
+  "scientific_execution_authorized": false,
+  "sequence": 6,
+  "status": "mandatory-job-step-contract-refusal",
+  "terminal": false,
+  "validator": {
+    "bytes": 8938,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+    "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+  },
+  "workflow_id": 352026617,
+  "workflow_path": ".github/workflows/ci.yml"
+}

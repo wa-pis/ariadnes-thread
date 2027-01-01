@@ -1,0 +1,90 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/cleanup-leaves.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/cleanup-leaves.py
+@@ -1,4 +1,4 @@
+-"""Exact15 root-owned archive-leaf cleanup; default dry-run, no tree deletion.
++"""Exact24 root-owned archive-leaf cleanup; default dry-run, no tree deletion.
+ 
+ Uses the pinned read-only verifier and existing anchors. Only --execute unlinks
+ listed leaves. Cooperative closed-temp ownership is checked; adversarial inode-
+@@ -15,14 +15,14 @@
+ from pathlib import Path
+ 
+ B=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+-HERE=B/'duplicate-synthetic-archive-leaves-preparation-02'
++HERE=B/'duplicate-synthetic-archive-leaves-preparation-03'
+ VERIFIER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+ VERIFIER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+ PLAN=HERE/'plan.json'
+-PLAN_SHA='da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60'
+-GENS=('numerical-ci-qualification-20261230-02','continuous-qualification-20261230','continuous-qualification-20261230-retry01','numerical-ci-qualification-20261230-03','numerical-ci-qualification-20261231-05')
+-CASES=('continuation-complete-entry0','test_actual_cold_audit_refuses0','test_actual_cold_audit_refuses1')
+-DEPENDENCY_SHA='fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d'
++PLAN_SHA='a32a065daee600448acf1b4aa4abfbc473067f37fa37c754877a8d796c150a91'
++GENS=('numerical-ci-qualification-20261230-03','numerical-ci-qualification-20261231-05')
++CASES=tuple(f'test_authority_refusal_precede{i}' for i in range(28,41) if i!=38)
++DEPENDENCY_SHA='623ee9ff3fcd3fcb5b37987a13ccabd5c4797c2de7578ce70aa36af5d46f0c54'
+ 
+ 
+ def require(value,message):
+@@ -89,12 +89,12 @@
+     plan=load_exact(PLAN,PLAN_SHA)
+     review=load_exact(args.dependency_review,args.dependency_review_sha256)
+     expected=[str(B/g/'pytest/pytest-of-agrudin/pytest-0'/case/'repo/controls.tar.gz') for g in GENS for case in CASES]
+-    require(plan['schema']=='ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1' and plan['candidate_count']==15,'wrong plan')
+-    require([c['path'] for c in plan['candidates']]==expected,'wrong exact15 namespace')
++    require(plan['schema']=='ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1' and plan['candidate_count']==24,'wrong plan')
++    require([c['path'] for c in plan['candidates']]==expected,'wrong exact24 namespace')
+     require(review['schema']=='ariadna-exact-synthetic-leaf-dependency-exclusion-v1' and review['reviewed'] is True and review['passed'] is True,'dependency review not passed')
+-    require(review['plan']=={'path':str(PLAN),'sha256':PLAN_SHA} and review['candidate_paths']==expected and review['candidate_count']==15,'dependency review exact scope differs')
++    require(review['plan']=={'path':str(PLAN),'sha256':PLAN_SHA} and review['candidate_paths']==expected and review['candidate_count']==24,'dependency review exact scope differs')
+     require(review['mandatory_runtime_or_parent_audit_edge_found'] is False,'mandatory dependency exists')
+-    require(args.dependency_review==B/'duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json' and args.dependency_review_sha256==DEPENDENCY_SHA,'not the root-reviewed exact exclusion')
++    require(args.dependency_review==B/'duplicate-synthetic-archive-leaves-dependency-review-03/exact24-leaf-dependency-exclusion.json' and args.dependency_review_sha256==DEPENDENCY_SHA,'not the root-reviewed exact exclusion')
+     require([g['generation'] for g in plan['groups']]==list(GENS),'wrong generation namespace')
+     require(sha(VERIFIER)==VERIFIER_SHA,'verifier source changed')
+     require(sha(B/'full02-temp-archive-assessment-01/preparation-03/old-births-after.json')=='badece9ff05f7b234629a7796d2c6be3648d69df306e8bac5598477db8e5c9d6','historical native birth operand changed')
+@@ -106,6 +106,8 @@
+     for group in plan['groups']:
+         for operand in group['lifecycle_and_template_metadata_keep']:
+             require(helper.descriptor(Path(operand['path']))==operand,'historical lifecycle/template metadata changed')
++    for operand in plan['excluded_pack_bytes_variants_keep']:
++        require(helper.descriptor(Path(operand['path']))==operand,'excluded damaged archive changed')
+     protected=plan['protected_q_and_intent']
+     for operand in protected:
+         require(helper.descriptor(Path(operand['path']))==operand,'protected Q/intent changed')
+@@ -116,7 +118,7 @@
+         put(out/'extra-births-before.json',extra_births(helper))
+         for group in plan['groups']:
+             anchor=group['anchor_keep']
+-            require(anchor['path']==str(B/group['generation']/'pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz'),'wrong anchor')
++            require(anchor['path']==str(B/group['generation']/'pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz'),'wrong anchor')
+             require(helper.checked_file(Path(anchor['path']))==anchor,'actual recovery anchor changed')
+         for candidate in plan['candidates']:
+             path=Path(candidate['path']);parent=candidate['parent']
+@@ -130,7 +132,7 @@
+         ownership_ready=helper.owner_check('admission-ready',[c['file'] for c in plan['candidates']])
+         put(out/'extra-births-ready.json',extra_births(helper))
+         before_df,before_df_raw=helper.raw('df-before',['/bin/df','-k',str(B)])
+-        admission={'schema':'ariadna-exact15-archive-leaf-cleanup-admission-v1','time_ns':time.time_ns(),'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'verifier':helper.descriptor(VERIFIER),'ownership_before':ownership_before,'ownership_ready':ownership_ready,'actual_anchors_and_all15_bytes_rehashed':True,'execute':args.execute,'df_before':before_df,'df_before_raw':before_df_raw}
++        admission={'schema':'ariadna-exact24-archive-leaf-cleanup-admission-v1','time_ns':time.time_ns(),'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'verifier':helper.descriptor(VERIFIER),'ownership_before':ownership_before,'ownership_ready':ownership_ready,'actual_anchors_and_all24_bytes_rehashed':True,'execute':args.execute,'df_before':before_df,'df_before_raw':before_df_raw}
+         put(out/'admission.json',admission)
+         removed=[]
+         if args.execute:
+@@ -157,6 +159,8 @@
+         for group in plan['groups']:
+             anchor=group['anchor_keep'];p=Path(anchor['path']);s=p.lstat()
+             require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns)==(anchor['device'],anchor['inode'],anchor['bytes'],anchor['mtime_ns']),'preserved anchor changed')
++        for operand in plan['excluded_pack_bytes_variants_keep']:
++            require(helper.descriptor(Path(operand['path']))==operand,'excluded damaged archive changed')
+         for operand in protected+[source]:
+             require(helper.descriptor(Path(operand['path']))==operand,'protected operand changed')
+         ownership_after=helper.owner_check('admission-after',[c['file'] for c in plan['candidates']])
+@@ -164,7 +168,7 @@
+         after_df,after_df_raw=helper.raw('df-after',['/bin/df','-k',str(B)])
+         before_available=int(before_df.splitlines()[-1].split()[3])*1024
+         after_available=int(after_df.splitlines()[-1].split()[3])*1024
+-        result={'schema':'ariadna-exact15-archive-leaf-cleanup-result-v1','completed_time_ns':time.time_ns(),'success':True,'mode':'execute' if args.execute else 'dry-run','cleanup_performed':args.execute,'removed':removed,'removed_count':len(removed),'logical_bytes_unlinked':sum(c['file']['bytes'] for c in plan['candidates']) if args.execute else 0,'preserved_anchors':len(plan['groups']),'preserved_all_neighbor_descriptors':True,'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'admission':helper.descriptor(out/'admission.json'),'ownership_after':ownership_after,'df_before_available_bytes':before_available,'df_after_available_bytes':after_available,'observed_net_available_delta_bytes':after_available-before_available,'capacity_scope':'actual native host df; concurrent APFS/COW/system changes may contribute; logical bytes are not guaranteed exclusive allocation','df_after_raw':after_df_raw,'recovery':'generation-specific original archive anchors remain present; restore exact leaf path from anchor then apply recorded mode/mtime/xattrs and rehash'}
++        result={'schema':'ariadna-exact24-archive-leaf-cleanup-result-v1','completed_time_ns':time.time_ns(),'success':True,'mode':'execute' if args.execute else 'dry-run','cleanup_performed':args.execute,'removed':removed,'removed_count':len(removed),'logical_bytes_unlinked':sum(c['file']['bytes'] for c in plan['candidates']) if args.execute else 0,'preserved_anchors':len(plan['groups']),'preserved_all_neighbor_descriptors':True,'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'admission':helper.descriptor(out/'admission.json'),'ownership_after':ownership_after,'df_before_available_bytes':before_available,'df_after_available_bytes':after_available,'observed_net_available_delta_bytes':after_available-before_available,'capacity_scope':'actual native host df; concurrent APFS/COW/system changes may contribute; logical bytes are not guaranteed exclusive allocation','df_after_raw':after_df_raw,'recovery':'generation-specific original archive anchors remain present; restore exact leaf path from anchor then apply recorded mode/mtime/xattrs and rehash'}
+         put(out/'result.json',result)
+         print(json.dumps({'result':helper.descriptor(out/'result.json'),'removed_count':len(removed),'observed_net_available_delta_bytes':after_available-before_available}),flush=True)
+     except BaseException as error:

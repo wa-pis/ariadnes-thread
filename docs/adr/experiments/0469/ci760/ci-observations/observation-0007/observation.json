@@ -1,0 +1,156 @@
+{
+  "all_required_job_names_observed": false,
+  "expected_head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+  "jobs": [
+    {
+      "completed_at": "2027-01-01T08:08:24Z",
+      "conclusion": "failure",
+      "id": 164463036996,
+      "name": "portable shard 3 regression",
+      "required_step_success_pending": [
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": null,
+      "conclusion": null,
+      "id": 164463037237,
+      "name": "live regression",
+      "required_step_success_pending": [
+        "Run complete required lane",
+        "Verify mandatory completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "in_progress"
+    },
+    {
+      "completed_at": "2027-01-01T08:08:43Z",
+      "conclusion": "success",
+      "id": 164463037286,
+      "name": "Python quality",
+      "required_step_success_pending": [],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2027-01-01T08:14:14Z",
+      "conclusion": "failure",
+      "id": 164463037320,
+      "name": "portable shard 2 regression",
+      "required_step_success_pending": [
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2027-01-01T08:10:28Z",
+      "conclusion": "failure",
+      "id": 164463037327,
+      "name": "portable shard 1 regression",
+      "required_step_success_pending": [
+        "Run complete assigned portable shard",
+        "Verify mandatory shard completion and reports"
+      ],
+      "started_at": "2027-01-01T08:02:53Z",
+      "status": "completed"
+    }
+  ],
+  "jobs_metadata": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/jobs.stdout",
+      "sha256": "2fb4ea0c4074d5af14e1c79b2984a878f2547283fa42fa1d19a617ca799a3809"
+    }
+  ],
+  "mandatory_job_names": [
+    "Python quality",
+    "live regression",
+    "portable shard 1 regression",
+    "portable shard 2 regression",
+    "portable shard 3 regression",
+    "portable complete union",
+    "Python quality and scientific tests"
+  ],
+  "mandatory_step_refusals": [
+    "portable shard 3 regression",
+    "portable shard 2 regression",
+    "portable shard 1 regression"
+  ],
+  "observed_end_time_ns": 1798791615314437000,
+  "observed_nonsuccess_jobs": [
+    "portable shard 3 regression",
+    "portable shard 2 regression",
+    "portable shard 1 regression"
+  ],
+  "observed_start_time_ns": 1798791613283704000,
+  "observer": {
+    "bytes": 11328,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observe.py",
+    "sha256": "0956ec8641a45309494a8177e9c8077c20a016c0caaa45821db321f2df1041d4"
+  },
+  "repository": "wa-pis/ariadnes-thread",
+  "requests": {
+    "jobs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/jobs.stdout",
+        "sha256": "2fb4ea0c4074d5af14e1c79b2984a878f2547283fa42fa1d19a617ca799a3809"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/53110471414/attempts/1/jobs?per_page=100&page=1",
+      "process": {
+        "bytes": 751,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/jobs.process.json",
+        "sha256": "4ef7eeaca7d4252bad9fe2b2ef9cc621ce5b308b6f5cc3633dc63a4a7b76e89e"
+      }
+    },
+    "run": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/run.stdout",
+        "sha256": "1e5aaa697c4be491f34b86df5308d1fe129680fb69ce529b419c8fa4674570f2"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/runs/53110471414",
+      "process": {
+        "bytes": 715,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/run.process.json",
+        "sha256": "66fbba291ff643e148993214a2a9ec00f4f6b473a61913f1b65e68c8f72a9c54"
+      }
+    },
+    "runs": {
+      "body": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/runs.stdout",
+        "sha256": "9cfc60183e75355d8746f020c1c5018ff352cc938913ffab9b87d105fe41d7e3"
+      },
+      "endpoint": "repos/wa-pis/ariadnes-thread/actions/workflows/ci.yml/runs?branch=dev&event=push&head_sha=1b5dfd0166abb38ab37a3045c886111d21beb6d3&per_page=100&page=1",
+      "process": {
+        "bytes": 824,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/runs.process.json",
+        "sha256": "b9bd89ca3f50593059df3d48f522f9eddc75f29378b62120ab7ec9ab5310fafd"
+      }
+    }
+  },
+  "root_review_issued": false,
+  "root_verdict_issued": false,
+  "run_attempt": 1,
+  "run_conclusion": null,
+  "run_id": 53110471414,
+  "run_metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0007/run.stdout",
+    "sha256": "1e5aaa697c4be491f34b86df5308d1fe129680fb69ce529b419c8fa4674570f2"
+  },
+  "run_status": "in_progress",
+  "schema": "ariadna-e47-read-only-ci-observation-v1",
+  "scientific_execution_authorized": false,
+  "sequence": 7,
+  "status": "mandatory-job-step-contract-refusal",
+  "terminal": false,
+  "validator": {
+    "bytes": 8938,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+    "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+  },
+  "workflow_id": 352026617,
+  "workflow_path": ".github/workflows/ci.yml"
+}

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTEST_ADDOPTS=",
+    "PYTEST_PLUGINS=",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "--noconftest",
+    "-q",
+    "-c",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/pytest.ini",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/pytest-temp",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/test_immutable_test_template.py::test_fallback_collection_ids_are_stable_across_platform_errno_values"
+  ],
+  "cpu_s_host_recorder": 0.432081,
+  "elapsed_s": 0.5505008750187699,
+  "maxrss_bytes_host_recorder": 40665088,
+  "pid": 9719,
+  "raw_wait_status": 256,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 1,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "da03dd12e274c338831fbdac59e5493f9d34bc23c923b43bbaf4293fcda04e6e"
+}

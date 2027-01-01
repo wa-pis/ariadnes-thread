@@ -1,0 +1,495 @@
+{
+  "actions": {
+    "canonical_or_index_writes": 0,
+    "data_moves_or_clones": 0,
+    "deletions": 0,
+    "other_process_signals": 0,
+    "owned_auxiliary_query_cancellations": 2,
+    "scientific_or_qualification_launches": 0,
+    "settings_changes": 0,
+    "snapshot_purges": 0,
+    "software_installs": 0
+  },
+  "admitted_system_or_foreign_cleanup_candidates": 0,
+  "cache_candidate_assessment": [
+    {
+      "path": "/Users/agrudin/.cache/uv",
+      "reason": "0hardlinkfiles does not prove absence of external symlink users or exclusive CoW extents. Installed uv help offers prune/clean with in-use checks; no command or --force was executed.",
+      "reported_allocated_bytes": 18697515008,
+      "status": "HOLD_CROSS_PROJECT_CACHE"
+    },
+    {
+      "path": "/Users/agrudin/.npm",
+      "reason": "No project-exclusive provenance or reproduction/source dependency proof was established.",
+      "reported_allocated_bytes": 1547116544,
+      "status": "HOLD_CROSS_PROJECT_CACHE"
+    },
+    {
+      "path": "/opt/homebrew/Caskroom/miniforge/base/pkgs",
+      "reason": "77,986 regular paths have multiple hardlinks; actual installed scientific/runtime evidence is protected. No environment or package-cache deletion is proposed.",
+      "status": "PRESERVE_RUNTIME_RELATED_CACHE"
+    },
+    {
+      "path": "/Users/agrudin/Library/Caches",
+      "reason": "Includes Colima download images and application updater/browser caches; no ownership/current-use/reconstruction proof was established.",
+      "reported_allocated_bytes": 15361224704,
+      "status": "HOLD_FOREIGN_APPLICATION_CACHE"
+    }
+  ],
+  "cache_environment_counts": [
+    {
+      "directory_count": 125251,
+      "elapsed_s": 17.530933542,
+      "files_with_nlink_gt1": 0,
+      "limitation": "CoW/compression/shared APFS extents can make st_blocks nonexclusive; no physical-reclaim promise.",
+      "path": "/Users/agrudin/.cache/uv",
+      "path_logical_bytes": 17193737952,
+      "path_reported_allocated_bytes": 18697515008,
+      "payload_bytes_read": 0,
+      "regular_file_count": 554852,
+      "stat_or_scan_errors": 0,
+      "symlink_count": 1240,
+      "time_ns": 1798795414072425000,
+      "unique_inode_count": 554852,
+      "unique_inode_logical_bytes": 17193737952,
+      "unique_inode_reported_allocated_bytes": 18697515008
+    },
+    {
+      "directory_count": 25498,
+      "elapsed_s": 1.402410542,
+      "files_with_nlink_gt1": 0,
+      "limitation": "CoW/compression/shared APFS extents can make st_blocks nonexclusive; no physical-reclaim promise.",
+      "path": "/Users/agrudin/.npm",
+      "path_logical_bytes": 1471167459,
+      "path_reported_allocated_bytes": 1547116544,
+      "payload_bytes_read": 0,
+      "regular_file_count": 31066,
+      "stat_or_scan_errors": 0,
+      "symlink_count": 9,
+      "time_ns": 1798795397943767000,
+      "unique_inode_count": 31066,
+      "unique_inode_logical_bytes": 1471167459,
+      "unique_inode_reported_allocated_bytes": 1547116544
+    },
+    {
+      "directory_count": 18535,
+      "elapsed_s": 2.369981041,
+      "files_with_nlink_gt1": 77986,
+      "limitation": "CoW/compression/shared APFS extents can make st_blocks nonexclusive; no physical-reclaim promise.",
+      "path": "/opt/homebrew/Caskroom/miniforge/base/pkgs",
+      "path_logical_bytes": 3857057718,
+      "path_reported_allocated_bytes": 4153937920,
+      "payload_bytes_read": 0,
+      "regular_file_count": 118644,
+      "stat_or_scan_errors": 0,
+      "symlink_count": 2262,
+      "time_ns": 1798795400317940000,
+      "unique_inode_count": 118644,
+      "unique_inode_logical_bytes": 3857057718,
+      "unique_inode_reported_allocated_bytes": 4153937920
+    },
+    {
+      "directory_count": 25898,
+      "elapsed_s": 3.693809,
+      "files_with_nlink_gt1": 170645,
+      "limitation": "CoW/compression/shared APFS extents can make st_blocks nonexclusive; no physical-reclaim promise.",
+      "path": "/opt/homebrew/Caskroom/miniforge/base/envs",
+      "path_logical_bytes": 5314670010,
+      "path_reported_allocated_bytes": 5831442432,
+      "payload_bytes_read": 0,
+      "regular_file_count": 211769,
+      "stat_or_scan_errors": 0,
+      "symlink_count": 5932,
+      "time_ns": 1798795404026983000,
+      "unique_inode_count": 113169,
+      "unique_inode_logical_bytes": 3070459694,
+      "unique_inode_reported_allocated_bytes": 3348729856
+    }
+  ],
+  "deleted_open_files": {
+    "largest_ten": [
+      {
+        "command": "mediaanal",
+        "device": "1,16",
+        "inode": 131907480,
+        "logical_size": 67108864,
+        "nlink": 0,
+        "path": "/Users/agrudin/Library/Containers/com.apple.mediaanalysisd/Data/tmp/payload-1ab73f.bin",
+        "pid": 1070
+      },
+      {
+        "command": "mediaanal",
+        "device": "1,16",
+        "inode": 131907481,
+        "logical_size": 67108864,
+        "nlink": 0,
+        "path": "/Users/agrudin/Library/Containers/com.apple.mediaanalysisd/Data/tmp/payload-bf105a.bin",
+        "pid": 1070
+      },
+      {
+        "command": "com.apple",
+        "device": "1,16",
+        "inode": 103305840,
+        "logical_size": 13025280,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(1059067a~).csstore",
+        "pid": 30643
+      },
+      {
+        "command": "com.apple",
+        "device": "1,16",
+        "inode": 103457759,
+        "logical_size": 13025280,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(1714dcd4~).csstore",
+        "pid": 37575
+      },
+      {
+        "command": "Siri\\x20A",
+        "device": "1,16",
+        "inode": 102127112,
+        "logical_size": 12943360,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(2c8745df~).csstore",
+        "pid": 20503
+      },
+      {
+        "command": "Storage",
+        "device": "1,16",
+        "inode": 132205399,
+        "logical_size": 12828672,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(918cceee~).csstore",
+        "pid": 98102
+      },
+      {
+        "command": "PackageTh",
+        "device": "1,16",
+        "inode": 97246323,
+        "logical_size": 12812288,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(f55bbc1a~).csstore",
+        "pid": 2322
+      },
+      {
+        "command": "VpnSettin",
+        "device": "1,16",
+        "inode": 97246734,
+        "logical_size": 12812288,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(ba0cd90e~).csstore",
+        "pid": 12321
+      },
+      {
+        "command": "ThemeWidg",
+        "device": "1,16",
+        "inode": 118606914,
+        "logical_size": 12812288,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(74c962b3~).csstore",
+        "pid": 77784
+      },
+      {
+        "command": "linkd",
+        "device": "1,16",
+        "inode": 97245012,
+        "logical_size": 12795904,
+        "nlink": 0,
+        "path": "/private/var/folders/kh/0kc0tcyj5z5_lg7s2qdzc3rm0000gn/0/com.apple.LaunchServices.dv/com.apple.LaunchServices-35651614-v2(ded52d92~).csstore",
+        "pid": 987
+      }
+    ],
+    "limits": "Visible lsof entries only; sizes are logical, not exclusively allocated. Processes were not terminated to release these files.",
+    "raw": {
+      "bytes": 111813,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/deleted-open.stdout",
+      "sha256": "d57f6b0ab66384d6ae8e53e3deb1e1b0a7a252466d89fe84cce24633c805902a"
+    },
+    "unique_visible_logical_bytes": 396604270,
+    "unique_visible_regular_inodes": 99
+  },
+  "deletion_plan": [],
+  "diagnostic_completed": true,
+  "foreign_personal_preservation": [
+    "Personal cloud/photos/downloads/documents/music remain untouched; only top-level user directory sizes were measured.",
+    "macOS wallpaper assets47,340,072,960B and application/VM data remain untouched.",
+    "Other repositories/builds and /private/tmp other-project working directories remain untouched.",
+    "Codex sessions/archived sessions and other application histories remain untouched."
+  ],
+  "limits": [
+    "Counts and capacities are different instants, with concurrent application activity; no causal reclaim attribution.",
+    "APFS CoW/compression, sparse files and hardlinks mean logical/du/st_blocks totals cannot be equated to physical space freed by deletion.",
+    "Several protected system paths denied access; raw stderr and lower-bound totals are preserved.",
+    "Other-dev du excludes every ariadna basename; other namesake directories may also be omitted.",
+    "No claim that all foreign caches are disposable; no software install or daemon start."
+  ],
+  "measurement_corrections": [
+    {
+      "reason": "Actual native stat reported identical st_dev for System and Data, so du -x was not a trustworthy boundary. Only audit-owned exact du PID2149 was cancelled; partial result excluded from ranking. It may have traversed some project metadata before cancellation; no payload/content was read and no resulting totals are used.",
+      "source": {
+        "bytes": 1076,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/own-du-cancel.json",
+        "sha256": "5e9026e4a646dd884538d3cf48dc7ffde007bbe4edf1664b373a0d637c84453a"
+      }
+    },
+    {
+      "reason": "Own CPU-active quadratic ranker PID7878 was cancelled before apparent-size query; equivalent linear saved-metadata ranker02 completed. Original source/raw preserved.",
+      "source": {
+        "bytes": 1559,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/own-ranker-cancel.json",
+        "sha256": "1d516137c9c80a24ad1a846c89ac6c0f573b0fd54368d5e7b3434fc2f7f75b09"
+      }
+    }
+  ],
+  "native_capacity": {
+    "apfs_container_bytes": 994662584320,
+    "apfs_container_free_bytes_at_first_snapshot": 33715568640,
+    "capacity_change_cause": "UNKNOWN; sampling and concurrent system/application activity differ. No cleanup was performed by this audit.",
+    "df_raw": {
+      "bytes": 476,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/df.stdout",
+      "sha256": "e2915343c0d67fb399db87f0e46038417fddcd6c5090fc65e1dc6186ea1945c0"
+    },
+    "foundation_later_snapshot": {
+      "available": {
+        "ok": true,
+        "value": 32979857408
+      },
+      "important": {
+        "ok": true,
+        "value": 35302069538
+      },
+      "opportunistic": {
+        "ok": true,
+        "value": 21158596608
+      },
+      "total": {
+        "ok": true,
+        "value": 994662584320
+      }
+    },
+    "purgeable_bytes": null,
+    "purgeable_limit": "No authoritative standalone purgeable-byte count was returned. Foundation important/opportunistic estimates are policy estimates, not guaranteed immediately free or exclusively reclaimable bytes.",
+    "volumes": [
+      {
+        "capacity_in_use_bytes": 13758681088,
+        "device": "disk3s1",
+        "name": "Macintosh HD",
+        "roles": [
+          "System"
+        ]
+      },
+      {
+        "capacity_in_use_bytes": 9688748032,
+        "device": "disk3s2",
+        "name": "Preboot",
+        "roles": [
+          "Preboot"
+        ]
+      },
+      {
+        "capacity_in_use_bytes": 1525882880,
+        "device": "disk3s3",
+        "name": "Recovery",
+        "roles": [
+          "Recovery"
+        ]
+      },
+      {
+        "capacity_in_use_bytes": 93405184,
+        "device": "disk3s4",
+        "name": "Update",
+        "roles": [
+          "Update"
+        ]
+      },
+      {
+        "capacity_in_use_bytes": 934599847936,
+        "device": "disk3s5",
+        "name": "Data",
+        "roles": [
+          "Data"
+        ]
+      },
+      {
+        "capacity_in_use_bytes": 1073766400,
+        "device": "disk3s6",
+        "name": "VM",
+        "roles": [
+          "VM"
+        ]
+      }
+    ]
+  },
+  "partial_or_cancelled_reads": [
+    {
+      "label": "system-library",
+      "returncode": 1,
+      "stderr": {
+        "bytes": 668,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/system-library.stderr",
+        "sha256": "784949f5d58cc2e9d494d95290a3e3171f12b292492dc880331af8d6a8727e62"
+      }
+    },
+    {
+      "label": "private",
+      "returncode": 1,
+      "stderr": {
+        "bytes": 17149,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/private.stderr",
+        "sha256": "67811b3e8f60b0c27ad3b61b4a0505edb3b303dab835a3a1152b7ba61918b6a1"
+      }
+    },
+    {
+      "label": "sealed-system",
+      "returncode": -15,
+      "stderr": {
+        "bytes": 39688,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/sealed-system.stderr",
+        "sha256": "14a6b6a31b1b833b9f6e1eba22331c101730a5fdc32a0981083a48f624f628aa"
+      }
+    },
+    {
+      "label": "system-cache-breakdown",
+      "returncode": 1,
+      "stderr": {
+        "bytes": 279,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/system-cache-breakdown.stderr",
+        "sha256": "e9bc0b033042a575e9fcf39bdac1f65b7a9a704978e308a035b8dd34b69e6748"
+      }
+    },
+    {
+      "label": "host-temp-breakdown",
+      "returncode": 1,
+      "stderr": {
+        "bytes": 2305,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/host-temp-breakdown.stderr",
+        "sha256": "23bdbb1627c58913a28a28811701b17d1b062be653e03672f70320024c61eb5f"
+      }
+    }
+  ],
+  "power": {
+    "launch_authority_created": false,
+    "native_assertions_raw": {
+      "bytes": 2452,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/host-assertions.stdout",
+      "sha256": "dfe8c981debfcc74d7a2c7b6177f97e3422d381eade1ef75327ce135218c3738"
+    },
+    "native_battery_raw": {
+      "bytes": 106,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/host-batt.stdout",
+      "sha256": "729b9713e7cfdc06af3a0dc3ed6dadc4f0f68f56255caa7149962fff763c3321"
+    },
+    "observed": "AC Power,48%charging; global PreventSystemSleep1 at initial host sample"
+  },
+  "project_cleanup_assessment_delegated_to": "/root/pareto_qualification_preparation",
+  "schema": "ariadna-system-user-disk-readonly-audit-v1",
+  "scope": "Native host system/user/cache/tmp metadata, excluding both separately audited project trees from final ranked measurements. No personal file contents or archive payloads were read.",
+  "snapshots": {
+    "data_count": 0,
+    "snapshot_deletion_recommended": false,
+    "system": [
+      {
+        "LimitingContainerShrink": true,
+        "Purgeable": false,
+        "RevertTo": false,
+        "RootTo": false,
+        "SnapshotName": "com.apple.os.update-5EAEB3CC027918533FF72C50AB959F1FB19B7F17D4D1B9C09329E5C04E193F54",
+        "SnapshotUUID": "01921B5B-9A52-41D8-ADFB-2B99BE719456",
+        "SnapshotXID": 4638820
+      }
+    ],
+    "time_machine_raw": {
+      "bytes": 22,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/tmutil-snapshots.stdout",
+      "sha256": "fa91885a018b8fce59510fca6a5f399acbcc02f38a9fd31f838b93eb0c45767b"
+    }
+  },
+  "swap": {
+    "files": {
+      "bytes": 229,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/swap-files-stat.json",
+      "sha256": "80c4ea80faebb6132a001e8e89e6e4c783ab301bda4d56c996a4ea857f96e785"
+    },
+    "initial_observed_total_MiB": 1024,
+    "initial_observed_used_MiB": 115.31,
+    "raw": {
+      "bytes": 76,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/swap.stdout",
+      "sha256": "f078cedb8aef368e09926b4a7dcab3f0aba55fa8900569f46906a28e0ee473e1"
+    },
+    "swap_or_process_cleanup_recommended": false
+  },
+  "time_ns": 1798795757894382000,
+  "top30": {
+    "allocated_measurement": "du -k results multiplied by1024; reported st_blocks allocation, not exclusive APFS extents",
+    "file_counts": "Exact regular-file/unique-inode counts measured for four cache/environment roots; remaining bucket filecounts unmeasured.",
+    "logical_measurement": "du -A -k apparent results multiplied by1024; per-file KiB rounding may differ from exact st_size sums",
+    "parent_direct_file_residuals_omitted": true,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/top30-nonoverlap.json",
+    "pathname_nonoverlap_verified": true,
+    "sha256": "8c004ab99367ada4db99a7b05b846395f857b623479ad25f0caca9dd0264a08b"
+  },
+  "vm_images": {
+    "deletion_candidate": false,
+    "logical_bytes_total": 207881240576,
+    "reason": "Sparse Colima/Docker VM disks may contain unique database/container data; preserve both images and their metadata.",
+    "reported_allocated_bytes_total": 71294820352,
+    "rows": [
+      {
+        "dev": 16777232,
+        "ino": 50924465,
+        "logical_bytes": 17179869184,
+        "mtime_ns": 1797937685602033271,
+        "nlink": 1,
+        "path": "/Users/agrudin/.colima/_lima/_disks/colima-mcp-trino-compare/datadisk",
+        "reported_allocated_bytes": 5318713344
+      },
+      {
+        "dev": 16777232,
+        "ino": 22934224,
+        "logical_bytes": 21474836480,
+        "mtime_ns": 1798647653395546355,
+        "nlink": 1,
+        "path": "/Users/agrudin/.colima/_lima/_disks/colima/datadisk",
+        "reported_allocated_bytes": 13787914240
+      },
+      {
+        "dev": 16777232,
+        "ino": 42994574,
+        "logical_bytes": 51539607552,
+        "mtime_ns": 1796064878676964416,
+        "nlink": 1,
+        "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-three-servers/datadisk",
+        "reported_allocated_bytes": 18073022464
+      },
+      {
+        "dev": 16777232,
+        "ino": 39018598,
+        "logical_bytes": 25769803776,
+        "mtime_ns": 1794776589650305871,
+        "nlink": 1,
+        "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-stored-ndjson/datadisk",
+        "reported_allocated_bytes": 8633376768
+      },
+      {
+        "dev": 16777232,
+        "ino": 39002349,
+        "logical_bytes": 27917287424,
+        "mtime_ns": 1794775273679324540,
+        "nlink": 1,
+        "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-hard-cpu/datadisk",
+        "reported_allocated_bytes": 8697438208
+      },
+      {
+        "dev": 16777232,
+        "ino": 1856455,
+        "logical_bytes": 63999836160,
+        "mtime_ns": 1734462555935939660,
+        "nlink": 1,
+        "path": "/Users/agrudin/Library/Containers/com.docker.docker/Data/vms/0/data/Docker.raw",
+        "reported_allocated_bytes": 16784355328
+      }
+    ]
+  }
+}

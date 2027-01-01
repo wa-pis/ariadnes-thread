@@ -1,0 +1,72 @@
+"""Finite exact15 source/CLI comparison; no cleanup/helper main execution."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D = B/'duplicate-synthetic-archive-leaves-independent-review-02'
+P = B/'duplicate-synthetic-archive-leaves-preparation-02'
+OLD = B/'duplicate-synthetic-archive-leaves-preparation-01'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def desc(path):
+    return {'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size}
+
+
+def functions(path):
+    return {n.name: ast.dump(n, include_attributes=False) for n in ast.parse(path.read_text()).body if isinstance(n, ast.FunctionDef)}
+
+
+checks = []
+for name, expected in {'cleanup-leaves.py':'57f23e8cf2b291bbba4ab261bfd2a1835492d98970b1b6e1bd552e4f3c86340e', 'prepare.py':'938bf26472bb3730d9a97def26862f9fc82f35b63f0b0c288794a0e527f36ce5', 'plan.json':'da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60', 'commands.json':'28a4c0b31f8b78da3302bda9aaede3fa7fcbe97d24b5f580a88e9cd8c68b3b9f'}.items():
+    assert sha(P/name) == expected
+    checks.append('pin '+name)
+old, new, verifier = functions(OLD/'cleanup-leaves.py'), functions(P/'cleanup-leaves.py'), functions(P/'prepare.py')
+for name in ('require','sha','load_exact','put'):
+    assert old[name] == new[name]
+    checks.append('unchanged helper '+name)
+assert new['extra_births'] == verifier['extra_births']
+checks.append('extra10 native-birth guard matches genuine verifier source')
+plan = json.loads((P/'plan.json').read_text())
+dep_path = B/'duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json'
+assert sha(dep_path) == 'fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d'
+dep = json.loads(dep_path.read_text())
+assert dep['candidate_paths'] == [c['path'] for c in plan['candidates']] and len(set(dep['candidate_paths'])) == 15
+assert len(plan['groups']) == 5
+assert sum(len(c['neighbors_keep']) for c in plan['candidates']) == 95
+for group in plan['groups'][-2:]:
+    assert any(p['path'] == str(B/group['generation']/'owner-completion.json') for p in group['lifecycle_and_template_metadata_keep'])
+checks += ['exact15 ordered leaf-only exclusion', 'five recovery anchors', '95 neighbor descriptors', 'Full03/05 owner completion pinned before birth guard']
+source = (P/'cleanup-leaves.py').read_text()
+calls = [n for n in ast.walk(ast.parse(source)) if isinstance(n,ast.Call)]
+deletes = [ast.unparse(n) for n in calls if isinstance(n.func,ast.Attribute) and n.func.attr in ('unlink','rmtree','rmdir','remove','replace','rename')]
+assert deletes == ['os.unlink(path.name, dir_fd=fd)']
+checks.append('only bound-directory exact leaf unlink, no broad deletion')
+commands = json.loads((P/'commands.json').read_text())
+for key in ('dryrun','actual'):
+    args = commands[key]['argv']
+    assert args[:3] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12','-IB',str(B/'hosted-ci-status-20261230-01/record-command.py')]
+    assert args[4:7] == [args[0],'-IB',str(P/'cleanup-leaves.py')]
+    assert args[7] == '--output' and Path(args[8]).parent == B
+    assert args[9:13] == ['--dependency-review',str(dep_path),'--dependency-review-sha256','fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d']
+    assert args[13:] == ([] if key == 'dryrun' else ['--execute'])
+    assert commands[key]['actual_receipt'] is None
+    checks.append('typed '+key+' CLI')
+report = {'schema':'ariadna-exact15-cleanup-independent-source-review-v1','reviewed':True,'passed':True,
+    'executor':desc(P/'cleanup-leaves.py'),'verifier':desc(P/'prepare.py'),'shared_verifier':desc(OLD/'prepare-02.py'),
+    'plan':desc(P/'plan.json'),'commands':desc(P/'commands.json'),'dependency_exclusion':desc(dep_path),
+    'checks':checks,'check_count':len(checks),'blocking_findings':[],
+    'scope':'Pinned source/AST/CLI and saved-plan review only, no destructive or diagnostic helper main executed.',
+    'limitations':['Cooperative closed-temp scope and visible-host lsof limitations are inherited unchanged from exact39.',
+        'POSIX stat-to-unlink is not adversarial inode-conditional unlink; actual closed-owner/FD and exact metadata admission remain mandatory.',
+        'Actual byte equality/current storage/execution/reclaim evidence is separately reviewed after genuine terminal receipt.'],
+    'cleanup_executed_by_reviewer':False,'scientific_execution_authorized':False}
+p = D/'source-report.json'
+assert not p.exists()
+p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'report':desc(p),'passed':True,'checks':len(checks)}))

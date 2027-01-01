@@ -1,0 +1,77 @@
+{
+  "schema": "ariadna-external-synthetic-leaf-actual-admission-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "scope": "actual saved root42/32 admission/raw/protection/retained byte binding; no runner main or ownership requery",
+  "admissions": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-03/admission3.json",
+      "bytes": 16362,
+      "sha256": "6dc84e7a1f3e9547bb791463df487cde3ce4361125631fc5170b89252f205180"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-03/admission38.json",
+      "bytes": 54410,
+      "sha256": "d1e9559ca87c46ac680cb1fd2e63a6e3fe4e324f9ec0b4bb7ebb3a12825727e3"
+    }
+  ],
+  "root_extraassert_correction": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/root-admission03-extra-anchor-check-correction-01.json",
+    "bytes": 1217,
+    "sha256": "1d908b94279bb047852e732d883187208a2ad1f9d005c69ecbe328191ba7ed72"
+  },
+  "actual_root_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/root-admit-synthetic-leaves-03-02.py",
+    "bytes": 7317,
+    "sha256": "16c6b3f2e52c5c19ebcd4861f7b6f7a61a17d3dc79aeb3c880ef3ce6d68ca155"
+  },
+  "actual_root_raw": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-command-04.process.json",
+    "bytes": 712,
+    "sha256": "5e9f2a0c6f1f958ebb456a438770c860d63eb76c030d1720992ca4ca6ee097a9"
+  },
+  "protection": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-03/protection.json",
+    "bytes": 2055,
+    "sha256": "cec52075efee710014e69b901ecac49cf3d1680dfb7bb4aca7b8939acd7af960"
+  },
+  "observation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-03/observation.json",
+    "bytes": 8318,
+    "sha256": "c2208fb1e34504a2236cffa7d278e5d1434b1859bcfc91655e788bf19a9c5546"
+  },
+  "original_known_process_counts": [
+    1,
+    2
+  ],
+  "large_protected_metadata_only": [
+    {
+      "bytes": 523782685,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+      "sha256": "95a90b3fcf786fa4f22c24afca5b5c196931486d986490ba5ace5450591601c3"
+    },
+    {
+      "bytes": 523782778,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+      "sha256": "ac971576760958bc835d1a4a1b1ec9971a47e3bdfa50325800a17ff35423e1ac"
+    },
+    {
+      "bytes": 523782749,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template0/repo/controls.tar.gz",
+      "sha256": "77483ea8bc4f90dd61a0a6ee0afab2ffa1b7a93692b790549f87a88a19bb1f1d"
+    }
+  ],
+  "active_saved_full08_role_count": 5,
+  "passive_saved_core_count": 6,
+  "checks_passed": 874,
+  "fresh_small_files_read": 213,
+  "fresh_small_bytes_read": 137605987,
+  "large_archive_payload_reads": 0,
+  "cleanup_executed": false,
+  "qualification_authority": false,
+  "limits": [
+    "Active identities are authenticated original recorded observations, not a new reviewer OS query.",
+    "Protection freshness is checked by the actual runner at each invocation; this saved report cannot extend its 300-second window.",
+    "Actual dryrun/execute ownership, candidate/anchor hashes and journal/current absence must be audited separately after natural terminal."
+  ]
+}

@@ -1,0 +1,87 @@
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+
+W=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D=W/'full09-added-metadata-quarantine-01'
+OUT=W/'full09-added-metadata-quarantine-actual-independent-review-01'
+P=W/'full09-added-metadata-quarantine-command-01'
+FIELDS=('dev','ino','uid','gid','mode','nlink','size','mtime_ns','ctime_ns')
+checked=[]
+def pin(p):
+    p=Path(p); fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        before=os.fstat(fd); assert stat.S_ISREG(before.st_mode)
+        raw=b''
+        while part:=os.read(fd,65536): raw+=part
+        assert os.fstat(fd)==before
+    finally: os.close(fd)
+    d={'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}; checked.append(d)
+    return raw,d
+def read(p):
+    raw,d=pin(p); return json.loads(raw),d
+source,sp=pin(W/'quarantine-proven-added-metadata-02.py')
+assert sp['sha256']=='9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71'
+plan,pp=read(W/'full09-retainer-inventory-diagnosis-01/proven-added-metadata.json')
+assert pp['sha256']=='7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e'
+process,proc=read(str(P)+'.process.json')
+stdout,op=pin(str(P)+'.stdout'); stderr,ep=pin(str(P)+'.stderr')
+assert process['argv']==['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12','-IB',str(W/'quarantine-proven-added-metadata-02.py')]
+assert (process['raw_wait_status'],process['returncode'])==(256,1)
+assert not stdout and op['sha256']==process['stdout_sha256'] and ep['sha256']==process['stderr_sha256']
+assert b"assert all(not r['missing'] and not r['extra'] for r in restored.values())" in stderr
+backups,bp=read(D/'backups-and-metadata.json'); intent,ip=read(D/'intent.json')
+assert intent['backups']==bp and backups['plan']==pp and backups['scientific_payloads_read']==0
+assert backups['metadata_source']['sha256']=='6d7c008bbfa04935d64753e5cdb14b411b253157864fa3a5e72e62ed99ccda69'
+assert intent['automatic_retry_or_rollback'] is False
+journalraw,jp=pin(D/'journal.jsonl'); journal=[json.loads(line) for line in journalraw.splitlines()]
+assert len(backups['files'])==16 and len(journal)==32
+observations=[]
+for i,(row,original) in enumerate(zip(backups['files'],plan['proven_nonmembers'],strict=True)):
+    assert row['source']==original['path']
+    ident=row['current_identity']; assert stat.S_ISREG(ident['mode']) and ident['nlink']==1 and ident['uid']==os.getuid()
+    assert (ident['dev'],ident['ino'])==(original['identity']['dev'],original['identity']['ino'])
+    backup=Path(row['backup']['path']); assert backup==D/'payloads'/f'{i:04d}.bin'
+    data,p=pin(backup); assert p==row['backup'] and p['sha256']==row['source_sha256'] and len(data)==ident['size']==6148
+    assert data.startswith(b'\x00\x00\x00\x01Bud1')
+    metadata=row['metadata']['native_fd_metadata']
+    assert metadata['uid']==ident['uid'] and metadata['gid']==ident['gid'] and metadata['mode']==stat.S_IMODE(ident['mode']) and metadata['mtime_ns']==ident['mtime_ns']
+    for value in metadata['xattrs_base64'].values(): base64.b64decode(value,validate=True)
+    acl=metadata['acl_external']; assert acl['state'] in ('present','absent-extended-acl')
+    if acl['state']=='present': base64.b64decode(acl['external_base64'],validate=True)
+    else: assert acl['errno']==2 and acl['external_base64'] is None
+    a,z=journal[2*i:2*i+2]
+    assert a=={'phase':'before_unlink','index':i,'source':row['source'],'identity':ident,'backup':row['backup']}
+    assert z=={'phase':'after_unlink','index':i,'source':row['source']}
+    entry={'path':row['source'],'old_identity':ident,'time_ns':time.time_ns()}
+    try:
+        s=Path(row['source']).lstat(); now={k:getattr(s,'st_'+k) for k in FIELDS}
+        entry.update({'present':True,'identity':now,'new_inode':(s.st_dev,s.st_ino)!=(ident['dev'],ident['ino'])})
+    except FileNotFoundError: entry['present']=False
+    observations.append(entry)
+probe,fp=read(D/'open-files.json'); fs,fsd=pin(D/'open-files.stdout'); fe,fed=pin(D/'open-files.stderr')
+assert probe['returncode']==1 and not fs and not fe
+restored,rp=read(D/'restored-names.json')
+assert all(not row['missing'] for row in restored.values())
+assert restored['first-01']=={'actual_files':52804,'expected_files':52804,'missing':[],'extra':[]}
+assert restored['pareto-01']=={'actual_files':52807,'expected_files':52807,'missing':[],'extra':[]}
+assert restored['scoped-01']=={'actual_files':26465,'expected_files':26462,'missing':[],'extra':['.DS_Store','observations/.DS_Store','observations/case-00000000/.DS_Store']}
+assert not (D/'result.json').exists()
+report={'schema':'ariadna-added-metadata-quarantine-actual-failure-review-v1','verdict':'CONFIRMED_REFUSAL_NOT_SUCCESS',
+ 'source':sp,'plan':pp,'actual_process':proc,'actual_stderr':ep,'backups':bp,'intent':ip,'journal':jp,'restore_table':rp,
+ 'all_original16_unlink_pairs_recorded':True,'journal_records':32,'valid_byte_backups':16,'backed_up_bytes':98368,
+ 'saved_candidate_and_backup_probe':{'receipt':fp,'stdout':fsd,'stderr':fed,'returncode':1,'empty_streams':True,'visibility_limit':probe['universal_privileged_visibility_claimed']},
+ 'saved_restore_comparison':restored,'fresh_exact16_lstat':observations,
+ 'fresh_present_count':sum(x['present'] for x in observations),'fresh_absent_count':sum(not x['present'] for x in observations),
+ 'fresh_present_new_inode_count':sum(x.get('new_inode',False) for x in observations),
+ 'findings':['Operation raw1 is the final names restoration assertion, after all16 addressed unlink journal pairs.','Every actual saved backup byte hash and metadata representation verified.','Saved final table has no missing original scientific filenames; three newly present scoped .DS_Store entries refused completion.','Fresh checks are only lstat of the16 named paths; no full run walk or scientific payload reads.','Reappearance and inode changes establish concurrent recreation in this window; actor and mechanism are not attributed.'],
+ 'operation_success_claimed':False,'result_json_absent':True,'scientific_payload_bytes_read':0,'scientific_member_content_integrity_replayed':False,
+ 'new_quarantine_or_retainer_retry':False,'canonical_or_original_writes_by_reviewer':False,'index_or_newQ_reprobed_by_reviewer':False,
+ 'checked_regular_file_reads':len(checked),'checked_bytes_including_small_backups':sum(x['bytes'] for x in checked),'inputs':checked}
+with (OUT/'report.json').open('x') as f: json.dump(report,f,indent=2,sort_keys=True);f.write('\n')
+r,rd=pin(OUT/'report.json')
+print(json.dumps({'report':rd,'verdict':report['verdict'],'fresh_present':report['fresh_present_count'],'fresh_absent':report['fresh_absent_count'],'fresh_new_inodes':report['fresh_present_new_inode_count']},sort_keys=True))

@@ -1,0 +1,86 @@
+{
+  "mode": "standard-library-source-AST-only",
+  "parametrize_or_fixture_params_declarations_scanned": 1905,
+  "watched_direct_expression_candidates": [
+    {
+      "path": "tests/test_ci_performance.py",
+      "line": 21,
+      "function": "test_diagnostic_child_preserves_original_signal_exit",
+      "watched_names": [
+        "signal"
+      ],
+      "explicit_ids": false,
+      "values_source": "[signal.SIGTERM, signal.SIGINT]",
+      "source_sha256": "889a6dc40f563b3af52c4a8281dd4492401bacb8480ff2ff273d00e03da0cf58"
+    },
+    {
+      "path": "tests/test_e47_one_shot.py",
+      "line": 55,
+      "function": "test_observer_preserves_raw_wait_and_durable_exclusive_receipts",
+      "watched_names": [
+        "signal"
+      ],
+      "explicit_ids": false,
+      "values_source": "[(0, 0), (7 << 8, 7), (signal.SIGKILL, -signal.SIGKILL)]",
+      "source_sha256": "c6ce13e0656873e2e429befc34b6cc96892f519c71acfb22f475cdea9ef3126b"
+    },
+    {
+      "path": "tests/test_immutable_test_template.py",
+      "line": 108,
+      "function": "test_archive_clone_fallback_uses_ordinary_independent_copy",
+      "watched_names": [
+        "errno"
+      ],
+      "explicit_ids": true,
+      "values_source": "[errno.EXDEV, errno.ENOTSUP, errno.ENOSYS, errno.EINVAL]",
+      "source_sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+    },
+    {
+      "path": "tests/test_immutable_test_template.py",
+      "line": 139,
+      "function": "test_archive_clone_operational_failure_is_not_hidden_by_fallback",
+      "watched_names": [
+        "errno"
+      ],
+      "explicit_ids": false,
+      "values_source": "[errno.ENOSPC, errno.EACCES, errno.EIO, errno.EEXIST]",
+      "source_sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+    },
+    {
+      "path": "tests/test_production_deadlines.py",
+      "line": 54,
+      "function": "test_invalid_or_unrepresentable_deadline_is_refused",
+      "watched_names": [
+        "sys"
+      ],
+      "explicit_ids": false,
+      "values_source": "[\n    (-1., 60.), (math.nan, 60.), (math.inf, 60.), (-math.inf, 60.),\n    (0., math.nan), (0., math.inf), (0., -math.inf), (0., 0.), (0., -1.),\n    (sys.float_info.max, sys.float_info.max), (1e300, 60.), (float(2**56), 1.),\n]",
+      "source_sha256": "66b281ebc1fe0203a823a4c762fe12191f8af0061a7c610093c61e7968964d27"
+    },
+    {
+      "path": "tests/test_research_native_epoch_audit.py",
+      "line": 243,
+      "function": "test_integer_significand_oracle_known_ieee_ties_subnormals_and_maximum",
+      "watched_names": [
+        "sys"
+      ],
+      "explicit_ids": false,
+      "values_source": "[\n    (Fraction(1) + Fraction(1, 2**53), 1.0.hex()),\n    (Fraction(1) + Fraction(3, 2**53), math.nextafter(math.nextafter(1., math.inf), math.inf).hex()),\n    (Fraction(1, 2**1075), 0.0.hex()),\n    (-Fraction(1, 2**1075), (-0.0).hex()),\n    (Fraction(3, 2**1075), math.ldexp(1.0, -1073).hex()),\n    (Fraction(2**1024 - 2**971), sys.float_info.max.hex()),\n]",
+      "source_sha256": "2d82a7d92b238a8590c1b2010331d8b9c79578033365658b2711d9b81730770a"
+    },
+    {
+      "path": "tests/test_trajectory_environment.py",
+      "line": 491,
+      "function": "test_missing_harmonic_resource_is_chained_without_fallback",
+      "watched_names": [
+        "Path"
+      ],
+      "explicit_ids": false,
+      "values_source": "[\n        (\"Moon\", Path(\"Moon\") / \"gggrx_1200l_sha.tab\"),\n        (\"Mars\", Path(\"Mars\") / \"jgmro120d.txt\"),\n    ]",
+      "source_sha256": "9ea23009d0f730d2bdbb3918463a16271e989e51878a95ddb4056c7b7ec313fe"
+    }
+  ],
+  "confirmed_additional_platform_ID_defects": [],
+  "scope_limit": "Direct parameter-value expressions only; no project module imported or evaluated. Published CI760 retained full-inventory bijection remains authority for the remaining12947 old portable IDs; no unsupported-platform claim inferred.",
+  "prior_source_scan_refusal": "System Python3.11 AST could not parse existing Python3.12 type alias; no source mutation/output, repeated with pinned Python3.12 -IB AST only."
+}

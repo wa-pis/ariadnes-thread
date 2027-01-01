@@ -1,0 +1,179 @@
+"""Exact15 root-owned archive-leaf cleanup; default dry-run, no tree deletion.
+
+Uses the pinned read-only verifier and existing anchors. Only --execute unlinks
+listed leaves. Cooperative closed-temp ownership is checked; adversarial inode-
+conditional unlink is not claimed. All neighboring diagnostics remain in place.
+"""
+import argparse
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+import stat
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+HERE=B/'duplicate-synthetic-archive-leaves-preparation-02'
+VERIFIER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+VERIFIER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+PLAN=HERE/'plan.json'
+PLAN_SHA='da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60'
+GENS=('numerical-ci-qualification-20261230-02','continuous-qualification-20261230','continuous-qualification-20261230-retry01','numerical-ci-qualification-20261230-03','numerical-ci-qualification-20261231-05')
+CASES=('continuation-complete-entry0','test_actual_cold_audit_refuses0','test_actual_cold_audit_refuses1')
+DEPENDENCY_SHA='fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d'
+
+
+def require(value,message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    value=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(4*1024*1024):
+            value.update(block)
+    return value.hexdigest()
+
+
+def load_exact(path,digest):
+    row=path.lstat()
+    require(stat.S_ISREG(row.st_mode) and not path.is_symlink(),'nonregular operand')
+    require(sha(path)==digest,f'operand changed {path}')
+    return json.loads(path.read_bytes())
+
+
+def put(path,value):
+    with path.open('x') as stream:
+        json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def extra_births(helper):
+    lib=ctypes.CDLL('/usr/lib/libproc.dylib',use_errno=True)
+    lib.proc_pidinfo.argtypes=[ctypes.c_int,ctypes.c_int,ctypes.c_uint64,ctypes.c_void_p,ctypes.c_int]
+    lib.proc_pidinfo.restype=ctypes.c_int
+    require(ctypes.sizeof(helper.BSD)==136,'native process ABI mismatch')
+    rows=[]
+    for gen in GENS[-2:]:
+        c=read(B/gen/'owner-completion.json')
+        require(c['success'] is False and c['cancelled'] is False and c['power_assertion_released'] is True,'old failed generation not released')
+        for original in (c['native_owner'],c['controller'],*c['known'].values()):
+            value=helper.BSD();ctypes.set_errno(0)
+            count=lib.proc_pidinfo(original['pid'],3,0,ctypes.byref(value),136);error=ctypes.get_errno()
+            if count==136:
+                current=[int(value.start_sec),int(value.start_usec)]
+                require(current!=original['birth'] and current[0]>c['completed_time_ns']//1_000_000_000,'original or unexplained old process alive')
+                state='PID_reused_after_terminal'
+            else:
+                require(count==0 and error==3,'unknown native process query status')
+                current=None;state='ESRCH'
+            rows.append({'pid':original['pid'],'expected_birth':original['birth'],'current_birth':current,'generation':gen,'state':state})
+    return {'all_original_known_processes_absent':True,'rows':rows,'time_ns':time.time_ns()}
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--dependency-review',type=Path,required=True)
+    parser.add_argument('--dependency-review-sha256',required=True)
+    parser.add_argument('--execute',action='store_true')
+    args=parser.parse_args()
+    out=args.output
+    require(out.is_absolute() and out.parent==B and not out.exists(),'output must be absent fresh direct WORK child')
+    plan=load_exact(PLAN,PLAN_SHA)
+    review=load_exact(args.dependency_review,args.dependency_review_sha256)
+    expected=[str(B/g/'pytest/pytest-of-agrudin/pytest-0'/case/'repo/controls.tar.gz') for g in GENS for case in CASES]
+    require(plan['schema']=='ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1' and plan['candidate_count']==15,'wrong plan')
+    require([c['path'] for c in plan['candidates']]==expected,'wrong exact15 namespace')
+    require(review['schema']=='ariadna-exact-synthetic-leaf-dependency-exclusion-v1' and review['reviewed'] is True and review['passed'] is True,'dependency review not passed')
+    require(review['plan']=={'path':str(PLAN),'sha256':PLAN_SHA} and review['candidate_paths']==expected and review['candidate_count']==15,'dependency review exact scope differs')
+    require(review['mandatory_runtime_or_parent_audit_edge_found'] is False,'mandatory dependency exists')
+    require(args.dependency_review==B/'duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json' and args.dependency_review_sha256==DEPENDENCY_SHA,'not the root-reviewed exact exclusion')
+    require([g['generation'] for g in plan['groups']]==list(GENS),'wrong generation namespace')
+    require(sha(VERIFIER)==VERIFIER_SHA,'verifier source changed')
+    require(sha(B/'full02-temp-archive-assessment-01/preparation-03/old-births-after.json')=='badece9ff05f7b234629a7796d2c6be3648d69df306e8bac5598477db8e5c9d6','historical native birth operand changed')
+    spec=importlib.util.spec_from_file_location('archive_leaf_readonly',VERIFIER)
+    helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
+    require(sha(helper.REC)==helper.REC_SHA,'recorder changed')
+    source=plan['source']
+    require(helper.descriptor(Path(source['path']))==source,'test source changed')
+    for group in plan['groups']:
+        for operand in group['lifecycle_and_template_metadata_keep']:
+            require(helper.descriptor(Path(operand['path']))==operand,'historical lifecycle/template metadata changed')
+    protected=plan['protected_q_and_intent']
+    for operand in protected:
+        require(helper.descriptor(Path(operand['path']))==operand,'protected Q/intent changed')
+    out.mkdir();helper.OUT=out
+    parent_fds=[]
+    try:
+        ownership_before=helper.owner_check('admission-before',[c['file'] for c in plan['candidates']])
+        put(out/'extra-births-before.json',extra_births(helper))
+        for group in plan['groups']:
+            anchor=group['anchor_keep']
+            require(anchor['path']==str(B/group['generation']/'pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz'),'wrong anchor')
+            require(helper.checked_file(Path(anchor['path']))==anchor,'actual recovery anchor changed')
+        for candidate in plan['candidates']:
+            path=Path(candidate['path']);parent=candidate['parent']
+            fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+            row=os.fstat(fd)
+            require(row.st_uid==os.geteuid() and (row.st_dev,row.st_ino,stat.S_IMODE(row.st_mode))==(parent['device'],parent['inode'],parent['mode']),'owned parent identity changed')
+            parent_fds.append(fd)
+            require(helper.checked_file(path)==candidate['file'],'archive bytes/metadata changed')
+            for operand in candidate['neighbors_keep']:
+                require(helper.descriptor(Path(operand['path']))==operand,'neighbor diagnostic changed')
+        ownership_ready=helper.owner_check('admission-ready',[c['file'] for c in plan['candidates']])
+        put(out/'extra-births-ready.json',extra_births(helper))
+        before_df,before_df_raw=helper.raw('df-before',['/bin/df','-k',str(B)])
+        admission={'schema':'ariadna-exact15-archive-leaf-cleanup-admission-v1','time_ns':time.time_ns(),'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'verifier':helper.descriptor(VERIFIER),'ownership_before':ownership_before,'ownership_ready':ownership_ready,'actual_anchors_and_all15_bytes_rehashed':True,'execute':args.execute,'df_before':before_df,'df_before_raw':before_df_raw}
+        put(out/'admission.json',admission)
+        removed=[]
+        if args.execute:
+            with (out/'journal.jsonl').open('x') as journal:
+                for candidate,fd in zip(plan['candidates'],parent_fds):
+                    path=Path(candidate['path']);expected_file=candidate['file']
+                    current=os.stat(path.name,dir_fd=fd,follow_symlinks=False)
+                    require(stat.S_ISREG(current.st_mode) and current.st_uid==os.geteuid() and current.st_nlink==1,'leaf no longer owned regular single-link file')
+                    require((current.st_dev,current.st_ino,current.st_size,current.st_mtime_ns,stat.S_IMODE(current.st_mode),current.st_flags)==tuple(expected_file[k] for k in ('device','inode','bytes','mtime_ns','mode','flags')),'leaf changed after admission')
+                    before={'phase':'before_unlink','path':str(path),'file':expected_file,'time_ns':time.time_ns()}
+                    journal.write(json.dumps(before,sort_keys=True)+'\n');journal.flush();os.fsync(journal.fileno())
+                    os.unlink(path.name,dir_fd=fd)
+                    os.fsync(fd)
+                    try:os.stat(path.name,dir_fd=fd,follow_symlinks=False)
+                    except FileNotFoundError:pass
+                    else:raise RuntimeError('leaf still present')
+                    removed.append(str(path))
+                    journal.write(json.dumps({'phase':'unlinked','path':str(path),'time_ns':time.time_ns()},sort_keys=True)+'\n');journal.flush();os.fsync(journal.fileno())
+        for candidate,fd in zip(plan['candidates'],parent_fds):
+            row=os.fstat(fd);parent=candidate['parent']
+            require((row.st_dev,row.st_ino,row.st_uid,stat.S_IMODE(row.st_mode))==(parent['device'],parent['inode'],parent['uid'],parent['mode']),'parent identity changed')
+            for operand in candidate['neighbors_keep']:
+                require(helper.descriptor(Path(operand['path']))==operand,'preserved neighbor changed')
+        for group in plan['groups']:
+            anchor=group['anchor_keep'];p=Path(anchor['path']);s=p.lstat()
+            require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns)==(anchor['device'],anchor['inode'],anchor['bytes'],anchor['mtime_ns']),'preserved anchor changed')
+        for operand in protected+[source]:
+            require(helper.descriptor(Path(operand['path']))==operand,'protected operand changed')
+        ownership_after=helper.owner_check('admission-after',[c['file'] for c in plan['candidates']])
+        put(out/'extra-births-after.json',extra_births(helper))
+        after_df,after_df_raw=helper.raw('df-after',['/bin/df','-k',str(B)])
+        before_available=int(before_df.splitlines()[-1].split()[3])*1024
+        after_available=int(after_df.splitlines()[-1].split()[3])*1024
+        result={'schema':'ariadna-exact15-archive-leaf-cleanup-result-v1','completed_time_ns':time.time_ns(),'success':True,'mode':'execute' if args.execute else 'dry-run','cleanup_performed':args.execute,'removed':removed,'removed_count':len(removed),'logical_bytes_unlinked':sum(c['file']['bytes'] for c in plan['candidates']) if args.execute else 0,'preserved_anchors':len(plan['groups']),'preserved_all_neighbor_descriptors':True,'plan':helper.descriptor(PLAN),'dependency_review':helper.descriptor(args.dependency_review),'admission':helper.descriptor(out/'admission.json'),'ownership_after':ownership_after,'df_before_available_bytes':before_available,'df_after_available_bytes':after_available,'observed_net_available_delta_bytes':after_available-before_available,'capacity_scope':'actual native host df; concurrent APFS/COW/system changes may contribute; logical bytes are not guaranteed exclusive allocation','df_after_raw':after_df_raw,'recovery':'generation-specific original archive anchors remain present; restore exact leaf path from anchor then apply recorded mode/mtime/xattrs and rehash'}
+        put(out/'result.json',result)
+        print(json.dumps({'result':helper.descriptor(out/'result.json'),'removed_count':len(removed),'observed_net_available_delta_bytes':after_available-before_available}),flush=True)
+    except BaseException as error:
+        failure={'time_ns':time.time_ns(),'exception':type(error).__name__,'message':str(error),'completed_removed':locals().get('removed',[]),'no_automatic_retry':True}
+        if not (out/'failure.json').exists():put(out/'failure.json',failure)
+        raise
+    finally:
+        for fd in parent_fds:os.close(fd)
+
+
+if __name__=='__main__':
+    main()

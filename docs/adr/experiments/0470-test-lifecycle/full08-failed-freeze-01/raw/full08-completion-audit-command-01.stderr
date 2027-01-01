@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 376, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 372, in main
+    audit()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 263, in audit
+    assert terminal["termination_reason"] == 1 and terminal["termination_status"] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

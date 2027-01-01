@@ -1,0 +1,205 @@
+--- source03/run-cleanup.py
++++ source04/run-cleanup.py
+@@ -19,6 +19,9 @@
+ WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+ CANONICAL = Path('/Users/agrudin/dev/my/ariadna')
+ SCIENCE = Path('/Users/agrudin/ariadna/e47-science-20261230')
++E46 = Path('/Users/agrudin/ariadna/e46-recovery-20261228')
++E46_PYTEST = Path('qualification-pytest-01/pytest-of-agrudin/pytest-1')
++FINAL183 = Path('qualification/native-entry-final183-persisted-attempt-01')
+ UTILITY = WORK / 'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+ UTILITY_SHA = '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+ GENERATION = re.compile(r'(numerical-ci-qualification-\d{8}-\d{2}|continuous-qualification-\d{8}(-retry\d{2})?)')
+@@ -133,7 +136,9 @@
+             identity = (int(row['D'], 16), int(row['i']))
+         except (KeyError, ValueError):
+             identity = None
+-        cwd = row['fd'] == 'cwd' and name.startswith(str(WORK) + '/') and any(
++        cwd_scope = any(name == str(root) or name.startswith(str(root) + '/')
++                        for root in (WORK, E46))
++        cwd = row['fd'] == 'cwd' and cwd_scope and any(
+             str(parent) == name or str(parent).startswith(name.rstrip('/') + '/')
+             for parent in parents)
+         if row['pid'] != os.getpid() and (name in paths or identity in identities or cwd):
+@@ -172,13 +177,17 @@
+ 
+ def generation_scope(root, pytest_root):
+     """Only declared qualification/test-run containers, never arbitrary WORK roots."""
++    if root == E46:
++        require(pytest_root == E46 / E46_PYTEST, 'legacy E46 pytest-1 namespace required')
++        return
+     require(root.is_relative_to(WORK), 'generation root outside WORK')
+     parts = root.relative_to(WORK).parts
+     direct = len(parts) == 1 and GENERATION.fullmatch(parts[0])
+     ci756 = len(parts) == 3 and parts[:2] == ('ci756-runtime-fixture-repair-01', 'runs') and re.fullmatch(r'mac-[a-z0-9-]+', parts[2])
+     nested = len(parts) == 2 and re.fullmatch(r'continuous-qualification-\d{8}(-retry\d{2})?', parts[0]) and re.fullmatch(
+         r'(model-validation-cold|pre-freeze-focused)-\d{2}', parts[1])
+-    require(direct or ci756 or nested, 'unsupported qualification generation container')
++    final183 = root == WORK / FINAL183
++    require(direct or ci756 or nested or final183, 'unsupported qualification generation container')
+     expected = root / ('basetemp' if nested and parts[1].startswith('model-validation-cold-') else 'pytest')
+     require(pytest_root == expected or (direct and pytest_root.is_relative_to(expected)),
+             'declared pytest namespace differs from container')
+@@ -186,16 +195,20 @@
+ 
+ def historical_witness(group, relative, frozen):
+     keeps = group['lifecycle_and_template_metadata_keep']
+-    before_pins = [p for p in keeps if Path(p['path']).name == 'before.json']
+-    after_pins = [p for p in keeps if Path(p['path']).name == 'after.json']
++    before_pins = [p for p in keeps if Path(p['path']).name in ('before.json', 'snapshot-before.json')]
++    after_pins = [p for p in keeps if Path(p['path']).name in ('after.json', 'snapshot-after.json')]
+     if before_pins:
+         require(len(before_pins) == 1 and len(after_pins) <= 1, 'ambiguous historical frozen source operands')
++        if group.get('generation_root') == str(E46):
++            require(len(after_pins) == 1, 'legacy E46 actual after snapshot missing')
+         for operand in before_pins + after_pins:
+             saved = load(operand)
+             if 'frozen_head' in group:
+                 require(saved['head'] == group['frozen_head'], 'historical frozen head differs')
+             if 'files' in saved:
+-                actual = saved['files'][relative]['sha256']
++                actual = saved['files'][relative]
++                if isinstance(actual, dict):
++                    actual = actual['sha256']
+             else:
+                 actual = saved['test_and_configuration_sha256'][relative]
+             require(actual == frozen, 'historical source differs from actual before/after')
+@@ -203,11 +216,15 @@
+         results = [p for p in keeps if Path(p['path']).name == 'result.json']
+         require(len(results) == 1, 'historical source witness absent')
+         saved = load(results[0])
+-        require(saved['passed'] is True and saved['native_science'] == saved['claims_consumed'] == 0
+-                and saved['full_qualification'] is False
+-                and saved['source_and_test_pins_before'][relative] == frozen
+-                and saved['source_and_test_pins_after'][relative] == frozen,
+-                'focused historical before/after source witness differs')
++        if group.get('generation_root') == str(WORK / FINAL183):
++            require(saved['source_before'][relative] == saved['source_after'][relative] == frozen,
++                    'final183 historical before/after source witness differs')
++        else:
++            require(saved['passed'] is True and saved['native_science'] == saved['claims_consumed'] == 0
++                    and saved['full_qualification'] is False
++                    and saved['source_and_test_pins_before'][relative] == frozen
++                    and saved['source_and_test_pins_after'][relative] == frozen,
++                    'focused historical before/after source witness differs')
+ 
+ 
+ def bind_existing(source, binding, plan_pin):
+@@ -230,6 +247,10 @@
+                 'conflicting actual backup anchors')
+         anchors[anchor['path']] = anchor
+         root = str(WORK / group['generation'])
++        if group.get('generation_root') == str(E46):
++            require(group['generation'] == 'e46-recovery-20261228/qualification-pytest-01/pytest-1',
++                    'legacy E46 generation alias differs')
++            root = str(E46)
+         require(group.get('generation_root', root) == root, 'original declared generation root differs')
+         if root not in roots:
+             roots.append(root)
+@@ -242,6 +263,40 @@
+             require(raw['raw_wait_status'] == raw['returncode'] == 0
+                     and raw['pid'] == group['original_wrapper_pid'],
+                     'original isolated wrapper did not genuinely complete')
++        if root in (str(E46), str(WORK / FINAL183)):
++            metadata = group['lifecycle_and_template_metadata_keep']
++            def saved(name):
++                operands = [p for p in metadata if Path(p['path']).name == name]
++                require(len(operands) == 1, 'explicit legacy lifecycle receipt missing/ambiguous')
++                return load(operands[0])
++            started, result = saved('started.json'), saved('result.json')
++            if root == str(E46):
++                complete = saved('complete.json')
++                require(result['exit_code'] == 0 and result['checkout_and_index_identical'] is True
++                        and result['complete_ordered_portable_and_live_summaries'] is True
++                        and result['retained_mission_dispatch'] is False
++                        and complete['complete'] is complete['exact_make_check_passed'] is True
++                        and complete['portable_and_live_passed'] is True
++                        and complete['retained_mission_dispatch'] is False,
++                        'legacy E46 original Make/complete receipt did not pass')
++                require(started['qualified_local_head'] == group['frozen_head']
++                        and started['checkout_clean'] is group['tested_checkout_clean'] is False
++                        and started['pytest_temporary_root'] == str(E46 / E46_PYTEST.parent)
++                        and started['retained_mission_dispatch'] is False,
++                        'legacy E46 tested checkout/pytest scope differs')
++                pids = (started['runner_pid'], started['make_pid'])
++            else:
++                require(result['raw_wait_status'] == result['returncode'] == 0
++                        and result['native_dispatches'] == result['canonical_writes'] == 0
++                        and result['sources_unchanged'] is True
++                        and started['manufactured_only'] is True and started['canonical_writes'] == 0
++                        and started['source_before'] == result['source_before'] == result['source_after'],
++                        'final183 original manufactured/source receipt did not pass')
++                pids = (started['pid'],)
++            known = {row['pid']: row for row in binding['known_processes']}
++            require(all(pid in known and known[pid]['birth'] is None
++                        and known[pid].get('require_absent') is True for pid in pids),
++                    'legacy recorded owners require exact PID absence admission')
+         protected += group['lifecycle_and_template_metadata_keep']
+     require(binding['generation_roots'] == roots, 'admission generation roots differ')
+     require(all(Path(p).parent == WORK for p in roots) or 'pytest_roots' in binding,
+@@ -252,7 +307,7 @@
+     for candidate in source['candidates']:
+         require(candidate['restore_from'] in anchors, 'actual declared backup anchor missing')
+         classification = candidate['classification'].split(':', 1)[0].strip()
+-        require(any(word in candidate['classification'].lower() for word in ('synthetic', 'manufactured')),
++        require(any(word in candidate['classification'].lower() for word in ('synthetic', 'manufactured', 'artificial')),
+                 'synthetic/manufactured provenance absent')
+         candidates.append({**candidate, 'backup': anchors[candidate['restore_from']],
+                            'classification': classification, 'synthetic': True})
+@@ -265,7 +320,18 @@
+                 'historical source relative path invalid')
+         require(role['source']['sha256'] == role['frozen_sha256'],
+                 'historical source/frozen hash differs')
+-        raw_path = pin(role['raw_capture'])
++        if 'raw_capture' not in role and 'source_process' not in role:
++            require(all(group.get('generation_root') == str(WORK / FINAL183)
++                        for group in source['groups'])
++                    and role['source']['path'] == str(WORK / 'continuous-validation-development' / relative),
++                    'uncaptured historical source outside exact final183 held source')
++            pin(role['source'])
++            for group in source['groups']:
++                historical_witness(group, role['relative'], role['frozen_sha256'])
++            protected.append(role['source'])
++            continue
++        raw_operand = role.get('raw_capture', role.get('source_process'))
++        raw_path = pin(raw_operand)
+         require(raw_path.name.endswith('.process.json'), 'historical raw receipt suffix')
+         prefix = raw_path.name.removesuffix('.process.json')
+         stdout, stderr = raw_path.with_name(prefix + '.stdout'), raw_path.with_name(prefix + '.stderr')
+@@ -281,8 +347,14 @@
+                 str(CANONICAL), 'show'] and re.fullmatch(r'[0-9a-f]{40}:' + re.escape(role['relative']), argv[5]),
+                 'historical git source operand differs')
+         for group in source['groups']:
++            if 'source_process' in role:
++                require(group.get('generation_root') == str(E46)
++                        and role['tested_head'] == group['frozen_head']
++                        and role['source_published_head'] == group['published_source_head']
++                        and argv[5] == role['source_published_head'] + ':' + role['relative'],
++                        'legacy E46 published/tested source alias differs')
+             historical_witness(group, role['relative'], role['frozen_sha256'])
+-        protected += [role['source'], role['raw_capture'], descriptor(stderr)]
++        protected += [role['source'], raw_operand, descriptor(stderr)]
+     protected += source.get('excluded_pack_bytes_variants_keep', [])
+     protected += [source['preparer']]
+     return {'schema': 'ariadna-external-synthetic-leaf-plan-v1',
+@@ -323,7 +395,8 @@
+     require(protection['schema'] == 'ariadna-maintenance-protection-v1', 'protection schema')
+     age = time.time_ns() - protection['observed_at_ns']
+     require(0 <= age <= 300 * 10**9, 'active/support protection observation is stale')
+-    protected_roots = [CANONICAL, SCIENCE] + [path_value(p) for p in
++    protected_roots = [CANONICAL, SCIENCE, E46 / 'science-01',
++                       E46 / E46_PYTEST.parent / 'pytest-2'] + [path_value(p) for p in
+             protection['active_roots'] + protection['protected_roots']]
+     require(protection['protected_roots'] and protection['observations'],
+             'active/support protection proof missing')
+@@ -345,7 +418,9 @@
+         require(c['file']['path'] == str(path) and c['parent']['path'] == str(path.parent),
+                 'candidate/file/parent paths differ')
+         backup = path_value(c['backup']['path'])
+-        require(backup.is_relative_to(WORK) and backup not in paths
++        require((backup.is_relative_to(WORK) or
++                 (E46 / E46_PYTEST in pytest_roots and backup.is_relative_to(E46 / E46_PYTEST)))
++                and backup not in paths
+                 and c['backup']['sha256'] == c['file']['sha256']
+                 and c['backup']['bytes'] == c['file']['bytes']
+                 and (c['backup']['device'], c['backup']['inode'])

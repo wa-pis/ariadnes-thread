@@ -1,0 +1,45 @@
+{
+  "changes": [
+    {
+      "after": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/prepare-retention-config.py",
+        "sha256": "c4b22289d7f5aa08619e7daba38b01cce2ce8bc6ffe051ad1bbb6fa33c88d2ad"
+      },
+      "before": {
+        "bytes": 12194,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/prepare-retention-config.py",
+        "sha256": "c4b22289d7f5aa08619e7daba38b01cce2ce8bc6ffe051ad1bbb6fa33c88d2ad"
+      },
+      "name": "prepare-retention-config.py"
+    },
+    {
+      "after": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/retain-e47.py",
+        "sha256": "078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77"
+      },
+      "before": {
+        "bytes": 46003,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/retain-e47.py",
+        "sha256": "078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77"
+      },
+      "name": "retain-e47.py"
+    },
+    {
+      "after": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py",
+        "sha256": "9c5f935cfc04e0dbdf252acc99b18f23fff71b6838345e301b2ec1ed93d19fd2"
+      },
+      "before": {
+        "bytes": 6631,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py",
+        "sha256": "9c5f935cfc04e0dbdf252acc99b18f23fff71b6838345e301b2ec1ed93d19fd2"
+      },
+      "name": "validate-full-for-retention-v3.py"
+    }
+  ],
+  "code_or_gate_changes": false,
+  "new_plan_sha256": "028c39750d68d9e8f589e678592cae13be63e55f17b0a16b18ef6e6e8d9bb97b",
+  "old_plan_sha256": "9e5e023531e815250753811e0be09236a4897f71e15890baefcca913aa063fd8",
+  "original_saved": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/launch-plan-root-binding-01-before-descriptor-shape-fix.json",
+  "reason": "Maintained owner verifies exact path/sha256 descriptors; three prepared source pins carried an extra diagnostic bytes field. Hashes and support code were already correct. Two pre-workload prepare refusals preserved."
+}

@@ -1,0 +1,27 @@
+{
+  "cancelled_signals": [],
+  "command": [
+    "make",
+    "CONDA=/opt/homebrew/Caskroom/miniforge/base/bin/conda",
+    "ENV=space-nav",
+    "check"
+  ],
+  "cpu_system_s": 907.620772,
+  "cpu_user_s": 10667.614772,
+  "diagnostic_lifecycle_frozen": true,
+  "elapsed_s": 12190.170201083994,
+  "exit_code": 0,
+  "frozen_checkout": true,
+  "intent_sha256": "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+  "log_sha256": {
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "f3b63ffc8792997c3941a74d9fd8a53730f4d3641991c585d6e8490ad3bef96f"
+  },
+  "maxrss_bytes": 1595998208,
+  "mode": "full",
+  "raw_wait_status": 0,
+  "schema": "ariadna-full-qualification-work-result-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "success": true
+}

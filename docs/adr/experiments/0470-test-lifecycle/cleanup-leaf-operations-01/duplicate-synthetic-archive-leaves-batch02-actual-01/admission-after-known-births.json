@@ -1,0 +1,128 @@
+{
+  "all_original_known_processes_absent": true,
+  "rows": [
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798631850,
+        532718
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 7349,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798631850,
+        665293
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 7354,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798631858,
+        251452
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 7384,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798646840,
+        626502
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 68686,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798646841,
+        202238
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 68689,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": [
+        1798788060,
+        170207
+      ],
+      "expected_birth_if_saved": [
+        1798646842,
+        54286
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 68708,
+      "state": "PID_reused_after_historical_terminal"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798631872,
+        137852
+      ],
+      "historical_terminal_seconds": 1798647658,
+      "pid": 7460,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798593050,
+        726816
+      ],
+      "historical_terminal_seconds": 1798598203,
+      "pid": 28142,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": null,
+      "historical_terminal_seconds": 1798598203,
+      "pid": 28144,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": null,
+      "historical_terminal_seconds": 1798598203,
+      "pid": 28170,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": [
+        1798599062,
+        703747
+      ],
+      "historical_terminal_seconds": 1798601270,
+      "pid": 33757,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": null,
+      "historical_terminal_seconds": 1798601270,
+      "pid": 33759,
+      "state": "ESRCH"
+    },
+    {
+      "current_birth": null,
+      "expected_birth_if_saved": null,
+      "historical_terminal_seconds": 1798601270,
+      "pid": 33774,
+      "state": "ESRCH"
+    }
+  ],
+  "scope": "native proc_pidinfo exact13 known PIDs; exact saved births when available, otherwise any surviving PID must have been born after authenticated old terminal",
+  "time_ns": 1798799089204185000
+}

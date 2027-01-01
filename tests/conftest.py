@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import ast
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 import importlib.abc
 import os
 from pathlib import Path
@@ -264,3 +264,27 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     if excluded:
         config.hook.pytest_deselected(items=excluded)
         items[:] = kept
+
+
+_template_phases = pytest.StashKey[dict[str, bool]]()
+
+
+@pytest.hookimpl(wrapper=True, tryfirst=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> Generator[None, pytest.TestReport, pytest.TestReport]:
+    """Keep failed diagnostics; release successful registered copies after teardown."""
+    report = yield
+    phases = item.stash.setdefault(_template_phases, {})
+    phases[report.when] = report.passed and not hasattr(report, "wasxfail")
+    if report.when == "teardown":
+        root = item.funcargs.get("tmp_path")
+        if isinstance(root, Path):
+            from immutable_test_template import finish_template_consumers
+
+            try:
+                finish_template_consumers(root, successful=phases == {
+                    "setup": True, "call": True, "teardown": True,
+                })
+            except (OSError, AssertionError) as error:
+                report.outcome = "failed"
+                report.longrepr = "mutable template cleanup failed: " + str(error)
+    return report

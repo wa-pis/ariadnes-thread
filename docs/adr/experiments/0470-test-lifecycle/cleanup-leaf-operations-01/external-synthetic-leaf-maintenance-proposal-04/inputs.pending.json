@@ -1,0 +1,53 @@
+{
+  "operational_binding_required": true,
+  "original_source03": {
+    "bytes": 28460,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+    "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+  },
+  "plans": [
+    {
+      "actual_admission": null,
+      "actual_result": null,
+      "fresh_protection": null,
+      "independent_dependency_exclusion": {
+        "bytes": 7368,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-08/exact3-final183-leaf-dependency-exclusion.json",
+        "sha256": "adcd2477474aecbb19d3dd83a932a2b8c3705e24a71c5fbf997d8a3dbaa37c3e"
+      },
+      "plan": {
+        "bytes": 17759,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-08/plan.json",
+        "sha256": "cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08"
+      }
+    },
+    {
+      "actual_admission": null,
+      "actual_result": null,
+      "fresh_protection": null,
+      "independent_dependency_exclusion": {
+        "bytes": 18179,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/exact38-e46-leaf-dependency-exclusion.json",
+        "sha256": "9e64a0603cc4411846d3c9aaea467c69b84e3df7d70e7f9a2d2456aa22d15790"
+      },
+      "plan": {
+        "bytes": 120844,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+        "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+      }
+    }
+  ],
+  "qualification_authority": false,
+  "root_approval": null,
+  "source": {
+    "bytes": 33582,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/run-cleanup.py",
+    "sha256": "b33fb7cf25d0eadcd838875c9e43adbf2a9cf926014efaa71d46c5e3057cbd22"
+  },
+  "test_source": {
+    "bytes": 44851,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/test-guards.py",
+    "sha256": "0ee5437b18296c7d1deb451e36caef60c7f11bfb4c327f811644312ed47ce911"
+  },
+  "unused_e46_declared_anchor_must_be_protected_keep": true
+}

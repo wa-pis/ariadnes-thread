@@ -1,0 +1,78 @@
+{
+  "actual_consolidation_delivery": {
+    "bytes": 1673,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/delivery.json",
+    "sha256": "a1379b086ca71a12639511d6425a37c651963c91935cbff8cf68dcad829b522c"
+  },
+  "actual_final_addendum": {
+    "bytes": 18168,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/full-generations-comparison-consolidated-actual-03.md",
+    "sha256": "f0b3348f1b41d37530665850ece9f81be9071293404b605929068883935b21de"
+  },
+  "actual_full08_terminal_and_base_retainer_gate": null,
+  "bytes": 87243,
+  "canonical_copy": null,
+  "canonical_target_root": "docs/adr/experiments/0470-test-lifecycle/cleanup-leaf-operations-01",
+  "copy_execution_allowed": false,
+  "count": 5,
+  "members": [
+    {
+      "bytes": 1673,
+      "role": "saved-evidence",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/delivery.json",
+        "sha256": "a1379b086ca71a12639511d6425a37c651963c91935cbff8cf68dcad829b522c"
+      },
+      "target": "disk-cleanup-consolidation-preparation-01/delivery.json"
+    },
+    {
+      "bytes": 24130,
+      "role": "saved-evidence",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/inputs.actual.json",
+        "sha256": "d82999df82cc052afde697b724c0abefae4baa6dc41b71708fa6854497ddeebe"
+      },
+      "target": "disk-cleanup-consolidation-preparation-01/inputs.actual.json"
+    },
+    {
+      "bytes": 23157,
+      "role": "saved-evidence",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/inputs.pending.json",
+        "sha256": "2c340a1ea55220ed52b40d0070f03d94d2e6f620130b45c38f7438ac66505a56"
+      },
+      "target": "disk-cleanup-consolidation-preparation-01/inputs.pending.json"
+    },
+    {
+      "bytes": 20115,
+      "role": "inert-source-copy",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-cleanup-consolidation-preparation-01/render-addendum.py",
+        "sha256": "0983206b7c8757dd5c10db895b0a859d382b719860af240cfb587a12697f29ca"
+      },
+      "target": "disk-cleanup-consolidation-preparation-01/render-addendum.py.txt"
+    },
+    {
+      "bytes": 18168,
+      "role": "saved-evidence",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/full-generations-comparison-consolidated-actual-03.md",
+        "sha256": "f0b3348f1b41d37530665850ece9f81be9071293404b605929068883935b21de"
+      },
+      "target": "disk-audit-20270101-project-01/full-generations-comparison-consolidated-actual-03.md"
+    }
+  ],
+  "original_selection": {
+    "bytes": 353428,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/selection.json",
+    "sha256": "deca5e454d53c52f8f2e3bf4d9c962e30f9ac813cf09fcbf2d222cfe807f22a0"
+  },
+  "prepared_time_ns": 1798802767773601000,
+  "prior_supplement": {
+    "bytes": 8562,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/supplement-01.json",
+    "sha256": "f552d3ca1aa359be51753e39c5176e3940846ea5ecf91cf00bf856c5017545a0"
+  },
+  "schema": "ariadna-postfull-cleanup-leaf-retention-supplement-v1",
+  "scope": "Adds the single actual saved-results consolidation plus its exact source/actual+preserved pending inputs. No historical report, selection or prior delivery rewritten; no scientific/qualification authority."
+}

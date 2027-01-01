@@ -1,0 +1,92 @@
+{
+  "actual_baseline_modified": false,
+  "all_three_ordered_inventories_equal": true,
+  "archive_members_read": "Only the four *.after members per ZIP; their CRCs verified on read.",
+  "artifacts": [
+    {
+      "artifact_id": 18390146898,
+      "counts": {
+        "all.after": 13481,
+        "archive.after": 53,
+        "live.after": 532,
+        "portable.after": 12949
+      },
+      "diagnostic_rename_count": 2,
+      "diagnostically_mapped_sorted_sha256": "698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e",
+      "four_read_members_crc_verified": true,
+      "ordered_inventory_sha256": {
+        "all.after": "1f530fff8ccb227167fd15ef9944955eb9a9ba854ba835a160083b34785569a8",
+        "archive.after": "43cf1455b192fcf562f011cdd3e2d73893000143c4763fe609540b4a4e5f508e",
+        "live.after": "89cc0ea5bc8165a73f49b3b3deda2cf2930ca458cb9f953d9881b4d23047bc28",
+        "portable.after": "9fa2560051cbb29930769eec800cfdfed2ccc77b4bae9ff715b57cbdea5b1a4b"
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-all-shard-identity-corroboration-01/shard-1-download-01.stdout",
+      "shard": 1,
+      "zip_bytes": 2341815,
+      "zip_sha256": "9b6c2e2407f730e10a0bb126ea236d754ebebd46389482af0acc4956a7c40d3d"
+    },
+    {
+      "artifact_id": 18389554611,
+      "counts": {
+        "all.after": 13481,
+        "archive.after": 53,
+        "live.after": 532,
+        "portable.after": 12949
+      },
+      "diagnostic_rename_count": 2,
+      "diagnostically_mapped_sorted_sha256": "698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e",
+      "four_read_members_crc_verified": true,
+      "ordered_inventory_sha256": {
+        "all.after": "1f530fff8ccb227167fd15ef9944955eb9a9ba854ba835a160083b34785569a8",
+        "archive.after": "43cf1455b192fcf562f011cdd3e2d73893000143c4763fe609540b4a4e5f508e",
+        "live.after": "89cc0ea5bc8165a73f49b3b3deda2cf2930ca458cb9f953d9881b4d23047bc28",
+        "portable.after": "9fa2560051cbb29930769eec800cfdfed2ccc77b4bae9ff715b57cbdea5b1a4b"
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-all-shard-identity-corroboration-01/shard-2-download-01.stdout",
+      "shard": 2,
+      "zip_bytes": 2342696,
+      "zip_sha256": "6d3c5bba35eeb95bde36fbbf15f974e4c8f6082e19fca66acbe5ffffee4d6450"
+    },
+    {
+      "artifact_id": 18389199742,
+      "counts": {
+        "all.after": 13481,
+        "archive.after": 53,
+        "live.after": 532,
+        "portable.after": 12949
+      },
+      "diagnostic_rename_count": 2,
+      "diagnostically_mapped_sorted_sha256": "698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e",
+      "four_read_members_crc_verified": true,
+      "ordered_inventory_sha256": {
+        "all.after": "1f530fff8ccb227167fd15ef9944955eb9a9ba854ba835a160083b34785569a8",
+        "archive.after": "43cf1455b192fcf562f011cdd3e2d73893000143c4763fe609540b4a4e5f508e",
+        "live.after": "89cc0ea5bc8165a73f49b3b3deda2cf2930ca458cb9f953d9881b4d23047bc28",
+        "portable.after": "9fa2560051cbb29930769eec800cfdfed2ccc77b4bae9ff715b57cbdea5b1a4b"
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+      "shard": 3,
+      "zip_bytes": 2344341,
+      "zip_sha256": "8353555e64d75efa83f5957f9338e22925a91c2eedce669c4b9b2b0ab3c9c7cd"
+    }
+  ],
+  "canonical_writes": false,
+  "digest_source": {
+    "function": "def digest(value: object) -> str:\n    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + \"\\n\").encode(\"ascii\")\n    return hashlib.sha256(raw).hexdigest()",
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+    "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+  },
+  "metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-all-shard-identity-corroboration-01/artifacts-01.stdout",
+    "sha256": "5c05a97859e468f2301db6fa01b1b763719c0d454e6f7abfb42b6b6b58795c0c"
+  },
+  "old_baseline": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/original-weights.json",
+    "sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200"
+  },
+  "only_diagnostic_renames": {
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[38]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+    "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[95]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]"
+  },
+  "verdict": "All three official shards agree; exactly the two platform errno IDs explain the old baseline refusal."
+}

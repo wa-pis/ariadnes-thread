@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/usr/sbin/lsof",
+    "-nP",
+    "+c",
+    "0",
+    "-Fpcuftn",
+    "--",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/.DS_Store",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000",
+    "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000001",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations",
+    "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/case-00000000",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000001",
+    "/Users/agrudin/ariadna/e47-science-20261230/pareto-01"
+  ],
+  "cpu_s": 0.12107799999999999,
+  "elapsed_s": 0.1263396659924183,
+  "ended_utc": "2027-01-01T18:27:18.485181+00:00",
+  "pid": 32315,
+  "raw_wait_status": 256,
+  "returncode": 1,
+  "started_utc": "2027-01-01T18:27:18.358842+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-dsstore-targeted-writer-observation-01/lsof-05.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-dsstore-targeted-writer-observation-01/lsof-05.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

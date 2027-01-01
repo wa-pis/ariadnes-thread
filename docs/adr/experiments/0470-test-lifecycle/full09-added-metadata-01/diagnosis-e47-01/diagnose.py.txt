@@ -1,0 +1,242 @@
+"""Read sealed maps and directory names only; never open scientific case payloads."""
+
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+S = Path('/Users/agrudin/ariadna/e47-science-20261230')
+E46 = Path('/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run')
+OUT = Path(__file__).parent
+inputs = {}
+checks = []
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+    checks.append(message)
+
+
+def identity(s):
+    return {k: getattr(s, 'st_' + k) for k in (
+        'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'size', 'mtime_ns', 'ctime_ns')}
+
+
+def read(path, expected=None):
+    path = Path(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = identity(os.fstat(fd))
+        need(stat.S_ISREG(before['mode']), 'regular input ' + str(path))
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            raw = stream.read()
+        need(before == identity(os.fstat(fd)) == identity(path.lstat()), 'stable input ' + str(path))
+    finally:
+        os.close(fd)
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected is not None:
+        need(digest == expected, 'SHA256 input ' + str(path))
+    inputs[str(path)] = {'path': str(path), 'bytes': len(raw), 'sha256': digest}
+    return raw
+
+
+def data(path, expected=None):
+    return json.loads(read(path, expected))
+
+
+def pin(desc):
+    return read(desc['path'], desc['sha256'])
+
+
+def resolve(desc):
+    path = Path(desc['path'])
+    return path if path.is_absolute() else R / path
+
+
+def direct_inventory(root):
+    folder = root / 'observations'
+    before = identity(folder.lstat())
+    with os.scandir(folder) as entries:
+        rows = sorted([{'name': item.name,
+                        'type': 'symlink' if item.is_symlink() else
+                        'directory' if item.is_dir(follow_symlinks=False) else
+                        'regular' if item.is_file(follow_symlinks=False) else 'other',
+                        'identity': identity(item.stat(follow_symlinks=False))}
+                       for item in entries], key=lambda item: item['name'])
+    need(before == identity(folder.lstat()), 'stable observation directory ' + str(folder))
+    names = [item['name'] for item in rows]
+    cases = [item['name'] for item in rows if re.fullmatch(r'case-[0-9]{8}', item['name'])]
+    loader_expected = [f'case-{i:08d}' for i in range(len(rows))]
+    return {'root': str(root), 'directory_identity': before, 'entries': rows,
+            'loader_contract_matches': names == loader_expected,
+            'actual_case_names': cases, 'case_names_contiguous': cases == [f'case-{i:08d}' for i in range(len(cases))],
+            'noncase_entries': [item for item in rows if item['name'] not in cases],
+            'loader_expected_but_absent_due_to_total_entry_count': sorted(set(loader_expected) - set(names))}
+
+
+def names_only(owner):
+    """One exact-owner traversal; no file content reads, links never followed."""
+    pending = [owner]
+    files = set()
+    directories = set()
+    links = []
+    incidental = []
+    while pending:
+        folder = pending.pop()
+        with os.scandir(folder) as entries:
+            for item in entries:
+                path = Path(item.path)
+                relative = path.relative_to(owner).as_posix()
+                if item.is_symlink():
+                    links.append(relative)
+                    continue
+                if item.is_dir(follow_symlinks=False):
+                    directories.add(relative)
+                    pending.append(path)
+                elif item.is_file(follow_symlinks=False):
+                    files.add(relative)
+                else:
+                    links.append(relative + ' [other type]')
+                if item.name == '.DS_Store' or item.name.startswith('._') or item.name in {
+                        '__MACOSX', '.Spotlight-V100', '.Trashes', '.fseventsd', 'Icon\r'}:
+                    incidental.append({'path': str(path), 'relative_to_owner': relative,
+                                       'identity': identity(item.stat(follow_symlinks=False))})
+    return files, directories, links, incidental
+
+
+started = time.time_ns()
+config_path = B / 'postfull-retention-readiness-09/retention-config.final.json'
+config = data(config_path)
+raw_process = data(B / 'postfull-retention-readiness-09/retainer-process.process.json')
+raw_stdout = read(B / 'postfull-retention-readiness-09/retainer-process.stdout', raw_process['stdout_sha256'])
+raw_stderr = read(B / 'postfull-retention-readiness-09/retainer-process.stderr', raw_process['stderr_sha256'])
+need(raw_process['returncode'] == 1 and raw_process['raw_wait_status'] == 256 and not raw_stdout,
+     'actual retainer raw1 empty stdout')
+need(b'E46 observation dispatch inventory is not canonical and contiguous' in raw_stderr
+     and b'line 508, in successor_inputs' in raw_stderr, 'actual exact prewrite inventory failure')
+retainer_path = B / 'numerical-ci-qualification-20270101-09/retain-e47.py'
+retainer_source = read(retainer_path, '078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77').decode()
+parent = None
+for node in ast.parse(retainer_source).body:
+    if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'PARENT_RUN' for t in node.targets):
+        parent = ast.literal_eval(node.value)
+need(parent == config['parent_run'] == str(S / 'scoped-01/run'), 'retainer starts from original scoped parent')
+sources = {}
+for name in ['research_e47/native_entry.py', 'research_e47/seed.py', 'research_e41/continuation_store.py',
+             'research_e47/parent_check.py']:
+    path = R / 'src/space_nav' / name
+    sources[name] = read(path).decode()
+need('paths = sorted(folder.iterdir()) if folder.exists() else []' in sources['research_e41/continuation_store.py']
+     and '[f"case-{i:08d}" for i in range(len(paths))]' in sources['research_e41/continuation_store.py'],
+     'actual loader counts all entries before case type checks')
+
+inventory = {}
+qualifications = {}
+requests = {}
+for name in ('first-01', 'scoped-01', 'pareto-01'):
+    root = S / name / 'run'
+    requests[name] = data(root / 'request.json')
+    qualifications[name] = data(root / 'qualification.json', requests[name]['qualification_sha256'])
+    inventory[name] = direct_inventory(root)
+inventory['E46-science-01'] = direct_inventory(E46)
+need(qualifications['scoped-01']['lineage']['parent_run'] == str(S / 'first-01/run')
+     and qualifications['first-01']['lineage']['parent_run'] == str(E46)
+     and qualifications['pareto-01']['lineage']['parent_run'] == str(S / 'scoped-01/run'),
+     'exact actual original recursive lineage chain')
+
+expected_receipt = {}
+for child, previous in [('scoped-01', 'first-01'), ('pareto-01', 'scoped-01')]:
+    seed_desc = qualifications[child]['lineage']['seed']
+    seed = data(resolve(seed_desc), seed_desc['sha256'])
+    expected_receipt[previous] = seed['provenance']['parent_check']
+counter = data(B / 'pareto01-cold-independent-review-01/countersign.json',
+               '482acd7b11c20f75cc4f14085c8eb768c8dab05c588b33ae0d1b2f2f8f75c879')
+expected_receipt['pareto-01'] = counter['parent_check']
+outer = json.loads(pin(counter['outer_scientific_owner']['owner_files']))
+sealed = {}
+name_comparisons = {}
+incidental_all = []
+for name in ('first-01', 'scoped-01', 'pareto-01'):
+    root = S / name / 'run'
+    receipt = json.loads(pin(expected_receipt[name]))
+    before = json.loads(pin(receipt['before']))
+    need(receipt['before']['sha256'] == receipt['after']['sha256'], 'sealed original before after digest equal ' + name)
+    need(before['parent_root'] == str(root), 'sealed original mapped root ' + name)
+    expected = before['parent_custody']['files']
+    need(isinstance(expected, dict) and not any('.DS_Store' in Path(path).parts for path in expected),
+         'no .DS_Store in exhaustive original file map ' + name)
+    expected_cases = sorted({path.split('/')[1] for path in expected if path.startswith('observations/')})
+    need(expected_cases == inventory[name]['actual_case_names'], 'all original case names present ' + name)
+    owner_files, owner_dirs, owner_links, incidental = names_only(S / name)
+    current = {path[len('run/'):] for path in owner_files if path.startswith('run/')}
+    extras, missing = sorted(current - set(expected)), sorted(set(expected) - current)
+    name_comparisons[name] = {'owner': str(S / name), 'owner_regular_files_enumerated': len(owner_files),
+        'owner_directories_enumerated': len(owner_dirs), 'owner_links_or_other_types': owner_links,
+        'run_current_regular_files': len(current), 'sealed_original_regular_files': len(expected),
+        'missing_original_file_names': missing, 'extra_current_file_names': extras}
+    for row in incidental:
+        rel = row['relative_to_owner']
+        within_run = rel.startswith('run/')
+        row['original_run_map_nonmember'] = within_run and rel[len('run/'):] not in expected
+        row['original_outer64_map_nonmember'] = name == 'pareto-01' and not within_run and rel not in outer
+        row['proof_scope'] = 'exhaustive original run file map' if row['original_run_map_nonmember'] else (
+            'original outer64 map' if row['original_outer64_map_nonmember'] else 'metadata-only, no exhaustive owner-map claim')
+        incidental_all.append(row)
+    sealed[name] = {'receipt': expected_receipt[name], 'before': receipt['before'],
+        'after_digest_only': receipt['after'], 'files': len(expected), 'original_case_names': expected_cases,
+        'ds_store_absent_from_original_exhaustive_map': True}
+
+q_path = R / config['qualification_relative']
+q_root = R / config['output_relative']
+dest_absent = not q_path.exists() and not q_path.is_symlink() and not q_root.exists() and not q_root.is_symlink()
+lock = data(B / 'full09-index-freeze-protection-actual-01/receipt.json',
+            '52df5e6a448fda79c321fbc0b252a3935ac982d46f1104671073ccd3c8e4cb31')
+need(identity(Path(lock['lock']).lstat()) == lock['lock_identity'], 'owned lock identity unchanged without rereading marker')
+need(identity((R / '.git/index').lstat()) == lock['index_identity'], 'index identity unchanged without raw rehash')
+report = {
+    'schema': 'ariadna-full09-retainer-inventory-readonly-diagnosis-v1',
+    'diagnosis_completed': True, 'retainer_succeeded': False,
+    'started_time_ns': started, 'completed_time_ns': time.time_ns(), 'checks': len(checks),
+    'raw_failure': {'process': inputs[str(B / 'postfull-retention-readiness-09/retainer-process.process.json')],
+        'raw_wait_status': 256, 'returncode': 1, 'elapsed_s': raw_process['elapsed_s'],
+        'reason': 'E46 observation dispatch inventory is not canonical and contiguous'},
+    'loader_chain': [str(S / 'scoped-01/run'), str(S / 'first-01/run'), str(E46)],
+    'first_failing_namespace_in_this_trace': str(S / 'first-01/run/observations'),
+    'finding': 'Added noncase .DS_Store entries cause the all-entry canonical contiguous inventory guard to refuse. Apparent missing last case from len(all entries) is not a missing scientific case.',
+    'current_observation_inventories': inventory, 'sealed_original_maps': sealed,
+    'names_only_comparison': name_comparisons, 'incidental_name_metadata': incidental_all,
+    'all_original_case_names_present': all(sealed[n]['original_case_names'] == inventory[n]['actual_case_names'] for n in sealed),
+    'all_original_scientific_file_names_present': all(not x['missing_original_file_names'] for x in name_comparisons.values()),
+    'original_case_payloads_read_or_rehashed': 0, 'E46_tree_walk_performed': False,
+    'canonical_output_and_baseQ_absent_at_diagnosis': dest_absent,
+    'index_lock_and_index_identity_unchanged': True,
+    'full09_genuine_make_success_affected': False, 'retainer_retry_performed': False,
+    'quarantine_or_deletion_authorized_by_this_review': False,
+    'source_evidence': [
+        {'path': str(retainer_path), 'line': 508, 'meaning': 'boundary.store invokes original scoped parent before first canonical write'},
+        {'path': str(R / 'src/space_nav/research_e47/native_entry.py'), 'line': 139, 'meaning': 'parent_store recursively opens older original contexts'},
+        {'path': str(R / 'src/space_nav/research_e47/seed.py'), 'line': 217, 'meaning': 'SeededObservations delegates to FullObservations inventory'},
+        {'path': str(R / 'src/space_nav/research_e41/continuation_store.py'), 'line': 224, 'meaning': 'all sorted entries are counted before exact canonical contiguous comparison at225'}],
+    'limits': ['Directory traversal was names/type metadata only in the three exact E47 owner roots; original scientific payload files were not read or hashed.',
+        'No E46 recursive walk: only its direct observations case names/type metadata were read.',
+        'Saved exhaustive original map bytes were authenticated; current name equality does not prove current scientific payload byte equality.',
+        'Cache creator, mechanism and relation to prior cleanup are unknown. No causal inference or missing-result reconstruction is made.',
+        'Metadata-only owner entries outside run maps and original outer64 scope have no exhaustive original-membership assertion.',
+        'No project/native/scientific import, API, retry, case/source mutation, canonical write, claim consumption, setting change or lock release.'],
+    'checked_input_files': len(inputs), 'checked_input_bytes': sum(x['bytes'] for x in inputs.values()),
+    'inputs': list(inputs.values()),
+}
+path = OUT / 'report.json'
+with path.open('xb') as stream:
+    stream.write((json.dumps(report, indent=2, sort_keys=True) + '\n').encode())
+print(json.dumps({'diagnosis_completed': True, 'original_case_names_present': report['all_original_case_names_present'],
+    'original_scientific_file_names_present': report['all_original_scientific_file_names_present'],
+    'incidental_entries': len(incidental_all), 'report': {'path': str(path),
+    'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}}, sort_keys=True))

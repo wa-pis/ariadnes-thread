@@ -1,0 +1,83 @@
+{
+  "schema": "ariadna-external-synthetic-leaf-runner-source-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "independent": true,
+  "scope": "explicit04 final183/E46 portable namespace and authentic original receipt variants; no maintenance main or project API execution",
+  "source_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/delivery.json",
+    "bytes": 2131,
+    "sha256": "9cdf8f887ccc2b619a805d4a2843d812a9a21fd4dd1d03323fd30501b85a4b94"
+  },
+  "runner": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/run-cleanup.py",
+    "bytes": 33582,
+    "sha256": "b33fb7cf25d0eadcd838875c9e43adbf2a9cf926014efaa71d46c5e3057cbd22"
+  },
+  "tests": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/test-guards.py",
+    "bytes": 44851,
+    "sha256": "0ee5437b18296c7d1deb451e36caef60c7f11bfb4c327f811644312ed47ce911"
+  },
+  "actual_unit_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/unit-run-02.process.json",
+    "bytes": 657,
+    "sha256": "efcee45aef9e65a09d1010b699f46981f887e876bd3bc04c37fd7c0de719ac07"
+  },
+  "unit_observations": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/unit-observations.json",
+    "bytes": 7144,
+    "sha256": "8daa2f460d36f08b6e81c32f63c7c13bc442db17c6d75a649a56aec1998fbdc2"
+  },
+  "actual_tests": 24,
+  "actual_elapsed_s": 12.01298999998835,
+  "unchanged_original_functions": [
+    "require",
+    "digest",
+    "utilities",
+    "path_value",
+    "pin",
+    "load",
+    "descriptor",
+    "put",
+    "birth",
+    "overlap",
+    "parent_identity",
+    "append",
+    "available",
+    "run",
+    "main"
+  ],
+  "changed_original_functions": [
+    "ownership",
+    "generation_scope",
+    "historical_witness",
+    "bind_existing",
+    "static_contract"
+  ],
+  "actual_metadata_only_plan_shapes": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-08/plan.json",
+      "bytes": 17759,
+      "sha256": "cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+      "bytes": 120844,
+      "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+    }
+  ],
+  "operational_binding_requirement": "Add the unused third E46 declared anchor descriptor to protected_keep, so all3 promised actual anchors are explicitly pinned before/after. Only two actual recovery backups are used; no ownership-scope expansion is needed.",
+  "checks_passed": 137,
+  "fresh_small_files_read": 20,
+  "fresh_small_bytes_read": 370916,
+  "large_payload_reads": 0,
+  "qualification_authority": false,
+  "cleanup_executed": false,
+  "limits": [
+    "Source-only PASS. Actual root approval, exact dependency exclusion, <=300s current protection, owner/FD/no-follow/recovery and raw operation gates remain mandatory.",
+    "Original legacy missing native birth/raw_wait facts remain missing; E46 exit_code/complete and final183 actual raw0 schemas are authenticated truthfully.",
+    "Old24 attempt01 incorrect used-backup count is preserved; final02 correctly distinguishes two used recovery archives from three declared preserved templates.",
+    "No active Full08 qualification, future physical launch or scientific execution authority follows from this report."
+  ]
+}

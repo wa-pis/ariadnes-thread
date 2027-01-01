@@ -1,0 +1,126 @@
+{
+  "actual_archive_operations": [
+    {
+      "df_after_available_bytes": 59752558592,
+      "df_before_available_bytes": 39471525888,
+      "logical_bytes_unlinked": 20280858156,
+      "observed_net_available_delta_bytes": 20281032704,
+      "removed_count": 39,
+      "result": {
+        "bytes": 9704,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/result.json",
+        "sha256": "e13bdf22c0668aea5fc17d300ca869ebec75acc74cc1826ef29e170251942c4e"
+      }
+    },
+    {
+      "df_after_available_bytes": 65880399872,
+      "df_before_available_bytes": 58082459648,
+      "logical_bytes_unlinked": 7800330060,
+      "observed_net_available_delta_bytes": 7797940224,
+      "removed_count": 15,
+      "result": {
+        "bytes": 5328,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch02-actual-01/result.json",
+        "sha256": "2a15911242fc9dc1d1c702abb087674df8826ea1f4552de3adb80540e9e40627"
+      }
+    },
+    {
+      "df_after_available_bytes": 67866796032,
+      "df_before_available_bytes": 67869642752,
+      "logical_bytes_unlinked": 13255611840,
+      "observed_net_available_delta_bytes": -2846720,
+      "removed_count": 24,
+      "result": {
+        "bytes": 7028,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch03-actual-01/result.json",
+        "sha256": "14f568bdf1b1f7dccaa65b3a7af8ccbe24e39490bd30419183925480b0d129c5"
+      }
+    },
+    {
+      "df_after_available_bytes": 73541980160,
+      "df_before_available_bytes": 66917261312,
+      "logical_bytes_unlinked": 23197320720,
+      "observed_net_available_delta_bytes": 6624718848,
+      "removed_count": 42,
+      "result": {
+        "bytes": 9420,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup42-actual-01/result.json",
+        "sha256": "d49519c4635c03ec1922f5774a8a7084a9247418aa7a27db7b068c9722af22de"
+      }
+    },
+    {
+      "df_after_available_bytes": 73896972288,
+      "df_before_available_bytes": 72223764480,
+      "logical_bytes_unlinked": 17875015008,
+      "observed_net_available_delta_bytes": 1673207808,
+      "removed_count": 32,
+      "result": {
+        "bytes": 7600,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup32-actual-01/result.json",
+        "sha256": "fcfe1e984fd3464708d02ca8729cd22bb741644a64f2313f255daf7f5f3e13d2"
+      }
+    },
+    {
+      "df_after_available_bytes": 82150731776,
+      "df_before_available_bytes": 74890878976,
+      "logical_bytes_unlinked": 7261724847,
+      "observed_net_available_delta_bytes": 7259852800,
+      "removed_count": 13,
+      "result": {
+        "bytes": 3969,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-actual-01/result.json",
+        "sha256": "f1a5f627ab9f8a19e2a8d96285a058d0d8e24868244b60e8126938086131f16a"
+      }
+    },
+    {
+      "df_after_available_bytes": 90473713664,
+      "df_before_available_bytes": 82134683648,
+      "logical_bytes_unlinked": 8341259535,
+      "observed_net_available_delta_bytes": 8339030016,
+      "removed_count": 15,
+      "result": {
+        "bytes": 4373,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/result.json",
+        "sha256": "b0dd1efda6065cad540b85ab25a4c491f2292ca66af6608a7be6e04066b1d1d3"
+      }
+    },
+    {
+      "df_after_available_bytes": 91937075200,
+      "df_before_available_bytes": 90271629312,
+      "logical_bytes_unlinked": 1668251907,
+      "observed_net_available_delta_bytes": 1665445888,
+      "removed_count": 3,
+      "result": {
+        "bytes": 2247,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup3-actual-01/result.json",
+        "sha256": "dd3e02cb579052489e97537de280d56eb835ab3d70fc549cfec5cc90ee4104a3"
+      }
+    },
+    {
+      "df_after_available_bytes": 111821381632,
+      "df_before_available_bytes": 91920277504,
+      "logical_bytes_unlinked": 19903744462,
+      "observed_net_available_delta_bytes": 19901104128,
+      "removed_count": 38,
+      "result": {
+        "bytes": 7672,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup38-actual-01/result.json",
+        "sha256": "956df8962c202450ab84ca985c13457314d72baee155b3c16452673e23f6cd65"
+      }
+    }
+  ],
+  "actual_archive_removed_count": 221,
+  "capacity_scope": "Saved actual native-host df intervals during concurrent Full08/system writes; no promise of exclusively reclaimed APFS extents or current free capacity.",
+  "cumulative_logical_removed_bytes": 133317718392,
+  "last_saved_available_bytes": 111821381632,
+  "logical_archive_bytes_unlinked": 119584116535,
+  "new_os_calls": false,
+  "prior26_logical_bytes_root_reported": 13733601857,
+  "prior26_payload_cleanup": {
+    "bytes": 17567,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/result.json",
+    "sha256": "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b"
+  },
+  "schema": "ariadna-saved-cleanup-capacity-comparison-v1",
+  "sum10_short_df_windows_net_available_delta_bytes": 87299354624
+}

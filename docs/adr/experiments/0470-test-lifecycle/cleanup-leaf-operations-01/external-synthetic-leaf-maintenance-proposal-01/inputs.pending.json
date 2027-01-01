@@ -1,0 +1,39 @@
+{
+  "admission32": null,
+  "admission42": null,
+  "canonical_writes": 0,
+  "dependency_review32": null,
+  "dependency_review42": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-04/exact42-leaf-dependency-exclusion.json",
+    "sha256": "72509d333817f105853c9f130022b3643daf7dea46b2e765d127ae3f0a4cfa82"
+  },
+  "production_dry_run32": null,
+  "production_dry_run42": null,
+  "production_execute32": null,
+  "production_execute42": null,
+  "qualification_authority": false,
+  "runner": {
+    "bytes": 22479,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py",
+    "sha256": "1a9764b98bf0786ec62a52543a1b58da0f7729f11b5eb2f52e6b6072faefc9c9"
+  },
+  "scientific_imports": 0,
+  "source_plan32": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+    "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+  },
+  "source_plan42": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+    "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+  },
+  "tests": {
+    "bytes": 18598,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py",
+    "sha256": "333a7e4a1d6d3f28cdf37b0a3391f670e476f17ffda3e4906a58c9e4fb7fe858"
+  },
+  "utility": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  }
+}

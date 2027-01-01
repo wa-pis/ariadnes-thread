@@ -1,0 +1,144 @@
+{
+  "AC": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "batt"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "Now drawing from 'AC Power'\n -InternalBattery-0 (id=22675555)\t80%; AC attached; not charging present: true\n"
+  },
+  "actor": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-s",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-support-preparation-01/observe-full09.py",
+      "--intent-sha256",
+      "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "birth": [
+      1798813640,
+      582111
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 76275,
+    "ppid": 76274
+  },
+  "actor_after": {
+    "argv": [
+      "/usr/bin/caffeinate",
+      "-s",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-support-preparation-01/observe-full09.py",
+      "--intent-sha256",
+      "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "birth": [
+      1798813640,
+      582111
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/usr/bin/caffeinate",
+    "pid": 76275,
+    "ppid": 76274
+  },
+  "assertions": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "assertions"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "2027-01-01 18:27:43 +0400 \nAssertion status system-wide:\n   BackgroundTask                 1\n   ApplePushServiceTask           0\n   UserIsActive                   0\n   PreventUserIdleDisplaySleep    0\n   SoftwareUpdateTask             0\n   PreventSystemSleep             1\n   PreventSystemSleepSecurityIndicator 0\n   ExternalMedia                  0\n   PreventUserIdleSystemSleep     0\n   NetworkClientActive            0\nListed by owning process:\n   pid 76275(caffeinate): [0x00039dfb00079d9b] 00:00:22 PreventSystemSleep named: \"caffeinate command-line tool\"  \n\tDetails: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 76274)\n\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.\n   pid 481(mds_stores): [0x00039e11000b9da2] 00:00:00 BackgroundTask named: \"com.apple.metadata.mds_stores.power\"  \n   pid 384(dasd): [0x00039a7a000b9d15] 00:15:19 BackgroundTask named: \"DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update\"  \n\tCreated for PID: 2327. \nNo kernel assertions.\n"
+  },
+  "child_query": {
+    "argv": [
+      "/usr/bin/pgrep",
+      "-P",
+      "76274"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "76275\n"
+  },
+  "locator": {
+    "argv": [
+      "/usr/bin/pgrep",
+      "-f",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-support-preparation-01/observe-full09.py"
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "76273\n76274\n76275\n"
+  },
+  "scope": "Temporary utility assertion only; no application-coalition independence claim.",
+  "time_ns": 1798813663275734000,
+  "utility": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-support-preparation-01/observe-full09.py",
+      "--intent-sha256",
+      "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "birth": [
+      1798813640,
+      578781
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 76274,
+    "ppid": 76273
+  },
+  "utility_after": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-support-preparation-01/observe-full09.py",
+      "--intent-sha256",
+      "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full09-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "birth": [
+      1798813640,
+      578781
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 76274,
+    "ppid": 76273
+  }
+}

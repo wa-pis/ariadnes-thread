@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/review.py", line 97, in <module>
+    need(raw["returncode"] == summary["exitstatus"] == 0
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-inventory-baseline-independent-review-01/review.py", line 19, in need
+    raise ValueError(label)
+ValueError: all actual successful collect-only status

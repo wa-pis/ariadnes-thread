@@ -1,0 +1,60 @@
+"""Merge two already measured disjoint catalogs; no filesystem scan."""
+import hashlib
+import json
+from pathlib import Path
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+OUT = Path(__file__).parent
+
+
+def pin(path, expected=None):
+    assert path.is_file() and not path.is_symlink()
+    data = path.read_bytes()
+    value = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
+             "bytes": len(data)}
+    assert expected is None or value["sha256"] == expected
+    return value
+
+
+inputs = [
+    pin(B / "disk-audit-20270101-system-01/top30-nonoverlap.json",
+        "8c004ab99367ada4db99a7b05b846395f857b623479ad25f0caca9dd0264a08b"),
+    pin(B / "disk-audit-20270101-project-01/top30-consumers.json",
+        "f8f035fe8b498c64275fe166980a76ed17d4ac58303c72956ff871638be3a45b"),
+]
+host, project = [json.loads(Path(value["path"]).read_bytes()) for value in inputs]
+assert host["pathname_nonoverlap_verified"] is project["nonoverlap"] is True
+rows = [
+    {"path": row["path"], "measured_allocated_bytes": row["du_reported_allocated_bytes"],
+     "measured_logical_bytes": row["du_apparent_bytes"], "file_count": row["file_count"],
+     "measurement": "native du allocation/apparent; per-file KiB rounding",
+     "purpose": row["category"], "catalog": "system-user"}
+    for row in host["rows"]
+] + [
+    {"path": row["path"], "measured_allocated_bytes": row["allocated_bytes_st_blocks"],
+     "measured_logical_bytes": row["logical_bytes"], "file_count": row["files"],
+     "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+     "purpose": row["purpose"], "catalog": "project"}
+    for row in project["rows"]
+]
+assert len(rows) == 60 and len({row["path"] for row in rows}) == 60
+paths = [Path(row["path"]) for row in rows]
+assert all(not a.is_relative_to(b) and not b.is_relative_to(a)
+           for i, a in enumerate(paths) for b in paths[i + 1:])
+rows.sort(key=lambda row: (-row["measured_allocated_bytes"], row["path"]))
+selected = [{"rank": i + 1, **row} for i, row in enumerate(rows[:30])]
+result = {
+    "schema": "ariadna-saved-system-project-combined-top30-v1", "passed": True,
+    "input_catalogs": inputs, "candidate_buckets": 60, "pathname_nonoverlap": True,
+    "rows": selected, "allocated_sum_bytes": sum(row["measured_allocated_bytes"] for row in selected),
+    "new_scans": 0, "deletions": 0, "guaranteed_reclaim_bytes": 0,
+    "limitations": [
+        "Ranks merge the two saved top30 catalogs at their original observation times; no fresh space measurement.",
+        "These are measured nonoverlapping directory buckets, not an exhaustive filesystem partition; permission-denied and parent direct-file residuals remain omitted.",
+        "Logical and st_blocks/du allocation counts do not establish exclusive physical extents or guaranteed reclaim on APFS; sparse/compressed/CoW/hardlink effects remain.",
+        "Foreign/personal/software/scientific data remain preserved; no cleanup authority follows from rank."
+    ],
+}
+path = OUT / "top30-combined.json"
+path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+print(json.dumps({"passed": True, "top30": pin(path), "new_scans": 0}, sort_keys=True))

@@ -1,0 +1,423 @@
+{
+  "bytes": 844888,
+  "count": 69,
+  "files": [
+    {
+      "bytes": 36254,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/user-request.txt",
+      "sha256": "8dc8cf6d81f42af2b961bcf5a1f11d7007b0c820fbcc6febcef080bb411c7642",
+      "source": "/Users/agrudin/.codex/attachments/d641736e-06a8-40bb-90e0-bd3e736d28af/Pasted text.txt"
+    },
+    {
+      "bytes": 617,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/delivery.json",
+      "sha256": "dd71cd2ab3e6998b65e86eca4fd7ad28fef9f296bc22d5a0564fb68aa26e760d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/delivery.json"
+    },
+    {
+      "bytes": 1258,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/members.json",
+      "sha256": "b579c46264224188b5a4553c1ca1ecfd68be8fc1215100bc569672c4566dd172",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/members.json"
+    },
+    {
+      "bytes": 15635,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/report.json",
+      "sha256": "24f2880ab5878da48ac7ad1280a637569184df5315cdf4d86a2ce2b83c71694b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/report.json"
+    },
+    {
+      "bytes": 784,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/review-01.process.json",
+      "sha256": "7d6811b80f217d86450edd85f48dad17cf4359d852bd1e7987e6eca617746d9a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/review-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/review-01.stderr"
+    },
+    {
+      "bytes": 353,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/review-01.stdout",
+      "sha256": "56663967c53ab2c0b63509afabd1bcaf762eb7cbe8bb1fbcc9765e7ce3cb1108",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/review-01.stdout"
+    },
+    {
+      "bytes": 10819,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-actual-review-01/review.py.txt",
+      "sha256": "263e5b790d1a666dcb00dcdd28f7c8f5891bcd074d8bdb068b5b82179af655c1",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-review-01/review.py"
+    },
+    {
+      "bytes": 980,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/README.md",
+      "sha256": "3edd62e68495ff85fbe6a03e1f750f5ce69a8cea863c8266d421886337f85163",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/README.md"
+    },
+    {
+      "bytes": 1151,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/delivery.json",
+      "sha256": "d2b34a671344e0a287b8ab196ce73699635f16a7d613d50928aa5f3ba1932f5e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/delivery.json"
+    },
+    {
+      "bytes": 2647,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/members.json",
+      "sha256": "9fb79bea00e8208e53624515010c6cf0fec30146d1b0573d43d93f4db2d76877",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/members.json"
+    },
+    {
+      "bytes": 11293,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/report.json",
+      "sha256": "20143f2b85a197747695e2b271a1809bbd6a5da1504668a486c0a7fb3086261c",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/report.json"
+    },
+    {
+      "bytes": 8315,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-02.py.txt",
+      "sha256": "958904dbcafa883e0004bd747c89af369fd5618cbd8fbaf7492ccb0912273794",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-02.py"
+    },
+    {
+      "bytes": 669,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-01.process.json",
+      "sha256": "bfe574a640eb83f2f318e64aa6af99e822c2d6a0dbb390586d4eb38463812df6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-01.process.json"
+    },
+    {
+      "bytes": 302,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-01.stderr",
+      "sha256": "85765b06ae84d33f1ed385b63032b39352d3b4fafc50973c70acde759c4bb6e2",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-01.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-01.stdout"
+    },
+    {
+      "bytes": 669,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-02.process.json",
+      "sha256": "a0585ae69dee1793117cdc961f9c285b3ca488dbb0969cffc6cc083019bf1896",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-02.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-02.stderr"
+    },
+    {
+      "bytes": 249,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review-process-02.stdout",
+      "sha256": "a2912b6a0ea4ffd5e15b53f7e5242b1ab8cda522b1f2d4533319f2f15f0c0bf0",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review-process-02.stdout"
+    },
+    {
+      "bytes": 7739,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/closed-cold-preflight-cleanup-independent-review-01/review.py.txt",
+      "sha256": "bf942879d032675062ea4707f7714013dbbd434cd0aced0ed6b79f68b7bbf097",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review.py"
+    },
+    {
+      "bytes": 437,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/README.md",
+      "sha256": "982d87ee682b4e5262bc92010abeeac477eb7210eacc83697e1c1e614ee4ce0b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/README.md"
+    },
+    {
+      "bytes": 650,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/combine-process-01.process.json",
+      "sha256": "d43f5bd19e348b11d177d1743e7a1187ebc4ecfe3fe9b9e97ddabb1ea74c6a64",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/combine-process-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/combine-process-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/combine-process-01.stderr"
+    },
+    {
+      "bytes": 252,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/combine-process-01.stdout",
+      "sha256": "00d18bf1ada2870a95685423f453b12f8c05c70abef84d806c1b9b979ba5a66d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/combine-process-01.stdout"
+    },
+    {
+      "bytes": 3200,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/combine.py.txt",
+      "sha256": "684949a0b38fd074c6f5aa71425e76392421df8f5493bb148cec742ceb4bf8cb",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/combine.py"
+    },
+    {
+      "bytes": 1078,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/delivery.json",
+      "sha256": "50d408af95c3bbb3764c7e49b2d569ac2b3ee3683163f233d70e39de3602c59b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/delivery.json"
+    },
+    {
+      "bytes": 1502,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/members.json",
+      "sha256": "f7f63ab826b66789655dd40ee60add8a9fb394a2200973f3bd92fc2386396a8f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/members.json"
+    },
+    {
+      "bytes": 12930,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/top30-combined.json",
+      "sha256": "85d335656d2367edb0245bf4272460278ef98314f5cbd230973b65ceb264e04f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/top30-combined.json"
+    },
+    {
+      "bytes": 9075,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-audit-20270101-combined-01/top30-combined.md",
+      "sha256": "6eece3d6e8a5148fa8a0d6bcd249054755dbd7af9b42b52c8d84838873d2582d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-combined-01/top30-combined.md"
+    },
+    {
+      "bytes": 75460,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/documentation.patch",
+      "sha256": "43bc4b4b12ef8e0d312956cfd07c9b2775e210f95915b4e2632b5d157aeab129",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/documentation.patch"
+    },
+    {
+      "bytes": 402,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/draft-local-review-01.json",
+      "sha256": "16449022ec338d7bf6ec082969383bad5052f54ba4505b9cbd495af98ccb053f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/draft-local-review-01.json"
+    },
+    {
+      "bytes": 340,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/final-local-review.json",
+      "sha256": "3de38c180799653541efcf2fafaa29d7720c78bc0aa3745b666719854ba0e56d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/final-local-review.json"
+    },
+    {
+      "bytes": 4617,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/initial-draft-manifest.json",
+      "sha256": "432c61c78c194e4e95ed901f1475d8d35c67216bdde7a998ca1c7c5d8d2a4848",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/initial-draft-manifest.json"
+    },
+    {
+      "bytes": 64713,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/initial-draft.patch",
+      "sha256": "53c39d03e458d7b9ea4875c9b13b588cb8240cbf138e9b2bcdaff5738b6f18c6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/initial-draft.patch"
+    },
+    {
+      "bytes": 6018,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/manifest.json",
+      "sha256": "90b0700691cf1d102b2479210c9b1ec11fd19e67f0786f3cde59567f33ac1e07",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/manifest.json"
+    },
+    {
+      "bytes": 6866,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/CURRENT_STATE.md",
+      "sha256": "349aa52a00fa137dd0f62eeb45f8067816e3ad6bffd2c50b17da6e9ee27e8651",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/CURRENT_STATE.md"
+    },
+    {
+      "bytes": 14903,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+      "sha256": "e37d3e36aa9001cf53896dd4c1cb5b9052e78c2b644878ae122133aab6c51755",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md"
+    },
+    {
+      "bytes": 10034,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+      "sha256": "c6bf34f0bb44a4bddfb8c832a9d78d42a943b5de962e9ad98c90517953e9db3c",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0467-partition-portable-ci-with-an-exact-union.md"
+    },
+    {
+      "bytes": 11410,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+      "sha256": "cc91a84d2afde4ea11316dd93baa7488d07fe974ed2c852ee8b9817fb154e376",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0468-preserve-independent-test-archives-with-cow.md"
+    },
+    {
+      "bytes": 7185,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0469-stabilize-portable-errno-test-identities.md",
+      "sha256": "deae1429dd2d5271f72f4449a7455873debdbec35414a33934f4d6bfeffae451",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0469-stabilize-portable-errno-test-identities.md"
+    },
+    {
+      "bytes": 10463,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0470-bound-artificial-test-consumer-lifetimes.md",
+      "sha256": "ff0fb7e5e5d44e500f2e8db11ec98769409c7826fdbdb6277ddd0db7dcf3f1e3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0470-bound-artificial-test-consumer-lifetimes.md"
+    },
+    {
+      "bytes": 98745,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/README.md",
+      "sha256": "30f418bd5a8a1f131947b13aa04e3c9562823a0713ca7a414f36f3883b9b3566",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/README.md"
+    },
+    {
+      "bytes": 22479,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/openspec/ROADMAP.md",
+      "sha256": "07c2d7d1919b2440c53d85165021af9f8bac5152d3183f0a411cf1712265a96e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/ROADMAP.md"
+    },
+    {
+      "bytes": 153175,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/design.md",
+      "sha256": "ec40ffa7c8a1d56879cbe2283d1df0f68929166c2bb0da0b92648d2c0badf340",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/design.md"
+    },
+    {
+      "bytes": 24205,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/proposal.md",
+      "sha256": "a83a48a6dea369a3246262ea09eafcd355a1e9b785974ef7fb6f28027a00047a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/proposal.md"
+    },
+    {
+      "bytes": 170486,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/tasks.md",
+      "sha256": "2c668ed0686228cbe5702a8da35bf2323e79c447c551a01f315f05d95f1f11cd",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/tasks.md"
+    },
+    {
+      "bytes": 1135,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-requester-binding-actual-01/requester-observation.json",
+      "sha256": "b116505a049493063da6247474f6e16f651c79a9c59323265b3058af78ed4a89",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-requester-binding-actual-01/requester-observation.json"
+    },
+    {
+      "bytes": 799,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-preflight-01.process.json",
+      "sha256": "c79fdb8b12189e898d858b72ba03ba08387fd22caa1c3c4adca8ebc16c000316",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-preflight-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-preflight-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-preflight-01.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-preflight-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-preflight-01.stdout"
+    },
+    {
+      "bytes": 664,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-01.process.json",
+      "sha256": "a6ee791974f0c30908256c02f1d82def7afe30c0a8ba935d4f00cf21ea92629a",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-01.process.json"
+    },
+    {
+      "bytes": 966,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-01.stderr",
+      "sha256": "706ed10e3c35ea8ed68879e6898b0893bc3524c36ab80c7bb1d5233691fcc59f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-01.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-01.stdout"
+    },
+    {
+      "bytes": 676,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-02.process.json",
+      "sha256": "3a1d73dc5b453c4fbcbebb7ba32b1644d1844df9740656b3cd1ff53be21b082e",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-02.process.json"
+    },
+    {
+      "bytes": 966,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-02.stderr",
+      "sha256": "706ed10e3c35ea8ed68879e6898b0893bc3524c36ab80c7bb1d5233691fcc59f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-02.stderr"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-02.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-02.stdout"
+    },
+    {
+      "bytes": 662,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-03.process.json",
+      "sha256": "804706814650068ab8e2e247cf134becf76ecc579d814dccfbc57fad90a5a1c3",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-03.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-03.stderr"
+    },
+    {
+      "bytes": 168,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-root-prepare-03.stdout",
+      "sha256": "359fe4c8bc54c9dd2f50d2a71b83119b10aea908e0ccdf8f0ed1c1ad4eed039d",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-root-prepare-03.stdout"
+    },
+    {
+      "bytes": 2443,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-support-descriptor-binding-correction-01.json",
+      "sha256": "633b12ee407e01b8018d9eaf8aa2640d48c465e2b9429c6bcd61c0613debe9cd",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-descriptor-binding-correction-01.json"
+    },
+    {
+      "bytes": 9106,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-support-preparation-01/bound-01/launch-plan-root-binding-01-before-descriptor-shape-fix.json",
+      "sha256": "9e5e023531e815250753811e0be09236a4897f71e15890baefcca913aa063fd8",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/launch-plan-root-binding-01-before-descriptor-shape-fix.json"
+    },
+    {
+      "bytes": 9041,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/full08-support-preparation-01/bound-01/launch-plan.json",
+      "sha256": "028c39750d68d9e8f589e678592cae13be63e55f17b0a16b18ef6e6e8d9bb97b",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/launch-plan.json"
+    },
+    {
+      "bytes": 642,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-canonical-evidence-retention-01.process.json",
+      "sha256": "12d4b99c7dbaf75744bd6eec4f2edff3402ae47e4774c24d75432dfd3b951c5f",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-canonical-evidence-retention-01.process.json"
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-canonical-evidence-retention-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-canonical-evidence-retention-01.stderr"
+    },
+    {
+      "bytes": 121,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-canonical-evidence-retention-01.stdout",
+      "sha256": "883a4395b7ca58b6d9b16cc1ce99caae43763ad7aa4eb4c74944b2e4ef59c647",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-canonical-evidence-retention-01.stdout"
+    },
+    {
+      "bytes": 523,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-openspec-strict-01.process.json",
+      "sha256": "e32e42500bcfe7024e43288841b33810cd0baba77a8e1680c4c7e07513540ff7",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-openspec-strict-01.process.json"
+    },
+    {
+      "bytes": 1182,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-openspec-strict-01.stderr",
+      "sha256": "aad845035d3a56d2a7c017bbd6cfe4ffc8201bfa135953f29e96afe2a629a970",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-openspec-strict-01.stderr"
+    },
+    {
+      "bytes": 219,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-openspec-strict-01.stdout",
+      "sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-openspec-strict-01.stdout"
+    },
+    {
+      "bytes": 5216,
+      "destination": "docs/adr/experiments/0470-test-lifecycle/final-pre-full-01/lifecycle02-root-documentation-apply-01.json",
+      "sha256": "bbec687ab78cc902e7aa2d0bba60bf596b1404fce3a1ba2385638c701b58ad48",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-root-documentation-apply-01.json"
+    }
+  ],
+  "full08_result_or_science_authority": false,
+  "originals_preserved": true,
+  "schema": "ariadna-selected-final-pre-full-evidence-retention-v1"
+}

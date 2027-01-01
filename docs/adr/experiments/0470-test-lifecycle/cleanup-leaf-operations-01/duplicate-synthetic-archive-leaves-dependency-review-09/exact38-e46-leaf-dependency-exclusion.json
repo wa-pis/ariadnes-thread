@@ -1,0 +1,295 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-exclusion-v1",
+  "reviewed": true,
+  "passed": true,
+  "observed_time_ns": 1798801461234895000,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+    "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+  },
+  "candidate_count": 38,
+  "candidate_paths": [
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-complete-cold0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authenticated_saved_right0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej2/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej3/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej4/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej5/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej6/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej7/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej8/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej9/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej10/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej11/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej12/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede28/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede29/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede30/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede31/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede32/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede33/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede34/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede35/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede36/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede37/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede39/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede40/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc1/repo/controls.tar.gz"
+  ],
+  "generations": [
+    "e46-recovery-20261228/qualification-pytest-01/pytest-1"
+  ],
+  "logical_bytes": 19903744462,
+  "mandatory_runtime_or_parent_audit_edge_found": false,
+  "classification": [
+    "D completed portable synthetic fixture inputs",
+    "E reproducible copied archive leaves",
+    "F two actual SHA cohorts matched to three preserved module anchors by separate preparer"
+  ],
+  "reason": "Scientific E46 recursion opens science-01/run and original Q0458. Q0458 native suite provenance names fixed and dynamic pytest-2 roots. Current Q33 and maintained descriptor/parent/native loaders name none of these exact portable pytest-1 archive leaves. Authentic originally tested source constructs artificial ignition/continuation archive inputs; unique initializer, case, qualification, claim and raw diagnostics remain outside this exclusion.",
+  "graph": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/dependency-graph.json",
+    "sha256": "33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482"
+  },
+  "e46_qualification": {
+    "bytes": 867521,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification.json",
+    "sha256": "af71f3cfbc70b3737cc8e80daaa3b0a12034e70a0d7b69dadf8baa0a9520928d"
+  },
+  "e46_native_suite": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0458-qualification/suite-summary.json",
+    "bytes": 14997,
+    "sha256": "c46655aa94567c42a515f5a8f4717f02d9c3bed226a28674d11a59b8bbaaf4bb"
+  },
+  "protected_native_fixture_roots": [
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-2/test_frozen_ignition_clock_ori0",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-2/test_dynamic_native_prefix_ori0"
+  ],
+  "historical_source_evidence": [
+    {
+      "frozen_sha256": "6c64d8f1a49bd570253d7f8012e5ef882e490d5b6418265f5f2d56ee7f6ee9e0",
+      "relative": "tests/test_native_ignition_entry.py",
+      "source": {
+        "bytes": 24073,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-01.stdout",
+        "sha256": "6c64d8f1a49bd570253d7f8012e5ef882e490d5b6418265f5f2d56ee7f6ee9e0"
+      },
+      "source_process": {
+        "bytes": 640,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-01.process.json",
+        "sha256": "626235a2cb72eed206b9bb87568c3e805935388b8686a4c00c567091899e8340"
+      },
+      "source_published_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "tested_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c"
+    },
+    {
+      "frozen_sha256": "efea17c1bd0afdbffeb32bf56d533796f3d64f58c7c29723fa4447151c433279",
+      "relative": "tests/test_e46_entry.py",
+      "source": {
+        "bytes": 24195,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-02.stdout",
+        "sha256": "efea17c1bd0afdbffeb32bf56d533796f3d64f58c7c29723fa4447151c433279"
+      },
+      "source_process": {
+        "bytes": 640,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-02.process.json",
+        "sha256": "9bdde54745fba3132250f9fc48ec5ed093a00c78c73b1980e76e397a0d0d35d5"
+      },
+      "source_published_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "tested_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c"
+    },
+    {
+      "frozen_sha256": "3b8849314d97a7fb875eebdf71efac4067f1c6edbb4269742542f582939a46fb",
+      "relative": "tests/ignition_entry_data.py",
+      "source": {
+        "bytes": 25064,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-03.stdout",
+        "sha256": "3b8849314d97a7fb875eebdf71efac4067f1c6edbb4269742542f582939a46fb"
+      },
+      "source_process": {
+        "bytes": 645,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/historical-source-03.process.json",
+        "sha256": "0feedd12383a9dd14b1cc4cb580f564a476454933ca4063e67563d1e08a5e84a"
+      },
+      "source_published_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "tested_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c"
+    }
+  ],
+  "historical_tested_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c",
+  "later_published_equal_source_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+  "heads_equated": false,
+  "preserved_anchors": [
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/continuation-qualified-template0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template1/repo/controls.tar.gz"
+  ],
+  "excluded_variants_keep": [
+    {
+      "bytes": 523782685,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi0/repo/controls.tar.gz",
+      "sha256": "95a90b3fcf786fa4f22c24afca5b5c196931486d986490ba5ace5450591601c3"
+    },
+    {
+      "bytes": 523782778,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_repinned_pack_still_requi1/repo/controls.tar.gz",
+      "sha256": "ac971576760958bc835d1a4a1b1ec9971a47e3bdfa50325800a17ff35423e1ac"
+    },
+    {
+      "bytes": 22,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede38/repo/controls.tar.gz",
+      "sha256": "31336d9bb85e0c667eaf14a4d15c09de4e080feae928930ec0775a3ca5e8f9ef"
+    }
+  ],
+  "source_loader_evidence": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e",
+      "bytes": 40816,
+      "line_evidence": [
+        "86-95 descriptors",
+        "115-167 recursive parent/store",
+        "213-254 receipt",
+        "569-635 audit"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/seed.py",
+      "sha256": "761570a9489d506ddf7262625755acee549ad868320a806f389c90a9fdb1ab0f",
+      "bytes": 19269,
+      "line_evidence": [
+        "69-86 physical aliases and original parent check",
+        "108-185 review inputs",
+        "228-244 input recheck",
+        "305-324 open seed"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/parent_check.py",
+      "sha256": "31f9d9e824228453bc38b3534e4d62e51aa67022a4cf57178176a66c695095b4",
+      "bytes": 16748,
+      "line_evidence": [
+        "91-100 pinned receipt operands",
+        "103-140 whole run custody",
+        "233-301 validate raw/source/Q/prefix"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_store.py",
+      "sha256": "725cdaf79d234ab6a4cd9cb24b3e518a30dd011c46b47e54500d0042c7f20c72",
+      "bytes": 39745,
+      "line_evidence": [
+        "76-125 named published E45 baseline members",
+        "197-244 contiguous observation identities",
+        "296-320 reused physical files",
+        "526-602 physical profile/evidence"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_entry.py",
+      "sha256": "11684f652de19c144e5eaaca551c92dd561c6fcf808632ef0a566accfe0c3e42",
+      "bytes": 22390,
+      "line_evidence": [
+        "63-94 saved/archive/baseline boundary"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/continuation_recovery.py",
+      "sha256": "ed5191b47ea52661d911cd9b85533f256d2cfcdd425d44ab24d9279f3ca69ef4",
+      "bytes": 7103,
+      "line_evidence": [
+        "23-25 permanent state root",
+        "95-104 claim paths",
+        "148-178 claims and active-run lock"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e41/storage.py",
+      "sha256": "f5dc2df37f6b5dea592da8c0f6768686e747c6943034d6baa137a1d152616f11",
+      "bytes": 11853,
+      "line_evidence": [
+        "22-31 physical evidence file hashes"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_contract.py",
+      "sha256": "28fdc945018ede82a454ad4760fd2c3a892f28f992ec7b80e9843f7bcbf998c0",
+      "bytes": 28208,
+      "line_evidence": [
+        "417-447 static exact saved pins",
+        "516-530 source receipts"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/continuation_inventory.py",
+      "sha256": "6c4e6440ac117cfcd2d8b2c039ea05195b0c7fa2e3c634c768f77641dd0736fc",
+      "bytes": 2555,
+      "line_evidence": [
+        "23-49 exact current inventory"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ignition_qualification.py",
+      "sha256": "005707a0a4fb8fd519234edca8b9a9f1ecfcfb906d050b90da250464099af34c",
+      "bytes": 5790,
+      "line_evidence": [
+        "27-64 exact canonical parts and scratch extraction"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/continuation_qualification.py",
+      "sha256": "edfd10095c48130d374ec86a71a13978725757674f6801cc38e584a97835f797",
+      "bytes": 12473,
+      "line_evidence": [
+        "114-124 dynamic saved-pack replay"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_native_epoch/ladder_entry.py",
+      "sha256": "c626cb6ae9cd6dc95e30e2d190d4d1c1a96fda1eb13f5fd01858238365550e86",
+      "bytes": 23240,
+      "line_evidence": [
+        "54-63 embedded arithmetic bridge"
+      ]
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e33/admission.py",
+      "sha256": "6b440581652f8465158e2a24e632f96790a4ea415f788b93e7d017a7f5919635",
+      "bytes": 19120,
+      "line_evidence": [
+        "24-38 six original archive-role pins",
+        "121-164 saved archive admission"
+      ]
+    }
+  ],
+  "preserve": [
+    "all actual module template anchors and their fixture/qualification metadata",
+    "all neighboring unique case/run/qualification/failure/cancellation/claim/raw records",
+    "all E46 science-01 and real scientific ancestors, original Q paths/Git blobs, canonical native parts and native pytest-2 packages",
+    "all Full04/06 native fixture operands, current source184, five permanent claims, active Full08/support and frozen canonical checkout"
+  ],
+  "limits": [
+    "Dependency exclusion only: actual recoverability/full hashes, current ownership/FD/cwd, nofollow and exact leaf-only guards remain separate root gates.",
+    "Original E46 result has waited exit0 but no separate native birth/raw_wait fields; no missing facts are invented.",
+    "Current generic03 scope does not admit E46 root; an explicit reviewed operational adapter is required before action.",
+    "No archive payload reads/project API/native import/cleanup/process or canonical mutation by reviewer.",
+    "Rerunning original old tests needs restoration of exact input archive bytes. Logical bytes are not exclusive APFS reclaim."
+  ],
+  "checked_small_files": 51,
+  "checked_small_bytes": 13162401,
+  "checks_passed": 256,
+  "large_payload_reads": 0,
+  "cleanup_executed": false,
+  "scientific_execution_authorized": false
+}

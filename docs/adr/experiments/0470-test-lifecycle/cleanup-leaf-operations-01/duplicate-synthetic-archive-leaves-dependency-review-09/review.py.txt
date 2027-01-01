@@ -1,0 +1,175 @@
+"""Read-only exclusion of exact E46 portable synthetic archive leaves."""
+import collections
+import hashlib
+import json
+from pathlib import Path
+import stat
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+E = Path('/Users/agrudin/ariadna/e46-recovery-20261228')
+OUT = Path(__file__).parent
+PLAN = B / 'duplicate-synthetic-archive-leaves-preparation-09/plan.json'
+PLAN_SHA = 'c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e'
+GRAPH = B / 'scientific-lineage-dependency-review-01/dependency-graph.json'
+GRAPH_SHA = '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482'
+TESTED = '16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c'
+PUBLISHED = '9e74fa07831fad3b283495308df186c7b9173f86'
+PYTEST = E / 'qualification-pytest-01/pytest-of-agrudin/pytest-1'
+checks = []
+read_files = {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def content(path):
+    path = Path(path)
+    info = path.lstat()
+    need(stat.S_ISREG(info.st_mode) and not any(p.is_symlink() for p in path.parents), 'regular no-symlink input: ' + path.name)
+    need(info.st_size < 10_000_000, 'small saved operand only: ' + path.name)
+    data = path.read_bytes()
+    read_files[str(path)] = {'path': str(path), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+    return data
+
+
+def read(path):
+    return json.loads(content(path))
+
+
+def pin(row):
+    data = content(row['path'])
+    need(hashlib.sha256(data).hexdigest() == row['sha256'] and len(data) == row.get('bytes', len(data)), 'exact saved pin: ' + Path(row['path']).name)
+    return Path(row['path'])
+
+
+def strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+plan = read(pin({'path': str(PLAN), 'sha256': PLAN_SHA}))
+graph = read(pin({'path': str(GRAPH), 'sha256': GRAPH_SHA}))
+cases = ['continuation-complete-entry0/repo', 'ignition-complete-cold0/repo', 'test_authenticated_saved_right0/repo',
+         'test_actual_cold_audit_refuses0/repo', 'test_actual_cold_audit_refuses1/repo']
+cases += [f'test_actual_cold_preflight_rej{i}/repo' for i in range(13)]
+cases += [f'test_authority_refusal_precede{i}/repo' for i in range(28, 41) if i != 38]
+cases += [f'test_first_failure_has_exact_p{i}/repo' for i in range(4)]
+cases += ['test_original_cancellation_is_0/repo', 'test_original_cancellation_is_1/repo',
+          'test_preflight_applies_dispatc0/repo', 'test_preflight_applies_dispatc1/repo']
+paths = [str(PYTEST / case / 'controls.tar.gz') for case in cases]
+need(plan['schema'] == 'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1'
+     and plan['cleanup_performed'] is False and plan['candidate_count'] == len(set(paths)) == 38
+     and [c['path'] for c in plan['candidates']] == paths
+     and [c['case_relative_repo'] for c in plan['candidates']] == cases, 'exact ordered38 leaves and no prospective cleanup assertion')
+need(plan['logical_bytes'] == sum(c['file']['bytes'] for c in plan['candidates']) == 19903744462, 'exact selected logical bytes; not physical reclaim')
+anchors = {g['anchor_keep']['path']: g['anchor_keep'] for g in plan['groups']}
+need(len(anchors) == 3 and {Path(p).parent.parent.name for p in anchors} ==
+     {'continuation-qualified-template0', 'ignition-qualified-template0', 'ignition-qualified-template1'}, 'three separate actual module anchors preserved')
+need(all(g['pytest_root'] == str(PYTEST) and g['generation_root'] == str(E) and g['frozen_head'] == TESTED
+         and g['published_source_head'] == PUBLISHED and g['tested_checkout_clean'] is False for g in plan['groups']), 'original dirty tested generation distinguished from later published equal source blobs')
+for candidate in plan['candidates']:
+    anchor = anchors[candidate['restore_from']]
+    need(candidate['file']['sha256'] == anchor['sha256'] and candidate['file']['bytes'] == anchor['bytes']
+         and candidate['path'] != anchor['path'], 'actual preparer matching preserved anchor descriptor: ' + candidate['case_relative_repo'])
+need(sorted(collections.Counter(c['file']['sha256'] for c in plan['candidates']).values()) == [16, 22], 'two actual payload SHA cohorts16/22; payloads not reopened')
+excluded = plan['excluded_pack_bytes_variants_keep']
+need(len(excluded) == 3 and [Path(x['path']).parent.parent.name for x in excluded] ==
+     ['test_repinned_pack_still_requi0', 'test_repinned_pack_still_requi1', 'test_authority_refusal_precede38']
+     and [x['bytes'] for x in excluded] == [523782685, 523782778, 22]
+     and not set(paths).intersection(x['path'] for x in excluded), 'two repinned variants and actual22B damaged archive excluded exactly')
+for row in excluded:
+    info = Path(row['path']).lstat()
+    need(stat.S_ISREG(info.st_mode) and info.st_size == row['bytes'], 'excluded variant still present by metadata only')
+
+for row in plan['protected_q_and_intent'] + graph['source_evidence'] + graph['permanent_claims']:
+    pin(row)
+    need(not any(p in Path(row['path']).read_text() for p in paths), 'no exact candidate leaf named by protected loader/Q/claim operand')
+q33 = read(pin(graph['q0467_retained33']))
+need(not any(p in json.dumps(q33) for p in paths), 'none of exact38 in current Q33 input descriptor list')
+mandatory_roots = [Path(x['root']) for x in graph['scientific_chain'] + graph['full04_full06_historical_native_fixture_operands']]
+mandatory_roots += [E / 'qualification-pytest-01/pytest-of-agrudin/pytest-2/test_frozen_ignition_clock_ori0',
+                    E / 'qualification-pytest-01/pytest-of-agrudin/pytest-2/test_dynamic_native_prefix_ori0']
+need(all(not Path(p).is_relative_to(root) and not root.is_relative_to(Path(p)) for p in paths for root in mandatory_roots), 'exact portable leaves disjoint from all original scientific-run and native historical namespaces')
+need(any(x['root'] == str(E / 'science-01/run') and x['original_canonical_qualification_path'] ==
+         'docs/adr/experiments/0458-qualification.json' for x in graph['scientific_chain']), 'actual E46 parent is science01/Q0458, not portable pytest1')
+suite_path = R / 'docs/adr/experiments/0458-qualification/suite-summary.json'
+suite = read(suite_path)
+need(suite['native_fixture'] == str(mandatory_roots[-2]) and suite['dynamic_fixture'] == str(mandatory_roots[-1])
+     and not any(p in json.dumps(suite) for p in paths), 'Q0458 retained suite names fixed+dynamic pytest2, not candidate pytest1')
+
+unique_small = {x['path']: x for g in plan['groups'] for x in g['lifecycle_and_template_metadata_keep']}
+for row in unique_small.values():
+    pin(row)
+before = read(E / 'qualification-full-02/snapshot-before.json')
+after = read(E / 'qualification-full-02/snapshot-after.json')
+result = read(E / 'qualification-full-02/result.json')
+need(before == after and before['head'] == TESTED and before['checkout_clean'] is False
+     and result['exit_code'] == 0 and result['checkout_and_index_identical'] is True
+     and result['physical_validation'] is False and result['retained_mission_dispatch'] is False,
+     'actual historical full02 waited exit0/frozen dirty snapshot; no physical mission qualification')
+need(result['native_fixture_directories'] == [str(mandatory_roots[-2])], 'original result fixed fixture is pytest2 and is preserved')
+old_sources = {}
+for role in plan['historical_source_roles']:
+    source = pin(role['source'])
+    process = read(pin(role['source_process']))
+    stderr = source.with_suffix('.stderr')
+    need(process['argv'] == ['/usr/bin/git', '--no-optional-locks', '-C', str(R), 'show', PUBLISHED + ':' + role['relative']]
+         and process['raw_wait_status'] == process['returncode'] == 0
+         and process['stdout_sha256'] == role['source']['sha256']
+         and hashlib.sha256(content(stderr)).hexdigest() == process['stderr_sha256'] == hashlib.sha256(b'').hexdigest(),
+         'genuine published Git source capture/raw0/emptyerr: ' + role['relative'])
+    need(before['files'][role['relative']] == after['files'][role['relative']] == role['source']['sha256'] == role['frozen_sha256']
+         and role['tested_head'] == TESTED and role['source_published_head'] == PUBLISHED, 'captured later published bytes exactly equal originally tested dirty snapshot: ' + role['relative'])
+    old_sources[role['relative']] = source.read_text()
+native = old_sources['tests/test_native_ignition_entry.py']
+factory = old_sources['tests/ignition_entry_data.py']
+continuation = old_sources['tests/test_e46_entry.py']
+need('synthetic_bundle' in native and 'artificial_arc' in native and 'synthetic_bundle' in factory
+     and 'artificial_bridge' in factory and 'def artificial_arc' in factory, 'authenticated old native fixture factory/evaluator explicitly synthetic')
+need("request.getfixturevalue('ignition_template')" in continuation and 'def continuation_template' in continuation
+     and 'artificial_dynamic_pack' in continuation and 'controlled_evidence' in continuation, 'continuation template inherits artificial archive while initializer/Q JSON remain preserved')
+need('def complete_entry' in continuation and 'def test_actual_cold_preflight_rejects' in continuation
+     and 'def test_actual_cold_audit_refuses' in continuation, 'selected continuation consumers are fixture copies and refusal tests in authentic old source')
+
+report = {
+    'schema': 'ariadna-exact-synthetic-leaf-dependency-exclusion-v1', 'reviewed': True, 'passed': True,
+    'observed_time_ns': time.time_ns(), 'plan': {'path': str(PLAN), 'sha256': PLAN_SHA},
+    'candidate_count': 38, 'candidate_paths': paths, 'generations': sorted({g['generation'] for g in plan['groups']}),
+    'logical_bytes': plan['logical_bytes'], 'mandatory_runtime_or_parent_audit_edge_found': False,
+    'classification': ['D completed portable synthetic fixture inputs', 'E reproducible copied archive leaves',
+                       'F two actual SHA cohorts matched to three preserved module anchors by separate preparer'],
+    'reason': 'Scientific E46 recursion opens science-01/run and original Q0458. Q0458 native suite provenance names fixed and dynamic pytest-2 roots. Current Q33 and maintained descriptor/parent/native loaders name none of these exact portable pytest-1 archive leaves. Authentic originally tested source constructs artificial ignition/continuation archive inputs; unique initializer, case, qualification, claim and raw diagnostics remain outside this exclusion.',
+    'graph': {'path': str(GRAPH), 'sha256': GRAPH_SHA}, 'e46_qualification': next(x for x in plan['protected_q_and_intent'] if x['path'].endswith('/0458-qualification.json')),
+    'e46_native_suite': read_files[str(suite_path)], 'protected_native_fixture_roots': [str(p) for p in mandatory_roots[-2:]],
+    'historical_source_evidence': plan['historical_source_roles'], 'historical_tested_head': TESTED,
+    'later_published_equal_source_head': PUBLISHED, 'heads_equated': False,
+    'preserved_anchors': list(anchors), 'excluded_variants_keep': excluded,
+    'source_loader_evidence': graph['source_evidence'],
+    'preserve': ['all actual module template anchors and their fixture/qualification metadata',
+                 'all neighboring unique case/run/qualification/failure/cancellation/claim/raw records',
+                 'all E46 science-01 and real scientific ancestors, original Q paths/Git blobs, canonical native parts and native pytest-2 packages',
+                 'all Full04/06 native fixture operands, current source184, five permanent claims, active Full08/support and frozen canonical checkout'],
+    'limits': ['Dependency exclusion only: actual recoverability/full hashes, current ownership/FD/cwd, nofollow and exact leaf-only guards remain separate root gates.',
+               'Original E46 result has waited exit0 but no separate native birth/raw_wait fields; no missing facts are invented.',
+               'Current generic03 scope does not admit E46 root; an explicit reviewed operational adapter is required before action.',
+               'No archive payload reads/project API/native import/cleanup/process or canonical mutation by reviewer.',
+               'Rerunning original old tests needs restoration of exact input archive bytes. Logical bytes are not exclusive APFS reclaim.'],
+    'checked_small_files': len(read_files), 'checked_small_bytes': sum(x['bytes'] for x in read_files.values()),
+    'checks_passed': len(checks), 'large_payload_reads': 0, 'cleanup_executed': False, 'scientific_execution_authorized': False,
+}
+target = OUT / 'exact38-e46-leaf-dependency-exclusion.json'
+target.write_text(json.dumps(report, indent=2) + '\n')
+data = target.read_bytes()
+print(json.dumps({'report': {'path': str(target), 'sha256': hashlib.sha256(data).hexdigest(), 'bytes': len(data)},
+                  'passed': True, 'checks': len(checks)}))

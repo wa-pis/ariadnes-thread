@@ -1,0 +1,32 @@
+{
+  "schema": "ariadna-full08-index-failure-and-lock-tiny-review-delivery-v1",
+  "comparison": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/comparison.json",
+    "bytes": 3521,
+    "sha256": "b137bea0775798af7f452f926b958cc09792bc9de73a659418ec777033ae6e5a"
+  },
+  "tiny_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/tiny-proof.json",
+    "bytes": 9749,
+    "sha256": "bb35099f3cbb80082f3744f6ff56a8279afaedb16644a948be1f3617ffb72e44"
+  },
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/members.json",
+    "bytes": 1636,
+    "sha256": "0c0c65eda954ccfe416f11085e72637906dcc561bff0f8faa90b159ae5008cd3"
+  },
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/review.py",
+    "bytes": 10627,
+    "sha256": "b86b0b6e30a48c4b47c3e9c6474fd9a207a7281fe11e31558dc70e6f2df68416"
+  },
+  "actual_raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-index-freeze-independent-review-01/review-01.process.json",
+    "bytes": 645,
+    "sha256": "b2b3f5c5656684bf6f9c20fbc22ea8821c7a7bf682c3364f2c43a81f5a6c8969"
+  },
+  "strict_full08_failure_preserved": true,
+  "real_project_lock_created": false,
+  "canonical_writes": false,
+  "operational_clarification": "A cooperating Git lock is the existing index.lock file itself. No keeper service/process or continuously open descriptor is required. Acquire atomically O_EXCL/no-follow, preserve exact dev/inode/nonsecret unique content+SHA and durable external ownership receipt; remove only that owned inode/content after authorized last gate or failed remediation. Refuse preexisting/foreign files, never auto-remove stale locks. Direct/noncooperating writers remain outside this cooperative protection; original strict raw SHA and all other gates stay mandatory."
+}

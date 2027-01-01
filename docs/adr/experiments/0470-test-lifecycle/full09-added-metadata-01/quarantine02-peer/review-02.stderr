@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine02-actual-independent-review-01/review-02.py", line 92, in <module>
+    assert all(x['absent'] for x in current),'New cache appeared after saved successful operation'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: New cache appeared after saved successful operation

@@ -1,0 +1,135 @@
+"""Read-only proof for three completed artificial final183 archive consumers."""
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+ROOT = B/'qualification/native-entry-final183-persisted-attempt-01'
+HELPER = B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+HELPER_SHA = '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+CASES = ('e47-native-entry0/repo', 'test_actual_cold_persisted_cov0/repo',
+         'test_actual_cold_persisted_cov1/repo')
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def main():
+    require(sha(HELPER) == HELPER_SHA, 'read-only verifier changed')
+    spec = importlib.util.spec_from_file_location('readonly_leaf_verifier', HELPER)
+    h = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(h)
+    h.OUT = OUT
+    result, started, summary = (read(ROOT/n) for n in ('result.json', 'started.json', 'summary.json'))
+    require(result['raw_wait_status'] == result['returncode'] == 0
+            and result['native_dispatches'] == result['canonical_writes'] == 0
+            and result['sources_unchanged'] is True and started['manufactured_only'] is True,
+            'original artificial focused route not completed')
+    require(started['pid'] == 26926 and result['argv'] == started['argv']
+            and result['source_before'] == result['source_after'] == started['source_before'],
+            'original command/source seal differs')
+    require(summary['actual_native_dispatches'] == summary['canonical_writes'] == 0
+            and summary['tracked_source_and_test_pins_unchanged'] is True,
+            'manufactured summary changed scope')
+    historical = []
+    for relative in ('tests/test_e47_native_entry.py', 'tests/test_e47_validation_entry.py'):
+        source = Path(started['cwd'])/relative
+        require(sha(source) == result['source_before'][relative], 'actual historical test bytes unavailable')
+        historical.append({'relative': relative, 'frozen_sha256': result['source_before'][relative],
+                           'source': h.descriptor(source)})
+    protected = [R/'docs/adr/experiments/0465-qualification.json',
+                 R/'docs/adr/experiments/0467-base-qualification.json',
+                 R/'docs/adr/experiments/0467-qualification.json',
+                 B/'numerical-ci-qualification-20270101-08/intent.json']
+    pins = [h.descriptor(p) for p in protected]
+    paths = [ROOT/'pytest'/case/'controls.tar.gz' for case in CASES]
+    before = h.owner_check('ownership-before', [dict(path=str(p), device=p.lstat().st_dev,
+                                                     inode=p.lstat().st_ino) for p in paths])
+    ps, pid_before = h.raw('original-pid-before', ['/bin/ps', '-p', '26926', '-o', 'pid=,lstart=,comm='], (1,))
+    require(ps == '', 'original focused PID exists/reused; separate review required')
+    anchor_path = ROOT/'pytest/ignition-qualified-template0/repo/controls.tar.gz'
+    anchor = h.checked_file(anchor_path)
+    parts = read(anchor_path.parent/'qualification.json')['controlled_evidence']['parts']
+    require(parts == [{'path': 'controls.tar.gz', 'bytes': anchor['bytes'], 'sha256': anchor['sha256']}],
+            'actual preserved template descriptor differs')
+    candidates = []
+    for case, path in zip(CASES, paths):
+        repo = path.parent
+        require(read(repo/'qualification.json')['controlled_evidence']['parts'] == parts,
+                'candidate archive descriptor differs')
+        item = h.checked_file(path)
+        require(item['bytes'] == 556083969 and item['sha256'] == anchor['sha256']
+                and (item['device'], item['inode']) != (anchor['device'], anchor['inode']),
+                'candidate is not an independent exact duplicate')
+        s = repo.lstat()
+        require(s.st_uid == os.geteuid() and repo.is_dir() and not repo.is_symlink(), 'foreign/symlink repository')
+        keep = [repo/n for n in ('fixture.json', 'qualification.json', 'committed-qualification.json')]
+        candidates.append({'path': str(path), 'generation': str(ROOT.relative_to(B)),
+                           'case_relative_repo': case, 'file': item,
+                           'parent': {'path': str(repo), 'device': s.st_dev, 'inode': s.st_ino,
+                                      'mode': s.st_mode & 0o7777, 'uid': s.st_uid},
+                           'restore_from': str(anchor_path), 'neighbors_keep': [h.descriptor(p) for p in keep],
+                           'classification': 'D/F: duplicate input archive in completed manufactured final183 test; all case events/qualification/source/raw/summary remain unchanged'})
+        print(json.dumps({'verified': str(path), 'sha256': item['sha256']}), flush=True)
+    after = h.owner_check('ownership-after', [c['file'] for c in candidates])
+    ps, pid_after = h.raw('original-pid-after', ['/bin/ps', '-p', '26926', '-o', 'pid=,lstart=,comm='], (1,))
+    require(ps == '', 'original focused PID exists/reused')
+    for item in [anchor]+[c['file'] for c in candidates]:
+        s = Path(item['path']).lstat()
+        require((s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_mode & 0o7777, s.st_uid, s.st_gid)
+                == tuple(item[k] for k in ('device', 'inode', 'bytes', 'mtime_ns', 'mode', 'uid', 'gid')),
+                'archive changed during proof')
+    for p, pin in zip(protected, pins):
+        require(h.descriptor(p) == pin, 'protected source authority changed')
+    keep = [ROOT/n for n in ('result.json', 'started.json', 'summary.json', 'stdout', 'stderr')]
+    keep += [anchor_path.parent/n for n in ('qualification.json', 'fixture.json')]
+    plan = {'schema': 'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1',
+            'prepared_time_ns': time.time_ns(), 'source': h.descriptor(R/'tests/test_e47_validation_entry.py'),
+            'source_roles': [h.descriptor(R/x['relative']) for x in historical],
+            'historical_source_roles': historical, 'preparer': h.descriptor(Path(__file__)),
+            'read_only_shared_verifier': h.descriptor(HELPER),
+            'groups': [{'generation': str(ROOT.relative_to(B)), 'generation_root': str(ROOT),
+                        'pytest_root': str(ROOT/'pytest'), 'anchor_name': 'ignition-qualified-template0',
+                        'anchor_keep': anchor, 'lifecycle_and_template_metadata_keep': [h.descriptor(p) for p in keep],
+                        'status': 'actual focused raw0/return0; manufactured_only; native_dispatches0; source_before==after',
+                        'no_scientific_qualification_authority_claimed': True}],
+            'candidates': candidates, 'candidate_count': 3,
+            'logical_bytes': sum(c['file']['bytes'] for c in candidates),
+            'st_blocks_bytes_not_reclaim_guarantee': sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),
+            'ownership_before': before, 'ownership_after': after,
+            'original_pid_absence_before': pid_before, 'original_pid_absence_after': pid_after,
+            'protected_q_and_intent': pins, 'excluded_pack_bytes_variants_keep': [],
+            'cleanup_performed': False, 'root_action_required': True,
+            'transitive_dependency_review_required_before_unlink': True,
+            'restore_recipe': 'Copy group actual preserved template archive back to the exact original path; restore recorded mode/mtime/xattrs and verify original SHA. Preserve all neighboring case/qualification/raw evidence.',
+            'preserve': ['actual module template archive', 'all original case/event/qualification/summary/source/raw receipts',
+                         'all scientific ancestors/claims/native fixtures/canonical/support/active Full08'],
+            'root_preconditions': ['exact dependency exclusion bound to plan', 'fresh FD/cwd/owner and known-PID absence',
+                                   'fresh anchor+candidate full hashes and owned nofollow identity checks',
+                                   'leaf-only root-owned unlink; measured native df before/after'],
+            'limits': ['Original result records waited raw0 but no native birth; current exactPID absence is separately authenticated.',
+                       'Historical focused result pins the two actual E47 test files; no missing separate per-file factory seal or clean/published head is invented.']}
+    with (OUT/'plan.json').open('x') as stream:
+        json.dump(plan, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+    print(json.dumps({'plan': h.descriptor(OUT/'plan.json'), 'candidate_count': 3,
+                      'logical_bytes': plan['logical_bytes'], 'cleanup_performed': False}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

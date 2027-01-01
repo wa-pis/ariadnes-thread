@@ -1,0 +1,54 @@
+{
+  "actual_full_result": null,
+  "actual_qualification": null,
+  "canonical_writes": false,
+  "files": [
+    {
+      "before_sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6",
+      "path": "tests/immutable_test_template.py",
+      "proposed_bytes": 5760,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/immutable_test_template.py",
+      "proposed_sha256": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb"
+    },
+    {
+      "before_sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550",
+      "path": "tests/conftest.py",
+      "proposed_bytes": 17524,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/conftest.py",
+      "proposed_sha256": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec"
+    },
+    {
+      "before_sha256": null,
+      "path": "tests/test_immutable_test_template_lifecycle.py",
+      "proposed_bytes": 9119,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template_lifecycle.py",
+      "proposed_sha256": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92"
+    }
+  ],
+  "frozen_source_delivery": true,
+  "guard": "Resolved captured root; normalized function root; ancestor/root symlink refusal; open NOFOLLOW+DIRECTORY; fstat expected dev/inode before any deletion; fd-anchored child deletion with fd-safe rmtree; empty top clone directory stays to avoid any root-path replacement unlink race. Partial failed copies not registered or removed.",
+  "native_fixture_scope": "Formal fixed/dynamic native collector functions do not call copy_template, so their outputs never enter this cleanup registry; post-session package input analogues are tested. Actual native qualification still required in a fresh complete generation.",
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/lifecycle-final.patch",
+    "sha256": "f9fd95fb8334436793310e8670a5ee7db580d2b59b5779e77f12e8b7e49660af"
+  },
+  "publication": null,
+  "schema": "ariadna-external-mutable-artificial-consumer-lifecycle-proposal-v2",
+  "scope": "Only registered successful copy_template roots below the already requested function tmp_path; all setup/call/teardown reports must pass. Failed/skipped/xfail/XPASS diagnostics and unregistered outputs remain. Module/session parents remain.",
+  "supersedes_external_proposal": "lifecycle-proposal-01: concrete root-replacement race discovered by independent reviewer, preserved separately.",
+  "unchanged_original_27_case_test_module_sha256": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4",
+  "verification": {
+    "focused": {
+      "elapsed_s": 1.870778833021177,
+      "passed": 34,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/focused-01.process.json",
+      "returncode": 0,
+      "sha256": "ef40e4ee7fa10d1aa33ccc79c06db72e125dc9eba7e3b67783726ae884422733"
+    },
+    "ruff": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/ruff-01.process.json",
+      "returncode": 0,
+      "sha256": "513a07e96ca24e6637d0952341f7b35da111ec27c26a9997b80ff450a0c8b25f"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "elapsed_s": 6.499815208022483,
+  "errors": 0,
+  "failures": 0,
+  "observations": [
+    {
+      "case": "__main__.Guards.test_actual42_and32_metadata_only_binding_shapes",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_actual_native_birth_refuses_active_original_owner",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_actual_open_backup_fd_refuses_before_mutation",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [
+        {
+          "command": "python3.12",
+          "fd": "3",
+          "pid": 54581
+        }
+      ],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_actual_open_foreign_fd_refuses",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [
+        {
+          "command": "python3.12",
+          "fd": "3",
+          "pid": 54585
+        }
+      ],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_after_unlink_enospc_reports_honest_partial",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_dry_run_then_actual_success_preserves_roots_backups_evidence",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_existing_plan_wrong_anchor_refused",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_leaf_replaced_after_writeahead_is_preserved",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_missing_actual_backup_refuses",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_nested_historical_capture_and_excluded_variant_are_authenticated",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_parent_replaced_after_writeahead_is_preserved",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_scope_and_cold_proof_refusals",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_symlink_and_hardlink_leaf_refusals",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    },
+    {
+      "case": "__main__.Guards.test_writeahead_enospc_propagates_before_unlink",
+      "production_plan_used": false,
+      "qualification_authority": false,
+      "refused_owners": [],
+      "scope": "tiny owned temporary files only"
+    }
+  ],
+  "qualification_authority": false,
+  "runner": {
+    "bytes": 24677,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-02/run-cleanup.py",
+    "sha256": "8925b9a86b412a0c62c36c435dced59874085f6153b8f20fde51414ff40ddfd0"
+  },
+  "scope": "external tiny owned-file maintenance guards, no project tests/API",
+  "success": true,
+  "test_source": {
+    "bytes": 24383,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-02/test-guards.py",
+    "sha256": "8340ed56bd55d0b4eca8d4529738ac23ec8aa60aed6073cf04dcb084097f2c8f"
+  },
+  "tests_run": 15
+}

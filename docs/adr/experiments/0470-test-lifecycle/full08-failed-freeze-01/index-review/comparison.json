@@ -1,0 +1,73 @@
+{
+  "schema": "ariadna-full08-frozen-index-independent-diff-v1",
+  "inputs": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/before.json",
+      "bytes": 9758545,
+      "sha256": "0b348b07e2e93e370a05bdd56f083e049d1f663c7d8a034434c6140807af6673"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/after.json",
+      "bytes": 9758545,
+      "sha256": "349164b6fef32bdac07392916986ee55f12bebbfc658f223e9739f3ca6fb48fb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/result.json",
+      "bytes": 868,
+      "sha256": "a15e2032ae79851310bc899dd77a3239e1121e47572f8b57ad079bbf9e2a7cc8"
+    }
+  ],
+  "strict_qualification_failed": true,
+  "test_process_raw0": true,
+  "exact_changed_top_level_fields": [
+    "index_sha256"
+  ],
+  "raw_index_before_sha256": "cb619705e844739035756ce9077d057807c67f6219489b5f403bfdbf8b23b8fd",
+  "raw_index_after_sha256": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+  "unchanged": {
+    "worktree_files": 18334,
+    "source_files": 184,
+    "permanent_claims": 5,
+    "external_pins": 170,
+    "head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+    "status_bytes": 69975,
+    "status_sha256": "5307710f03c2d461c4280e404d8e9b92c265fd2b426038966862bcafb5fbf93f",
+    "semantic_index_bytes": 2723981,
+    "semantic_index_sha256": "b3fd0a6e7dfc65d172c53f2dfe2a46bb434a6c1294dbc1ee40a84ad0c957bcd1",
+    "owner_and_scientific_runtime": true
+  },
+  "current_raw_index": {
+    "path": "/Users/agrudin/dev/my/ariadna/.git/index",
+    "bytes": 3068517,
+    "sha256": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+    "version": 2,
+    "entry_count": 17624,
+    "mtime_ns": 1798805244098519068,
+    "ctime_ns": 1798805244098994196,
+    "mtime_utc": "2027-01-01T12:07:24.098519+00:00"
+  },
+  "source_evidence": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "bytes": 49894,
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+      "lines": "169-235 Git optional-locks0 snapshot;1211-1245 strict result gate"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/retain-e47.py",
+      "bytes": 46003,
+      "sha256": "078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77",
+      "lines": "125-145 raw/semantic index and whole tree gate;550 strict full pass;641 final frozen check"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "bytes": 12895,
+      "sha256": "ee7a255460a2dc58711f60422b6370720925a348f9fd043c2e8859de76940da8",
+      "lines": "80-81 maintained read-only HEAD/status; no canonical index-writing command"
+    }
+  ],
+  "cause_limits": "No exact BEFORE raw index bytes are available. The changed index subtype, flags/extensions/stat-cache differences and writer are unknown. Equal ls-files -s/status/tree does not prove only cache metadata changed.",
+  "corrective_boundary": "Preserve Full08 failed result and all passed tests as history. No base Q from it. Keep strict raw index equality; a future fresh full needs protection against cooperative Git index refresh/writes and a new genuine successful terminal/retainer.",
+  "canonical_writes": false,
+  "helper_or_new_full_executed": false
+}

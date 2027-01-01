@@ -1,0 +1,55 @@
+{
+  "schema": "ariadna-external-synthetic-leaf-actual-admission-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "scope": "actual saved root42/32 admission/raw/protection/retained byte binding; no runner main or ownership requery",
+  "admissions": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission13.json",
+      "bytes": 15569,
+      "sha256": "d49817deaef11aeb2fe04584f58c4bcfa71eafc481611c372d5f585d3100af04"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission15.json",
+      "bytes": 27361,
+      "sha256": "682f1cfc36bee975030ca02fe3cfdc2d7ccce00f55a2b4af3cb16799900b0b0f"
+    }
+  ],
+  "actual_root_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/root-admit-synthetic-leaves-02.py",
+    "bytes": 7204,
+    "sha256": "701b2ec99b7b1cd5f8d413e810f5878f638ba0dfbd15c36c31dfc3a0028aa73d"
+  },
+  "actual_root_raw": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-command-02.process.json",
+    "bytes": 628,
+    "sha256": "3082590cbca252833b6a73e259d32bb177dfcae88d3143b6a7a7a1fa8d898aea"
+  },
+  "protection": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/protection.json",
+    "bytes": 1867,
+    "sha256": "c38846eee3aaa86e11101991aa73a0ae08e71dcb4eec3d2f82ccda5a044914c9"
+  },
+  "observation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/observation.json",
+    "bytes": 8449,
+    "sha256": "9214053f392fd13cd0dbd75a0780a7342b2d241d5230fb36887328bd22122665"
+  },
+  "original_known_process_counts": [
+    3,
+    7
+  ],
+  "active_saved_full08_role_count": 5,
+  "passive_saved_core_count": 6,
+  "checks_passed": 566,
+  "fresh_small_files_read": 119,
+  "fresh_small_bytes_read": 43488589,
+  "large_archive_payload_reads": 0,
+  "cleanup_executed": false,
+  "qualification_authority": false,
+  "limits": [
+    "Active identities are authenticated original recorded observations, not a new reviewer OS query.",
+    "Protection freshness is checked by the actual runner at each invocation; this saved report cannot extend its 300-second window.",
+    "Actual dryrun/execute ownership, candidate/anchor hashes and journal/current absence must be audited separately after natural terminal."
+  ]
+}

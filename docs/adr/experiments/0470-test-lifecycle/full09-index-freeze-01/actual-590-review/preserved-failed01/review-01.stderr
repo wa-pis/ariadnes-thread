@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review.py", line 147, in <module>
+    need(json.loads(acquire_stdout) == receipt, 'root acquisition stdout binding')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-current-lock-and-retention-independent-review-01/review.py", line 20, in need
+    raise ValueError(label)
+ValueError: root acquisition stdout binding

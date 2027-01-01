@@ -1,0 +1,643 @@
+{
+  "actual_process": {
+    "bytes": 644,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.process.json",
+    "sha256": "754c511b3fb521cf74ce9d6327e6ff14f40bbe76fac78c7c3f9bf3df408dab03"
+  },
+  "actual_stderr": {
+    "bytes": 459,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.stderr",
+    "sha256": "a656a584cf212c2f434b39361111ae997f7ef73b9f9b92a988ce89c254f379c0"
+  },
+  "all_original16_unlink_pairs_recorded": true,
+  "backed_up_bytes": 98368,
+  "backups": {
+    "bytes": 26443,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/backups-and-metadata.json",
+    "sha256": "5286aa6546df51d8f906797f63404580f9437db0d06410043de12c3fb1bcd392"
+  },
+  "canonical_or_original_writes_by_reviewer": false,
+  "checked_bytes_including_small_backups": 164612,
+  "checked_regular_file_reads": 28,
+  "findings": [
+    "Operation raw1 is the final names restoration assertion, after all16 addressed unlink journal pairs.",
+    "Every actual saved backup byte hash and metadata representation verified.",
+    "Saved final table has no missing original scientific filenames; three newly present scoped .DS_Store entries refused completion.",
+    "Fresh checks are only lstat of the16 named paths; no full run walk or scientific payload reads.",
+    "Reappearance and inode changes establish concurrent recreation in this window; actor and mechanism are not attributed."
+  ],
+  "fresh_absent_count": 5,
+  "fresh_exact16_lstat": [
+    {
+      "identity": {
+        "ctime_ns": 1798827265044847404,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149548,
+        "mode": 33188,
+        "mtime_ns": 1798827265044847404,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654191329691,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128652,
+        "mode": 33188,
+        "mtime_ns": 1798826654191329691,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435131439000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265035313685,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149538,
+        "mode": 33188,
+        "mtime_ns": 1798827265035313685,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654172495395,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127655,
+        "mode": 33188,
+        "mtime_ns": 1798826654172495395,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435131775000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827259493636317,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149543,
+        "mode": 33188,
+        "mtime_ns": 1798827259493636317,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826418993745616,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128635,
+        "mode": 33188,
+        "mtime_ns": 1798826418993745616,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000001/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435132070000
+    },
+    {
+      "old_identity": {
+        "ctime_ns": 1798826367469037400,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127657,
+        "mode": 33188,
+        "mtime_ns": 1798826367469037400,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000001/left/.DS_Store",
+      "present": false,
+      "time_ns": 1798827435132185000
+    },
+    {
+      "old_identity": {
+        "ctime_ns": 1798826362455336963,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127555,
+        "mode": 33188,
+        "mtime_ns": 1798826362455336963,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/first-01/run/observations/case-00000000/left/.DS_Store",
+      "present": false,
+      "time_ns": 1798827435132370000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265040826114,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149541,
+        "mode": 33188,
+        "mtime_ns": 1798827265040826114,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654185623598,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128633,
+        "mode": 33188,
+        "mtime_ns": 1798826654185623598,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435132489000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265041060908,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149542,
+        "mode": 33188,
+        "mtime_ns": 1798827265041060908,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654185840849,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128634,
+        "mode": 33188,
+        "mtime_ns": 1798826654185840849,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435133059000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827259496389052,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149546,
+        "mode": 33188,
+        "mtime_ns": 1798827259496389052,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826418996972729,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128636,
+        "mode": 33188,
+        "mtime_ns": 1798826418996972729,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/case-00000000/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435133375000
+    },
+    {
+      "old_identity": {
+        "ctime_ns": 1798826367463750144,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127653,
+        "mode": 33188,
+        "mtime_ns": 1798826367463750144,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/scoped-01/run/observations/case-00000000/left/.DS_Store",
+      "present": false,
+      "time_ns": 1798827435133629000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265043572808,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149545,
+        "mode": 33188,
+        "mtime_ns": 1798827265043572808,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654189178463,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128637,
+        "mode": 33188,
+        "mtime_ns": 1798826654189178463,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435133776000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265044491192,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149547,
+        "mode": 33188,
+        "mtime_ns": 1798827265044491192,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654190910437,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128638,
+        "mode": 33188,
+        "mtime_ns": 1798826654190910437,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435134167000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827265020749251,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149537,
+        "mode": 33188,
+        "mtime_ns": 1798827265020749251,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826654185398845,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127651,
+        "mode": 33188,
+        "mtime_ns": 1798826654185398845,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435134311000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827259491191501,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149539,
+        "mode": 33188,
+        "mtime_ns": 1798827259491191501,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826418980334786,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128630,
+        "mode": 33188,
+        "mtime_ns": 1798826418980334786,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000001/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435134663000
+    },
+    {
+      "old_identity": {
+        "ctime_ns": 1798826367461175787,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127650,
+        "mode": 33188,
+        "mtime_ns": 1798826367461175787,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000001/left/.DS_Store",
+      "present": false,
+      "time_ns": 1798827435134888000
+    },
+    {
+      "identity": {
+        "ctime_ns": 1798827259491747756,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138149540,
+        "mode": 33188,
+        "mtime_ns": 1798827259491747756,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "new_inode": true,
+      "old_identity": {
+        "ctime_ns": 1798826418983297938,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138128631,
+        "mode": 33188,
+        "mtime_ns": 1798826418983297938,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/.DS_Store",
+      "present": true,
+      "time_ns": 1798827435135009000
+    },
+    {
+      "old_identity": {
+        "ctime_ns": 1798826367462842510,
+        "dev": 16777232,
+        "gid": 20,
+        "ino": 138127652,
+        "mode": 33188,
+        "mtime_ns": 1798826367462842510,
+        "nlink": 1,
+        "size": 6148,
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run/observations/case-00000000/left/.DS_Store",
+      "present": false,
+      "time_ns": 1798827435135314000
+    }
+  ],
+  "fresh_present_count": 11,
+  "fresh_present_new_inode_count": 11,
+  "index_or_newQ_reprobed_by_reviewer": false,
+  "inputs": [
+    {
+      "bytes": 9947,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+      "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+    },
+    {
+      "bytes": 16850,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/proven-added-metadata.json",
+      "sha256": "7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e"
+    },
+    {
+      "bytes": 644,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.process.json",
+      "sha256": "754c511b3fb521cf74ce9d6327e6ff14f40bbe76fac78c7c3f9bf3df408dab03"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 459,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-01.stderr",
+      "sha256": "a656a584cf212c2f434b39361111ae997f7ef73b9f9b92a988ce89c254f379c0"
+    },
+    {
+      "bytes": 26443,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/backups-and-metadata.json",
+      "sha256": "5286aa6546df51d8f906797f63404580f9437db0d06410043de12c3fb1bcd392"
+    },
+    {
+      "bytes": 488,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/intent.json",
+      "sha256": "07836062598c7a1d4ab7cb906e6bdbda0f2c7153bab96343f4f88e995bf7e13f"
+    },
+    {
+      "bytes": 10832,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/journal.jsonl",
+      "sha256": "e9aee5045a28025b9bc1a8a720ca65ba1b5b65c1a965868b7b934a7b2cf31a40"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0000.bin",
+      "sha256": "eee2e5e600965901ef2640bb955ff07178e2ede464c511554433ea665c1e8388"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0001.bin",
+      "sha256": "6e58d51a69c38de30502158b61b067ded477b3d775be413d3b76aa58d9a54642"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0002.bin",
+      "sha256": "72a17fd8c961800f33b869e75cf0045597e42db6723df062e5658c5fd9e2204c"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0003.bin",
+      "sha256": "a97bd3b4700fe2c056e3e1120700a77fb638c858783b4cde7bb5c6d5fa12864b"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0004.bin",
+      "sha256": "2bdd999f0b440f66908e44f033d145f7327dbcf214b1863f5e3d661938113894"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0005.bin",
+      "sha256": "3d3a16ff851ad71cf77f561c7bb859bfc2192b093fcb8f2fe51edf3cdd5140c6"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0006.bin",
+      "sha256": "e814ce08435ed44a2256c83ee7ed4853e1977bc861665aee3ea00e04473496a4"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0007.bin",
+      "sha256": "091d6cb3f900bf29097d7e87022dee6ee5929940068bd9ddbd1f60bbd2ef7508"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0008.bin",
+      "sha256": "ada05d413339353b8459ed305fcefc62132307a85249afd9203c3ff96b2023fe"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0009.bin",
+      "sha256": "5e9081d5ca35a45d7043153ad35880d63919ae6fd77301774f01697cf5fbf6c9"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0010.bin",
+      "sha256": "50794e3bf88dfcd8c258feaa3abd5b245ec15c933657f01c209adf6c8cb11c00"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0011.bin",
+      "sha256": "d5f1f0add9b629daaa9bf2f033a039e02618b1f19802661b01a00b38ce50ec76"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0012.bin",
+      "sha256": "433b246659c0606ac7aee895b1977fea499cd97b1308555cf5eedb0615b59278"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0013.bin",
+      "sha256": "b72126235b1257567526e1d1edf75225d02a0ad6340b17b232e6a2bc14e11a99"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0014.bin",
+      "sha256": "062adeeb662ff02100a66366a52adff508eff64db0560e62782eb5bc1e4510de"
+    },
+    {
+      "bytes": 6148,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/payloads/0015.bin",
+      "sha256": "f241ad6712a316e117858ed04212c47518096dc60084e9d7c0474d6fb470088a"
+    },
+    {
+      "bytes": 139,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.json",
+      "sha256": "effe9b48133da4f0cb158d8e2e517486a31615bce38aa8ab28ae05ac6ad6e869"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 442,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/restored-names.json",
+      "sha256": "25cac6fbdb6eecde04fc275d9de471459b8fa7dc0f476bdcf3a77d50d50a0325"
+    }
+  ],
+  "intent": {
+    "bytes": 488,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/intent.json",
+    "sha256": "07836062598c7a1d4ab7cb906e6bdbda0f2c7153bab96343f4f88e995bf7e13f"
+  },
+  "journal": {
+    "bytes": 10832,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/journal.jsonl",
+    "sha256": "e9aee5045a28025b9bc1a8a720ca65ba1b5b65c1a965868b7b934a7b2cf31a40"
+  },
+  "journal_records": 32,
+  "new_quarantine_or_retainer_retry": false,
+  "operation_success_claimed": false,
+  "plan": {
+    "bytes": 16850,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/proven-added-metadata.json",
+    "sha256": "7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e"
+  },
+  "restore_table": {
+    "bytes": 442,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/restored-names.json",
+    "sha256": "25cac6fbdb6eecde04fc275d9de471459b8fa7dc0f476bdcf3a77d50d50a0325"
+  },
+  "result_json_absent": true,
+  "saved_candidate_and_backup_probe": {
+    "empty_streams": true,
+    "receipt": {
+      "bytes": 139,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.json",
+      "sha256": "effe9b48133da4f0cb158d8e2e517486a31615bce38aa8ab28ae05ac6ad6e869"
+    },
+    "returncode": 1,
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-01/open-files.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "visibility_limit": false
+  },
+  "saved_restore_comparison": {
+    "first-01": {
+      "actual_files": 52804,
+      "expected_files": 52804,
+      "extra": [],
+      "missing": []
+    },
+    "pareto-01": {
+      "actual_files": 52807,
+      "expected_files": 52807,
+      "extra": [],
+      "missing": []
+    },
+    "scoped-01": {
+      "actual_files": 26465,
+      "expected_files": 26462,
+      "extra": [
+        ".DS_Store",
+        "observations/.DS_Store",
+        "observations/case-00000000/.DS_Store"
+      ],
+      "missing": []
+    }
+  },
+  "schema": "ariadna-added-metadata-quarantine-actual-failure-review-v1",
+  "scientific_member_content_integrity_replayed": false,
+  "scientific_payload_bytes_read": 0,
+  "source": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+    "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+  },
+  "valid_byte_backups": 16,
+  "verdict": "CONFIRMED_REFUSAL_NOT_SUCCESS"
+}

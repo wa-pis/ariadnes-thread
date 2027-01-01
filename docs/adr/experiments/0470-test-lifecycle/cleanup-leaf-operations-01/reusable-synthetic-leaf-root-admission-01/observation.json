@@ -1,0 +1,247 @@
+{
+  "actual_passive_observer_snapshot": {
+    "actual_utc": "2027-01-01T10:47:19.683574+00:00",
+    "admission_or_pass_issued": false,
+    "alive_by_pinned_birth": {
+      "controller": true,
+      "make": true,
+      "native_owner": true,
+      "observer": true,
+      "power": true,
+      "worker": true
+    },
+    "disk": {
+      "capacity_context": "Actual observer execution context; preserve raw return/stdout/stderr.",
+      "raw_df": {
+        "argv": [
+          "/bin/df",
+          "-k",
+          "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08"
+        ],
+        "returncode": 0,
+        "stderr_hex": "",
+        "stdout_hex": "46696c6573797374656d202020313032342d626c6f636b732020202020205573656420417661696c61626c65204361706163697479206975736564202020202069667265652025697573656420204d6f756e746564206f6e0a2f6465762f6469736b3373352020203937313335303138302038383130383734343020203634353330383638202020203934252039383633333136203634353330383638302020202032252020202f53797374656d2f566f6c756d65732f446174610a"
+      },
+      "statvfs": {
+        "available_bytes": 66079608832,
+        "fragment_bytes": 4096,
+        "free_bytes": 66079608832
+      }
+    },
+    "empty_ps_stdout": false,
+    "failure_error_markers": 0,
+    "last_reported_percent": 16,
+    "make_stderr": {
+      "bytes": 0,
+      "exists": true,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/make.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail_hex": ""
+    },
+    "observed_time_ns": 1798800439683176000,
+    "pytest_marker_counts": {
+      ".": 2144,
+      "E": 0,
+      "F": 0,
+      "X": 0,
+      "f": 0,
+      "s": 10,
+      "x": 0
+    },
+    "raw_ps": {
+      "argv": [
+        "/bin/ps",
+        "-p",
+        "23665,23666,23671,23673,23676,23834,23921,23940,24054,56989",
+        "-o",
+        "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,comm="
+      ],
+      "returncode": 0,
+      "stderr_hex": "",
+      "stdout_hex": "32333636352020202020312034383a3331202020303a30302e3037202020302e30202031393030382053202020202f55736572732f6167727564696e2f61726961646e612f6534372d696d706c656d656e746174696f6e2d32303236313232392f7175616c696669636174696f6e2d6f776e65722d696e7374616c6c6174696f6e2d30312f50726f64756374696f6e4f776e65722e6170702f436f6e74656e74732f4d61634f532f50726f64756374696f6e4f776e65720a32333636362032333636352034383a3330202020303a31322e3634202020302e33202032323332302053202020202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e31320a32333637312020202020312034383a3330202020303a30302e3736202020302e30202020383336382053202020202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e31320a32333637332032333637312034383a3330202020303a31302e3430202020302e30202020383436342053202020202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e332e31320a32333637362020202020312034383a3330202020303a30302e3031202020302e30202020203338342053202020202f7573722f62696e2f6361666665696e6174650a32333833342032333637332034383a3134202020303a30302e3031202020302e30202020203637322053202020202f4170706c69636174696f6e732f58636f64652e6170702f436f6e74656e74732f446576656c6f7065722f7573722f62696e2f6d616b650a32333932312032333833342034383a3132202020303a30302e3332202020302e30202032313437322053202020202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f62696e2f707974686f6e0a32333934302032333932312034383a3132202020303a30302e3031202020302e30202020313136382053202020202f62696e2f626173680a32343035342032333934302034383a3130202032303a34392e3730202020302e3020313435383234205320202020707974686f6e0a35363938392032343035342030313a3234202020313a32322e3530202039372e35203231303430302052202020202f6f70742f686f6d65627265772f4361736b726f6f6d2f6d696e69666f7267652f626173652f656e76732f73706163652d6e61762f62696e2f707974686f6e0a"
+    },
+    "resource_samples": 6,
+    "resource_sampling_errors": [],
+    "resources_pid_ppid_etime_cpu_percent_rss_stat_comm": [
+      [
+        "23665",
+        "1",
+        "48:31",
+        "0:00.07",
+        "0.0",
+        "19008",
+        "S",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner"
+      ],
+      [
+        "23666",
+        "23665",
+        "48:30",
+        "0:12.64",
+        "0.3",
+        "22320",
+        "S",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      [
+        "23671",
+        "1",
+        "48:30",
+        "0:00.76",
+        "0.0",
+        "8368",
+        "S",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      [
+        "23673",
+        "23671",
+        "48:30",
+        "0:10.40",
+        "0.0",
+        "8464",
+        "S",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+      ],
+      [
+        "23676",
+        "1",
+        "48:30",
+        "0:00.01",
+        "0.0",
+        "384",
+        "S",
+        "/usr/bin/caffeinate"
+      ],
+      [
+        "23834",
+        "23673",
+        "48:14",
+        "0:00.01",
+        "0.0",
+        "672",
+        "S",
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/make"
+      ],
+      [
+        "23921",
+        "23834",
+        "48:12",
+        "0:00.32",
+        "0.0",
+        "21472",
+        "S",
+        "/opt/homebrew/Caskroom/miniforge/base/bin/python"
+      ],
+      [
+        "23940",
+        "23921",
+        "48:12",
+        "0:00.01",
+        "0.0",
+        "1168",
+        "S",
+        "/bin/bash"
+      ],
+      [
+        "24054",
+        "23940",
+        "48:10",
+        "20:49.70",
+        "0.0",
+        "145824",
+        "S",
+        "python"
+      ],
+      [
+        "56989",
+        "24054",
+        "01:24",
+        "1:22.50",
+        "97.5",
+        "210400",
+        "R",
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python"
+      ]
+    ],
+    "saved_terminal": {},
+    "sequence": 97,
+    "stdout_bytes": 2630,
+    "terminal_files": {
+      "native-owner-terminal.json": false,
+      "owner-completion.json": false,
+      "result.json": false
+    }
+  },
+  "current_native_births": {
+    "controller": {
+      "actual_birth": [
+        1798797529,
+        37916
+      ],
+      "expected_birth": [
+        1798797529,
+        37916
+      ],
+      "pid": 23666
+    },
+    "native_owner": {
+      "actual_birth": [
+        1798797528,
+        927000
+      ],
+      "expected_birth": [
+        1798797528,
+        927000
+      ],
+      "pid": 23665
+    },
+    "observer": {
+      "actual_birth": [
+        1798797529,
+        223908
+      ],
+      "expected_birth": [
+        1798797529,
+        223908
+      ],
+      "pid": 23671
+    },
+    "power": {
+      "actual_birth": [
+        1798797529,
+        345223
+      ],
+      "expected_birth": [
+        1798797529,
+        345223
+      ],
+      "pid": 23676
+    },
+    "worker": {
+      "actual_birth": [
+        1798797529,
+        314528
+      ],
+      "expected_birth": [
+        1798797529,
+        314528
+      ],
+      "pid": 23673
+    }
+  },
+  "observed_at_ns": 1798800467331535000,
+  "original_live_admission": {
+    "bytes": 4540,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/live-admission.json",
+    "sha256": "9c1dbc75c3fbd3773d725e862f3f7f7d415ddda169db0b393a1024f12dbffa5d"
+  },
+  "original_release": {
+    "bytes": 2491,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/release.json",
+    "sha256": "8450fc0180e48bc9707fc856e4f099b64df16351de310988b201cd1cf3c738ad"
+  },
+  "passive_snapshot_line_sha256": "964402e3a06d2236b717a0d627ca3eb5891ba1e4f12a8d9e54e63323e04ab9ca",
+  "schema": "ariadna-root-fresh-protected-context-observation-v1",
+  "scope": "read-only actual protection snapshot; no qualification or scientific authority"
+}

@@ -1,0 +1,192 @@
+"""Exact saved42/32 journals and current small operands; no large payload rehash."""
+import argparse
+import ast
+import base64
+import ctypes
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D = Path(__file__).parent
+PY = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+S = B / 'external-synthetic-leaf-maintenance-proposal-02/run-cleanup.py'
+U = B / 'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+checks, small = [], {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    data = path.read_bytes()
+    small[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(stat.S_ISREG(path.lstat().st_mode) and not any(p.is_symlink() for p in (path, *path.parents)), 'regular no-symlink saved operand')
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size), 'saved small operand bytes')
+    return path
+
+
+def raw(path, argv=None):
+    value = read(path)
+    need(value['raw_wait_status'] == value['returncode'] == 0, 'genuine raw0: ' + path.name)
+    prefix = path.name.removesuffix('.process.json')
+    for kind in ('stdout', 'stderr'):
+        stream = path.with_name(prefix + '.' + kind)
+        need(sha(stream) == value[kind + '_sha256'], 'original raw stream: ' + stream.name)
+    need(path.with_name(prefix + '.stderr').stat().st_size == 0, 'empty genuine stderr')
+    if argv is not None:
+        need(value['argv'] == argv, 'exact actual argv')
+    desc(path)
+    return value
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--count', type=int, choices=(42, 32), required=True)
+args = parser.parse_args()
+count = args.count
+suffix = {42: '04', 32: '05'}[count]
+P = B / ('duplicate-synthetic-archive-leaves-preparation-' + suffix)
+O = B / ('reusable-synthetic-leaf-cleanup' + str(count) + '-actual-01')
+PREFIX = B / ('reusable-synthetic-leaf-cleanup' + str(count) + '-actual-command-01')
+need(sha(S) == '8925b9a86b412a0c62c36c435dced59874085f6153b8f20fde51414ff40ddfd0', 'held reviewed runner02 source')
+need(sha(U) == '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6', 'held generic readonly utility source')
+process = raw(PREFIX.with_suffix('.process.json'))
+stdout = read(PREFIX.with_suffix('.stdout'))
+result_path = pin(stdout['result'])
+need(result_path == O / 'result.json', 'actual output binding')
+result = read(result_path)
+need(result['success'] is True and result['cleanup_performed'] is True
+     and result['qualification_authority'] is False and not (O / 'failure.json').exists(), 'actual complete cleanup, no qualification authority')
+plan = read(pin(result['plan']))
+review_path = pin(result['review'])
+binding_path = pin(result['binding'])
+binding = read(binding_path)
+admission = read(O / 'admission.json')
+need(admission['execute'] is True and admission['all_actual_backups_and_leaves_hashed'] is True, 'actual runner admitted full candidate/backup hashes')
+for name in ('plan', 'review', 'binding'):
+    need(admission[name] == result[name], 'same actual input descriptor: ' + name)
+    pin(admission[name])
+protection = read(pin(admission['protection']))
+argv = [PY, '-IB', str(S), '--plan', str(P / 'plan.json'), '--plan-sha256', result['plan']['sha256'],
+        '--dependency-review', str(review_path), '--dependency-review-sha256', result['review']['sha256'],
+        '--admission', str(binding_path), '--admission-sha256', result['binding']['sha256'], '--output', str(O), '--execute']
+need(process['argv'] == argv, 'exact real execution CLI/source/operands')
+paths = [c['path'] for c in plan['candidates']]
+need(len(paths) == len(set(paths)) == plan['candidate_count'] == result['removed_count'] == stdout['removed_count'] == count
+     and result['removed'] == paths, 'all and only exact ordered leaves removed')
+rows = [json.loads(line) for line in (O / 'journal.jsonl').read_text().splitlines()]
+need(len(rows) == count * 2, 'complete paired writeahead/unlinked journal')
+neighbors = set()
+for index, candidate in enumerate(plan['candidates']):
+    first, last = rows[index * 2:index * 2 + 2]
+    need(first['phase'] == 'before_unlink' and last['phase'] == 'unlinked'
+         and first['path'] == last['path'] == candidate['path'] and first['file'] == candidate['file'], 'exact ordered journal pair')
+    path = Path(candidate['path'])
+    need(not path.exists() and not path.is_symlink(), 'actual current leaf absent')
+    row, parent = path.parent.lstat(), candidate['parent']
+    need(stat.S_ISDIR(row.st_mode) and not any(p.is_symlink() for p in (path.parent, *path.parent.parents))
+         and (row.st_dev, row.st_ino, row.st_uid, stat.S_IMODE(row.st_mode)) == tuple(parent[k] for k in ('device', 'inode', 'uid', 'mode')),
+         'current owned parent identity preserved')
+    for operand in candidate['neighbors_keep']:
+        pin(operand); neighbors.add(operand['path'])
+
+# Only two previously reviewed readonly leaf functions are AST-extracted; no helper import/main.
+functions = [node for node in ast.parse(U.read_text()).body if isinstance(node, ast.FunctionDef) and node.name in ('fattrs', 'fd_records')]
+need(len(functions) == 2, 'two exact readonly utility functions')
+namespace = {'ctypes': ctypes, 'base64': base64, 'os': os, 'require': need}
+exec(compile(ast.Module(body=functions, type_ignores=[]), str(U), 'exec'), namespace)
+anchors = {}
+for group in plan['groups']:
+    anchor = group['anchor_keep']
+    anchors[anchor['path']] = anchor
+    path = Path(anchor['path'])
+    need(not any(p.is_symlink() for p in (path, *path.parents)), 'current anchor no symlink')
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        row = os.fstat(fd)
+        need(stat.S_ISREG(row.st_mode) and (row.st_dev, row.st_ino, row.st_size, row.st_mtime_ns,
+             stat.S_IMODE(row.st_mode), row.st_uid, row.st_gid, row.st_flags, row.st_nlink)
+             == tuple(anchor[k] for k in ('device', 'inode', 'bytes', 'mtime_ns', 'mode', 'uid', 'gid', 'flags', 'nlink')),
+             'fresh anchor full identity/metadata unchanged')
+        need(namespace['fattrs'](fd) == anchor['xattrs_base64'], 'fresh anchor xattrs unchanged')
+    finally:
+        os.close(fd)
+    for operand in group['lifecycle_and_template_metadata_keep']:
+        pin(operand)
+for operand in binding['protected_keep'] + binding['closed_owner_proofs'] + plan['protected_q_and_intent'] + plan.get('excluded_pack_bytes_variants_keep', []):
+    pin(operand)
+for pair in binding['retained_mapping']:
+    pin(pair['original']); pin(pair['retained'])
+for role in plan.get('historical_source_roles', []):
+    pin(role['source']); pin(role['raw_capture'])
+owners = []
+tracked = [item for candidate in plan['candidates'] for item in (candidate['file'], anchors[candidate['restore_from']])]
+tracked_paths = {item['path'] for item in tracked}
+tracked_inodes = {(item['device'], item['inode']) for item in tracked}
+parents = [Path(item['path']).parent for item in tracked]
+for label, operand in (('before', admission['before_ownership']), ('ready', admission['ready_ownership']), ('after', result['after_ownership'])):
+    value = read(pin(operand))
+    need(value['foreign_matches'] == [] and len(value['known_births']) == len(binding['known_processes']), 'saved ownership clear: ' + label)
+    for actual, expected in zip(value['known_births'], binding['known_processes']):
+        need(actual['pid'] == expected['pid'] and actual['expected_birth'] == expected['birth']
+             and actual['terminal_seconds'] == expected['terminal_seconds']
+             and (actual['current_birth'] is None or actual['current_birth'][0] > expected['terminal_seconds']), 'saved original birth absent/reused only after terminal')
+    lp = pin(value['lsof_raw']); cap = raw(lp, ['/usr/sbin/lsof', '-nP', '-FpcftDins'])
+    text = lp.with_name(lp.name.removesuffix('.process.json') + '.stdout').read_text()
+    matches = []
+    for row in namespace['fd_records'](text):
+        name = row.get('n', '')
+        try:
+            inode = (int(row['D'], 16), int(row['i']))
+        except (KeyError, ValueError):
+            inode = None
+        cwd = row['fd'] == 'cwd' and name.startswith(str(B) + '/') and any(str(parent) == name or str(parent).startswith(name.rstrip('/') + '/') for parent in parents)
+        if row['pid'] != process['pid'] and (name in tracked_paths or inode in tracked_inodes or cwd):
+            matches.append(row)
+    need(not matches, 'independent raw lsof replay clear for candidates AND backups: ' + label)
+    owners.append({'phase': label, 'record': desc(Path(operand['path'])), 'original_birth_count': len(value['known_births']), 'foreign_matches': 0})
+    if label == 'ready':
+        need(0 <= value['time_ns'] - protection['observed_at_ns'] <= 300 * 10**9, 'actual ready protection within300s')
+for operand in (admission['df_before_raw'], result['df_after_raw']):
+    raw(pin(operand), ['/bin/df', '-k', str(B)])
+graph = read(B / 'scientific-lineage-dependency-review-01/dependency-graph.json')
+need(len(graph['permanent_claims']) == 5, 'five original permanent claims')
+for operand in graph['permanent_claims']:
+    pin(operand)
+need(sum(c['file']['bytes'] for c in plan['candidates']) == result['logical_bytes_unlinked'], 'actual logical size exact')
+report = {'schema': 'ariadna-reusable-synthetic-leaf-independent-actual-review-v1', 'reviewed': True, 'passed': True,
+          'count': count, 'runner': desc(S), 'plan': result['plan'], 'binding': result['binding'], 'dependency_review': result['review'],
+          'actual_process': desc(PREFIX.with_suffix('.process.json')), 'actual_result': desc(result_path), 'journal': desc(O / 'journal.jsonl'),
+          'actual_elapsed_s': process['elapsed_s'], 'current_absent_leaves': count, 'journal_rows': len(rows), 'current_preserved_parent_identities': count,
+          'unique_neighbor_descriptors_rehashed': len(neighbors), 'fresh_metadata_xattr_anchors': len(anchors),
+          'anchor_payload_rehashed_by_this_review': False, 'anchor_payload_hashed_before_and_after_by_actual_reviewed_runner': True,
+          'owner_receipts_and_independent_raw_lsof_replay': owners, 'permanent_claims_unchanged': 5,
+          'logical_bytes_unlinked': result['logical_bytes_unlinked'], 'observed_df_delta_bytes': result['df_after_available_bytes'] - result['df_before_available_bytes'],
+          'checks_passed': len(checks), 'small_files_rehashed': len(small), 'small_bytes_rehashed': sum(small.values()), 'large_payload_reads': 0,
+          'limits': ['Saved genuine executor kernelbirth/lsof/raw are independently authenticated/replayed; reviewer did not repeat global OS query.',
+                     'Original anchor/leaf payload equality and post-anchor hash are authenticated by raw0 execution of pinned reviewed source; only current metadata/xattrs and small evidence are freshly read here.',
+                     'Logical size and observed host df delta differ under APFS CoW/concurrent Full08 allocations; no exclusive physical reclaim attribution.',
+                     'Old empirical CoW/fixture receipts remain historical records; exact cleanup journal is a later explicit input-removal/recovery transition.'],
+          'canonical_claim_or_process_mutation_by_reviewer': False, 'scientific_execution_authorized': False}
+output = D / ('actual' + str(count) + '-report.json')
+need(not output.exists(), 'fresh actual report')
+output.write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(output), 'passed': True, 'current_absent': count, 'journal_rows': len(rows)}))

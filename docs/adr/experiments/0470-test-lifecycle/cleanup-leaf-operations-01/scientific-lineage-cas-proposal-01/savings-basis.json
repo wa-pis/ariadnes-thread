@@ -1,0 +1,166 @@
+{
+  "created_time_ns": 1798802207574179000,
+  "distinct_candidate_paths": 221,
+  "duplicate_archive_plan_rows": [
+    {
+      "batch": 1,
+      "distinct_candidate_paths": 39,
+      "logical_duplicate_bytes": 20280858156,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 132060,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+        "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2"
+      }
+    },
+    {
+      "batch": 2,
+      "distinct_candidate_paths": 15,
+      "logical_duplicate_bytes": 7800330060,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 76776,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+        "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60"
+      }
+    },
+    {
+      "batch": 3,
+      "distinct_candidate_paths": 24,
+      "logical_duplicate_bytes": 13255611840,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 86450,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/plan.json",
+        "sha256": "a32a065daee600448acf1b4aa4abfbc473067f37fa37c754877a8d796c150a91"
+      }
+    },
+    {
+      "batch": 4,
+      "distinct_candidate_paths": 42,
+      "logical_duplicate_bytes": 23197320720,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 153154,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+        "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+      }
+    },
+    {
+      "batch": 5,
+      "distinct_candidate_paths": 32,
+      "logical_duplicate_bytes": 17875015008,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 112851,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+        "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+      }
+    },
+    {
+      "batch": 6,
+      "distinct_candidate_paths": 13,
+      "logical_duplicate_bytes": 7261724847,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 56076,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+        "sha256": "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c"
+      }
+    },
+    {
+      "batch": 7,
+      "distinct_candidate_paths": 15,
+      "logical_duplicate_bytes": 8341259535,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 67396,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+        "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+      }
+    },
+    {
+      "batch": 8,
+      "distinct_candidate_paths": 3,
+      "logical_duplicate_bytes": 1668251907,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 17759,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-08/plan.json",
+        "sha256": "cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08"
+      }
+    },
+    {
+      "batch": 9,
+      "distinct_candidate_paths": 38,
+      "logical_duplicate_bytes": 19903744462,
+      "note": "Saved actual whole-file SHA equality to an explicitly preserved existing anchor; not a current allocation or reclaim measurement.",
+      "plan": {
+        "bytes": 120844,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+        "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+      }
+    }
+  ],
+  "historically_verified_logical_duplicate_bytes": 119584116535,
+  "incremental_current_cas_reclaim_promised_bytes": 0,
+  "new_filesystem_scans": false,
+  "new_payload_reads_or_hashes": false,
+  "observed_capacity_examples": [
+    {
+      "df_after_available_bytes": 73541980160,
+      "df_before_available_bytes": 66917261312,
+      "logical_bytes_unlinked": 23197320720,
+      "observed_net_available_delta_bytes": 6624718848,
+      "removed_count": 42,
+      "result": {
+        "bytes": 9420,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup42-actual-01/result.json",
+        "sha256": "d49519c4635c03ec1922f5774a8a7084a9247418aa7a27db7b068c9722af22de"
+      },
+      "scope": "Native host available capacity across actual operation interval; concurrent Full08/system writes mean this is not an exclusive-block causal measurement."
+    },
+    {
+      "df_after_available_bytes": 73896972288,
+      "df_before_available_bytes": 72223764480,
+      "logical_bytes_unlinked": 17875015008,
+      "observed_net_available_delta_bytes": 1673207808,
+      "removed_count": 32,
+      "result": {
+        "bytes": 7600,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup32-actual-01/result.json",
+        "sha256": "fcfe1e984fd3464708d02ca8729cd22bb741644a64f2313f255daf7f5f3e13d2"
+      },
+      "scope": "Native host available capacity across actual operation interval; concurrent Full08/system writes mean this is not an exclusive-block causal measurement."
+    },
+    {
+      "df_after_available_bytes": 82150731776,
+      "df_before_available_bytes": 74890878976,
+      "logical_bytes_unlinked": 7261724847,
+      "observed_net_available_delta_bytes": 7259852800,
+      "removed_count": 13,
+      "result": {
+        "bytes": 3969,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-actual-01/result.json",
+        "sha256": "f1a5f627ab9f8a19e2a8d96285a058d0d8e24868244b60e8126938086131f16a"
+      },
+      "scope": "Native host available capacity across actual operation interval; concurrent Full08/system writes mean this is not an exclusive-block causal measurement."
+    },
+    {
+      "df_after_available_bytes": 90473713664,
+      "df_before_available_bytes": 82134683648,
+      "logical_bytes_unlinked": 8341259535,
+      "observed_net_available_delta_bytes": 8339030016,
+      "removed_count": 15,
+      "result": {
+        "bytes": 4373,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/result.json",
+        "sha256": "b0dd1efda6065cad540b85ab25a4c491f2292ca66af6608a7be6e04066b1d1d3"
+      },
+      "scope": "Native host available capacity across actual operation interval; concurrent Full08/system writes mean this is not an exclusive-block causal measurement."
+    }
+  ],
+  "qualification_or_execution_authority": false,
+  "schema": "ariadna-prospective-cas-saved-evidence-basis-v1",
+  "scientific_payload_cas_saving_measured": false
+}

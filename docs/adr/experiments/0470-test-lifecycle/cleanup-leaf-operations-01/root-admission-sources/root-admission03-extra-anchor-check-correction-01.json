@@ -1,0 +1,21 @@
+{
+  "cleanup_executed_by_failed_attempt": false,
+  "failed_admission_created": false,
+  "new_source": {
+    "bytes": 7317,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/root-admit-synthetic-leaves-03-02.py",
+    "sha256": "16c6b3f2e52c5c19ebcd4861f7b6f7a61a17d3dc79aeb3c880ef3ce6d68ca155"
+  },
+  "old_failed_raw": {
+    "bytes": 701,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-command-03.process.json",
+    "sha256": "316fee0809f20ce2fc62ca704395c3e8bf8e5928ad9672b1d4fa63cbd73e997a"
+  },
+  "old_source": {
+    "bytes": 7146,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/root-admit-synthetic-leaves-03.py",
+    "sha256": "5478d149bb10556b11acab768c22c38e015582831544277b30afed11605ab6e4"
+  },
+  "reason": "Root-only extra check incorrectly demanded two used backups also appear in protected_keep; source04 separately full-hashes used backups before and after, while amended protected_keep authenticates the third unused anchor. Correct extra check requires all three in union, two used, unused explicitly protected. Production source and guards unchanged.",
+  "schema": "ariadna-root-extra-anchor-check-correction-v1"
+}

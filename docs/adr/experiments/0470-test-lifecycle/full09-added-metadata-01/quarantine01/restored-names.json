@@ -1,0 +1,24 @@
+{
+  "first-01": {
+    "actual_files": 52804,
+    "expected_files": 52804,
+    "extra": [],
+    "missing": []
+  },
+  "pareto-01": {
+    "actual_files": 52807,
+    "expected_files": 52807,
+    "extra": [],
+    "missing": []
+  },
+  "scoped-01": {
+    "actual_files": 26465,
+    "expected_files": 26462,
+    "extra": [
+      ".DS_Store",
+      "observations/.DS_Store",
+      "observations/case-00000000/.DS_Store"
+    ],
+    "missing": []
+  }
+}

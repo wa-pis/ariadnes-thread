@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "gh",
+    "run",
+    "list",
+    "--repo",
+    "wa-pis/ariadnes-thread",
+    "--branch",
+    "dev",
+    "--limit",
+    "8",
+    "--json",
+    "databaseId,headSha,status,conclusion,createdAt,updatedAt,displayTitle,url"
+  ],
+  "cpu_s_host_recorder": 0.047987,
+  "elapsed_s": 1.0481252080062404,
+  "maxrss_bytes_host_recorder": 45400064,
+  "pid": 39660,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "77133e3ef27f493330b58ec16f1f30f80682b665966d5c12c71a09d8a8bb355c"
+}

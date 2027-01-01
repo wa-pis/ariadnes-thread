@@ -1,0 +1,104 @@
+"""Read-only exact42 remaining synthetic input archive proof; no cleanup."""
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R=Path('/Users/agrudin/dev/my/ariadna')
+OUT=Path(__file__).parent
+HELPER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py'
+HELPER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+EXTRA=B/'duplicate-synthetic-archive-leaves-preparation-03/prepare.py'
+EXTRA_SHA='320cb86bc97fff308cf3076e04362446085555fe48cab1264f8c00c1af458ac3'
+GENS=('numerical-ci-qualification-20261230-03','numerical-ci-qualification-20261231-05')
+CASES=('e47-native-entry0/repo','e47-native-entry1/repo','ignition-complete-cold0/repo','test_actual_cold_inventory_qua0/repo','test_actual_cold_persisted_cov0/repo','test_actual_cold_persisted_cov1/repo','test_authenticated_saved_right0/repo','test_first_failure_has_exact_p0/repo','test_first_failure_has_exact_p1/repo','test_first_failure_has_exact_p2/repo','test_first_failure_has_exact_p3/repo','test_fully_rehashed_wrong_runt0/wrong-runtime-repo','test_original_cancellation_is_0/repo','test_original_cancellation_is_1/repo','test_persisted_recursive_store0/repo','test_persisted_recursive_store1/repo','test_preflight_applies_dispatc0/repo','test_preflight_applies_dispatc1/repo','test_semantic_starting_plan_re0/repo','test_semantic_starting_plan_re1/repo','test_validation_input_must_be_0/repo')
+SOURCES={'tests/test_native_ignition_entry.py':'bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31','tests/test_e47_native_entry.py':'df5ec543b10c8100dfe302c672f476e0b39ad0a61ea164467c5769843366f65e','tests/test_e47_validation_entry.py':'4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57'}
+
+
+def require(value,message):
+    if not value:raise RuntimeError(message)
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        while block:=f.read(4*1024*1024):h.update(block)
+    return h.hexdigest()
+
+
+def put(path,value):
+    with path.open('x') as f:json.dump(value,f,sort_keys=True,indent=2);f.write('\n')
+
+
+def read(path):return json.loads(path.read_bytes())
+
+
+def module(path,digest,name):
+    require(sha(path)==digest,'shared read-only verifier changed')
+    spec=importlib.util.spec_from_file_location(name,path);value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value)
+    return value
+
+
+def main():
+    h=module(HELPER,HELPER_SHA,'readonly_archive_leaf');h.OUT=OUT
+    x=module(EXTRA,EXTRA_SHA,'additional_birth_check')
+    require(h.digest(h.REC)==h.REC_SHA,'recorder changed')
+    for name,pin in SOURCES.items():require(sha(R/name)==pin,'synthetic test/factory source changed')
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json']
+    protected_pins=[h.descriptor(p) for p in protected]
+    paths=[B/g/'pytest/pytest-of-agrudin/pytest-0'/case/'controls.tar.gz' for g in GENS for case in CASES]
+    require(len(paths)==42 and len(set(paths))==42,'not exact42 leaves')
+    provisional=[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths]
+    owners_before=h.owner_check('ownership-before',provisional)
+    put(OUT/'extra-births-before.json',x.extra_births(h))
+    groups=[];candidates=[]
+    for gen in GENS:
+        root=B/gen;before=read(root/'before.json')
+        require(all(before['files'][name]['sha256']==pin for name,pin in SOURCES.items()),'frozen synthetic source differs')
+        result=read(root/'result.json');completion=read(root/'owner-completion.json')
+        require(result['exit_code']==2 and result['raw_wait_status']==512 and result['success'] is False,'unexpected old full result')
+        require(completion['success'] is False and completion['cancelled'] is False and completion['power_assertion_released'] is True,'old failed owner not fully released')
+        temporary=root/'pytest/pytest-of-agrudin/pytest-0';anchors={}
+        for anchor_name in ('ignition-qualified-template0','ignition-qualified-template1'):
+            path=temporary/anchor_name/'repo/controls.tar.gz';anchor=h.checked_file(path)
+            aq=read(path.parent/'qualification.json');parts=aq['controlled_evidence']['parts']
+            require(parts==[{'path':'controls.tar.gz','bytes':anchor['bytes'],'sha256':anchor['sha256']}],'actual retained anchor descriptor differs')
+            require(anchor['sha256'] not in anchors,'unexpected identical source anchor cohorts')
+            anchors[anchor['sha256']]=anchor
+            keep=[root/n for n in ('before.json','after.json','result.json','owner-completion.json','native-owner-terminal.json')]+[path.parent/'qualification.json',path.parent/'fixture.json']
+            groups.append({'generation':gen,'anchor_name':anchor_name,'anchor_keep':anchor,'frozen_head':before['head'],'lifecycle_and_template_metadata_keep':[h.descriptor(p) for p in keep],'status':'failed native-owner full Make raw512/exit2; cleanup released','no_successful_qualification_authority_claimed':True})
+        for case in CASES:
+            repo=temporary/case;path=repo/'controls.tar.gz'
+            q=read(repo/'qualification.json');parts=q['controlled_evidence']['parts']
+            require(len(parts)==1 and parts[0]['path']=='controls.tar.gz' and parts[0]['bytes']==552317160,'candidate declared archive differs')
+            anchor=anchors.get(parts[0]['sha256']);require(anchor is not None,'no actual matching retained archive')
+            item=h.checked_file(path)
+            require(item['bytes']==552317160 and item['sha256']==anchor['sha256'],'archive not byte-identical to retained anchor')
+            require((item['device'],item['inode'])!=(anchor['device'],anchor['inode']),'archive shares retained anchor inode')
+            s=repo.lstat();require(s.st_uid==os.geteuid() and repo.is_dir() and not repo.is_symlink(),'foreign or symlink repo')
+            neighbors=[repo/n for n in ('fixture.json','qualification.json','committed-qualification.json')]
+            for name in ('cold.py','cold_ignition.py','cold-e47.py','run/process.json','run/request.json'):
+                p=repo.parent/name
+                if p.is_file():neighbors.append(p)
+            candidates.append({'path':str(path),'generation':gen,'case_relative_repo':case,'file':item,'parent':{'path':str(repo),'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode&0o7777,'uid':s.st_uid},'restore_from':anchor['path'],'neighbors_keep':[h.descriptor(p) for p in neighbors],'classification':'D/F: synthetic test input archive copied from retained artificial module template; neighboring simulated run/failure/cancellation/native-labelled test diagnostics are preserved'})
+            print(json.dumps({'verified':str(path),'sha256':item['sha256'],'restore_from':anchor['path']}),flush=True)
+    owners_after=h.owner_check('ownership-after',[c['file'] for c in candidates])
+    put(OUT/'extra-births-after.json',x.extra_births(h))
+    for item in [g['anchor_keep'] for g in groups]+[c['file'] for c in candidates]:
+        s=Path(item['path']).lstat();require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==tuple(item[k] for k in ('device','inode','bytes','mtime_ns','mode','uid','gid')),'archive changed during proof')
+    for p,pin in zip(protected,protected_pins):
+        require(h.descriptor(p)==pin,'protected Q/intent changed')
+        require(all(c['path'] not in p.read_text() for c in candidates),'protected Q directly references candidate')
+    variants=[h.descriptor(B/g/'pytest/pytest-of-agrudin/pytest-0/test_authority_refusal_precede38/repo/controls.tar.gz') for g in GENS]
+    require(all(v['bytes']==22 for v in variants),'excluded pack-bytes variant changed')
+    cohort_counts={group['anchor_keep']['path']:sum(c['restore_from']==group['anchor_keep']['path'] for c in candidates) for group in groups}
+    require(sorted(cohort_counts.values())==[10,10,11,11],'unexpected cohort membership')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),'source':h.descriptor(R/'tests/test_native_ignition_entry.py'),'source_roles':[h.descriptor(R/n) for n in SOURCES],'preparer':h.descriptor(Path(__file__)),'read_only_shared_verifier':h.descriptor(HELPER),'extra_birth_verifier':h.descriptor(EXTRA),'groups':groups,'candidates':candidates,'cohort_counts':cohort_counts,'candidate_count':42,'logical_bytes':sum(c['file']['bytes'] for c in candidates),'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),'ownership_before':owners_before,'ownership_after':owners_after,'extra_births_before':h.descriptor(OUT/'extra-births-before.json'),'extra_births_after':h.descriptor(OUT/'extra-births-after.json'),'protected_q_and_intent':protected_pins,'excluded_pack_bytes_variants_keep':variants,'cleanup_performed':False,'root_action_required':True,'transitive_dependency_review_required_before_unlink':True,'restore_recipe':'Copy the actual indicated existing matching archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. All original run/diagnostic JSON remains in place.','preserve':['all four actual module archive anchors','all neighboring unique synthetic runs, failure/cancellation/claim records and variants','all scientific ancestors/Q/claims/receipts','Full04/06 qualified native fixtures','all canonical/support/active Full08 paths'],'root_preconditions':['exact leaf dependency exclusion bound to this plan','fresh actual native-host open-FD/cwd and old native process-birth checks','rehash actual retained anchors and candidate files before unlink','owned nofollow parent/file identity and metadata guards','leaf-only unlink; no tree deletion; measure actual df before and after'],'apfs_cow_warning':'Some input copies previously shared APFS blocks. Logical/st_blocks sums do not establish exclusive physical savings; retain old proof bytes and record this later intentional retirement separately.'}
+    put(OUT/'plan.json',plan)
+    print(json.dumps({'plan':h.descriptor(OUT/'plan.json'),'candidate_count':42,'logical_bytes':plan['logical_bytes'],'cohort_counts':cohort_counts,'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':main()

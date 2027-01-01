@@ -1,0 +1,92 @@
+import ast
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+
+W=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D=W/'full09-added-metadata-quarantine-02'
+OUT=Path(__file__).parent
+P=W/'full09-added-metadata-quarantine-command-02'
+inputs=[]
+def pin(p):
+    p=Path(p); fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        s=os.fstat(fd); assert stat.S_ISREG(s.st_mode)
+        raw=b''
+        while part:=os.read(fd,65536):raw+=part
+        stable=lambda v:tuple(getattr(v,'st_'+k) for k in ('dev','ino','mode','nlink','uid','gid','size','mtime_ns','ctime_ns'))
+        assert stable(os.fstat(fd))==stable(s)
+    finally:os.close(fd)
+    d={'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()};inputs.append(d)
+    return raw,d
+def read(p):
+    raw,d=pin(p);return json.loads(raw),d
+source,sp=pin(W/'quarantine-proven-added-metadata-03.py');original,oldsp=pin(W/'quarantine-proven-added-metadata-02.py')
+assert sp['sha256']=='6c29526f8310662c3c9b6f5bf1348db7c7e720561afc31b8d3d2159e86445fcc'
+assert oldsp['sha256']=='9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71'
+reverse=source
+substitutions=[(b'full09-retainer-inventory-diagnosis-02/proven-added-metadata.json',b'full09-retainer-inventory-diagnosis-01/proven-added-metadata.json'),(b'00a7f0bef46a8e1f79c67da28c7e9173aa89894d8b42a20efbdbe4ad7c4a8b2b',b'7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e'),(b"OUT = W / 'full09-added-metadata-quarantine-02'",b"OUT = W / 'full09-added-metadata-quarantine-01'"),(b"len(plan['proven_nonmembers']) == 12",b"len(plan['proven_nonmembers']) == 16")]
+for current,prior in substitutions:
+    assert reverse.count(current)==1;reverse=reverse.replace(current,prior)
+assert reverse==original;ast.parse(source)
+plan,pp=read(W/'full09-retainer-inventory-diagnosis-02/proven-added-metadata.json')
+assert pp['sha256']=='00a7f0bef46a8e1f79c67da28c7e9173aa89894d8b42a20efbdbe4ad7c4a8b2b'
+assert plan['proven_nonmember_count']==len(plan['proven_nonmembers'])==12
+user,up=read(W/'full09-added-metadata-user-window-close-01.json')
+assert up['sha256']=='be3e5b9c0857aa4c308054d03c6cd892ca32ae1e29092a4441121afda03865e3'
+assert user['user_answer']=='Окна закрыты; продолжай' and user['user_reported_windows_closed'] is True
+proc,processpin=read(str(P)+'.process.json');stdout,sop=pin(str(P)+'.stdout');stderr,sep=pin(str(P)+'.stderr')
+assert proc['argv']==['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12','-IB',str(W/'quarantine-proven-added-metadata-03.py')]
+assert (proc['raw_wait_status'],proc['returncode'])==(0,0) and not stderr
+assert proc['stdout_sha256']==sop['sha256'] and proc['stderr_sha256']==sep['sha256']
+result,rp=read(D/'result.json');assert json.loads(stdout)==result
+assert result['complete'] and result['quarantined_files']==12 and result['backed_up_bytes']==73776
+assert result['original_run_file_names_restored'] and result['scientific_member_mutations']==result['scientific_payload_bytes_read']==0
+assert result['scientific_payload_rehash_claimed'] is False and result['source_guards_changed'] is False and result['canonical_writes'] is False
+assert result['failed_base_attempt_relabelled'] is False and result['new_qualification_or_science_authority'] is False
+backups,bp=read(D/'backups-and-metadata.json');intent,ip=read(D/'intent.json')
+assert result['backups']==intent['backups']==bp and backups['plan']==pp and backups['scientific_payloads_read']==0
+assert backups['metadata_source']['sha256']=='6d7c008bbfa04935d64753e5cdb14b411b253157864fa3a5e72e62ed99ccda69'
+jraw,jp=pin(D/'journal.jsonl');journal=[json.loads(line) for line in jraw.splitlines()]
+assert len(backups['files'])==12 and len(journal)==24
+current=[]
+for i,(row,selected) in enumerate(zip(backups['files'],plan['proven_nonmembers'],strict=True)):
+    assert row['source']==selected['path'];s=row['current_identity']
+    assert stat.S_ISREG(s['mode']) and s['uid']==os.getuid() and s['nlink']==1
+    assert (s['dev'],s['ino'])==(selected['identity']['dev'],selected['identity']['ino'])
+    assert Path(row['backup']['path'])==D/'payloads'/f'{i:04d}.bin'
+    data,p=pin(row['backup']['path']);assert p==row['backup'] and p['sha256']==row['source_sha256']
+    assert len(data)==s['size']==6148 and data.startswith(b'\x00\x00\x00\x01Bud1')
+    m=row['metadata']['native_fd_metadata'];assert m['uid']==s['uid'] and m['gid']==s['gid'] and m['mode']==stat.S_IMODE(s['mode']) and m['mtime_ns']==s['mtime_ns']
+    for value in m['xattrs_base64'].values():base64.b64decode(value,validate=True)
+    acl=m['acl_external'];assert acl['state'] in ('present','absent-extended-acl')
+    if acl['state']=='present':base64.b64decode(acl['external_base64'],validate=True)
+    else:assert acl['errno']==2 and acl['external_base64'] is None
+    assert journal[2*i]=={'phase':'before_unlink','index':i,'source':row['source'],'identity':s,'backup':row['backup']}
+    assert journal[2*i+1]=={'phase':'after_unlink','index':i,'source':row['source']}
+    observation={'path':row['source'],'time_ns':time.time_ns()}
+    try:
+        now=Path(row['source']).lstat();observation.update({'absent':False,'dev':now.st_dev,'ino':now.st_ino,'mode':now.st_mode})
+    except FileNotFoundError:observation['absent']=True
+    current.append(observation)
+probe,fp=read(D/'open-files.json');fs,fsp=pin(D/'open-files.stdout');fe,fep=pin(D/'open-files.stderr')
+assert probe['returncode']==1 and not fs and not fe
+restored,restoredpin=read(D/'restored-names.json');assert result['restored_names']==restoredpin
+for name,count in {'first-01':52804,'scoped-01':26462,'pareto-01':52807}.items():assert restored[name]=={'expected_files':count,'actual_files':count,'extra':[],'missing':[]}
+report={'schema':'ariadna-added-metadata-quarantine-actual-review-v1','verdict':'PASS_ACTUAL_ADDRESSED_QUARANTINE_ONLY',
+ 'source':sp,'reviewed_original_source':oldsp,'exact_reversible_literal_bindings':4,'plan':pp,'user_confirmation':up,'actual_process':processpin,'actual_result':rp,'backups':bp,'intent':ip,'journal':jp,'restore_table':restoredpin,
+ 'valid_byte_backups':12,'backed_up_bytes':73776,'journal_records':24,'saved_restored_original_file_names':restored,
+ 'saved_candidate_and_backup_probe':{'receipt':fp,'stdout':fsp,'stderr':fep,'returncode':1,'actual_argv_scope_from_authenticated_source_and_rows':'12 candidates and12 backups','preserved_editorial_literal':probe['argv_scope'],'editorial_limit':'The saved text still says16+16 inherited from prior source; actual constructed argv uses the authenticated12-row list.','universal_visibility_claimed':False},
+ 'fresh_exact12_lstat':current,'fresh_absent_count':sum(x['absent'] for x in current),
+ 'scientific_payload_bytes_read':0,'scientific_payload_integrity_replayed':False,'new_whole_namespace_walk':False,
+ 'scientific_member_writes_by_operation':'source addresses only sealed nonmember cache paths; no full scientific content replay claimed',
+ 'owned_index_guard':'actual source guard passed before and after quarantine; no lock release or fresh index replay by this reviewer',
+ 'qualification_or_science_admission_claimed':False,'base_retainer_outcome_observed':False,'quarantine_retainer_or_native_action_by_reviewer':False,'canonical_or_original_writes_by_reviewer':False,
+ 'checked_regular_file_reads':len(inputs),'checked_bytes_including_small_backups':sum(x['bytes'] for x in inputs),'inputs':inputs}
+with (OUT/'report.json').open('x') as f:json.dump(report,f,indent=2,sort_keys=True);f.write('\n')
+r,rd=pin(OUT/'report.json');print(json.dumps({'report':rd,'verdict':report['verdict'],'fresh_absent':report['fresh_absent_count']},sort_keys=True))
+assert all(x['absent'] for x in current),'New cache appeared after saved successful operation'

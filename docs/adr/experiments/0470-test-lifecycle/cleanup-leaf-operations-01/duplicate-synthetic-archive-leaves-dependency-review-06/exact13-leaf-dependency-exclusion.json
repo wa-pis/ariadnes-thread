@@ -1,0 +1,135 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-exclusion-v1",
+  "reviewed": true,
+  "passed": true,
+  "observed_time_ns": 1798800333263630000,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+    "sha256": "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c"
+  },
+  "candidate_count": 13,
+  "candidate_paths": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/test_authority_refusal_precede0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_fully_rehashed_wrong_runt0/wrong-runtime-repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_persisted_recursive_store1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_fully_rehashed_wrong_runt0/wrong-runtime-repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_persisted_recursive_store1/repo/controls.tar.gz"
+  ],
+  "generations": [
+    "ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01",
+    "ci756-runtime-fixture-repair-01/runs/mac-green-01",
+    "ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01"
+  ],
+  "logical_bytes": 7261724847,
+  "mandatory_runtime_or_parent_audit_edge_found": false,
+  "classification": [
+    "D completed native-import-blocked manufactured CI756 fixture input",
+    "E temporary consumer input archive",
+    "F matching retained anchors per separate actual preparer proof"
+  ],
+  "reason": "Exact13 input archives are outside maintained scientific parent namespaces, Q retained/native-part descriptors and Full04/06 qualified fixture roots. Actual wrapper source blocks Tudat/SPICE; three original raw0 streams explicitly attest manufactured_only and native_imports[]. All unique source/raw/JUnit/simulated state remains preserved.",
+  "graph": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/dependency-graph.json",
+    "sha256": "33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482"
+  },
+  "original_wrapper_raw": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-legacy-neighbors-01.process.json",
+      "bytes": 1001,
+      "sha256": "9dcb14c9ac045ac83261a8a183f0980dab44d5606cfd0bfbe9fae153e2e5da67"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-green-01.process.json",
+      "bytes": 1422,
+      "sha256": "05b3c8e1116bf2e6f69b0bf0a83176e33994724cf716789ded4c9bd87762e86f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/mac-v3-multimodule-01.process.json",
+      "bytes": 1578,
+      "sha256": "fd8c78b484b06dc2d435b4559501112898ec161126d48227b69f184488416621"
+    }
+  ],
+  "source_roles": [
+    {
+      "bytes": 1192,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/run-focused.py",
+      "sha256": "846a2a5fb4bdf1a19f46e52edb469cd46a23468ab08dfe4843869bf8c1737f52"
+    },
+    {
+      "bytes": 24256,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_native_ignition_entry.py",
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    {
+      "bytes": 25176,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_native_entry.py",
+      "sha256": "f2d3d42dec94fa268de76933814b916e62551b9a9ca48b8ff718f20c1df25126"
+    },
+    {
+      "bytes": 28208,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py",
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    },
+    {
+      "bytes": 24256,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_native_ignition_entry.py",
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    {
+      "bytes": 25176,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_native_entry.py",
+      "sha256": "f2d3d42dec94fa268de76933814b916e62551b9a9ca48b8ff718f20c1df25126"
+    },
+    {
+      "bytes": 28208,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate/tests/test_e47_validation_entry.py",
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    },
+    {
+      "bytes": 24256,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate-v3/tests/test_native_ignition_entry.py",
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    {
+      "bytes": 24829,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate-v3/tests/test_e47_native_entry.py",
+      "sha256": "df5ec543b10c8100dfe302c672f476e0b39ad0a61ea164467c5769843366f65e"
+    },
+    {
+      "bytes": 28208,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/candidate-v3/tests/test_e47_validation_entry.py",
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    }
+  ],
+  "preserved_anchors": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/ignition-qualified-template0/repo/controls.tar.gz"
+  ],
+  "preserve": [
+    "all three matching original module archives and qualification/fixture descriptors",
+    "all original candidate/candidate-v3 source, baselines, raw receipts/JUnit, simulated runs/claims/failure records",
+    "all scientific parents/Q/grants/permanent claims; Full04/06 native fixtures; active Full08/support/canonical checkout"
+  ],
+  "limits": [
+    "Dependency exclusion only; actual independent backup/leaf equality, current FD/cwd/owner closure and executor guards remain separate root gates.",
+    "Original focused wrapper records do not contain exact native birth fields or whole-source before/after seals. None is invented; current saved PID-absence checks are narrower facts.",
+    "Generic runner02 only admits direct-WORK numerical/continuous roots and therefore refuses this nested CI756 namespace until an explicit reviewed adapter exists.",
+    "No candidate/anchor payload rehash, project/API/native import, cleanup or canonical mutation by reviewer.",
+    "Old self-checks can be rerun only after restoring the exact saved archive bytes; logical duplicate size is not a physical APFS reclaim guarantee."
+  ],
+  "checks_passed": 78,
+  "fresh_small_files_read": 22,
+  "fresh_small_bytes_read": 2987061,
+  "large_payload_reads": 0,
+  "cleanup_executed": false,
+  "scientific_execution_authorized": false
+}

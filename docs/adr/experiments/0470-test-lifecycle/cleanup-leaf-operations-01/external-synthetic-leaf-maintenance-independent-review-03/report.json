@@ -1,0 +1,75 @@
+{
+  "schema": "ariadna-external-synthetic-leaf-runner-source-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "independent": true,
+  "scope": "explicit03 nested-root/absence-only/historical-witness source diff and actual19 saved tiny tests; no runner main or project API execution",
+  "runner": {
+    "bytes": 28460,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+    "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+  },
+  "tests": {
+    "bytes": 30946,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/test-guards.py",
+    "sha256": "f51d629a0a770acec9292dae95d68361e67f0b2bb8da81877e65c388ada50ecb"
+  },
+  "actual_unit_process": {
+    "bytes": 656,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/unit-run-03.process.json",
+    "sha256": "6ff7db75a96c9ff2f7cf92a4d933179f45bdf4d9ceb07dbd85595c0187874d45"
+  },
+  "actual_tests": 19,
+  "actual_elapsed_s": 9.883633167017251,
+  "unchanged_original_functions": [
+    "require",
+    "digest",
+    "utilities",
+    "path_value",
+    "pin",
+    "load",
+    "descriptor",
+    "put",
+    "birth",
+    "overlap",
+    "parent_identity",
+    "append",
+    "available",
+    "run",
+    "main"
+  ],
+  "changed_original_functions": [
+    "ownership",
+    "bind_existing",
+    "static_contract"
+  ],
+  "new_functions": [
+    "generation_scope",
+    "historical_witness"
+  ],
+  "actual_metadata_only_plan_shapes": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+      "bytes": 56076,
+      "sha256": "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+      "bytes": 67396,
+      "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+    }
+  ],
+  "checks_passed": 100,
+  "fresh_small_files_read": 26,
+  "fresh_small_bytes_read": 361720,
+  "large_payload_reads": 0,
+  "qualification_authority": false,
+  "cleanup_executed": false,
+  "limits": [
+    "New root variants are explicit CI756/mac or continuous cold/focused containers; no arbitrary WORK or E46 science/qualification root is admitted.",
+    "Unknown original birth/terminal is never invented: actual ESRCH is required and any live/reused PID is refused on that branch.",
+    "Original raw source/semantic plan/actual admission/recovery/retained mapping and <=300s protection remain independent real-operation gates.",
+    "Original03 attempt01 metadata-shape failures and attempt02 pre-null source/raw are retained, not relabelled as final19 pass.",
+    "No Full08 qualification or actual future cleanup authority follows from this source-only report."
+  ]
+}

@@ -1,0 +1,225 @@
+"""Bounded read-only payload verification and compact overlay backup, no cleanup."""
+import base64
+import ctypes
+import hashlib
+import json
+import os
+import stat
+import time
+import zipfile
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+GENS = ('numerical-ci-qualification-20261230-03', 'numerical-ci-qualification-20261231-05')
+SOURCE_SHA = '042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5'
+TEST = 'test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation'
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        while chunk := f.read(4 * 1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    s = path.lstat()
+    assert stat.S_ISREG(s.st_mode) and not path.is_symlink()
+    return {'path': str(path), 'bytes': s.st_size, 'sha256': digest(path)}
+
+
+def put(path, data):
+    with path.open('xb') as f:
+        f.write((json.dumps(data, sort_keys=True, indent=2) + '\n').encode())
+
+
+def basic(path):
+    s = path.lstat()
+    assert not stat.S_ISLNK(s.st_mode)
+    return {'device': s.st_dev, 'inode': s.st_ino, 'mode': stat.S_IMODE(s.st_mode),
+            'mtime_ns': s.st_mtime_ns, 'bytes': s.st_size, 'nlink': s.st_nlink,
+            'flags': s.st_flags, 'allocated_bytes_st_blocks': s.st_blocks * 512,
+            'kind': 'file' if stat.S_ISREG(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'REFUSE'}
+
+
+def xattrs(path):
+    lib = ctypes.CDLL(None, use_errno=True)
+    listing = lib.listxattr
+    listing.argtypes = [ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+    listing.restype = ctypes.c_ssize_t
+    getting = lib.getxattr
+    getting.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+    getting.restype = ctypes.c_ssize_t
+    raw = os.fsencode(path)
+    n = listing(raw, None, 0, 1)
+    if n < 0:
+        raise OSError(ctypes.get_errno(), str(path))
+    buf = ctypes.create_string_buffer(n)
+    assert listing(raw, buf, n, 1) == n
+    result = {}
+    for name in buf.raw.split(b'\0'):
+        if not name:
+            continue
+        size = getting(raw, name, None, 0, 0, 1)
+        if size < 0:
+            raise OSError(ctypes.get_errno(), str(path))
+        value = ctypes.create_string_buffer(size)
+        assert getting(raw, name, value, size, 0, 1) == size
+        result[os.fsdecode(name)] = base64.b64encode(value.raw).decode()
+    return result
+
+
+def inventory(root):
+    result = {}; pending = [root]
+    while pending:
+        p = pending.pop()
+        m = basic(p)
+        assert m['kind'] != 'REFUSE' and m['device'] == basic(root)['device']
+        rel = p.relative_to(root).as_posix()
+        m['xattrs_base64'] = xattrs(p)
+        if m['kind'] == 'directory':
+            with os.scandir(p) as scan:
+                pending.extend(Path(e.path) for e in scan)
+        else:
+            assert m['nlink'] == 1
+            m['sha256'] = digest(p)
+            assert basic(p) == {k: v for k, v in m.items() if k not in ('sha256', 'xattrs_base64')}, p
+        result[rel] = m
+    return result
+
+
+def fd_records(path):
+    proc = {}; rec = None; result = []
+    for line in path.read_text(errors='replace').splitlines():
+        if not line:
+            continue
+        key, value = line[0], line[1:]
+        if key == 'p':
+            proc = {'pid': int(value)}; rec = None
+        elif key == 'c':
+            proc['command'] = value
+        elif key == 'f':
+            rec = dict(proc, fd=value); result.append(rec)
+        elif rec is not None:
+            rec[key] = value
+    return result
+
+
+def main():
+    start = time.time_ns()
+    source = R / 'tests/test_e46_entry.py'
+    assert digest(source) == SOURCE_SHA
+    failures = read(B / 'full05-failure-independent-review-01/report.json')
+    assert all(TEST not in row['nodeid'] for key in ('failure_node_map', 'error_node_map') for row in failures[key])
+    oldfd = B / 'disk-audit-20270101-system-01/visible-open-files-01.stdout'
+    fds = fd_records(oldfd)
+    scan_rows = {x['path']: x for x in map(json.loads, (OUT / 'directories.jsonl').open())}
+    archive_path = OUT / 'cold-preflight-exact-recovery-overlays-02.zip'
+    groups = []; candidates = []; copies = []
+    with zipfile.ZipFile(archive_path, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for gen in GENS:
+            root = B / gen
+            before = read(root / 'before.json')
+            assert before['files']['tests/test_e46_entry.py']['sha256'] == SOURCE_SHA
+            result = read(root / 'result.json'); completion = read(root / 'owner-completion.json')
+            assert result['exit_code'] == 2 and result['raw_wait_status'] == 512 and result['success'] is False
+            assert completion['power_assertion_released'] is True and completion['cancelled'] is False
+            temporary = root / 'pytest/pytest-of-agrudin/pytest-0'
+            anchor = temporary / 'continuation-qualified-template0/repo'
+            ai = inventory(anchor)
+            aq = read(anchor / 'qualification.json')
+            for name in ('controlled_evidence', 'dynamic_controlled_evidence'):
+                for part in aq[name]['parts']:
+                    assert ai[part['path']]['sha256'] == part['sha256'] and ai[part['path']]['bytes'] == part['bytes']
+            groups.append({'generation': gen, 'anchor_keep': str(anchor), 'anchor_inventory': ai,
+                           'terminal_completed_time_ns': completion['completed_time_ns'],
+                           'lifecycle_keep': [desc(root / x) for x in ('before.json', 'after.json', 'result.json', 'owner-completion.json', 'native-owner-terminal.json')]})
+            for index in range(13):
+                parent = temporary / f'test_actual_cold_preflight_rej{index}'
+                repo = parent / 'repo'
+                assert (parent / 'cold.py').is_file() and not (parent / 'preflight.json').exists()
+                ri = inventory(repo)
+                q = read(repo / 'qualification.json')
+                for name in ('controlled_evidence', 'dynamic_controlled_evidence'):
+                    assert q[name]['parts'] == aq[name]['parts']
+                missing = sorted(set(ai) - set(ri)); surplus = sorted(set(ri) - set(ai)); different = []
+                for rel, m in ri.items():
+                    if m['kind'] != 'file':
+                        continue
+                    a = ai.get(rel)
+                    if a is None or a['kind'] != 'file' or a['bytes'] != m['bytes'] or a['sha256'] != m['sha256']:
+                        assert rel not in {part['path'] for name in ('controlled_evidence', 'dynamic_controlled_evidence') for part in aq[name]['parts']}, (repo, rel, 'qualified artificial archive differs from preserved template')
+                        different.append(rel)
+                        member = f'{gen}/{parent.name}/{rel}'
+                        z.write(repo / rel, member)
+                        copies.append({'member': member, 'source': str(repo / rel), 'bytes': m['bytes'], 'sha256': m['sha256']})
+                    elif a['inode'] == m['inode']:
+                        raise AssertionError(('consumer shares template inode', repo, rel))
+                identities = {(m['device'], m['inode']) for m in ri.values()}
+                matches = []
+                for f in fds:
+                    name = f.get('n', ''); ident = None
+                    try:
+                        ident = (int(f['D'], 16), int(f['i']))
+                    except (KeyError, ValueError):
+                        pass
+                    if name == str(repo) or name.startswith(str(repo) + '/') or ident in identities:
+                        matches.append(f)
+                assert not matches, (repo, matches)
+                candidates.append({'path': str(repo), 'generation': gen, 'case_index': index,
+                                   'root_identity': ri['.'], 'inventory': ri,
+                                   'anchor_keep': str(anchor), 'missing_from_template': missing,
+                                   'surplus_to_template': surplus, 'different_file_overlay_members': different,
+                                   'unchanged_file_count': sum(m['kind'] == 'file' for m in ri.values()) - len(different),
+                                   'scan': scan_rows[str(repo)], 'parent_wrapper_keep': desc(parent / 'cold.py'),
+                                   'visible_open_fd_matches': matches})
+                print(json.dumps({'verified_case': str(repo), 'files': sum(m['kind'] == 'file' for m in ri.values()), 'different_files': different, 'missing': missing, 'surplus': surplus}), flush=True)
+        # Replay every preserved differing file directly from the saved compact archive.
+    with zipfile.ZipFile(archive_path) as z:
+        assert len(z.infolist()) == len(copies)
+        for copy in copies:
+            data = z.read(copy['member'])
+            assert len(data) == copy['bytes'] and hashlib.sha256(data).hexdigest() == copy['sha256']
+    # Source and all template/consumer file metadata must remain unchanged after read-only hashing.
+    for group in groups:
+        for rel, m in group['anchor_inventory'].items():
+            assert basic(Path(group['anchor_keep']) / rel) == {k: v for k, v in m.items() if k not in ('sha256', 'xattrs_base64')}
+    for c in candidates:
+        for rel, m in c['inventory'].items():
+            assert basic(Path(c['path']) / rel) == {k: v for k, v in m.items() if k not in ('sha256', 'xattrs_base64')}
+    protected = [R / 'docs/adr/experiments/0465-qualification.json', R / 'docs/adr/experiments/0467-base-qualification.json', R / 'docs/adr/experiments/0467-qualification.json', B / 'numerical-ci-qualification-20270101-07/intent.json']
+    for p in protected:
+        text = p.read_text()
+        assert all(c['path'] not in text for c in candidates)
+    assert digest(source) == SOURCE_SHA
+    report = {'schema': 'ariadna-exact-closed-artificial-consumer-recovery-plan-v1',
+              'started_at_ns': start, 'finished_at_ns': time.time_ns(), 'cleanup_performed': False,
+              'source': desc(source), 'source_same_as_both_frozen_before': True,
+              'full05_candidates_not_in_any80_failures_errors': True, 'full03_sole_failure_other_watchdog': True,
+              'groups': groups, 'candidates': candidates, 'candidate_count': len(candidates),
+              'overlays': desc(archive_path), 'overlay_members': copies,
+              'exact_all_file_byte_comparison_to_actual_preserved_templates': True,
+              'all_different_surplus_file_bytes_saved_and_replayed': True,
+              'namespace_missing_surplus_and_all_file_directory_metadata_recorded': True,
+              'logical_bytes': sum(x['scan']['logical_bytes'] for x in candidates),
+              'st_blocks_bytes_upper_bound_not_reclaim_guarantee': sum(x['scan']['allocated_bytes_st_blocks'] for x in candidates),
+              'guaranteed_reclaim_bytes': 0,
+              'visible_fd_snapshot': desc(oldfd), 'visible_fd_matches': [],
+              'fd_limit': 'Snapshot predates byte proof; refresh visible global FD/cwd snapshot and original Full03/05 exact process births before cleanup; no privileged visibility completeness claim',
+              'protected_q_intent_no_candidate_reference': [desc(p) for p in protected],
+              'root_action_preconditions': ['fresh visible-FD/cwd and exact old-owner birth absence', 'all root inode/path regular and symlink guards/current per-file fingerprint equality', 'preserve both exact live template inventories and recovery overlay archive+this plan', 'delete only enumerated repo roots, never parent wrappers/logs/templates/failed diagnostics', 'measure native host df before and after bounded root-owned cleanup'],
+              'restore_recipe': 'Copy generation-specific preserved template to the original repo path with independent inodes, remove recorded missing_from_template paths, add surplus members, overwrite different files from verified overlays, restore recorded modes/mtime/xattrs and directories; rehash against full candidate inventory',
+              'excluded': ['all successful Full04/06 native fixture roots', 'already-COW 27 archive leaves', 'all science/recovery/custody/claims/canonical paths', 'Full02 closure-unknown roots', 'all generation root receipts/logs/failure diagnostics and template roots']}
+    put(OUT / 'cold-preflight-exact-cleanup-plan-02.json', report)
+    print(json.dumps({'final_report': desc(OUT / 'cold-preflight-exact-cleanup-plan-02.json'), 'overlays': desc(archive_path), 'candidate_count': len(candidates), 'logical_bytes': report['logical_bytes'], 'st_blocks_bytes': report['st_blocks_bytes_upper_bound_not_reclaim_guarantee'], 'cleanup_performed': False}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

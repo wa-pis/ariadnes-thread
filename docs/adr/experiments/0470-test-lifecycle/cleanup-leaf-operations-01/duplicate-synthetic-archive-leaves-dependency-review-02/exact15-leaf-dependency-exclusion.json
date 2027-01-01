@@ -1,0 +1,76 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-exclusion-v1",
+  "reviewed": true,
+  "passed": true,
+  "observed_time_ns": 1798798970868931000,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+    "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60"
+  },
+  "candidate_count": 15,
+  "candidate_paths": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz"
+  ],
+  "generations": [
+    "numerical-ci-qualification-20261230-02",
+    "continuous-qualification-20261230",
+    "continuous-qualification-20261230-retry01",
+    "numerical-ci-qualification-20261230-03",
+    "numerical-ci-qualification-20261231-05"
+  ],
+  "logical_bytes": 7800330060,
+  "mandatory_runtime_or_parent_audit_edge_found": false,
+  "classification": [
+    "D synthetic completed artificial entry/audit refusal fixture",
+    "E temporary consumer input archive",
+    "F anchor-identical saved payload per separate actual preparer proof"
+  ],
+  "reason": "Exact archive leaves are outside maintained original scientific-parent namespaces, Q retained/native-part descriptors and Full04/06 qualified fixture roots. complete_entry and both audit refusal tests use cold_wrapper artificial=True, preserving manufactured run/assertion evidence without real native observations. No loader opens these exact controls archive leaves for current scientific continuation or historical parent audit.",
+  "source_evidence": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e46_entry.py",
+      "sha256": "042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5",
+      "lines": [
+        "362-381 artificial module-scoped complete_entry",
+        "384-407 explicit synthetic run/no observations/no physical validation",
+        "464-489 artificial audit-refusal clones"
+      ]
+    }
+  ],
+  "graph": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/dependency-graph.json",
+    "sha256": "33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482"
+  },
+  "protected_fixture_roots": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/pytest/pytest-of-agrudin/pytest-5/test_frozen_ignition_clock_ori0",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04/pytest/pytest-of-agrudin/pytest-5/test_dynamic_native_prefix_ori0",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/pytest/pytest-of-agrudin/pytest-5/test_frozen_ignition_clock_ori0",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/pytest/pytest-of-agrudin/pytest-5/test_dynamic_native_prefix_ori0"
+  ],
+  "preserve": [
+    "All manufactured run JSON/events/process/claims and neighboring cold/log/audit evidence in these fixture directories",
+    "Five actual generation-specific matching template anchors and their metadata/qualification descriptors",
+    "All original scientific runs, checked-parent receipts/source snapshots, canonical Q retained inputs/native parts, permanent claims and active Full08/support"
+  ],
+  "limits": [
+    "Dependency exclusion only; actual anchor equality/recovery/closed birth and open-FD checks/leaf-only executor remain separate root gates.",
+    "No candidate/anchor payload rehash, helper main, scientific/API/native execution, cleanup or canonical mutation by reviewer.",
+    "Completed empirical CoW/old fixture receipts remain historical facts; any subsequent leaf removal must have an explicit saved transition, not a claim old storage identities remain current."
+  ],
+  "cleanup_executed": false,
+  "scientific_execution_authorized": false
+}

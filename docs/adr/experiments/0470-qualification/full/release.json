@@ -1,0 +1,78 @@
+{
+  "admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/live-admission.json",
+    "sha256": "8f10c807347610ac0b873fbfe7b136ef55288a91d0fec4211e948a16e01b38d0"
+  },
+  "identities": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/supervisor/plan.json"
+      ],
+      "birth": [
+        1798813673,
+        939983
+      ],
+      "coalitions": [
+        115080,
+        115081
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 76304,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "76304"
+      ],
+      "birth": [
+        1798813674,
+        68219
+      ],
+      "coalitions": [
+        115082,
+        115083
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 76309,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+        "worker",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/intent.json",
+        "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7"
+      ],
+      "birth": [
+        1798813674,
+        27724
+      ],
+      "coalitions": [
+        115080,
+        115081
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 76306,
+      "ppid": 76304
+    }
+  },
+  "intent_sha256": "f3277dd969aca3668e344660d19e740910c8f092af2747bc7d6027cd97db1bc7",
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/supervisor/plan.json",
+    "sha256": "28ebe13946a00cb2f2f9630165a80d0efb5fcbc7599e199883849b74ff6fc46c"
+  },
+  "power_assertions": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09/power-assertions-start.stdout",
+    "sha256": "86ba72dda5c283d71f07117b054e1bacd13b7f5df7c2a0cd02e8de4998965674"
+  },
+  "schema": "ariadna-finite-owner-work-release-v1",
+  "time_ns": 1798813674163152000
+}

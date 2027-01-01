@@ -1,0 +1,54 @@
+{
+  "after_ownership": {
+    "bytes": 1576,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/after-ownership.json",
+    "sha256": "ebff5b10a5ac83a61cbd08a99419f84fd83526f4160266b8a36ecbd9bde6ed54"
+  },
+  "binding": {
+    "bytes": 27361,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission15.json",
+    "sha256": "682f1cfc36bee975030ca02fe3cfdc2d7ccce00f55a2b4af3cb16799900b0b0f"
+  },
+  "capacity_scope": "observed native df; concurrent APFS/host activity; no exclusive reclaim guarantee",
+  "cleanup_performed": true,
+  "df_after_available_bytes": 90473713664,
+  "df_after_raw": {
+    "bytes": 533,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01/df-after.process.json",
+    "sha256": "f0799da10311890a87028395f5d1aafb19a99188305c7c02ecae7383c56cc0db"
+  },
+  "df_before_available_bytes": 82134683648,
+  "logical_bytes_unlinked": 8341259535,
+  "no_automatic_retry": true,
+  "plan": {
+    "bytes": 67396,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+    "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+  },
+  "qualification_authority": false,
+  "removed": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/controls.tar.gz"
+  ],
+  "removed_count": 15,
+  "review": {
+    "bytes": 8872,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+    "sha256": "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa"
+  },
+  "schema": "ariadna-external-synthetic-leaf-result-v1",
+  "success": true
+}

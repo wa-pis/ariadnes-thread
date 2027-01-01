@@ -1,0 +1,161 @@
+"""Read Full08 failure; prove only a new isolated temporary Git index lock."""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+F = B / 'numerical-ci-qualification-20270101-08'
+OUT = Path(__file__).parent
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def pin(path):
+    raw = path.read_bytes()
+    return {'path': str(path), 'bytes': len(raw), 'sha256': sha(raw)}
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+before = json.loads((F / 'before.json').read_bytes())
+after = json.loads((F / 'after.json').read_bytes())
+result = json.loads((F / 'result.json').read_bytes())
+changed = [key for key in sorted(set(before) | set(after)) if before.get(key) != after.get(key)]
+need(changed == ['index_sha256'], 'unexpected additional frozen delta')
+need(result['success'] is False and result['frozen_checkout'] is False
+     and result['diagnostic_lifecycle_frozen'] is True and result['raw_wait_status'] == result['exit_code'] == 0,
+     'actual strict failure semantics differ')
+index = R / '.git/index'
+st = index.stat()
+raw = index.read_bytes()
+need(sha(raw) == after['index_sha256'], 'current index differs from actual after')
+need(raw[:4] == b'DIRC' and hashlib.sha1(raw[:-20]).digest() == raw[-20:], 'current index format/checksum differs')
+helper = R / 'scripts/e47_qualification_owner.py'
+retainer = F / 'retain-e47.py'
+launcher = B / 'full08-support-preparation-01/bound-01/full-launch.py'
+htext, rtext, ltext = helper.read_text(), retainer.read_text(), launcher.read_text()
+need('frozen = before == after' in htext and 'frozen if intent["mode"] == "full" else diagnostic_frozen' in htext,
+     'maintained exact snapshot gate differs')
+need('GIT_OPTIONAL_LOCKS="0"' in htext and "GIT_OPTIONAL_LOCKS='0'" in rtext,
+     'maintained read-only Git environment differs')
+need("assert sha(index) == before['index_sha256']" in rtext
+     and "assert before == after and result['frozen_checkout'] is True" in rtext,
+     'retainer raw-index/result refusal gate differs')
+comparison = {
+    'schema': 'ariadna-full08-frozen-index-independent-diff-v1',
+    'inputs': [pin(F / n) for n in ('before.json', 'after.json', 'result.json')],
+    'strict_qualification_failed': True, 'test_process_raw0': True,
+    'exact_changed_top_level_fields': changed,
+    'raw_index_before_sha256': before['index_sha256'], 'raw_index_after_sha256': after['index_sha256'],
+    'unchanged': {'worktree_files': len(before['files']), 'source_files': len(before['sources']),
+                  'permanent_claims': len(before['permanent_claims']), 'external_pins': len(before['external_pins']),
+                  'head': before['head'], 'status_bytes': len(bytes.fromhex(before['status_hex'])),
+                  'status_sha256': sha(bytes.fromhex(before['status_hex'])),
+                  'semantic_index_bytes': len(bytes.fromhex(before['semantic_index_hex'])),
+                  'semantic_index_sha256': sha(bytes.fromhex(before['semantic_index_hex'])),
+                  'owner_and_scientific_runtime': True},
+    'current_raw_index': {'path': str(index), 'bytes': len(raw), 'sha256': sha(raw),
+                          'version': int.from_bytes(raw[4:8], 'big'), 'entry_count': int.from_bytes(raw[8:12], 'big'),
+                          'mtime_ns': st.st_mtime_ns, 'ctime_ns': st.st_ctime_ns,
+                          'mtime_utc': datetime.datetime.fromtimestamp(st.st_mtime_ns / 1e9, datetime.timezone.utc).isoformat()},
+    'source_evidence': [dict(pin(helper), lines='169-235 Git optional-locks0 snapshot;1211-1245 strict result gate'),
+                        dict(pin(retainer), lines='125-145 raw/semantic index and whole tree gate;550 strict full pass;641 final frozen check'),
+                        dict(pin(launcher), lines='80-81 maintained read-only HEAD/status; no canonical index-writing command')],
+    'cause_limits': 'No exact BEFORE raw index bytes are available. The changed index subtype, flags/extensions/stat-cache differences and writer are unknown. Equal ls-files -s/status/tree does not prove only cache metadata changed.',
+    'corrective_boundary': 'Preserve Full08 failed result and all passed tests as history. No base Q from it. Keep strict raw index equality; a future fresh full needs protection against cooperative Git index refresh/writes and a new genuine successful terminal/retainer.',
+    'canonical_writes': False, 'helper_or_new_full_executed': False,
+}
+(OUT / 'comparison.json').write_text(json.dumps(comparison, indent=2) + '\n')
+
+# Only this new synthetic repository is initialized/mutated. Never run Git in R.
+tiny = OUT / 'tiny-repo'
+need(not tiny.exists(), 'tiny proof directory already exists')
+tiny.mkdir()
+env = dict(os.environ, GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, LC_ALL='C')
+events = []
+
+
+def git(*args, optional=None, success=True):
+    use_env = dict(env)
+    if optional is not None:
+        use_env['GIT_OPTIONAL_LOCKS'] = optional
+    else:
+        use_env.pop('GIT_OPTIONAL_LOCKS', None)
+    argv = ['/usr/bin/git', '-c', 'init.templateDir=', '-c', 'core.hooksPath=/dev/null',
+            '-c', 'commit.gpgsign=false', '-c', 'user.name=Tiny Proof',
+            '-c', 'user.email=tiny-proof@example.invalid', '-C', str(tiny), *args]
+    p = subprocess.run(argv, env=use_env, capture_output=True, check=False)
+    events.append({'argv': argv, 'optional_locks': optional, 'returncode': p.returncode,
+                   'stdout': p.stdout.decode(), 'stderr': p.stderr.decode()})
+    need((p.returncode == 0) is success, 'tiny Git status differs: ' + repr(args))
+    return p
+
+
+git('init', '-q')
+data = tiny / 'data.txt'
+data.write_bytes(b'manufactured tiny data, no scientific inputs\n')
+git('add', '--', 'data.txt')
+git('commit', '-q', '-m', 'manufactured tiny baseline')
+ti = tiny / '.git/index'
+original = ti.read_bytes()
+semantic = git('ls-files', '-s', '-z', optional='0').stdout
+s = data.stat()
+os.utime(data, ns=(s.st_atime_ns, s.st_mtime_ns + 2_000_000_000))
+gitdir_fd = os.open(tiny / '.git', os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+lock_fd = os.open('index.lock', os.O_RDWR | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600, dir_fd=gitdir_fd)
+owner = os.fstat(lock_fd)
+token = b'owned synthetic index lock, never an index replacement\n'
+os.write(lock_fd, token)
+os.fsync(lock_fd)
+lock_duplicate_refused = False
+try:
+    try:
+        duplicate = os.open('index.lock', os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600, dir_fd=gitdir_fd)
+    except FileExistsError:
+        lock_duplicate_refused = True
+    else:
+        os.close(duplicate)
+    need(lock_duplicate_refused, 'exclusive ownership not enforced')
+    need(git('status', '--porcelain=v1', '--untracked-files=all', optional=None).stdout == b'', 'optional status changed checkout')
+    need(git('status', '--porcelain=v1', '--untracked-files=all', optional='0').stdout == b'', 'maintained status read failed')
+    need(git('ls-files', '-s', '-z', optional='0').stdout == semantic, 'maintained semantic read failed')
+    need(git('ls-files', '--cached', '--others', '--exclude-standard', '-z', optional='0').stdout == b'data.txt\0', 'index.lock entered snapshot file inventory')
+    for args in (('update-index', '--refresh'), ('add', '--', 'data.txt')):
+        denied = git(*args, success=False)
+        need(b'index.lock' in denied.stderr and b'File exists' in denied.stderr, 'explicit writer refusal reason differs')
+    need(ti.read_bytes() == original, 'raw tiny index changed despite cooperative lock')
+    held = os.stat('index.lock', dir_fd=gitdir_fd, follow_symlinks=False)
+    need((held.st_dev, held.st_ino) == (owner.st_dev, owner.st_ino), 'owned lock path changed')
+    os.lseek(lock_fd, 0, os.SEEK_SET)
+    need(os.read(lock_fd, 4096) == token, 'owned lock bytes changed')
+finally:
+    held = os.stat('index.lock', dir_fd=gitdir_fd, follow_symlinks=False)
+    need((held.st_dev, held.st_ino) == (owner.st_dev, owner.st_ino), 'refuse foreign lock cleanup')
+    os.unlink('index.lock', dir_fd=gitdir_fd)
+    os.fsync(gitdir_fd)
+    os.close(lock_fd)
+    os.close(gitdir_fd)
+git('update-index', '--refresh')
+need(ti.read_bytes() != original and git('ls-files', '-s', '-z', optional='0').stdout == semantic,
+     'tiny unlocked refresh did not demonstrate raw-only index mutation')
+proof = {'schema': 'ariadna-exclusive-project-index-lock-tiny-proof-v1', 'tiny_actual_passed': True,
+         'tiny_repository': str(tiny), 'events': events, 'exclusive_lock_ownership_proved': lock_duplicate_refused,
+         'plain_optional_status_and_maintained_reads_succeeded': True, 'explicit_git_writers_refused': True,
+         'lock_excluded_from_git_snapshot_inventory': True, 'raw_index_unchanged_while_owned': True,
+         'unlocked_refresh_changed_raw_index_with_same_semantics': True,
+         'own_tiny_lock_released_by_exact_inode': True, 'real_project_index_lock_created': False,
+         'source_coupling': 'Maintained snapshot and retainer use read-only Git calls with GIT_OPTIONAL_LOCKS=0. Existing launcher/retainer have no canonical Git add/commit/update-index call before final frozen check. A cooperating project-scoped index.lock does not enter git-ls-files inventory/source184 and preserves the strict raw-index gate.',
+         'operational_limits': ['Git lock is cooperative, not filesystem immutability: direct writes/removal/renames or noncooperating software can bypass it; unchanged raw index and all other gates remain mandatory.', 'Acquire a fresh real-project lock exclusively only after root authorization, retain exact fd/dev/inode/content/birth ownership and durable raw records; refuse any preexisting lock and never overwrite it.', 'Hold continuously from before actual freeze through full terminal and genuine base-retainer final frozen check. Keep arbitrary canonical/index/staging mutations forbidden; do not unlock early for commits.', 'Release only the exact owned inode after the last gate or explicit safely verified failure cleanup. A crash/stale lock needs reviewed recovery; no automatic deletion/replace/retry.', 'This tiny Git proof is no authority to relabel Full08, change gates, claim a new Q or skip a fresh genuine full qualification.'],
+         'canonical_writes': False}
+(OUT / 'tiny-proof.json').write_text(json.dumps(proof, indent=2) + '\n')
+print(json.dumps({'comparison': pin(OUT / 'comparison.json'), 'tiny_proof': pin(OUT / 'tiny-proof.json'),
+                  'real_project_lock_created': False, 'strict_full08_failure_preserved': True}))

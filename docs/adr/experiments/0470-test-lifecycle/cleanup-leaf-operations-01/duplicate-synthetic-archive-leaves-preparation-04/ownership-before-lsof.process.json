@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/usr/sbin/lsof",
+    "-nP",
+    "-FpcftDins"
+  ],
+  "cpu_s_host_recorder": 0.141779,
+  "elapsed_s": 0.14411158399889246,
+  "maxrss_bytes_host_recorder": 11583488,
+  "pid": 50442,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5575f7263874293483ec7c43871c1f1b54d1f3c4dfd9b8da12bf92e950b64722"
+}

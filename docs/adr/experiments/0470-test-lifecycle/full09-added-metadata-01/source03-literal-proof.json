@@ -1,0 +1,41 @@
+{
+  "ast_parse_only": true,
+  "exact_four_literal_changes": [
+    {
+      "new": "full09-retainer-inventory-diagnosis-02/proven-added-metadata.json",
+      "old": "full09-retainer-inventory-diagnosis-01/proven-added-metadata.json"
+    },
+    {
+      "new": "00a7f0bef46a8e1f79c67da28c7e9173aa89894d8b42a20efbdbe4ad7c4a8b2b",
+      "old": "7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e"
+    },
+    {
+      "new": "full09-added-metadata-quarantine-02",
+      "old": "full09-added-metadata-quarantine-01"
+    },
+    {
+      "new": "len(plan['proven_nonmembers']) == 12",
+      "old": "len(plan['proven_nonmembers']) == 16"
+    }
+  ],
+  "exact_reverse_bytes": true,
+  "inherited_editorial_16_vs_actual_12": {
+    "actual_quarantine02_metadata_rows": 12,
+    "actual_source03_admission_count": 12,
+    "docstring": "Quarantine only the 16 independently proven additions; preserve scientific members.",
+    "explanation": "The two inherited editorial literals were not changed. The actual admitted list and constructed native argv use the authenticated 12 rows, not 16.",
+    "saved_open_files_argv_scope": "the exact 16 candidates and 16 extant backups"
+  },
+  "schema": "ariadna-actual-quarantine-source-literal-proof-v1",
+  "source02": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+    "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+  },
+  "source03": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-03.py",
+    "sha256": "6c29526f8310662c3c9b6f5bf1348db7c7e720561afc31b8d3d2159e86445fcc"
+  },
+  "source_executed_or_imported": false
+}

@@ -1,0 +1,30 @@
+{
+  "actual_read_only_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/prepare-01.process.json",
+    "sha256": "fbf5f3603f9da33cf81f29f5f80c674c2e0595e9419c2863e4b30f3092d40e10"
+  },
+  "candidate_count": 38,
+  "cleanup_performed": false,
+  "independent_dependency_exclusion": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/exact38-e46-leaf-dependency-exclusion.json",
+    "sha256": "9e64a0603cc4411846d3c9aaea467c69b84e3df7d70e7f9a2d2456aa22d15790"
+  },
+  "logical_bytes": 19903744462,
+  "original_pending_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/delivery.pending.json",
+    "sha256": "72d0474313272c5cc178e82027609548f08490ceeaecf615b035961bfad8f2a5"
+  },
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+    "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+  },
+  "prepared_time_ns": 1798801791755696000,
+  "remaining_gates": [
+    "explicit source04 admission for authentic E46 old schema",
+    "root-reviewed actual active-data protection and admission",
+    "fresh root-owned execution guards"
+  ],
+  "root_execution_required": true,
+  "schema": "ariadna-exact-synthetic-archive-leaf-bound-delivery-v1",
+  "scope": "Adds only an actual bound dependency descriptor; original pending delivery and every member remain unchanged. No deletion, publication or scientific authority."
+}

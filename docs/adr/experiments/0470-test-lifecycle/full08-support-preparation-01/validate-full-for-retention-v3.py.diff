@@ -1,0 +1,11 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py
+@@ -14,7 +14,7 @@
+ EXPECTED_WORKFLOW = '4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae'
+ assert len(sys.argv) == 4 and re.fullmatch('[0-9a-f]{64}', sys.argv[1])
+ assert all(value and not Path(value).is_absolute() and '..' not in Path(value).parts for value in sys.argv[2:])
+-assert sys.argv[2:] == ['docs/adr/experiments/0469-qualification', 'docs/adr/experiments/0469-base-qualification.json']
++assert sys.argv[2:] == ['docs/adr/experiments/0470-qualification', 'docs/adr/experiments/0470-base-qualification.json']
+ assert sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.optimize
+ assert sys.version_info[:3] == (3, 12, 14)
+ 

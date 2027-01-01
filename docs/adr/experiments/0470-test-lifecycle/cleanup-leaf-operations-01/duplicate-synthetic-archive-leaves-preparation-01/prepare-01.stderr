@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare.py", line 208, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare.py", line 161, in main
+    before_owner=owner_check('ownership-before',provisional)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare.py", line 148, in owner_check
+    text,psreceipt=raw(label+'-known-pids',['/bin/ps','-p',','.join(map(str,KNOWN)),'-o','pid=,lstart=,comm='],(1,))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare.py", line 125, in raw
+    require(receipt['argv']==argv and receipt['returncode'] in allowed, f'command refused {label}')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare.py", line 25, in require
+    raise RuntimeError(message)
+RuntimeError: command refused ownership-before-known-pids

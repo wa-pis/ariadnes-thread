@@ -1,0 +1,93 @@
+"""Prepare only external copies of the bounded artificial-consumer lifetime fix."""
+import ast
+import difflib
+import hashlib
+import json
+from pathlib import Path
+
+R = Path('/Users/agrudin/dev/my/ariadna')
+O = Path('/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01')
+O.mkdir()
+original = O / 'original'
+proposed = O / 'proposed'
+original.mkdir()
+proposed.mkdir()
+names = ('tests/immutable_test_template.py', 'tests/conftest.py')
+for name in names:
+    for base in (original, proposed):
+        (base / name).parent.mkdir(parents=True, exist_ok=True)
+        (base / name).write_bytes((R / name).read_bytes())
+
+helper = (proposed / names[0]).read_text()
+helper = helper.replace('_CLONE_MIN_BYTES = 8 * 1024 * 1024\n',
+    '_CLONE_MIN_BYTES = 8 * 1024 * 1024\n_mutable_consumers: dict[Path, tuple[int, int]] = {}\n')
+helper = helper.replace('    return Path(shutil.copytree(source, destination, copy_function=_copy_template_file))\n', '''    copied = Path(shutil.copytree(source, destination, copy_function=_copy_template_file))
+    metadata = copied.lstat()
+    _mutable_consumers[copied.resolve(strict=True)] = (metadata.st_dev, metadata.st_ino)
+    return copied
+
+
+def finish_template_consumers(root: Path, *, successful: bool) -> None:
+    """Release only registered function-temp copies after every test phase passes."""
+    root = Path(os.path.abspath(root))
+    consumers = {path: identity for path, identity in _mutable_consumers.items()
+                 if path.is_relative_to(root)}
+    for path in consumers:
+        del _mutable_consumers[path]
+    if not successful:
+        return
+    for path, identity in consumers.items():
+        # Refuse substituted roots/ancestors; rmtree itself also refuses link races.
+        if any(parent.is_symlink() for parent in (path, *path.parents)):
+            raise AssertionError("mutable template cleanup refused linked path: " + str(path))
+        try:
+            metadata = path.lstat()
+        except FileNotFoundError:
+            continue  # The test already removed its own copy.
+        if not stat.S_ISDIR(metadata.st_mode) or (metadata.st_dev, metadata.st_ino) != identity:
+            raise AssertionError("mutable template cleanup refused replaced root: " + str(path))
+        if not shutil.rmtree.avoids_symlink_attacks:
+            raise AssertionError("mutable template cleanup needs fd-safe rmtree")
+        shutil.rmtree(path)
+''')
+(proposed / names[0]).write_text(helper)
+conftest = (proposed / names[1]).read_text()
+conftest = conftest.replace('from collections.abc import Iterator', 'from collections.abc import Generator, Iterator')
+conftest += '''
+
+_template_phases = pytest.StashKey[dict[str, bool]]()
+
+
+@pytest.hookimpl(wrapper=True, tryfirst=True)
+def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]) -> Generator[None, pytest.TestReport, pytest.TestReport]:
+    """Keep failed diagnostics; release successful registered copies after teardown."""
+    report = yield
+    phases = item.stash.setdefault(_template_phases, {})
+    phases[report.when] = report.passed and not hasattr(report, "wasxfail")
+    if report.when == "teardown":
+        root = item.funcargs.get("tmp_path")
+        if isinstance(root, Path):
+            from immutable_test_template import finish_template_consumers
+
+            try:
+                finish_template_consumers(root, successful=phases == {
+                    "setup": True, "call": True, "teardown": True,
+                })
+            except (OSError, AssertionError) as error:
+                report.outcome = "failed"
+                report.longrepr = "mutable template cleanup failed: " + str(error)
+    return report
+'''
+(proposed / names[1]).write_text(conftest)
+for name in names:
+    ast.parse((proposed / name).read_bytes())
+patch = ''.join(''.join(difflib.unified_diff((original / name).read_text().splitlines(True),
+               (proposed / name).read_text().splitlines(True), fromfile='a/' + name,
+               tofile='b/' + name)) for name in names)
+(O / 'lifecycle.patch').write_text(patch)
+manifest = {'canonical_writes': False, 'files': [
+    {'path': name, 'before_sha256': hashlib.sha256((original / name).read_bytes()).hexdigest(),
+     'proposed_sha256': hashlib.sha256((proposed / name).read_bytes()).hexdigest()}
+    for name in names], 'patch_sha256': hashlib.sha256(patch.encode()).hexdigest()}
+(O / 'manifest.json').write_text(json.dumps(manifest, sort_keys=True, indent=2) + '\n')
+print(json.dumps(manifest, sort_keys=True))

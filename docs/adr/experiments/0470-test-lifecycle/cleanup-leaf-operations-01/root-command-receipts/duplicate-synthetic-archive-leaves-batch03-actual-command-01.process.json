@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/cleanup-leaves.py",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-batch03-actual-01",
+    "--dependency-review",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-03/exact24-leaf-dependency-exclusion.json",
+    "--dependency-review-sha256",
+    "623ee9ff3fcd3fcb5b37987a13ccabd5c4797c2de7578ce70aa36af5d46f0c54",
+    "--execute"
+  ],
+  "cpu_s_host_recorder": 7.624604,
+  "elapsed_s": 7.711504417005926,
+  "maxrss_bytes_host_recorder": 154173440,
+  "pid": 50115,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6c42af5d761900ba720a8be7bb1522dd6133c0bf2aafecafbc3534b811ccdf64"
+}

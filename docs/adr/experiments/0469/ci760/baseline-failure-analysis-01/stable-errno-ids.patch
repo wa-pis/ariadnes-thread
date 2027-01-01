@@ -1,0 +1,14 @@
+--- a/tests/test_immutable_test_template.py
++++ b/tests/test_immutable_test_template.py
+@@ -105,7 +105,10 @@
+     assert destination.stat().st_mtime_ns == source.stat().st_mtime_ns
+ 
+ 
+-@pytest.mark.parametrize("code", [errno.EXDEV, errno.ENOTSUP, errno.ENOSYS, errno.EINVAL])
++@pytest.mark.parametrize(
++    "code", [errno.EXDEV, errno.ENOTSUP, errno.ENOSYS, errno.EINVAL],
++    ids=["exdev", "enotsup", "enosys", "einval"],
++)
+ def test_archive_clone_fallback_uses_ordinary_independent_copy(
+     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: int,
+ ) -> None:

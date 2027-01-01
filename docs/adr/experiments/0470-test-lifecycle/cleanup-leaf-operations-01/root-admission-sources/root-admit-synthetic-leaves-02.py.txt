@@ -1,0 +1,135 @@
+import hashlib
+import importlib.util
+import json
+import time
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+F = B / 'numerical-ci-qualification-20270101-08'
+O = B / 'reusable-synthetic-leaf-root-admission-02'
+S = B / 'external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py'
+assert hashlib.sha256(S.read_bytes()).hexdigest() == '19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1'
+spec = importlib.util.spec_from_file_location('maint', S)
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+u = m.utilities()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+review = B / 'external-synthetic-leaf-maintenance-independent-review-03/report.json'
+assert hashlib.sha256(review.read_bytes()).hexdigest() == '976db1d6e9f634ebfd8f918c40775c59144e82e9d3df7f2de8912124c462b883'
+assert read(review)['passed'] is True
+live, release = read(F / 'live-admission.json'), read(F / 'release.json')
+expected = {'native_owner': live['native_owner'], 'controller': live['controller'], **release['identities']}
+current = {name: {'pid': row['pid'], 'expected_birth': row['birth'], 'actual_birth': m.birth(row['pid'], u)} for name, row in expected.items()}
+assert all(row['expected_birth'] == row['actual_birth'] for row in current.values())
+line = (B / 'full08-passive-observer-command-01.stdout').read_text().splitlines()[-1]
+observed = json.loads(line)
+assert 0 <= time.time_ns() - observed['observed_time_ns'] < 90 * 10**9
+assert all(observed['alive_by_pinned_birth'].values())
+assert not any(observed['terminal_files'].values())
+
+drafts = {
+    13: '441da4904fe8ffa472fd0ac27c0f6dcb35ccfe671aa65e36004d3491b3212c13',
+    15: '576a7ef9fd1bd7936b8bd4fefcbc3720dd133a14b097cdab3ed38cd638d70299',
+}
+values = {}
+old_native = {}
+for count, sha in drafts.items():
+    path = B / f'operational-admission-preparation-02/admission{count}.draft.json'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == sha
+    value = read(path)
+    assert value['reviewed'] is False and value['root_approval'] is None
+    for operand in value['closed_owner_proofs'] + value['protected_keep']:
+        m.pin(operand)
+    for item in value['retained_mapping']:
+        assert item['original']['path'] != item['retained']['path']
+        m.pin(item['original'])
+        m.pin(item['retained'])
+        assert item['original']['sha256'] == item['retained']['sha256']
+        assert item['original']['bytes'] == item['retained']['bytes']
+    for item in value['known_processes']:
+        actual = m.birth(item['pid'], u)
+        old_native[str(item['pid'])] = actual
+        if item['birth'] is None:
+            assert item['require_absent'] is True and actual is None
+        else:
+            assert actual != item['birth']
+    values[count] = value
+
+actual13 = []
+for name in ('mac-legacy-neighbors-01', 'mac-green-01', 'mac-v3-multimodule-01'):
+    receipt = read(B / 'ci756-runtime-fixture-repair-01' / f'{name}.process.json')
+    assert receipt['raw_wait_status'] == receipt['returncode'] == 0
+    assert str(B / 'ci756-runtime-fixture-repair-01/runs' / name) in receipt['argv']
+    actual13.append({'pid': receipt['pid'], 'birth': None, 'require_absent': True, 'terminal_seconds': None})
+assert actual13 == values[13]['known_processes']
+actual15 = []
+for name in ('continuous-qualification-20261230', 'continuous-qualification-20261230-retry01'):
+    root = B / name
+    end = read(root / 'supervisor/observer-exit.json')
+    result = read(root / 'result.json')
+    child = read(root / 'child.json')
+    assert end['raw_wait_status'] == result['raw_wait_status'] == 512
+    assert end['returncode'] == result['exit_code'] == 2
+    terminal = end['time_ns'] // 10**9
+    actual15.extend([
+        {'pid': end['observer_identity']['pid'], 'birth': end['observer_identity']['birth'], 'terminal_seconds': terminal},
+        {'pid': end['worker_pid'], 'birth': None, 'require_absent': True, 'terminal_seconds': terminal},
+        {'pid': child['pid'], 'birth': None, 'require_absent': True, 'terminal_seconds': terminal},
+    ])
+cold = B / 'continuous-qualification-20261230/model-validation-cold-01'
+receipt = read(cold / 'process.json')
+assert receipt['raw_wait_status'] == receipt['returncode'] == 0
+assert receipt['pid'] == read(cold / 'child.json')['pid'] == 28004
+assert (cold / 'before.json').read_bytes() == (cold / 'after.json').read_bytes()
+actual15.append({'pid': 28004, 'birth': None, 'require_absent': True, 'terminal_seconds': None})
+assert actual15 == values[15]['known_processes']
+focused = read(B / 'continuous-qualification-20261230-retry01/pre-freeze-focused-01/result.json')
+assert focused['passed'] is True and focused['claims_consumed'] == 0 and focused['full_qualification'] is False
+
+assert not O.exists()
+O.mkdir(mode=0o700)
+m.put(O / 'observation.json', {
+    'schema': 'ariadna-root-fresh-protected-context-observation-v1',
+    'observed_at_ns': time.time_ns(),
+    'current_native_births': current,
+    'actual_passive_observer_snapshot': observed,
+    'passive_snapshot_line_sha256': hashlib.sha256(line.encode()).hexdigest(),
+    'original_live_admission': m.descriptor(F / 'live-admission.json'),
+    'original_release': m.descriptor(F / 'release.json'),
+    'old_native_births': old_native,
+    'scope': 'read-only actual protection snapshot; no qualification or scientific authority',
+})
+m.put(O / 'protection.json', {
+    'schema': 'ariadna-maintenance-protection-v1',
+    'observed_at_ns': time.time_ns(),
+    'active_roots': [str(F), str(B / 'full08-support-preparation-01'), str(S.parent)],
+    'protected_roots': [str(R), '/Users/agrudin/ariadna/e47-science-20261230', '/Users/agrudin/ariadna/e46-recovery-20261228', str(B / 'qualification-owner-installation-01'), str(B / 'full08-postfull-path-rebind-preparation-01'), str(B / 'pareto-accepted-all7-assembly-actual-01')],
+    'observations': [m.descriptor(O / 'observation.json'), m.descriptor(F / 'intent.json'), m.descriptor(F / 'before.json'), m.descriptor(review)],
+})
+outputs = {}
+for count, value in values.items():
+    value['reviewed'] = value['retained_mapping_verified'] = True
+    value['protection'] = m.descriptor(O / 'protection.json')
+    value['root_approval'] = {
+        'approved_at_ns': time.time_ns(),
+        'runner': m.descriptor(S),
+        'source_review': m.descriptor(review),
+        'latest_user_authorization': m.descriptor(Path('/Users/agrudin/.codex/attachments/c587a950-67d8-41d9-879c-8b14719cf005/Pasted text.txt')),
+        'scope': 'exact closed synthetic archive leaves only; no canonical changes or scientific authority',
+    }
+    path = O / f'admission{count}.json'
+    m.put(path, value)
+    outputs[count] = m.descriptor(path)
+m.put(O / 'result.json', {
+    'success': True, 'actual_admissions': outputs,
+    'current_native_births_match': True, 'retained_mapping_actual_bytes_verified': True,
+    'original_closed_facts_verified': True,
+    'production_cleanup_executed': False, 'qualification_authority': False,
+})
+print(json.dumps({'actual_admissions': outputs, 'protection': m.descriptor(O / 'protection.json'), 'result': m.descriptor(O / 'result.json')}, sort_keys=True))

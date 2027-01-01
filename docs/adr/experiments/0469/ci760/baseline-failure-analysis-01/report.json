@@ -1,0 +1,250 @@
+{
+  "cause": "Default numeric pytest IDs serialize platform-specific ENOTSUP and ENOSYS values.",
+  "check_count": 133,
+  "checks": [
+    "exact official artifact/run identity",
+    "exact failed CI head",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "official ZIP digest matches saved original",
+    "raw command success: artifact-metadata-01.process.json",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+    "raw stream bytes: artifact-metadata-01.process.json:stdout",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stderr",
+    "raw stream bytes: artifact-metadata-01.process.json:stderr",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.process.json",
+    "raw command success: artifact-download-01.process.json",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "raw stream bytes: artifact-download-01.process.json:stdout",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stderr",
+    "raw stream bytes: artifact-download-01.process.json:stderr",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.process.json",
+    "raw command success: joblog-02.process.json",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/joblog-02.stdout",
+    "raw stream bytes: joblog-02.process.json:stdout",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/joblog-02.stderr",
+    "raw stream bytes: joblog-02.process.json:stderr",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/joblog-02.process.json",
+    "exact 55 unique ZIP members",
+    "safe ZIP member: archive.after",
+    "safe ZIP member: cli.log",
+    "safe ZIP member: cli.result.json",
+    "safe ZIP member: all.after",
+    "safe ZIP member: cli.stderr",
+    "safe ZIP member: cli.stdout",
+    "safe ZIP member: collect-all.after/events.jsonl",
+    "safe ZIP member: collect-all.after/nodeids.txt",
+    "safe ZIP member: collect-all.after/summary.json",
+    "safe ZIP member: collect-all.after.log",
+    "safe ZIP member: collect-all.after.result.json",
+    "safe ZIP member: collect-all.after.stderr",
+    "safe ZIP member: collect-all.after.stdout",
+    "safe ZIP member: collect-archive.after/events.jsonl",
+    "safe ZIP member: collect-archive.after/nodeids.txt",
+    "safe ZIP member: collect-archive.after/summary.json",
+    "safe ZIP member: collect-archive.after.log",
+    "safe ZIP member: collect-archive.after.result.json",
+    "safe ZIP member: collect-archive.after.stderr",
+    "safe ZIP member: collect-archive.after.stdout",
+    "safe ZIP member: collect-live.after/events.jsonl",
+    "safe ZIP member: collect-live.after/nodeids.txt",
+    "safe ZIP member: collect-live.after/summary.json",
+    "safe ZIP member: collect-live.after.log",
+    "safe ZIP member: collect-live.after.result.json",
+    "safe ZIP member: collect-live.after.stderr",
+    "safe ZIP member: collect-live.after.stdout",
+    "safe ZIP member: collect-portable.after/events.jsonl",
+    "safe ZIP member: collect-portable.after/nodeids.txt",
+    "safe ZIP member: collect-portable.after/summary.json",
+    "safe ZIP member: collect-portable.after.log",
+    "safe ZIP member: collect-portable.after.result.json",
+    "safe ZIP member: collect-portable.after.stdout",
+    "safe ZIP member: collect-portable.after.stderr",
+    "safe ZIP member: collections.after.json",
+    "safe ZIP member: conda-explicit.before-install.txt",
+    "safe ZIP member: conda-explicit.log",
+    "safe ZIP member: conda-explicit.result.json",
+    "safe ZIP member: conda-explicit.stderr",
+    "safe ZIP member: conda-explicit.stdout",
+    "safe ZIP member: conda-explicit.txt",
+    "safe ZIP member: environment-stage.json",
+    "safe ZIP member: environment-verified.json",
+    "safe ZIP member: environment.json",
+    "safe ZIP member: history.json",
+    "safe ZIP member: installed-package.log",
+    "safe ZIP member: installed-package.result.json",
+    "safe ZIP member: installed-package.stderr",
+    "safe ZIP member: installed-package.stdout",
+    "safe ZIP member: live.after",
+    "safe ZIP member: native-smoke.log",
+    "safe ZIP member: native-smoke.result.json",
+    "safe ZIP member: native-smoke.stderr",
+    "safe ZIP member: native-smoke.stdout",
+    "safe ZIP member: portable.after",
+    "bounded ZIP expanded bytes",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "exact reviewed Darwin-derived weights",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+    "saved Darwin inventory pinned: all",
+    "same exact lane counts: all",
+    "unique exact lane nodes: all",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+    "saved Darwin inventory pinned: portable",
+    "same exact lane counts: portable",
+    "unique exact lane nodes: portable",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+    "saved Darwin inventory pinned: live",
+    "same exact lane counts: live",
+    "unique exact lane nodes: live",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+    "saved Darwin inventory pinned: archive",
+    "same exact lane counts: archive",
+    "unique exact lane nodes: archive",
+    "same parametrization call",
+    "actual errno argument expressions unchanged",
+    "only four explicit semantic IDs added",
+    "entire module AST otherwise identical",
+    "exact unchanged four maintained errno stimuli in declared order",
+    "actual saved Darwin four IDs match source argument order",
+    "actual official Linux four IDs match source argument order",
+    "exact ordered equality after only four-case bijection: all",
+    "no scope removal/addition/duplicate after bijection: all",
+    "exact ordered equality after only four-case bijection: portable",
+    "no scope removal/addition/duplicate after bijection: portable",
+    "exact ordered equality after only four-case bijection: live",
+    "no scope removal/addition/duplicate after bijection: live",
+    "exact ordered equality after only four-case bijection: archive",
+    "no scope removal/addition/duplicate after bijection: archive",
+    "live and historical archive unchanged before any mapping",
+    "exactly two platform-specific names explain all ordered differences",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "original planner reproduces exact official Linux refusal",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "same unchanged planner accepts identical prospectively renamed inventories",
+    "whole-file assignments and all scheduling weights unchanged",
+    "five changed/missing/duplicate/unmapped-ID inventories refused",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+    "original CI758 Linux inventory preserved",
+    "original Linux CI758 corpus predates all four new fallback cases",
+    "all four fallback IDs were new Darwin-only incremental nodes",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "regular input: /Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/stable-errno-ids.patch",
+    "regular input: /Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+    "regular input: /Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after"
+  ],
+  "counts": {
+    "all": 13481,
+    "archive": 53,
+    "live": 532,
+    "portable": 12949
+  },
+  "darwin_inventories": {
+    "all": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+      "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
+    },
+    "archive": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "live": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    "portable": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+      "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
+    }
+  },
+  "limitations": [
+    "Candidate source was not applied.",
+    "Prospective mapped digests are saved-data projections, not a genuine collection or CI/full qualification pass.",
+    "No baseline/weights file was emitted or changed.",
+    "No project/native imports, pytest, tests, claims, worker, preflight or canonical mutation."
+  ],
+  "linux_inventory_members": {
+    "all": {
+      "archive_member": "all.after",
+      "bytes": 2065544,
+      "sha256": "83f435131402b12e70b8d2517ba8e4aba6e9ba7eee6d8485b3495f9ad0d3872d"
+    },
+    "archive": {
+      "archive_member": "archive.after",
+      "bytes": 4395,
+      "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+    },
+    "live": {
+      "archive_member": "live.after",
+      "bytes": 57675,
+      "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+    },
+    "portable": {
+      "archive_member": "portable.after",
+      "bytes": 2007869,
+      "sha256": "6b1c31819ee0905b4d161a631d8b3131c8624915c51a1a039e837e8357fff2a7"
+    }
+  },
+  "negative_controls": [
+    "missing",
+    "duplicate",
+    "unrelated_rename",
+    "old_darwin_id",
+    "old_linux_id"
+  ],
+  "official_metadata": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+    "sha256": "4b236a5642a846e26552ae0164e4cca03dc8bfcb554820fe57873d2530c8a412"
+  },
+  "official_zip": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+    "sha256": "8353555e64d75efa83f5957f9338e22925a91c2eedce669c4b9b2b0ab3c9c7cd"
+  },
+  "original_linux_inventory": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci758-portable-analysis-01/artifact/portable.after",
+    "sha256": "76f0656f2969aac1067b756584eae1aee132aa73dce54d351c51eff191f4dc58"
+  },
+  "original_test_source": {
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+    "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8"
+  },
+  "original_weights": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_portable_shard_weights.json",
+    "sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200"
+  },
+  "passed_saved_data_analysis": true,
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/stable-errno-ids.patch",
+    "sha256": "bb5798696131a74cd83b015d48ed975a12d8f691cf4634bf8ff2cd6f2f21468b"
+  },
+  "physical_or_publication_authority": false,
+  "previous_check_gap": "Previous rebinder preserved old CI758 Linux nodes and accepted 15 new nodes from Darwin-only collections. These four errno cases did not exist in original Linux CI758; module/count/superset checks did not establish cross-platform names for newly added cases.",
+  "prospective_test_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+    "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+  },
+  "raw_captures": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.process.json",
+      "sha256": "0ca44ff410cc08178808dad4df3a3a21d3a32b279cb317a43f965e227b8863f5"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.process.json",
+      "sha256": "4f7452f874eaad798f1a176474c50e1bd477136f741127ad2579d5879ec892a9"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/joblog-02.process.json",
+      "sha256": "9897b41c4ddbeb9d546dfe3a3dc5e45ef6620945fe3c3bb3a50b653356f1ee00"
+    }
+  ],
+  "repair": "Add only four explicit semantic parameter IDs; keep all errno expressions, function body, criteria and planner byte-identical. Genuine post-application four inventories and reviewed exact old-to-new bijection are still required before baseline replacement.",
+  "same_other_portable_ids": 12947,
+  "schema": "ariadna-ci760-platform-errno-nodeids-analysis-v1",
+  "unchanged_planner": {
+    "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_shards.py",
+    "sha256": "9580497f8bb694d3496ccb8ad4d278ac8f8e92f611e17738597f1cbee61966cd"
+  }
+}

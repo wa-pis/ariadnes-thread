@@ -1,0 +1,408 @@
+{
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+    "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52",
+    "bytes": 893062
+  },
+  "count": 33,
+  "logical_bytes": 56560332,
+  "all33_bytes_rehashed": true,
+  "files": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/case.json",
+      "sha256": "60b773dceb7e6c07cd50e1d0751de8bc67c5a1bfe91c323b4badc142622657f3",
+      "bytes": 1150,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/case.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/context.json",
+      "sha256": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+      "bytes": 80712,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/context.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json",
+      "sha256": "055959f567dffbe2261520459ae11f293e55f5cec3227c1265613f074a06eeba",
+      "bytes": 6421,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/observation.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-0.json.gz",
+      "sha256": "2609feaee7a800a86ccb1b511d420bb11355a9409c3ad63dea498ec30de23ce4",
+      "bytes": 4998549,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-0.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-1.json.gz",
+      "sha256": "c30e135a6ec5b1af70492903494ea8b237cb62c38982c8ce765976135e75fbac",
+      "bytes": 377870,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-1.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-2.json.gz",
+      "sha256": "f55823cc986b98b3284a4b3368eafb5f4c34344468f5d83dfc2ee4def08aa983",
+      "bytes": 1075084,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/arc-2.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/profile.json",
+      "sha256": "bb4b7bb94e5c0b7a49bc6f116f62acfb110baab42ad5bac3885fd2d4ebd928ef",
+      "bytes": 2814,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/left/profile.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/right/arc.json.gz",
+      "sha256": "a31dee04aaaca808127109089e2ac435f21809490d380154bf122e57e42f4ee9",
+      "bytes": 534889,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/right/arc.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json",
+      "sha256": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+      "bytes": 644,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000030/pair/trial.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/case.json",
+      "sha256": "e25b89b3d42900f57362c90f339698a292af68054e41edbff5c7004445ee9cf1",
+      "bytes": 1353,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/case.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/context.json",
+      "sha256": "cb3a6eee561c1ee0911c16c85ee05000fbe015e91bb90b7c1f0ab9ac100b5b5f",
+      "bytes": 80712,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/context.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json",
+      "sha256": "bfcf27de71b26d65f182f9704cbf933dbf91992190bdc23053c954a254d5d498",
+      "bytes": 6420,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/observation.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-0.json.gz",
+      "sha256": "880cf6da60e1a7d45cd790681250d15a3c36115078f220f15f6083c9b0cb4843",
+      "bytes": 4844922,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-0.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-1.json.gz",
+      "sha256": "a332359fba5f7b07797eefc12062337aff44d013fec6c637e15bdd72e75c7d49",
+      "bytes": 407429,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-1.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-2.json.gz",
+      "sha256": "59b21b05b119907c576bfed33517035467d63d82cd4e33d3eabcbf4055945651",
+      "bytes": 2107565,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/arc-2.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/profile.json",
+      "sha256": "34ca9280b34abdb6656a4efb4a19a9ab3ec05de500ccbf4bf6223f66b1ff66fe",
+      "bytes": 2814,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/left/profile.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/right/arc.json.gz",
+      "sha256": "fc4aa19381edbc7ca48fdb17927786032b1c7c105609239e3770d7d40d8190bf",
+      "bytes": 1041713,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/right/arc.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/campaign/observations/case-00000031/pair/trial.json",
+      "sha256": "e8a980c426dc52d546cb2ad65c8777d3a643532020dddd027523a344d9d60f78",
+      "bytes": 644,
+      "relative_path": "docs/adr/experiments/0445/campaign/observations/case-00000031/pair/trial.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0445/retention.json",
+      "sha256": "1258c686886de592781d6fc4621d06cf9dd255b07bc9616983b7521b62736c86",
+      "bytes": 57157,
+      "relative_path": "docs/adr/experiments/0445/retention.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0448-native-terminal-qualification.json",
+      "sha256": "8661907e2be42a7f32758950031bdb632f001299f07af66accc7d66a534712f4",
+      "bytes": 880062,
+      "relative_path": "docs/adr/experiments/0448-native-terminal-qualification.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0450-checkpoint-controlled-inputs-v3.json",
+      "sha256": "84688bee159fc9ba83f6850a92559a421bcc17302e9842a6bc9b342588fd0d67",
+      "bytes": 20242,
+      "relative_path": "docs/adr/experiments/0450-checkpoint-controlled-inputs-v3.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0450-checkpoint-qualification.json",
+      "sha256": "c33a1904efc14dbe060de83678040a8ad159400986cd932ea01d9fdd9f3fba21",
+      "bytes": 39806472,
+      "relative_path": "docs/adr/experiments/0450-checkpoint-qualification.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/manual-display-path-error.json",
+      "sha256": "65d00c13c68cddf02c907bd21286acaade5ebc599122c681c83888db372ca776",
+      "bytes": 415,
+      "relative_path": "docs/adr/experiments/0452-design/manual-display-path-error.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/source-independent-review.txt",
+      "sha256": "c4be06db7256543eccd2300ea10d378170808061fb16bb63ba7f4f82744ff4e9",
+      "bytes": 10109,
+      "relative_path": "docs/adr/experiments/0452-design/source-independent-review.txt",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-independent-review-result.json",
+      "sha256": "1a77181e1859782c5ed7b7d368fa8751cb6de47ae37121eb8211430b6e89f900",
+      "bytes": 655,
+      "relative_path": "docs/adr/experiments/0452-design/static-independent-review-result.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-independent-review.py",
+      "sha256": "235a7034af4f2af95e57dbc330292b9ab4a39d4606947fd460430bbdc1f06401",
+      "bytes": 7178,
+      "relative_path": "docs/adr/experiments/0452-design/static-independent-review.py",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-independent-review.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "relative_path": "docs/adr/experiments/0452-design/static-independent-review.stderr",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-independent-review.stdout",
+      "sha256": "cd4d9e66e5575ceff08a929b6e43b2f07653dc65e9ddd46bed17a18cb0bbec15",
+      "bytes": 760,
+      "relative_path": "docs/adr/experiments/0452-design/static-independent-review.stdout",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-independent-review.txt",
+      "sha256": "990762e387ab3e4bac6da09dc724a3f68010092c9f39ca80c778a2967866518f",
+      "bytes": 3946,
+      "relative_path": "docs/adr/experiments/0452-design/static-independent-review.txt",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-design/static-inputs-original.json",
+      "sha256": "739adf1061ace17c98cd7a048b0f3f16a57e86902ee40c3a3df8409ad9b9827f",
+      "bytes": 44115,
+      "relative_path": "docs/adr/experiments/0452-design/static-inputs-original.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-controlled-inputs.json",
+      "sha256": "a00b662a38fd43d11917c1a3075a6c871a38859949383ba620ed55984578c8b1",
+      "bytes": 11486,
+      "relative_path": "docs/adr/experiments/0452-ignition-controlled-inputs.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-plan.json.gz",
+      "sha256": "1933c97fa912f3f46831abad0c8d7d8de26cd888a133a7f63aa7f40b2e49581d",
+      "bytes": 87329,
+      "relative_path": "docs/adr/experiments/0452-ignition-plan.json.gz",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0452-ignition-rebaseline-design.json",
+      "sha256": "a3ac08c957550a191c1ad9b9cb6e36f52594644f78f1d10a31e3659f5ba3e905",
+      "bytes": 58701,
+      "relative_path": "docs/adr/experiments/0452-ignition-rebaseline-design.json",
+      "classification": [
+        "B unique original saved scientific/input evidence",
+        "C mandatory historical admission",
+        "A runtime-required static inventory"
+      ],
+      "load": "ignition_contract.admit_static / continuation_inventory.current_inventory"
+    }
+  ]
+}

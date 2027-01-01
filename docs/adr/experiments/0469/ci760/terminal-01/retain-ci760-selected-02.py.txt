@@ -1,0 +1,72 @@
+"""Copy the independently selected immutable CI760 evidence, without rewriting it."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import stat
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+PREP = WORK / 'ci760-evidence-retention-selection-01'
+SELECTION = PREP / 'selection-manifest.json'
+TARGET = REPO / 'docs/adr/experiments/0469/ci760'
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    assert sha(SELECTION) == '0dbde7a3a1583ce1775f9b4cbe52fc85165ed0dc31c1e6d5c98d65a82af7049e'
+    selection = json.loads(SELECTION.read_bytes())
+    members = list(selection['members'])
+    assert len(members) == selection['file_count'] == 294
+    assert sum(item['bytes'] for item in members) == 32819016
+    assert not TARGET.exists()
+    for path in sorted(PREP.iterdir()):
+        assert path.is_file() and not path.is_symlink()
+        members.append({'source': {'path': str(path), 'sha256': sha(path)},
+                        'bytes': path.stat().st_size, 'role': 'selection-preparation',
+                        'group': 'selection-preparation',
+                        'target': 'selection-preparation/' + path.name + ('.txt' if path.suffix == '.py' else '')})
+    assert len(members) == 302
+    seen: set[str] = set()
+    for item in members:
+        source = Path(item['source']['path'])
+        relative = Path(item['target'])
+        info = source.lstat()
+        assert source.is_relative_to(WORK)
+        assert stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+        assert info.st_size == item['bytes'] <= 10000000
+        assert sha(source) == item['source']['sha256']
+        assert not relative.is_absolute() and '..' not in relative.parts
+        assert str(relative) not in seen and relative.name != 'retention-map.json'
+        assert relative.suffix != '.py'
+        seen.add(str(relative))
+    TARGET.mkdir(parents=True)
+    for item in members:
+        destination = TARGET / item['target']
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with Path(item['source']['path']).open('rb') as src, destination.open('xb') as dst:
+            shutil.copyfileobj(src, dst)
+        assert destination.stat().st_size == item['bytes']
+        assert sha(destination) == item['source']['sha256']
+    result = {'schema': 'ariadna-ci760-retention-map-v1',
+              'selection': {'path': str(SELECTION), 'sha256': sha(SELECTION)},
+              'selected_file_count': 294, 'file_count': len(members),
+              'total_bytes': sum(item['bytes'] for item in members),
+              'members': members, 'copy_verified': True,
+              'original_absolute_descriptors_preserved': True,
+              'CI_admission_or_scientific_authority_issued': False}
+    map_path = TARGET / 'retention-map.json'
+    with map_path.open('x') as stream:
+        json.dump(result, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write('\n')
+    print(json.dumps({'map': str(map_path), 'sha256': sha(map_path),
+                      'file_count': len(members), 'bytes': result['total_bytes']}))
+
+
+if __name__ == '__main__':
+    main()

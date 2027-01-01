@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine02-actual-independent-review-01/review.py", line 50, in <module>
+    backups,bp=read(D/'backups-and-metadata.json');intent,ip=read(D/'intent.json')
+                                                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine02-actual-independent-review-01/review.py", line 26, in read
+    raw,d=pin(p);return json.loads(raw),d
+          ^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine02-actual-independent-review-01/review.py", line 21, in pin
+    assert os.fstat(fd)==s
+           ^^^^^^^^^^^^^^^
+AssertionError

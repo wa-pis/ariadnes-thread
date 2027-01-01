@@ -1,0 +1,125 @@
+"""Acquire the one cooperative Git index lock for the fresh Full09 freeze.
+
+No overwrite, automatic stale-lock recovery, release or source-gate change.
+"""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+import uuid
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+GIT = Path('/Users/agrudin/dev/my/ariadna/.git')
+OUTPUT = WORK / 'full09-index-freeze-protection-actual-01'
+RELEASE = WORK / 'full08-failed-freeze-release-01.json'
+RELEASE_SHA = 'beedbf203f5e0c5f8117108e299234394c8fe65b9de4a2363acd1331c11e82b9'
+
+
+def ident(info: os.stat_result) -> dict:
+    return {name: getattr(info, 'st_' + name) for name in
+            ('dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'size', 'mtime_ns', 'ctime_ns')}
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_new(path: Path, data: bytes) -> None:
+    with path.open('xb') as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def read_index(gitfd: int) -> tuple[bytes, dict]:
+    fd = os.open('index', os.O_RDONLY | os.O_NOFOLLOW, dir_fd=gitfd)
+    try:
+        before = os.fstat(fd)
+        assert stat.S_ISREG(before.st_mode) and before.st_uid == os.getuid()
+        assert before.st_nlink == 1
+        blocks = []
+        while block := os.read(fd, 1024 * 1024):
+            blocks.append(block)
+        assert ident(before) == ident(os.fstat(fd))
+        assert ident(before) == ident(os.stat('index', dir_fd=gitfd, follow_symlinks=False))
+        return b''.join(blocks), ident(before)
+    finally:
+        os.close(fd)
+
+
+def main() -> None:
+    assert sha(RELEASE.read_bytes()) == RELEASE_SHA
+    assert not OUTPUT.exists() and not OUTPUT.is_symlink()
+    gitfd = os.open(GIT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        assert os.fstat(gitfd).st_uid == os.getuid()
+        raw, original = read_index(gitfd)
+        # Refuse a pre-existing lock before creating any real-project operand.
+        try:
+            os.stat('index.lock', dir_fd=gitfd, follow_symlinks=False)
+        except FileNotFoundError:
+            pass
+        else:
+            raise FileExistsError('Refusing an existing/foreign Git index.lock')
+        OUTPUT.mkdir()
+        write_new(OUTPUT / 'index.before.bin', raw)
+        marker = {
+            'schema': 'ariadna-owned-cooperative-index-freeze-v1',
+            'owner_token': str(uuid.uuid4()), 'created_time_ns': time.time_ns(),
+            'generation': str(WORK / 'numerical-ci-qualification-20270101-09'),
+            'ownership_receipt': str(OUTPUT / 'receipt.json'),
+            'index_sha256': sha(raw),
+            'hold_until': 'genuine Full09 base-retainer last frozen gate and raw0, or separately verified natural failed-remediation release',
+            'automatic_stale_cleanup_or_retry': False,
+        }
+        data = (json.dumps(marker, indent=2, sort_keys=True) + '\n').encode()
+        write_new(OUTPUT / 'intent.json', data)
+        lockfd = os.open('index.lock', os.O_WRONLY | os.O_CREAT | os.O_EXCL |
+                         os.O_NOFOLLOW, 0o600, dir_fd=gitfd)
+        try:
+            created = ident(os.fstat(lockfd))
+            write_new(OUTPUT / 'created-inode.json',
+                      (json.dumps(created, sort_keys=True) + '\n').encode())
+            remaining = memoryview(data)
+            while remaining:
+                count = os.write(lockfd, remaining)
+                assert count > 0
+                remaining = remaining[count:]
+            os.fsync(lockfd)
+            os.fsync(gitfd)
+            current = ident(os.fstat(lockfd))
+            assert current == ident(os.stat('index.lock', dir_fd=gitfd, follow_symlinks=False))
+            again, again_identity = read_index(gitfd)
+            assert again == raw and again_identity == original
+            assert current['uid'] == os.getuid() and current['nlink'] == 1
+            receipt = {
+                'schema': 'ariadna-owned-index-freeze-acquisition-v1',
+                'acquired': True, 'lock': str(GIT / 'index.lock'),
+                'lock_identity': current, 'lock_sha256': sha(data),
+                'marker': marker, 'index_sha256': sha(raw), 'index_identity': original,
+                'before_raw_index_backup': str(OUTPUT / 'index.before.bin'),
+                'source_sha256': sha(Path(__file__).read_bytes()),
+                'strict_full_and_retainer_gates_changed': False,
+                'protection': 'cooperating Git writers only; direct writes remain guarded by original strict snapshots',
+                'automatic_release_or_retry': False,
+            }
+            write_new(OUTPUT / 'receipt.json',
+                      (json.dumps(receipt, indent=2, sort_keys=True) + '\n').encode())
+            print(json.dumps({'acquired': True, 'receipt': str(OUTPUT / 'receipt.json'),
+                              'index_sha256': sha(raw), 'lock_inode': current['ino']}))
+        finally:
+            os.close(lockfd)
+    finally:
+        os.close(gitfd)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,49 @@
+{
+  "actual_after": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798647661,
+      815876
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 83075,
+    "ppid": 1
+  },
+  "actual_time_ns": 1798797193000651000,
+  "identity": {
+    "argv": [
+      "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT"
+    ],
+    "birth": [
+      1798647661,
+      815876
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/Applications/ChatGPT.app/Contents/MacOS/ChatGPT",
+    "pid": 83075,
+    "ppid": 1
+  },
+  "locator": {
+    "argv": [
+      "/bin/ps",
+      "-p",
+      "83075",
+      "-o",
+      "pid=,ppid=,comm="
+    ],
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "83075     1 /Applications/ChatGPT.app/Contents/MacOS/ChatGPT\n"
+  },
+  "locator_limit": "pgrep -x ChatGPT returned no match; exact ps and maintained kernel identity establish actual executable, without inheriting historical birth authority.",
+  "schema": "ariadna-fresh-full08-requester-observation-v1"
+}

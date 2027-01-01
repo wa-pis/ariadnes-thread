@@ -1,110 +1,153 @@
 {
   "baseline_policy": "Exact whole portable inventory must match. Any new/renamed test or IDs-only repair needs explicitly reviewed baseline extension/rebinding preserving coverage; no automatic removal.",
-  "baseline_portable_count": 12949,
-  "baseline_portable_sorted_sha256": "698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e",
+  "baseline_portable_count": 12957,
+  "baseline_portable_sorted_sha256": "d1f8401011bc20eb4d361352d5f60c8b3e3bba886e1562af3589eb8c35753abc",
   "baseline_rebinding": {
-    "ci_pass_or_execution_authority": false,
-    "incremental_new_nodes": [
-      "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
-      "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
-      "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
+    "actual_portable_shard_counts": [
+      3907,
+      4488,
+      4554
     ],
+    "actual_test_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+      "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+    },
+    "all359_scheduling_weights_unchanged": true,
+    "all_four_ordered_platform_inventories_equal_new_actual": true,
+    "bijection_evidence": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+      "sha256": "4df9b53b243b7ae5536dc798de597f45c90524680b3715a76e31a99949a1b2a3"
+    },
+    "ci_pass_or_execution_authority": false,
+    "collection_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-B",
+      "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "collect",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections"
+    ],
+    "collection_process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collect-01.process.json",
+      "sha256": "369feb82b3250a01b896d418a5479f273f22759723e1bbad57d9229a31c633e8"
+    },
+    "collection_stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collect-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collection_stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collect-01.stdout",
+      "sha256": "ed5cde671275f647ae81cf564c39922e4f12ef41a2db3bcf0cf4eca302700e25"
+    },
+    "ids_only_module_ast_proved": true,
+    "immutable_reviewed_test_source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+      "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+    },
     "inputs": {
       "all": {
         "inventory": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
-          "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/all.after",
+          "sha256": "890282466f82bbd6f50e3cbaedc03b8df086808547de118a349edbd013bfb758"
         },
         "nodeids": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/nodeids.txt",
-          "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/nodeids.txt",
+          "sha256": "890282466f82bbd6f50e3cbaedc03b8df086808547de118a349edbd013bfb758"
         },
         "result": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.result.json",
-          "sha256": "5f38d7b69f51692e9c192920f7bc356ee2b0685d2140d67439145d5415998091"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.result.json",
+          "sha256": "8c9de3ab59579a10f7e328acd471b3edb8eeb8efa612a3da1da80f765053024f"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after.stdout",
+          "sha256": "6fa4be1bab0de3a32858f6cb4d0a4b64bb9742e3276575d9b62057e1ed689698"
         },
         "summary": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/summary.json",
-          "sha256": "80993418384ae3c8cce10638efa415d14a09e8e6718bc3776f112dbf1c53b045"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-all.after/summary.json",
+          "sha256": "462e5f567a94129da70aaaf4ad9b725abd0ca681fe5923623bbf68948d739e4c"
         }
       },
       "archive": {
         "inventory": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/archive.after",
           "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
         },
         "nodeids": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/nodeids.txt",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/nodeids.txt",
           "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
         },
         "result": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.result.json",
-          "sha256": "bd46328f1d22e43cd651867659ececd9eed3fee41c5fedbcfc246b72ca77b0d1"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.result.json",
+          "sha256": "d741070e425669c43ef40d8dfd51590d1b90e49c40d590f4453b733a534c7999"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after.stdout",
+          "sha256": "0f77cc26f18323bce2550b6a3c792d081880f16b4ecd48aa5a5c7bef3fa38a35"
         },
         "summary": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/summary.json",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-archive.after/summary.json",
           "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
         }
       },
-      "bijection": {
-        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
-        "sha256": "7ec7843c5f71c928084ebd59ea215c9a3e8a0e823e7a3099c953e225eb706be0"
-      },
-      "collection_process": {
-        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collect-01.process.json",
-        "sha256": "a30a5716c695c2db1fa99d8fdbe88e1176573f33e8232ea85cb17447f8bb606b"
-      },
       "live": {
         "inventory": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/live.after",
           "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
         },
         "nodeids": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/nodeids.txt",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/nodeids.txt",
           "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
         },
         "result": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.result.json",
-          "sha256": "06abf12a5d0833e1c50404621fc4b63611dd1a2ad9f8346022e0640d6a4515d4"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.result.json",
+          "sha256": "9b0b4ca436784f3dabbe7f170a7e2588aaa765dee6a3de7ea541de9075289952"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after.stdout",
+          "sha256": "314ea288c70446f398aa8e8fabfc7cd9a9c4962191ccafda1d99e3d68f05d829"
         },
         "summary": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/summary.json",
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-live.after/summary.json",
           "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
         }
       },
       "portable": {
         "inventory": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
-          "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/portable.after",
+          "sha256": "283d0bd0c40ec7d8b0f36540ac5f0f791ad9b6848324c93ee1ef87494da5c3b5"
         },
         "nodeids": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/nodeids.txt",
-          "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/nodeids.txt",
+          "sha256": "283d0bd0c40ec7d8b0f36540ac5f0f791ad9b6848324c93ee1ef87494da5c3b5"
         },
         "result": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.result.json",
-          "sha256": "188dcdec259f0e6f9b94e2a7af36786cbef0cf655571d8addca8d9c0588fc293"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.result.json",
+          "sha256": "2aa55aa3415a169450fb903f62ff3d6531848e5ef2db40666d48a5f1d91d7070"
+        },
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after.stdout",
+          "sha256": "688c0b6d74825a5c71a59f691c73fb5335a2a0e539ce886a3b3f238472a1657c"
         },
         "summary": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/summary.json",
-          "sha256": "ff329e8448f020a3c1cd3493b60bca05350c9f3644c80b144be3252125bf8460"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-errno-fix-application-01/collections/collect-portable.after/summary.json",
+          "sha256": "327b9214195312592298823a84330c65f7ba1d97f2bef37135bf6d5f9a29f534"
         }
-      },
-      "runner_source": {
-        "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
-        "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
       }
     },
     "mapped_original_nodes_preserved": true,
@@ -114,102 +157,91 @@
       "live": 532,
       "portable": 12949
     },
-    "new_nodes": [
-      "tests/test_ci_shards.py::test_actual_run_boundary_emits_all_raw_replay_operands_without_pytest_dispatch",
-      "tests/test_ci_shards.py::test_exact_call_skip_remains_admitted_with_completed_teardown",
-      "tests/test_ci_shards.py::test_exact_three_shard_union_replays_whole_files_and_raw_environment",
-      "tests/test_ci_shards.py::test_injected_run_cancellation_retains_snapshot_and_never_issues_shard_success",
-      "tests/test_ci_shards.py::test_junit_parameter_encoding_protects_colons_dots_and_xml_controls",
-      "tests/test_ci_shards.py::test_replay_refuses_changed_reference_inputs[lock]",
-      "tests/test_ci_shards.py::test_replay_refuses_changed_reference_inputs[source]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_call]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_setup]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_teardown]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_call]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_setup]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_teardown]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[unknown_outcome]",
-      "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[unknown_phase]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[changed_raw]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[forged_claims]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[missing_raw]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[missing_receipt]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_actual_sha]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_direct_pin]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_lock_sha]",
-      "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_source]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[duplicate]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[failure]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[missing_identity]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_class]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_name]",
-      "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_skip]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[extra_artifact]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[head]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[incomplete]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[missing_artifact]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[nonzero]",
-      "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[source]",
-      "tests/test_ci_shards.py::test_union_sanitizer_is_explicit_no_login_fifth_block_and_required_by_aggregate",
-      "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
-      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
-      "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
-      "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
-      "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
-      "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
-    ],
-    "original_weights": {
-      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/prior-reviewed-weights.json",
-      "sha256": "ba5b79243e03276ac1eb3d383ce34fb3d2d16713417a795a688ea0a2f1806f3f"
+    "official_linux_archive": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-download-01.stdout",
+      "sha256": "8353555e64d75efa83f5957f9338e22925a91c2eedce669c4b9b2b0ab3c9c7cd"
     },
-    "previous_baseline_count": 12934,
-    "previous_baseline_preserved": true,
-    "previous_baseline_sorted_sha256": "30a09a38cfa4b0c0aa9910b814ed99a4e45c7cb8853717118992ce3e6faeaa46",
+    "official_linux_metadata": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-failed-shard3-01/artifact-metadata-01.stdout",
+      "sha256": "4b236a5642a846e26552ae0164e4cca03dc8bfcb554820fe57873d2530c8a412"
+    },
+    "old_to_new_bijections": {
+      "darwin": {
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[exdev]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[einval]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enotsup]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enosys]"
+      },
+      "linux": {
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[exdev]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[einval]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[38]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enosys]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[95]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enotsup]"
+      }
+    },
+    "original_test_source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/original-test-source.py.txt",
+      "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8"
+    },
+    "original_weights": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/original-weights.json",
+      "sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200"
+    },
+    "previous_baseline_count": 12949,
+    "previous_baseline_sorted_sha256": "698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e",
     "previous_rebinding": {
       "ci_pass_or_execution_authority": false,
+      "incremental_new_nodes": [
+        "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
+        "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
+        "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
+      ],
       "inputs": {
         "all": {
           "inventory": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/all.after",
-            "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/all.after",
+            "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
           },
           "nodeids": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/nodeids.txt",
-            "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/nodeids.txt",
+            "sha256": "74f0d72f1bb23ca56e95a96ad6362ac2a089ccd73f6d71bc953881caf11c6551"
           },
           "result": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after.result.json",
-            "sha256": "d56d3a988b92465a90334489f7fc3eda6ba1f53fc112c323422d9e71c764fd23"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after.result.json",
+            "sha256": "5f38d7b69f51692e9c192920f7bc356ee2b0685d2140d67439145d5415998091"
           },
           "summary": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/summary.json",
-            "sha256": "a4a7f58ed4d37c4a7984b7d3b1fb237e5af7495f39b2a1fafab16fb766cb56b0"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-all.after/summary.json",
+            "sha256": "80993418384ae3c8cce10638efa415d14a09e8e6718bc3776f112dbf1c53b045"
           }
         },
         "archive": {
           "inventory": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/archive.after",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/archive.after",
             "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
           },
           "nodeids": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/nodeids.txt",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/nodeids.txt",
             "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
           },
           "result": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after.result.json",
-            "sha256": "5285d728bfd81da6fd64527d778215c6180d34cac98f3a612cb8884cac102db2"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after.result.json",
+            "sha256": "bd46328f1d22e43cd651867659ececd9eed3fee41c5fedbcfc246b72ca77b0d1"
           },
           "summary": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/summary.json",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-archive.after/summary.json",
             "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
           }
         },
@@ -218,52 +250,56 @@
           "sha256": "7ec7843c5f71c928084ebd59ea215c9a3e8a0e823e7a3099c953e225eb706be0"
         },
         "collection_process": {
-          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.process.json",
-          "sha256": "ec77236250ab213d29c08df0b16c6c995a24b7d555c03ca8782900bcfc795f3d"
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collect-01.process.json",
+          "sha256": "a30a5716c695c2db1fa99d8fdbe88e1176573f33e8232ea85cb17447f8bb606b"
         },
         "live": {
           "inventory": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/live.after",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/live.after",
             "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
           },
           "nodeids": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/nodeids.txt",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/nodeids.txt",
             "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
           },
           "result": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after.result.json",
-            "sha256": "a2f716c741c50a0aa79cae39d0ffa8777bd0ec2cb11bfad668701d94c3a4b22a"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after.result.json",
+            "sha256": "06abf12a5d0833e1c50404621fc4b63611dd1a2ad9f8346022e0640d6a4515d4"
           },
           "summary": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/summary.json",
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-live.after/summary.json",
             "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
           }
         },
         "portable": {
           "inventory": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/portable.after",
-            "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/portable.after",
+            "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
           },
           "nodeids": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/nodeids.txt",
-            "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/nodeids.txt",
+            "sha256": "2f0b992338ff728d58b4f4f39a6fbafb42761ce7cdfa55b268bd6b414e8f3daf"
           },
           "result": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after.result.json",
-            "sha256": "e13fb1486e8e3c7fe9594eecb9b59943a17d5ddd6884cb0778e1385ad67426f0"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after.result.json",
+            "sha256": "188dcdec259f0e6f9b94e2a7af36786cbef0cf655571d8addca8d9c0588fc293"
           },
           "summary": {
-            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/summary.json",
-            "sha256": "51a5800ddd99b6dbe814b22ade3319c3bf7504ad73ecb63d1bc978c840fc670b"
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-fixture-cow-fix-integration-01/collections/collect-portable.after/summary.json",
+            "sha256": "ff329e8448f020a3c1cd3493b60bca05350c9f3644c80b144be3252125bf8460"
           }
+        },
+        "runner_source": {
+          "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+          "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
         }
       },
       "mapped_original_nodes_preserved": true,
       "new_counts": {
-        "all": 13466,
+        "all": 13481,
         "archive": 53,
         "live": 532,
-        "portable": 12934
+        "portable": 12949
       },
       "new_nodes": [
         "tests/test_ci_shards.py::test_actual_run_boundary_emits_all_raw_replay_operands_without_pytest_dispatch",
@@ -301,17 +337,181 @@
         "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[missing_artifact]",
         "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[nonzero]",
         "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[source]",
-        "tests/test_ci_shards.py::test_union_sanitizer_is_explicit_no_login_fifth_block_and_required_by_aggregate"
+        "tests/test_ci_shards.py::test_union_sanitizer_is_explicit_no_login_fifth_block_and_required_by_aggregate",
+        "tests/test_immutable_test_template.py::test_actual_large_archive_copies_preserve_metadata_and_private_writes",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+        "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[13]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[17]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[28]",
+        "tests/test_immutable_test_template.py::test_archive_clone_operational_failure_is_not_hidden_by_fallback[5]",
+        "tests/test_immutable_test_template.py::test_clone_abi_and_unavailable_symbol_are_explicit",
+        "tests/test_immutable_test_template.py::test_large_archive_copy_selects_clone_and_preserves_stat",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linked]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[linux]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[other-name]",
+        "tests/test_immutable_test_template.py::test_nonselected_files_keep_ordinary_copy_semantics[small]"
       ],
       "original_weights": {
-        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_portable_shard_weights.json",
-        "sha256": "a98c3c9a646d90e583d11de567b29525a61fef303c40fa4e7e57b1debab003b3"
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/portable-baseline-rebind-storage-copy-preparation-01/prior-reviewed-weights.json",
+        "sha256": "ba5b79243e03276ac1eb3d383ce34fb3d2d16713417a795a688ea0a2f1806f3f"
       },
-      "scope": "Root-reviewed seven OEM IDs-only bijection plus genuinely collected new shard infrastructure tests.",
+      "previous_baseline_count": 12934,
+      "previous_baseline_preserved": true,
+      "previous_baseline_sorted_sha256": "30a09a38cfa4b0c0aa9910b814ed99a4e45c7cb8853717118992ce3e6faeaa46",
+      "previous_rebinding": {
+        "ci_pass_or_execution_authority": false,
+        "inputs": {
+          "all": {
+            "inventory": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/all.after",
+              "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+            },
+            "nodeids": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/nodeids.txt",
+              "sha256": "68587267b188e180f49feade5651367b7fdd9e9b2062bf6aa5f5666998dfc1d6"
+            },
+            "result": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after.result.json",
+              "sha256": "d56d3a988b92465a90334489f7fc3eda6ba1f53fc112c323422d9e71c764fd23"
+            },
+            "summary": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-all.after/summary.json",
+              "sha256": "a4a7f58ed4d37c4a7984b7d3b1fb237e5af7495f39b2a1fafab16fb766cb56b0"
+            }
+          },
+          "archive": {
+            "inventory": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/archive.after",
+              "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+            },
+            "nodeids": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/nodeids.txt",
+              "sha256": "2a3bbc77ab91dc040f537a09ed23735d4321a9658e68835e0432f31eb7951835"
+            },
+            "result": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after.result.json",
+              "sha256": "5285d728bfd81da6fd64527d778215c6180d34cac98f3a612cb8884cac102db2"
+            },
+            "summary": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-archive.after/summary.json",
+              "sha256": "ba419490c72d97f5e1855f8a932a4938b9e42609d0f23bc5b1e6896c356b1ecf"
+            }
+          },
+          "bijection": {
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/oem-bijection.json",
+            "sha256": "7ec7843c5f71c928084ebd59ea215c9a3e8a0e823e7a3099c953e225eb706be0"
+          },
+          "collection_process": {
+            "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collect-02.process.json",
+            "sha256": "ec77236250ab213d29c08df0b16c6c995a24b7d555c03ca8782900bcfc795f3d"
+          },
+          "live": {
+            "inventory": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/live.after",
+              "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+            },
+            "nodeids": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/nodeids.txt",
+              "sha256": "1828546b7794641e79e69ed58787c2a201084d3fb90b4735eb71368847c2b659"
+            },
+            "result": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after.result.json",
+              "sha256": "a2f716c741c50a0aa79cae39d0ffa8777bd0ec2cb11bfad668701d94c3a4b22a"
+            },
+            "summary": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-live.after/summary.json",
+              "sha256": "8575f3c13d52c75a93e753deafa42fd3206a5f99f75567fd57f08ad47c0a4e9a"
+            }
+          },
+          "portable": {
+            "inventory": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/portable.after",
+              "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+            },
+            "nodeids": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/nodeids.txt",
+              "sha256": "add832db75b9131ed97c57803533cafd9c75ab67f0d723bcecebc9445257d450"
+            },
+            "result": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after.result.json",
+              "sha256": "e13fb1486e8e3c7fe9594eecb9b59943a17d5ddd6884cb0778e1385ad67426f0"
+            },
+            "summary": {
+              "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-shard-integration-actual-01/collections/collect-portable.after/summary.json",
+              "sha256": "51a5800ddd99b6dbe814b22ade3319c3bf7504ad73ecb63d1bc978c840fc670b"
+            }
+          }
+        },
+        "mapped_original_nodes_preserved": true,
+        "new_counts": {
+          "all": 13466,
+          "archive": 53,
+          "live": 532,
+          "portable": 12934
+        },
+        "new_nodes": [
+          "tests/test_ci_shards.py::test_actual_run_boundary_emits_all_raw_replay_operands_without_pytest_dispatch",
+          "tests/test_ci_shards.py::test_exact_call_skip_remains_admitted_with_completed_teardown",
+          "tests/test_ci_shards.py::test_exact_three_shard_union_replays_whole_files_and_raw_environment",
+          "tests/test_ci_shards.py::test_injected_run_cancellation_retains_snapshot_and_never_issues_shard_success",
+          "tests/test_ci_shards.py::test_junit_parameter_encoding_protects_colons_dots_and_xml_controls",
+          "tests/test_ci_shards.py::test_replay_refuses_changed_reference_inputs[lock]",
+          "tests/test_ci_shards.py::test_replay_refuses_changed_reference_inputs[source]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_call]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_setup]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[failed_teardown]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_call]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_setup]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[missing_teardown]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[unknown_outcome]",
+          "tests/test_ci_shards.py::test_shard_refuses_forged_complete_summary_with_damaged_raw_phases[unknown_phase]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[changed_raw]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[forged_claims]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[missing_raw]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[missing_receipt]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_actual_sha]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_direct_pin]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_lock_sha]",
+          "tests/test_ci_shards.py::test_shard_refuses_missing_or_changed_raw_environment_even_when_claims_match[wrong_source]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[duplicate]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[failure]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[missing_identity]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_class]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_name]",
+          "tests/test_ci_shards.py::test_shard_refuses_same_count_wrong_junit_identities_or_outcomes[wrong_skip]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[extra_artifact]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[head]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[incomplete]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[missing_artifact]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[nonzero]",
+          "tests/test_ci_shards.py::test_union_refuses_cross_job_source_head_or_completion_changes[source]",
+          "tests/test_ci_shards.py::test_union_sanitizer_is_explicit_no_login_fifth_block_and_required_by_aggregate"
+        ],
+        "original_weights": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prototype/scripts/ci_portable_shard_weights.json",
+          "sha256": "a98c3c9a646d90e583d11de567b29525a61fef303c40fa4e7e57b1debab003b3"
+        },
+        "scope": "Root-reviewed seven OEM IDs-only bijection plus genuinely collected new shard infrastructure tests.",
+        "unchanged_live_archive": true
+      },
+      "relative_runner_binding": "Exact recorded relative argv plus explicit pinned REPO/scripts/ci_runner.py source; recorder does not serialize cwd.",
+      "scope": "Original CI758 OEM bijection plus preserved reviewed12934 baseline and genuinely collected shard/immutable-template infrastructure additions.",
       "unchanged_live_archive": true
     },
-    "relative_runner_binding": "Exact recorded relative argv plus explicit pinned REPO/scripts/ci_runner.py source; recorder does not serialize cwd.",
-    "scope": "Original CI758 OEM bijection plus preserved reviewed12934 baseline and genuinely collected shard/immutable-template infrastructure additions.",
+    "runner_source": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/ci_runner.py",
+      "sha256": "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2"
+    },
+    "same_four_parameter_values_order_assertions": true,
+    "scope": "Actual unchanged four errno stimuli renamed with platform-stable explicit IDs; qualification metadata only.",
+    "source_and_saved_data_analysis": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+      "sha256": "4a2df2b1ece2cb9b358a63e12fe70af5527218f3fde4bf85f6d353eb285ffe53"
+    },
+    "unchanged_coverage_count": true,
     "unchanged_live_archive": true
   },
   "meaning": "Observed CI758 phase wall sums are scheduling weights only, never forecasts, exclusions or outcome authority.",

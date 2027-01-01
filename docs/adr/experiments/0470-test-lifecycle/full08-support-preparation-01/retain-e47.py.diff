@@ -1,0 +1,13 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/retain-e47.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/retain-e47.py
+@@ -542,8 +542,8 @@
+     unlinked(repo)
+     unlinked(full)
+     output, q_path = repo / relative(config['output_relative']), repo / relative(config['qualification_relative'])
+-    assert output == repo / 'docs/adr/experiments/0469-qualification'
+-    assert q_path == repo / 'docs/adr/experiments/0469-base-qualification.json'
++    assert output == repo / 'docs/adr/experiments/0470-qualification'
++    assert q_path == repo / 'docs/adr/experiments/0470-base-qualification.json'
+     assert not output.exists() and not q_path.exists()
+     before, after = read(full / 'before.json'), read(full / 'after.json')
+     result, started = read(full / 'result.json'), read(full / 'workload-start.json')

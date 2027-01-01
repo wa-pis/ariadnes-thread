@@ -1,0 +1,133 @@
+"""Read-only exact15 continuous fixture dependency exclusion; saved stdlib only."""
+import hashlib
+import json
+from pathlib import Path
+import stat
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = Path(__file__).parent
+PLAN = B / 'duplicate-synthetic-archive-leaves-preparation-07/plan.json'
+PLAN_SHA = 'b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0'
+GRAPH = B / 'scientific-lineage-dependency-review-01/dependency-graph.json'
+GRAPH_SHA = '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482'
+OLD_REVIEW = B / 'duplicate-synthetic-archive-leaves-dependency-review-05/exact32-leaf-dependency-exclusion.json'
+OLD_SHA = '77a7e2f18488cddf4be5e99ebdf1ec97552c3cd4c07e1f8a0a0f85047533253a'
+SPECS = [
+    ('continuous-qualification-20261230', 'pytest/pytest-of-agrudin/pytest-0', [
+        'e47-native-entry0/repo', 'e47-native-entry1/repo', 'test_actual_cold_persisted_cov0/repo', 'test_actual_cold_persisted_cov1/repo',
+        'test_actual_cold_inventory_qua0/repo', 'test_semantic_starting_plan_re0/repo', 'test_semantic_starting_plan_re1/repo',
+        'test_persisted_recursive_store0/repo', 'test_persisted_recursive_store1/repo', 'test_validation_input_must_be_0/repo']),
+    ('continuous-qualification-20261230-retry01', 'pytest/pytest-of-agrudin/pytest-0', ['e47-native-entry0/repo']),
+    ('continuous-qualification-20261230/model-validation-cold-01', 'basetemp', ['e47-native-entry0/repo', 'test_actual_cold_inventory_qua0/repo']),
+    ('continuous-qualification-20261230-retry01/pre-freeze-focused-01', 'pytest', ['e47-native-entry0/repo', 'test_validation_input_must_be_0/repo']),
+]
+checks, files = [], {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    data = path.read_bytes()
+    files[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink(), 'regular saved operand: ' + path.name)
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size), 'saved bytes: ' + path.name)
+    return path
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+need(sha(PLAN) == PLAN_SHA and sha(GRAPH) == GRAPH_SHA and sha(OLD_REVIEW) == OLD_SHA, 'immutable plan/loader graph/historical source review')
+plan, graph, old = read(PLAN), read(GRAPH), read(OLD_REVIEW)
+paths = [str(B / generation / sub / case / 'controls.tar.gz') for generation, sub, cases in SPECS for case in cases]
+need(plan['candidate_count'] == len(plan['candidates']) == len(paths) == len(set(paths)) == 15, 'exact15 count')
+need([c['path'] for c in plan['candidates']] == paths, 'exact ordered15 leaves')
+need(plan['logical_bytes'] == sum(c['file']['bytes'] for c in plan['candidates']) == 8341259535, 'exact15 logical size')
+need(plan['historical_source_roles'] == old['historical_source_evidence'], 'same actual Git EA source captures previously independently reviewed')
+historical = {}
+for role in plan['historical_source_roles']:
+    pin(role['source']); raw = read(pin(role['raw_capture']))
+    historical[role['relative']] = role['frozen_sha256']
+    need(raw['returncode'] == raw['raw_wait_status'] == 0 and raw['stdout_sha256'] == role['source']['sha256'] == role['frozen_sha256'],
+         'actual historical source/raw identity: ' + role['relative'])
+graph_paths = [Path(s) for s in strings(graph) if s.startswith('/')]
+for path in map(Path, paths):
+    need(all(path != other and not path.is_relative_to(other) and not other.is_relative_to(path) for other in graph_paths),
+         'no loaded scientific/native/parent namespace overlap: ' + path.parent.parent.name)
+for row in plan['protected_q_and_intent']:
+    operand = pin(row)
+    need(not any(path in operand.read_text() for path in paths), 'no exact candidate reference in actual Q/active intent: ' + operand.name)
+for group in plan['groups']:
+    for row in group['lifecycle_and_template_metadata_keep']:
+        pin(row)
+    root = Path(group['generation_root'])
+    if group['generation'] in ('continuous-qualification-20261230', 'continuous-qualification-20261230-retry01'):
+        before, after = read(root / 'before.json'), read(root / 'after.json')
+        need(before == after and all(before['files'][name]['sha256'] == value for name, value in historical.items()),
+             'historical source matches actual unchanged failed-full snapshots: ' + root.name)
+        result, terminal = read(root / 'result.json'), read(root / 'supervisor/observer-exit.json')
+        need(result['exit_code'] == terminal['returncode'] == 2 and result['raw_wait_status'] == terminal['raw_wait_status'] == 512,
+             'original failed full is terminal, no qualification success: ' + root.name)
+    elif root.name == 'model-validation-cold-01':
+        before, after, process = read(root / 'before.json'), read(root / 'after.json'), read(root / 'process.json')
+        need(before == after and process['tests_and_configuration_unchanged'] is True and process['sources_unchanged'] is True,
+             'nested cold source/config aggregate custody unchanged')
+        need(process['returncode'] == process['raw_wait_status'] == 0
+             and 'Manufactured fixture data/evaluator/OS facts' in process['scope']
+             and 'no real native science or real claims' in process['scope'], 'actual completed nested cold manufactured scope')
+        need(sha(root / 'stdout') == process['stdout_sha256'] and sha(root / 'stderr') == process['stderr_sha256'], 'nested cold original raw streams')
+    else:
+        result = read(root / 'result.json')
+        pytest = next(row for row in result['records'] if row['name'] == 'pytest')
+        need(result['passed'] is True and result['native_science'] == result['claims_consumed'] == 0
+             and pytest['exit_code'] == pytest['raw_wait_status'] == 0, 'actual completed focused nonphysical pytest')
+        need(all(result['source_and_test_pins_before'][name] == result['source_and_test_pins_after'][name] == value for name, value in historical.items()),
+             'focused original per-file historical source before/after pins')
+need(len({c['restore_from'] for c in plan['candidates']}) == 4, 'four separate preserved actual anchors')
+result = {'schema': 'ariadna-exact-synthetic-leaf-dependency-exclusion-v1',
+          'reviewed': True, 'passed': True, 'observed_time_ns': time.time_ns(),
+          'plan': {'path': str(PLAN), 'sha256': PLAN_SHA}, 'candidate_count': 15, 'candidate_paths': paths,
+          'generations': [g['generation'] for g in plan['groups']], 'logical_bytes': plan['logical_bytes'],
+          'mandatory_runtime_or_parent_audit_edge_found': False,
+          'classification': ['D completed manufactured E47 synthetic fixture input', 'E temporary consumer input archive', 'F matching retained anchors per separate actual preparer proof'],
+          'reason': 'Exact15 leaves from the two failed continuous full runs and their completed manufactured cold/focused checks have no maintained scientific-parent/Q33/native-package edge. Original historical Git EA source bytes were authenticated separately against unchanged full snapshots and focused per-file source pins. Nested cold raw0 explicitly declares manufactured data/evaluator/OS and no real native science/claims; it has an aggregate source/config seal, not an invented per-file one.',
+          'graph': {'path': str(GRAPH), 'sha256': GRAPH_SHA}, 'historical_source_review': {'path': str(OLD_REVIEW), 'sha256': OLD_SHA},
+          'historical_source_evidence': plan['historical_source_roles'], 'preserved_anchors': sorted({c['restore_from'] for c in plan['candidates']}),
+          'preserve': ['all four matching module archives, qualification/fixture descriptors and original snapshots',
+                       'all unique simulated runs/claims/events/cancellations/failures/logs, actual cold/focused raw and reviews',
+                       'all original scientific parents/Q/grants/permanent claims; Full04/06 qualified native fixtures; active Full08/support/canonical checkout'],
+          'limits': ['Dependency exclusion only; actual independent backup/leaf equality, current FD/cwd/owner closure and executor guards remain separate root gates.',
+                     'Nested cold exposes an aggregate test/config seal. Focused raw does not record process birth. No missing per-file seal or birth is invented.',
+                     'Generic runner02 refuses nested generation/pytest layouts; any actual operational adapter must explicitly authenticate these exact roots and their real historical schema.',
+                     'No candidate/anchor payload rehash, project/API/native import, cleanup or canonical mutation by reviewer.',
+                     'Historical self-checks require restoring exact saved archive bytes before rerun; logical duplicate size is not physical APFS reclaim.'],
+          'checks_passed': len(checks), 'fresh_small_files_read': len(files), 'fresh_small_bytes_read': sum(files.values()),
+          'large_payload_reads': 0, 'cleanup_executed': False, 'scientific_execution_authorized': False}
+(OUT / 'exact15-continuous-leaf-dependency-exclusion.json').write_text(json.dumps(result, indent=2) + '\n')
+print(json.dumps({'report': desc(OUT / 'exact15-continuous-leaf-dependency-exclusion.json'), 'passed': True, 'checks': len(checks)}))

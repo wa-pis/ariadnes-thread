@@ -1,0 +1,51 @@
+{
+  "actual_allocated_reclaim_bytes": null,
+  "candidate_count": 39,
+  "canonical_changed": false,
+  "cleanup_performed": false,
+  "commands": {
+    "bytes": 2114,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/commands.json",
+    "sha256": "6ef0ac350f84173502aaba74befd3c6920cac2a2c4befe387b51a944573916fd"
+  },
+  "dependency_exclusion": {
+    "bytes": 12838,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json",
+    "sha256": "bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb"
+  },
+  "executor": {
+    "bytes": 10608,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/cleanup-leaves.py",
+    "sha256": "af933032aab45f6474688b23411c99c2fa281a3e5f82c9c3aeb56f98b4c32f04"
+  },
+  "executor_executed": false,
+  "failed_first_attempt": "old PID68708 was reused by unrelated remindd today; preserved refusal and corrected to exact native birth checks; no deletion occurred",
+  "logical_bytes": 20280858156,
+  "plan": {
+    "bytes": 132060,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+    "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2"
+  },
+  "preserved_first_pid_reuse_refusal": {
+    "bytes": 656,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-01.process.json",
+    "sha256": "7eefb483e7e7a4989d29022a0e0fb6d0aa1902385de547267fe0ba1de25b5d89"
+  },
+  "read_only_actual_proof": {
+    "bytes": 656,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.process.json",
+    "sha256": "9c19f301b6cfeb8547060b7ebc50ac19e6db0ed9ed404fafed01a0e2a3ac87a2"
+  },
+  "read_only_verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  },
+  "root_review_and_execution_required": true,
+  "schema": "ariadna-exact39-duplicate-archive-leaf-cleanup-preparation-v1",
+  "source_checks": {
+    "bytes": 515,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/source-checks.json",
+    "sha256": "e7ec2754e6bbc640d852654e3e407a8041cba1012645fed92d57e90d59bc1926"
+  }
+}

@@ -1,0 +1,92 @@
+"""One names-only scan of three original runs and original Pareto outer64 scope."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import time
+
+W=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+SCI=Path('/Users/agrudin/ariadna/e47-science-20261230')
+OUT=Path(__file__).parent
+FIELDS=('dev','ino','uid','gid','mode','nlink','size','mtime_ns','ctime_ns')
+inputs=[]
+def identity(s): return {k:getattr(s,'st_'+k) for k in FIELDS}
+def read(p,expected=None):
+    p=Path(p); fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        s=identity(os.fstat(fd)); assert stat.S_ISREG(s['mode'])
+        raw=b''
+        while part:=os.read(fd,1024*1024): raw+=part
+        assert identity(os.fstat(fd))==s==identity(p.lstat())
+    finally: os.close(fd)
+    d={'path':str(p),'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+    if expected is not None: assert d['sha256']==expected
+    inputs.append(d); return json.loads(raw),d
+old,oldpin=read(W/'full09-retainer-inventory-diagnosis-01/proven-added-metadata.json','7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e')
+maps={}
+for name,row in old['original_run_map_descriptors'].items():
+    d,_=read(row['before']['path'],row['before']['sha256'])
+    read(row['receipt']['path'],row['receipt']['sha256'])
+    maps[name]=d['parent_custody']['files']; assert len(maps[name])==row['files']
+outer,_=read(old['original_outer64_map']['path'],old['original_outer64_map']['sha256'])
+assert len(outer)==64
+started=time.time_ns(); unstable=[]
+def scan(root,exclude=()):
+    pending=[root]; files=set(); directories=set(); other=[]; caches=[]; observation_entries=[]; traversed=0
+    while pending:
+        folder=pending.pop(); before=identity(folder.lstat()); assert stat.S_ISDIR(before['mode'])
+        with os.scandir(folder) as entries:
+            for item in entries:
+                p=Path(item.path); rel=p.relative_to(root).as_posix()
+                if folder==root and item.name in exclude: continue
+                if item.is_symlink(): other.append({'path':str(p),'type':'symlink'}); continue
+                if item.is_dir(follow_symlinks=False):
+                    directories.add(rel); pending.append(p); kind='directory'
+                elif item.is_file(follow_symlinks=False): files.add(rel); kind='regular'
+                else: other.append({'path':str(p),'type':'other'}); continue
+                if folder==root/'observations': observation_entries.append({'name':item.name,'type':kind})
+                if item.name=='.DS_Store': caches.append({'path':str(p),'relative':rel,'identity':identity(item.stat(follow_symlinks=False)),'type':kind})
+        after=identity(folder.lstat()); traversed+=1
+        if after!=before: unstable.append({'path':str(folder),'before':before,'after':after})
+    return files,directories,other,caches,sorted(observation_entries,key=lambda x:x['name']),traversed
+comparisons={}; direct={}; proven=[]; blocked=[]
+for name in ('first-01','scoped-01','pareto-01'):
+    root=SCI/name/'run'; files,dirs,other,caches,observed,n=scan(root)
+    missing=sorted(set(maps[name])-files); extra=sorted(files-set(maps[name]))
+    expected_cases=old['original_run_map_descriptors'][name]['original_case_names']
+    cases=[row['name'] for row in observed if re.fullmatch(r'case-[0-9]{8}',row['name'])]
+    noncases=[row for row in observed if row['name'] not in cases]
+    direct[name]={'actual_case_names':cases,'expected_original_case_names':expected_cases,'case_namespace_matches':cases==expected_cases,'noncase_entries':noncases}
+    comparisons[name]={'root':str(root),'sealed_original_regular_files':len(maps[name]),'current_regular_files':len(files),'missing_original_file_names':missing,'extra_current_file_names':extra,'directories_enumerated':n,'links_or_other_types':other}
+    byrel={row['relative']:row for row in caches}
+    for rel in extra:
+        row=byrel.get(rel)
+        if row is None or row['type']!='regular': blocked.append({'path':str(root/rel),'reason':'extra is not proven regular DS_Store'}); continue
+        s=row['identity']
+        if s['uid']!=os.getuid() or s['nlink']!=1: blocked.append({'path':row['path'],'reason':'not owned nlink1'}); continue
+        proven.append({'path':row['path'],'relative_to_owner':'run/'+rel,'identity':s,'original_run_map_nonmember':True,'original_outer64_map_nonmember':False,'proof_scope':'exhaustive original run file map'})
+    if missing or other or cases!=expected_cases or any(x['name']!='.DS_Store' or x['type']!='regular' for x in noncases): blocked.append({'root':str(root),'reason':'original name/case/type guard'})
+owner=SCI/'pareto-01'
+files,dirs,other,caches,observed,n=scan(owner,exclude=('run','parent-check-01'))
+outer_missing=sorted(set(outer)-files); outer_extra=sorted(files-set(outer)); byrel={row['relative']:row for row in caches}
+for rel in outer_extra:
+    row=byrel.get(rel)
+    if row is None or row['type']!='regular': blocked.append({'path':str(owner/rel),'reason':'outer extra is not proven regular DS_Store'}); continue
+    s=row['identity']
+    if s['uid']!=os.getuid() or s['nlink']!=1: blocked.append({'path':row['path'],'reason':'outer cache not owned nlink1'}); continue
+    proven.append({'path':row['path'],'relative_to_owner':rel,'identity':s,'original_run_map_nonmember':False,'original_outer64_map_nonmember':True,'proof_scope':'original Pareto outer64 file map; run/parent-check-01 excluded'})
+outer_comparison={'root':str(owner),'excluded_subtrees':['run','parent-check-01'],'sealed_original_regular_files':64,'current_regular_files':len(files),'missing_original_file_names':outer_missing,'extra_current_file_names':outer_extra,'links_or_other_types':other,'directories_enumerated':n}
+if outer_missing or other: blocked.append({'root':str(owner),'reason':'outer original names/type guard'})
+if unstable: blocked.append({'reason':'directory changed during one scan','directories':unstable})
+assert len(proven)==len({r['path'] for r in proven})
+completed=time.time_ns()
+report={'schema':'ariadna-original-scientific-names-diagnosis-v2','original_diagnosis':oldpin,'scan_started_time_ns':started,'scan_completed_time_ns':completed,'verdict':'CURRENT_NONMEMBER_LIST_READY' if not blocked else 'REFUSED_UNSTABLE_OR_UNPROVEN','run_name_comparisons':comparisons,'case_namespaces':direct,'outer64_comparison':outer_comparison,'current_proven_nonmembers':proven,'blocked_reasons':blocked,'unstable_directories':unstable,'original_missing_names':sum(len(x['missing_original_file_names']) for x in comparisons.values())+len(outer_missing),'scientific_payload_bytes_read':0,'scientific_payload_integrity_replayed':False,'current_cache_contents_read':False,'quarantine_or_retainer_executed':False,'source_or_canonical_or_original_writes':False,'inputs':inputs}
+with (OUT/'report.json').open('x') as f:json.dump(report,f,sort_keys=True,indent=2);f.write('\n')
+rraw=(OUT/'report.json').read_bytes(); rpin={'path':str(OUT/'report.json'),'bytes':len(rraw),'sha256':hashlib.sha256(rraw).hexdigest()}
+plan={'schema':'ariadna-proven-added-metadata-nonmembers-v1','diagnosis_report':rpin,'original_diagnosis':oldpin,'scope':'exact three original E47 run namespaces plus original Pareto outer64 excluding run and parent-check-01; first/scoped owner extras excluded','all_original_scientific_file_names_present':report['original_missing_names']==0,'all_original_case_names_present':all(x['case_namespace_matches'] for x in direct.values()),'original_run_map_descriptors':old['original_run_map_descriptors'],'original_outer64_map':old['original_outer64_map'],'run_name_comparisons':comparisons,'outer64_comparison':outer_comparison,'proven_nonmembers':proven,'proven_nonmember_count':len(proven),'proven_nonmember_stat_bytes':sum(r['identity']['size'] for r in proven),'source_scan_stable':not unstable,'unproven_extras_or_missing_names':blocked,'cause_or_actor':None,'automatic_quarantine_or_retry_authorized':False,'mutation_performed':False,'scientific_payload_bytes_read':0,'root_operation_requirements':'Separate current addressed source/byte+lossless metadata backups and fresh nofollow dev/inode/full-stat/FD guards required; do not rerun original16 helper or overwrite prior raw/backup/journal.'}
+with (OUT/'proven-added-metadata.json').open('x') as f:json.dump(plan,f,sort_keys=True,indent=2);f.write('\n')
+praw=(OUT/'proven-added-metadata.json').read_bytes(); ppin={'path':str(OUT/'proven-added-metadata.json'),'bytes':len(praw),'sha256':hashlib.sha256(praw).hexdigest()}
+print(json.dumps({'report':rpin,'plan':ppin,'count':len(proven),'missing':report['original_missing_names'],'blocked':len(blocked),'verdict':report['verdict']},sort_keys=True))
+assert not blocked

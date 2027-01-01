@@ -1,0 +1,41 @@
+{
+  "schema": "ariadna-closed-cow-receipt-loader-dependency-note-v1",
+  "reviewed": true,
+  "scope": "Inspected maintained scientific loader graph plus pending reviewed Full08 producer/auditor/document constructor, not arbitrary future maintenance programs",
+  "conclusion": "No inspected scientific loader opens original synthetic archive leaves merely because ADR0468 retained CoW receipts contain their historical path/identity/sha. It opens retained proof JSON/raw/source bytes when explicitly mapped. Those proof bytes remain protected.",
+  "source_evidence": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full08-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "sha256": "72b1cfcff2754c69ad20ae85dea202e7bc1972f1e0652773fb4a8594359a661a",
+      "lines": "590-638 historical_custody and640-665 snapshot",
+      "meaning": "Explicit full/native/lifecycle/Q/source descriptor closure; no arbitrary recursive opening of source JSON strings."
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full08-selection-q-auditor-preparation-01/review-02.py",
+      "sha256": "0d8f4ed9d4dd30b1f0ab1e5d7439b8c746a37f8d930d30ffe790b2a7e6e47d38",
+      "lines": "136-145 nested_pins",
+      "meaning": "Only explicit exact-two-field descriptors in the supplied object are opened; loading an evidence JSON does not automatically invoke this on all nested text."
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-document-map-constructor-preparation-01/build-document-map.py",
+      "sha256": "9169a32b72ea862ecf73067991550d27be760fa8066692dbfc7e7c314f627dd0",
+      "lines": "54-96 source_catalog/original_source;172-196 copies",
+      "meaning": "Opens explicit map source files to authenticate retained bytes; does not recurse into embedded paths within their JSON payload."
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/clone-controls-02.py",
+      "sha256": "c0c84ade94a4a513f04159f12c414d1d8277097135d64795a9845e38b655565d",
+      "lines": "337-451 optional resource-operation main",
+      "meaning": "A later fresh resource replay explicitly checks original source paths/current identities and must refuse after removal; original saved completed result remains a historical observation, not perpetual storage authority."
+    }
+  ],
+  "safe_historical_interpretation": [
+    "Completed own-control/bulk receipts remain exact evidence of measured operation at their recorded time.",
+    "A subsequent approved leaf-only deletion changes current source namespace/identity; preserve the old records unchanged and append exact cleanup/recovery transition.",
+    "A byte-identical independent anchor or backup can preserve reproducible synthetic payload bytes, but does not reproduce old inode/ctime or make an old after_pins assertion currently true.",
+    "Only the exact39 inspected plan has a leaf-specific exclusion in this packet. Other archive candidates still need their own namespace/provenance/FD/recovery/executor review.",
+    "Do not substitute backups for exact-path scientific/qualified loader operands; those remain required at their pinned original paths."
+  ],
+  "physical_execution_authorized": false,
+  "cleanup_executed": false
+}

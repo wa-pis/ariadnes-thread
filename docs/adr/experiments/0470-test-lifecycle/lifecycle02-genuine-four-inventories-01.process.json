@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path; import sys; sys.path.insert(0,str(Path(\"scripts\").resolve())); import ci_runner; p=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229/lifecycle02-genuine-collection-01\"); p.mkdir(); raise SystemExit(ci_runner.collect(p,\"after\"))"
+  ],
+  "cpu_s_host_recorder": 16.866383,
+  "elapsed_s": 17.48599262497737,
+  "maxrss_bytes_host_recorder": 302120960,
+  "pid": 15374,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "94f7e558453030fc962c8f67dd794060c1454b1c5b018ac26a14a18930faf49c"
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "external-source-only-actual-target-id-regression-proposal",
+  "source": "/Users/agrudin/dev/my/ariadna/tests/test_immutable_test_template.py",
+  "original": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/original/tests/test_immutable_test_template.py",
+    "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e",
+    "bytes": 15067
+  },
+  "proposed": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/proposed/tests/test_immutable_test_template.py",
+    "sha256": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4",
+    "bytes": 16982
+  },
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/id-regression.patch",
+    "sha256": "11d10564a20f348ef46ff31eb635c760329116df0a3aa130905c0feebb79fb86",
+    "bytes": 2257
+  },
+  "one_new_test": [
+    "test_fallback_collection_ids_are_stable_across_platform_errno_values"
+  ],
+  "all_existing_function_decorator_assertion_ast_identical": true,
+  "original_case_ids_unchanged": true,
+  "runtime_design": "two isolated real collect-only subprocesses of the actual fallback function; numeric errno values differ before actual target module import; same four unique ordered nodeids required",
+  "case_label_mirror_assertion": false,
+  "project_imports_tests_or_workloads_executed": false,
+  "expected_old_automatic_id_source_failure": "nodeid lists differ at ENOTSUP/ENOSYS; not executed here",
+  "canonical_source_still_original": true,
+  "canonical_or_index_mutations": 0
+}

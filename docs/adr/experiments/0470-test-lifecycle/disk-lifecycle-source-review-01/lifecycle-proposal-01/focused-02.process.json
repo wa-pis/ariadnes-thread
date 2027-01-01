@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+    "PYTEST_ADDOPTS=",
+    "PYTEST_PLUGINS=",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python",
+    "-IB",
+    "-m",
+    "pytest",
+    "-q",
+    "--offline",
+    "-c",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed/pytest.ini",
+    "--confcutdir=/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed",
+    "--basetemp=/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01/focused-temp-02",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed/tests/test_immutable_test_template.py",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed/tests/test_immutable_test_template_lifecycle.py"
+  ],
+  "cpu_s_host_recorder": 1.5463399999999998,
+  "elapsed_s": 1.6687072920030914,
+  "maxrss_bytes_host_recorder": 63881216,
+  "pid": 13509,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d71157c59073dd50025fce5138ce0dd1fda6fc1e0a0cc830a0a40f3837c61423"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py", line 209, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py", line 192, in main
+    assert all(not r['missing'] and not r['extra'] for r in restored.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

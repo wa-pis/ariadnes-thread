@@ -1,0 +1,43 @@
+{
+  "backup_manifest_and_fsync_block_byte_identical": true,
+  "backup_metadata_payload_write_block_byte_identical": true,
+  "current_plan_rows_at_preparation": 61,
+  "execution_authority_issued": false,
+  "intent_journal_fd_unlink_block_byte_identical": true,
+  "new_boundaries": [
+    "Explicit E46 gzip-JSONL versus E47 parent-custody-snapshot admission.",
+    "Both preserved failed base captures and user-reported window closure pinned.",
+    "Dynamic current count and truthful lsof label.",
+    "One postoperation names walk per four exact run roots, with E46 directory equality."
+  ],
+  "original_reviewed_source": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+    "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+  },
+  "passed": true,
+  "payload_read_or_mutation": false,
+  "plan": {
+    "bytes": 42915,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-combined-preparation-01/combined-plan.json",
+    "sha256": "b87f23269dd55c195eeedaddc546c60bd3dfc0a877d7611ebf0415209789002b"
+  },
+  "quarantine_main_or_import_executed": false,
+  "result_block_byte_identical": true,
+  "schema": "ariadna-combined-cache-quarantine-source-check-v1",
+  "source": {
+    "bytes": 14158,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py",
+    "sha256": "64465c3190bef647eba810af6a635230cea53dc29cd494172e146f52846d14fd"
+  },
+  "source_checked_only": true,
+  "unchanged_helper_AST": [
+    "sha",
+    "verify",
+    "identity",
+    "descriptor",
+    "put",
+    "sync",
+    "guard"
+  ]
+}

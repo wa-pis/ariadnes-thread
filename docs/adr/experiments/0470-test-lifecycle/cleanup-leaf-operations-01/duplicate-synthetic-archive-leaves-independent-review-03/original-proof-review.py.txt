@@ -1,0 +1,41 @@
+"""Authenticate small historical proof bytes after the explicit leaf transition."""
+import hashlib
+import json
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+D = B/'duplicate-synthetic-archive-leaves-independent-review-03'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+before = json.loads((B/'numerical-ci-qualification-20270101-08/before.json').read_bytes())
+saved = {k:v for k,v in before['files'].items() if k.startswith('docs/adr/experiments/0468-ci-storage/full05-closed-fixture-cow/')}
+assert len(saved) == 274
+for name, item in saved.items():
+    p = R/name
+    assert not p.is_symlink() and p.stat().st_size == item['bytes'] and sha(p) == item['sha256']
+original = []
+for generation, hashes in [('full03-temp-archive-assessment-01', ['f828966d1c1153f8f202b9a0e495f7813dde21046cc588c9e74adb703201a401', '49f80d227b3fb0f47c6d1a9d0ab044e62b126ccd0d2cd527ff94156a7935e866', '39f692c136abd28e691018921cc74ec796a1e37ce5ed2c1b7ce6d3993da982aa', '38489a3676df932c694f84c361963b2726d97cb73e776cf80ab2e7bcf9821150']), ('full05-closed-fixture-cow-preparation-01', ['70aec4a6688445d6c18a4109d23d99728681eef63762c6a5c8249fc0a49e6ad7', '89169db9379b419e113b985f03f90022e3140819eda6cb424463d78a77ad021d'])]:
+    targets = [(1,'control'),(1,'bulk'),(2,'control'),(2,'bulk')] if len(hashes) == 4 else [(1,'bulk'),(2,'bulk')]
+    for (cohort, stage), expected in zip(targets, hashes, strict=True):
+        root = B/generation/f'cohort-{cohort:02d}'
+        p = root/(stage+'-01')/'result.json'
+        assert sha(p) == expected
+        raw_path = root/(stage+'-process-01.process.json')
+        raw = json.loads(raw_path.read_bytes())
+        assert raw['raw_wait_status'] == raw['returncode'] == 0
+        for key in ('stdout','stderr'):
+            assert sha(root/(stage+'-process-01.'+key)) == raw[key+'_sha256']
+        assert (root/(stage+'-process-01.stderr')).read_bytes() == b''
+        original.append({'path':str(p),'sha256':expected,'bytes':p.stat().st_size,'raw_capture':{'path':str(raw_path),'sha256':sha(raw_path)}})
+transition = B/'duplicate-synthetic-archive-leaves-batch03-actual-01/result.json'
+assert sha(transition) == '14f568bdf1b1f7dccaa65b3a7af8ccbe24e39490bd30419183925480b0d129c5'
+report = {'schema':'ariadna-closed-cow-proof-after-explicit-leaf-transition-v1','reviewed':True,'passed':True,
+    'original_canonical_proof_files_rehashed':len(saved),'original_canonical_proof_bytes_rehashed':sum(x['bytes'] for x in saved.values()),
+    'frozen_basis':{'path':str(B/'numerical-ci-qualification-20270101-08/before.json'),'sha256':sha(B/'numerical-ci-qualification-20270101-08/before.json')},
+    'six_original_saved_resource_results':original,'explicit_cleanup_transition':{'path':str(transition),'sha256':sha(transition)},
+    'interpretation':'Original saved completed empirical proof bytes remain unchanged. The later exact leaf cleanup is explicitly journaled. Old after_pins describe their historical time, not current presence after removal.',
+    'archive_payloads_rehashed':False,'original_resource_helper_rerun':False,'canonical_or_claim_mutation':False}
+p = D/'original-proof-report.json'
+assert not p.exists()
+p.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps({'report':{'path':str(p),'sha256':sha(p),'bytes':p.stat().st_size},'passed':True,'canonical_proof_files':len(saved)}))

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "7349,7354,7384,68686,68689,68708,7460,28142,28144,28170,33757,33759,33774",
+    "-o",
+    "pid=,lstart=,comm="
+  ],
+  "cpu_s_host_recorder": 0.005184,
+  "elapsed_s": 0.006721709010889754,
+  "maxrss_bytes_host_recorder": 2211840,
+  "pid": 33732,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "d0a5a065a87d287c8cfb17f69422b14862b4a50724aef9834a115387fd62a986"
+}

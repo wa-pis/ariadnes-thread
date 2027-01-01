@@ -1,0 +1,68 @@
+"""AST/saved-byte review only: never import or execute the cleanup helpers."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+D = B/'duplicate-synthetic-archive-leaves-independent-source-review-01'
+P = B/'duplicate-synthetic-archive-leaves-preparation-01'
+pins = {'cleanup-leaves.py': 'af933032aab45f6474688b23411c99c2fa281a3e5f82c9c3aeb56f98b4c32f04',
+        'prepare-02.py': '9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6',
+        'plan.json': 'c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2'}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def desc(path):
+    return {'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size}
+
+
+checks = []
+for name, expected in pins.items():
+    assert sha(P/name) == expected
+    checks.append('pinned '+name)
+source = (P/'cleanup-leaves.py').read_text()
+tree = ast.parse(source)
+vsource = (P/'prepare-02.py').read_text()
+vtree = ast.parse(vsource)
+calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)]
+unlinks = [n for n in calls if isinstance(n.func, ast.Attribute) and n.func.attr == 'unlink']
+assert len(unlinks) == 1 and ast.unparse(unlinks[0]) == 'os.unlink(path.name, dir_fd=fd)'
+assert not any(isinstance(n.func, ast.Attribute) and n.func.attr in ('rmtree', 'rmdir', 'remove', 'replace', 'rename') for n in calls)
+checks += ['one exact leaf unlink via bound directory fd', 'no tree deletion, rename, replace or recursive cleanup']
+assert not any(isinstance(n, (ast.Import, ast.ImportFrom)) and 'space_nav' in ast.unparse(n) for n in ast.walk(tree))
+assert not any(isinstance(n, (ast.Import, ast.ImportFrom)) and 'space_nav' in ast.unparse(n) for n in ast.walk(vtree))
+checks.append('no project/scientific helper imports')
+for text in ('out.parent==B', 'not out.exists()', "review['mandatory_runtime_or_parent_audit_edge_found'] is False", "review['candidate_paths']==expected", "helper.checked_file(Path(anchor['path']))==anchor", "helper.checked_file(path)==candidate['file']", 'os.O_DIRECTORY|os.O_NOFOLLOW', 'row=os.fstat(fd)', "candidate['neighbors_keep']", "current.st_nlink==1", "os.stat(path.name,dir_fd=fd,follow_symlinks=False)", 'journal.flush();os.fsync(journal.fileno())', 'os.fsync(fd)', "except BaseException as error:", "no_automatic_retry", 'for fd in parent_fds:os.close(fd)'):
+    assert text in source
+    checks.append(text)
+plan = json.loads((P/'plan.json').read_text())
+gens = ('numerical-ci-qualification-20261230-02', 'continuous-qualification-20261230', 'continuous-qualification-20261230-retry01')
+expected = [str(B/g/'pytest/pytest-of-agrudin/pytest-0'/f'test_actual_cold_preflight_rej{i}/repo/controls.tar.gz') for g in gens for i in range(13)]
+assert [x['path'] for x in plan['candidates']] == expected and len(set(expected)) == 39
+assert len(plan['groups']) == 3
+assert sum(len(x['neighbors_keep']) for x in plan['candidates']) == 156
+dep = B/'scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json'
+assert sha(dep) == 'bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb'
+assert json.loads(dep.read_text())['candidate_paths'] == expected
+checks += ['ordered unique exact39 paths', 'three retained recovery anchors', '156 pinned neighboring diagnostic operands', 'exact independent dependency exclusion binding']
+report = {'schema': 'ariadna-exact39-cleanup-independent-source-review-v1', 'reviewed': True,
+    'passed': True, 'sources': [desc(P/name) for name in pins], 'dependency_review': desc(dep),
+    'check_count': len(checks), 'checks': checks,
+    'scope': 'Source/AST and saved pinned plan only; neither helper was imported or executed, no candidate payload was rehashed or altered.',
+    'findings': ['No blocking source defect found in the intended closed synthetic leaf scope.',
+        'Only exact listed leaf names can be unlinked through admitted owned parent FDs. There is no recursive deletion or namespace expansion.',
+        'Executor rehashes actual matching anchors and all candidates, checks visible open-FD/cwd ownership and original known births twice before action, then records each unlink in a flushed/fsynced journal.',
+        'Plan/source/Q/intent, neighboring bytes and anchors are checked again; parent FD identities are retained; failure retains journal and explicitly forbids automatic retry.'],
+    'limitations': ['This is cooperative closed-temp ownership, not adversarial inode-conditional unlink. A stat-to-unlink race remains a POSIX limitation and is disclosed in the executor; no concurrent writer is permitted by its actual ownership guards.',
+        'Host lsof visibility is explicit, not a claim of privileged universal process visibility.',
+        'Post-action anchor check uses device/inode/size/mtime and preserved neighbors use content descriptors; it is not an independent fresh full anchor hash after every unlink.',
+        'Future actual result/journal/metadata review is separate; this report does not attest execution or reclaimed bytes.'],
+    'cleanup_executed_by_reviewer': False, 'scientific_execution_authorized': False}
+p = D/'report.json'
+assert not p.exists()
+p.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n')
+print(json.dumps({'report': desc(p), 'passed': True, 'checks': len(checks)}))

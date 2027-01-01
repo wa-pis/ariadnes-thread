@@ -1,0 +1,20 @@
+{
+  "all_lane_counts_unchanged": true,
+  "changed_testcase_count_per_platform": 4,
+  "mappings": {
+    "darwin": {
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[exdev]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[einval]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[45]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enotsup]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[78]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enosys]"
+    },
+    "linux": {
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[18]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[exdev]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[22]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[einval]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[38]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enosys]",
+      "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[95]": "tests/test_immutable_test_template.py::test_archive_clone_fallback_uses_ordinary_independent_copy[enotsup]"
+    }
+  },
+  "new_baseline_issued": false,
+  "proposed_portable_sorted_sha256_not_actual_collection": "374b00f793faebf739fe9fce802a7717df6be96f060809f7c0c5a57a7920fb6b"
+}

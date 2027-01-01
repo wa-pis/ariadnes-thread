@@ -1,0 +1,208 @@
+"""Read-only exact39 synthetic archive leaf proof. No cleanup or project imports."""
+import base64
+import ctypes
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R=Path('/Users/agrudin/dev/my/ariadna')
+OUT=Path(__file__).parent
+PY=Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+REC=B/'hosted-ci-status-20261230-01/record-command.py'
+REC_SHA='5035b7b6dbd29c34694122c143a001caf6e6af669842d6c1f4ab5976eff6d8b6'
+SOURCE_SHA='042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5'
+GENS=('numerical-ci-qualification-20261230-02','continuous-qualification-20261230','continuous-qualification-20261230-retry01')
+KNOWN=(7349,7354,7384,68686,68689,68708,7460,28142,28144,28170,33757,33759,33774)
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as f:
+        while chunk := f.read(4 * 1024 * 1024):
+            h.update(chunk)
+    return h.hexdigest()
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': digest(path)}
+
+def fd_meta(fd):
+    s = os.fstat(fd)
+    return {'device': s.st_dev, 'inode': s.st_ino, 'mode': stat.S_IMODE(s.st_mode),
+            'mtime_ns': s.st_mtime_ns, 'bytes': s.st_size, 'nlink': s.st_nlink,
+            'flags': s.st_flags, 'allocated_bytes_st_blocks': s.st_blocks * 512,
+            'kind': 'file' if stat.S_ISREG(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'REFUSE'}
+
+def fattrs(fd):
+    lib = ctypes.CDLL(None, use_errno=True)
+    listing = lib.flistxattr
+    listing.argtypes = [ctypes.c_int, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_int]
+    listing.restype = ctypes.c_ssize_t
+    getting = lib.fgetxattr
+    getting.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint32, ctypes.c_int]
+    getting.restype = ctypes.c_ssize_t
+    n = listing(fd, None, 0, 0)
+    require(n >= 0, 'flistxattr failed')
+    names = ctypes.create_string_buffer(n)
+    require(listing(fd, names, n, 0) == n, 'flistxattr changed')
+    result = {}
+    for name in names.raw.split(b'\0'):
+        if not name:
+            continue
+        size = getting(fd, name, None, 0, 0, 0)
+        require(size >= 0, 'fgetxattr size failed')
+        data = ctypes.create_string_buffer(size)
+        require(getting(fd, name, data, size, 0, 0) == size, 'fgetxattr changed')
+        result[os.fsdecode(name)] = base64.b64encode(data.raw).decode()
+    return result
+
+def fd_records(data):
+    process = {}
+    record = None
+    rows = []
+    for line in data.splitlines():
+        if not line:
+            continue
+        key, value = line[0], line[1:]
+        if key == 'p':
+            process = {'pid': int(value)}
+            record = None
+        elif key == 'c':
+            process['command'] = value
+        elif key == 'f':
+            record = dict(process, fd=value)
+            rows.append(record)
+        elif record is not None:
+            record[key] = value
+    return rows
+
+def put(path, value):
+    with path.open('x') as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def checked_file(path):
+    current=path
+    while current != B.parent:
+        row=current.lstat()
+        require(not stat.S_ISLNK(row.st_mode), f'symlink ancestor {current}')
+        current=current.parent
+    fd=os.open(path, os.O_RDONLY|os.O_NOFOLLOW)
+    try:
+        s=os.fstat(fd)
+        require(s.st_uid == os.geteuid() and stat.S_ISREG(s.st_mode) and s.st_nlink==1, f'not owned regular independent file {path}')
+        before=fd_meta(fd)
+        attrs=fattrs(fd)
+        h=hashlib.sha256()
+        while chunk:=os.read(fd, 4*1024*1024):
+            h.update(chunk)
+        require(fd_meta(fd)==before and fattrs(fd)==attrs, f'file changed while hashing {path}')
+        require((path.lstat().st_dev,path.lstat().st_ino)==(s.st_dev,s.st_ino), f'path replaced {path}')
+        return {'path':str(path), **before, 'uid':s.st_uid,'gid':s.st_gid,'xattrs_base64':attrs,'sha256':h.hexdigest()}
+    finally:
+        os.close(fd)
+
+
+def raw(label,argv,allowed=(0,)):
+    prefix=OUT/label
+    command=subprocess.run([str(PY),'-IB',str(REC),str(prefix),*argv],capture_output=True)
+    (OUT/(label+'.recorder.stdout')).write_bytes(command.stdout)
+    (OUT/(label+'.recorder.stderr')).write_bytes(command.stderr)
+    receipt=read(prefix.with_suffix('.process.json'))
+    require(receipt['argv']==argv and receipt['returncode'] in allowed, f'command refused {label}')
+    for suffix in ('stdout','stderr'):
+        require(digest(prefix.with_suffix('.'+suffix))==receipt[suffix+'_sha256'],f'raw changed {label}')
+    require(prefix.with_suffix('.stderr').read_bytes()==b'',f'command stderr {label}')
+    return prefix.with_suffix('.stdout').read_text(errors='replace'), descriptor(prefix.with_suffix('.process.json'))
+
+
+def owner_check(label, candidates):
+    text,receipt=raw(label+'-lsof',['/usr/sbin/lsof','-nP','-FpcftDins'])
+    rows=fd_records(text)
+    identities={(x['device'],x['inode']) for x in candidates}
+    paths=[x['path'] for x in candidates]
+    roots=[str(Path(x).parent) for x in paths]
+    matches=[]
+    for row in rows:
+        name=row.get('n','')
+        try: ident=(int(row['D'],16),int(row['i']))
+        except (KeyError,ValueError): ident=None
+        named=name in paths
+        cwd=row['fd']=='cwd' and any(root==name or root.startswith(name.rstrip('/')+'/') for root in roots) and name.startswith(str(B))
+        if row['pid']!=os.getpid() and (named or ident in identities or cwd):
+            matches.append(row)
+    require(not matches,f'live archive/cwd owner {matches}')
+    text,psreceipt=raw(label+'-known-pids',['/bin/ps','-p',','.join(map(str,KNOWN)),'-o','pid=,lstart=,comm='],(1,))
+    require(text=='','old qualification PID exists')
+    return {'visible_lsof':receipt,'known_pid_absence':psreceipt,'foreign_matches':matches,'scope':'host lsof/ps-visible processes; not privileged universal visibility'}
+
+
+def main():
+    require(digest(REC)==REC_SHA,'recorder changed')
+    source=R/'tests/test_e46_entry.py'
+    require(digest(source)==SOURCE_SHA,'factory/test source changed')
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json']
+    protected_pins=[descriptor(p) for p in protected]
+    paths=[B/g/'pytest/pytest-of-agrudin/pytest-0'/f'test_actual_cold_preflight_rej{i}/repo/controls.tar.gz' for g in GENS for i in range(13)]
+    provisional=[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths]
+    before_owner=owner_check('ownership-before',provisional)
+    groups=[]; candidates=[]
+    for gen in GENS:
+        root=B/gen; before=read(root/'before.json')
+        require(before['files']['tests/test_e46_entry.py']['sha256']==SOURCE_SHA,'historical source differs')
+        terminal=read(root/'supervisor/observer-exit.json')
+        expected=(15,-15) if gen.startswith('numerical-') else (512,2)
+        require((terminal['raw_wait_status'],terminal['returncode'])==expected,'unexpected historical terminal')
+        temporary=root/'pytest/pytest-of-agrudin/pytest-0'
+        anchor_path=temporary/'continuation-qualified-template0/repo/controls.tar.gz'
+        anchor=checked_file(anchor_path)
+        aq=read(anchor_path.parent/'qualification.json')
+        parts=aq['controlled_evidence']['parts']
+        require(parts==[{'path':'controls.tar.gz','bytes':anchor['bytes'],'sha256':anchor['sha256']}],'anchor qualification/archive mismatch')
+        keep=[root/'before.json',root/'supervisor/observer-exit.json',root/'supervisor/observer-start.json',root/'supervisor/worker-spawn.json',root/'child.json',root/'make.stdout',root/'make.stderr',anchor_path.parent/'qualification.json',anchor_path.parent/'fixture.json']
+        if (root/'result.json').is_file():
+            result=read(root/'result.json')
+            require(result['exit_code']==2 and result['raw_wait_status']==512,'historical failed qualification mismatch')
+            keep.append(root/'result.json')
+        groups.append({'generation':gen,'anchor_keep':anchor,'frozen_head':before['head'],'lifecycle_and_template_metadata_keep':[descriptor(p) for p in keep],'status':'interrupted raw15/-15' if gen.startswith('numerical-') else 'failed Make raw512/exit2','no_successful_qualification_authority_claimed':True})
+        for index in range(13):
+            parent=temporary/f'test_actual_cold_preflight_rej{index}'
+            repo=parent/'repo'; path=repo/'controls.tar.gz'
+            require((parent/'cold.py').is_file() and not (parent/'preflight.json').exists(),'unexpected preflight work')
+            q=read(repo/'qualification.json')
+            require(q['controlled_evidence']['parts']==parts,'candidate archive descriptor differs')
+            item=checked_file(path)
+            require(item['bytes']==520022004 and item['sha256']==anchor['sha256'],'archive is not byte-identical to retained anchor')
+            require((item['device'],item['inode'])!=(anchor['device'],anchor['inode']),'archive shares anchor inode')
+            parent_stat=repo.lstat()
+            require(parent_stat.st_uid==os.geteuid() and stat.S_ISDIR(parent_stat.st_mode) and not repo.is_symlink(),'foreign or symlink repo')
+            candidates.append({'path':str(path),'generation':gen,'case_index':index,'file':item,'parent':{'path':str(repo),'device':parent_stat.st_dev,'inode':parent_stat.st_ino,'mode':stat.S_IMODE(parent_stat.st_mode),'uid':parent_stat.st_uid},'restore_from':str(anchor_path),'neighbors_keep':[descriptor(p) for p in [parent/'cold.py',repo/'fixture.json',repo/'qualification.json',repo/'committed-qualification.json']],'classification':'D/F: duplicate archive in completed synthetic zero-preparation refusal test; not a native/scientific observation'})
+            print(json.dumps({'verified':str(path),'sha256':item['sha256']}),flush=True)
+    after_owner=owner_check('ownership-after',[x['file'] for x in candidates])
+    for x in [g['anchor_keep'] for g in groups]+[c['file'] for c in candidates]:
+        p=Path(x['path']); s=p.lstat()
+        require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==(x['device'],x['inode'],x['bytes'],x['mtime_ns'],x['mode'],x['uid'],x['gid']),'payload metadata changed after hashing')
+    for p,pin in zip(protected,protected_pins):
+        require(descriptor(p)==pin,'protected Q/intent changed')
+        text=p.read_text()
+        require(all(c['path'] not in text and str(Path(c['path']).parent) not in text for c in candidates),'protected Q directly references candidate')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),'source':descriptor(source),'preparer':descriptor(Path(__file__)),'groups':groups,'candidates':candidates,'candidate_count':len(candidates),'logical_bytes':sum(c['file']['bytes'] for c in candidates),'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),'ownership_before':before_owner,'ownership_after':after_owner,'protected_q_and_intent':protected_pins,'cleanup_performed':False,'root_action_required':True,'transitive_dependency_review_required_before_unlink':True,'preserve':['all anchor files and metadata','all neighboring JSON, wrappers, logs, receipts, failed diagnostics','all Full02 pytest-3/native fixtures','all Full04/06 qualified native fixtures','all scientific ancestors, claims and canonical files','all support and active Full08 paths'],'restore_recipe':'Copy the generation-specific existing retained archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs, then verify recorded SHA and size. No new giant backup is required because the actual matching original anchor remains present.','root_preconditions':['review dependency graph excludes these exact portable synthetic archive leaves','fresh host lsof/cwd and original known PID absence','rehash retained anchors and candidates, nofollow/fstat owned file and parent identities','unlink only exact listed controls.tar.gz leaves through bound parent directory FD; preserve neighbors and roots','measure host df before and after; observed APFS physical delta only, no logical-reclaim guarantee']}
+    put(OUT/'plan.json',plan)
+    print(json.dumps({'plan':descriptor(OUT/'plan.json'),'candidate_count':len(candidates),'logical_bytes':plan['logical_bytes'],'st_blocks_bytes':plan['st_blocks_bytes_not_reclaim_guarantee'],'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':
+    main()

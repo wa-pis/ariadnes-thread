@@ -1,0 +1,28 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/observe-full07.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/observe-full08.py
+@@ -1,4 +1,4 @@
+-"""Passive exact-intent Full07 observer; never controls or admits work."""
++"""Passive exact-intent Full08 observer; never controls or admits work."""
+ from __future__ import annotations
+ 
+ import argparse
+@@ -13,8 +13,8 @@
+ import time
+ 
+ ROOT = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+-FULL = ROOT / 'numerical-ci-qualification-20270101-07'
+-LAUNCHER = ROOT / 'full07-support-preparation-01/bound-01/full-launch.py'
++FULL = ROOT / 'numerical-ci-qualification-20270101-08'
++LAUNCHER = ROOT / 'full08-support-preparation-01/bound-01/full-launch.py'
+ 
+ 
+ def put(path: Path, value: object) -> None:
+@@ -114,7 +114,7 @@
+     assert hashlib.sha256((FULL / 'intent.json').read_bytes()).hexdigest() == args.intent_sha256
+     output = args.output.absolute()
+     assert output.parent == ROOT and not output.exists()
+-    spec = importlib.util.spec_from_file_location('existing_full07_launcher', LAUNCHER)
++    spec = importlib.util.spec_from_file_location('existing_full08_launcher', LAUNCHER)
+     assert spec and spec.loader
+     module = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(module)

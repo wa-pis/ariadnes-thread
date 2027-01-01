@@ -1,0 +1,67 @@
+test_actual_native_birth_refuses_active_original_owner (__main__.Guards.test_actual_native_birth_refuses_active_original_owner) ... ok
+test_actual_open_foreign_fd_refuses (__main__.Guards.test_actual_open_foreign_fd_refuses) ... ok
+test_after_unlink_enospc_reports_honest_partial (__main__.Guards.test_after_unlink_enospc_reports_honest_partial) ... ok
+test_dry_run_then_actual_success_preserves_roots_backups_evidence (__main__.Guards.test_dry_run_then_actual_success_preserves_roots_backups_evidence) ... ERROR
+test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success (__main__.Guards.test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success) ... ok
+test_existing_plan_wrong_anchor_refused (__main__.Guards.test_existing_plan_wrong_anchor_refused) ... ok
+test_leaf_replaced_after_writeahead_is_preserved (__main__.Guards.test_leaf_replaced_after_writeahead_is_preserved) ... ok
+test_missing_actual_backup_refuses (__main__.Guards.test_missing_actual_backup_refuses) ... ok
+test_parent_replaced_after_writeahead_is_preserved (__main__.Guards.test_parent_replaced_after_writeahead_is_preserved) ... FAIL
+test_scope_and_cold_proof_refusals (__main__.Guards.test_scope_and_cold_proof_refusals) ... ok
+test_symlink_and_hardlink_leaf_refusals (__main__.Guards.test_symlink_and_hardlink_leaf_refusals) ... ok
+test_writeahead_enospc_propagates_before_unlink (__main__.Guards.test_writeahead_enospc_propagates_before_unlink) ... ERROR
+
+======================================================================
+ERROR: test_dry_run_then_actual_success_preserves_roots_backups_evidence (__main__.Guards.test_dry_run_then_actual_success_preserves_roots_backups_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py", line 119, in test_dry_run_then_actual_success_preserves_roots_backups_evidence
+    dry = self.run_owned(False)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py", line 105, in run_owned
+    return runner.run(self.plan_pin, self.review_pin, self.output, execute, self.utility)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 313, in run
+    before_owner = ownership('before', plan, utility)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 139, in ownership
+    require(not matches, 'active candidate FD/cwd owner')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: active candidate FD/cwd owner
+
+======================================================================
+ERROR: test_writeahead_enospc_propagates_before_unlink (__main__.Guards.test_writeahead_enospc_propagates_before_unlink)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py", line 194, in test_writeahead_enospc_propagates_before_unlink
+    self.run_owned()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py", line 105, in run_owned
+    return runner.run(self.plan_pin, self.review_pin, self.output, execute, self.utility)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 313, in run
+    before_owner = ownership('before', plan, utility)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 139, in ownership
+    require(not matches, 'active candidate FD/cwd owner')
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/run-cleanup.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: active candidate FD/cwd owner
+
+======================================================================
+FAIL: test_parent_replaced_after_writeahead_is_preserved (__main__.Guards.test_parent_replaced_after_writeahead_is_preserved)
+----------------------------------------------------------------------
+RuntimeError: active candidate FD/cwd owner
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-01/test-guards.py", line 178, in test_parent_replaced_after_writeahead_is_preserved
+    with self.assertRaisesRegex(RuntimeError, 'parent path no longer bound owned inode'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "parent path no longer bound owned inode" does not match "active candidate FD/cwd owner"
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.138s
+
+FAILED (failures=1, errors=2)

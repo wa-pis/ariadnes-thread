@@ -1,0 +1,299 @@
+"""Prepare ten external English documentation files; canonical checkout is read-only."""
+import difflib
+import hashlib
+import json
+from pathlib import Path
+import re
+
+R = Path('/Users/agrudin/dev/my/ariadna')
+O = Path('/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01')
+O.mkdir()
+names = ('CURRENT_STATE.md', 'openspec/ROADMAP.md',
+    'openspec/changes/refine-physical-trajectory/proposal.md',
+    'openspec/changes/refine-physical-trajectory/design.md',
+    'openspec/changes/refine-physical-trajectory/tasks.md',
+    'docs/adr/0467-partition-portable-ci-with-an-exact-union.md',
+    'docs/adr/0468-preserve-independent-test-archives-with-cow.md',
+    'docs/adr/0469-stabilize-portable-errno-test-identities.md', 'docs/adr/README.md')
+old = {name: (R / name).read_text() for name in names}
+new = dict(old)
+ADR = '0470-bound-artificial-test-consumer-lifetimes.md'
+
+
+def status(prefix):
+    return (f'Full06 and all-seven [Q0467]({prefix}docs/adr/experiments/0467-qualification.json) '
+        '`a2353412…` retain their original scope; published checkpoint `1b5dfd01…`/actual remote '
+        'and its zero-arc preflight remain retained. Exact-head '
+        '[CI760](https://github.com/wa-pis/ariadnes-thread/actions/runs/53110471414) ended FAILURE: '
+        'quality/live succeeded; all three portable shards, union and aggregate failed. '
+        f'[ADR0469]({prefix}docs/adr/0469-stabilize-portable-errno-test-identities.md) records the '
+        'symbolic errno IDs. The new actual-target collection regression fails with the original '
+        'automatic IDs and passes with the same four symbolic cases. '
+        f'[ADR0470]({prefix}docs/adr/{ADR}) addresses measured retention of repeated artificial '
+        'test copies: cleanup authenticates registered function-temp clone inodes and releases '
+        'their payload only after setup/call/teardown all pass, preserving failure diagnostics, '
+        'unregistered outputs and actual native packages. Focused 34 and Ruff pass; the full '
+        'active-tree inventory requires fresh review. Full07 was frozen but never launched; '
+        'the latest user-authorized regression/lifecycle repair supersedes that unexecuted plan. '
+        'Fresh Full08 and distinct Q0470 base/derived qualification, publication/actual remote, '
+        'all seven successful real exact-head hosted jobs and fresh preflight remain pending '
+        'before any new all-seven measurement. Original Q0465/6f, Q0466 and Q0467 evidence and '
+        'consumed rights remain immutable. Continue the full campaign automatically after actual '
+        'gates without another confirmation or arbitrary quota. E47.7/f/g/h, model validation, '
+        'actual unreset closure, physical validation and M3/task3.9 stay open; periodic automation stays PAUSED.')
+
+
+for name, prefix in [('openspec/ROADMAP.md', '../'),
+    ('openspec/changes/refine-physical-trajectory/proposal.md', '../../../'),
+    ('openspec/changes/refine-physical-trajectory/design.md', '../../../')]:
+    paragraphs = new[name].split('\n\n')
+    indices = [i for i, paragraph in enumerate(paragraphs) if 'Fresh Full07 and distinct Q0469 qualification' in paragraph]
+    assert len(indices) == 1
+    paragraphs[indices[0]] = status(prefix)
+    new[name] = '\n\n'.join(paragraphs)
+new['openspec/changes/refine-physical-trajectory/design.md'] = new['openspec/changes/refine-physical-trajectory/design.md'].replace(
+    'test IDs before pytest; the symbolic-ID repair requires fresh Full07/Q0469,',
+    'test IDs before pytest; the regression/lifecycle repair requires fresh Full08/Q0470,')
+
+name = 'CURRENT_STATE.md'
+new[name] = new[name].replace('## Current: CI760 inventory refusal; errno ID repair awaits fresh qualification',
+    '## Current: bound artificial test-copy lifetime before fresh qualification')
+paragraphs = new[name].split('\n\n')
+indices = [i for i, p in enumerate(paragraphs) if p.startswith('Published HEAD/dev/origin/dev')]
+assert len(indices) == 1
+paragraphs[indices[0]] = status('')
+indices = [i for i, p in enumerate(paragraphs) if p.startswith('Next: freeze the repaired active tree')]
+assert len(indices) == 1
+paragraphs[indices[0]] = ('Next: authenticate and retain any closed synthetic-duplicate cleanup receipts, '
+    'complete genuine collection/baseline review, then freeze the repaired active tree for fresh Full08 '
+    'and distinct Q0470 base/derived qualification. No Full07 workload ran and no Full08/Q0470 result '
+    'exists. Changed test/harness bytes cannot inherit Full06 qualification. Require publication/actual '
+    'remote, all seven successful real exact-head hosted jobs and fresh preflight before all-seven '
+    'measurements. Q0467 has not been consumed for science. Continue automatically after actual gates; '
+    'E47.7/f/g/h and closure remain unchecked.')
+new[name] = '\n\n'.join(paragraphs)
+assert len(new[name].splitlines()) < 60
+
+name = 'openspec/changes/refine-physical-trajectory/tasks.md'
+paragraphs = new[name].split('\n\n')
+paragraphs[1] = ('[ADR0466](../../../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) '
+    'retains the accepted Pareto pair, genuine cold/countersign and admitted all-seven starting plan. '
+    'Full06/Q0467 and published `1b5dfd01…` remain historical checkpoints. CI760 ended FAILURE; '
+    '[ADR0469](../../../docs/adr/0469-stabilize-portable-errno-test-identities.md) records the errno '
+    'repair, and [ADR0470](../../../docs/adr/' + ADR + ') records bounded artificial-copy lifetime '
+    'and meaningful regressions. Full07 never launched and is superseded; fresh Full08/Q0470 and '
+    'exact-head hosted admission remain pending. Keep E47.7/f/g/h unchecked; no new all-seven measurement or closure follows.')
+for i, p in enumerate(paragraphs):
+    if p.startswith('- [ ] E47.7h:'):
+        before, sep, after = p.partition('**Current blocker:**')
+        assert sep
+        paragraphs[i] = before + '**Current:** ' + status('../../../')
+new[name] = '\n\n'.join(paragraphs)
+new[name] = new[name].replace("CI760 refused platform-dependent test IDs before pytest; ADR0469's symbolic-ID repair awaits fresh Full07/Q0469, publication, all-seven exact-head CI success and fresh preflight",
+    "CI760 refused platform-dependent test IDs before pytest; ADR0469 retains the identity repair and ADR0470 adds bounded artificial-copy lifetime. Full07 never launched; fresh Full08/Q0470, publication, all-seven exact-head CI success and fresh preflight remain pending")
+assert re.findall(r'(?m)^\s*- \[[ x]\]', old[name]) == re.findall(r'(?m)^\s*- \[[ x]\]', new[name])
+
+name = 'docs/adr/0467-partition-portable-ci-with-an-exact-union.md'
+new[name] = new[name].replace('symbolic-ID successor awaits fresh qualification', 'identity/lifecycle successor awaits fresh Full08 qualification')
+start = new[name].index('The successor was published as `1b5dfd0166')
+new[name] = new[name][:start] + '''The successor was published as `1b5dfd0166abb38ab37a3045c886111d21beb6d3`;
+actual remote and its zero-arc Q0467 preflight were verified. Exact-head
+[CI760](https://github.com/wa-pis/ariadnes-thread/actions/runs/53110471414)
+ended FAILURE: quality/live succeeded; all three portable shards, union and
+aggregate failed. [ADR0469](0469-stabilize-portable-errno-test-identities.md)
+retains the platform-ID refusal and symbolic repair. The new actual-target
+collection regression catches the old numeric IDs without changing the original
+26 fallback/copy assertions. [ADR0470](0470-bound-artificial-test-consumer-lifetimes.md)
+adds bounded successful artificial-clone payload lifetime while retaining failed
+diagnostics and formal native packages. Full07 never launched and is superseded;
+fresh Full08/Q0470 base/derived qualification is pending for the changed active
+tree. Publication/actual remote, all seven successful exact-head hosted jobs
+and fresh preflight must precede all-seven science. Q0467 remains unconsumed;
+E47.7/f/g/h and actual unreset closure stay open. Continue after actual gates.
+'''
+name = 'docs/adr/0468-preserve-independent-test-archives-with-cow.md'
+new[name] = new[name].replace('symbolic-ID successor awaits fresh qualification', 'identity/lifecycle successor awaits fresh Full08 qualification')
+new[name] = new[name].replace('symbolic-ID fix and pending fresh Full07/Q0469. Exact-head hosted success\nand fresh scientific preflight remain mandatory before all-seven continuation.',
+    'symbolic-ID fix. [ADR0470](0470-bound-artificial-test-consumer-lifetimes.md)\nadds bounded successful artificial-copy payload cleanup after all test phases,\npreserving failures and actual native packages. Measured disk use reflects\nretained independent synthetic copies across distinct full-run temp roots,\nnot nested project/history archives. Full07 never launched and is superseded;\nfresh Full08/Q0470, exact-head hosted success and fresh scientific preflight\nremain mandatory before all-seven continuation.')
+
+name = 'docs/adr/0469-stabilize-portable-errno-test-identities.md'
+new[name] = new[name].replace('Implementation: symbolic-ID-only repair and reviewed baseline adopted; focused checks and collections pass; frozen Full07 and distinct Q0469 qualification pending',
+    'Implementation: initial symbolic-ID repair/baseline retained; actual-target regression passes; unlaunched Full07 superseded by Full08/Q0470 pending qualification in ADR0470')
+new[name] = new[name].replace('assignments and3907/4488/4554 whole-file partitions. Add no test,\nskip, failure relaxation, workflow or scientific change.',
+    'assignments and3907/4488/4554 whole-file partitions. That initial repair\nadded no test, skip, failure relaxation, workflow or scientific change.')
+old_para = '''Full06 and base/derived Q0467 remain immutable evidence for their original
+active test bytes. The repair requires fresh frozen Full07 and distinct Q0469
+base/derived qualification; it cannot inherit whole-active-tree qualification.
+Future native payload belongs under `experiments/0469-qualification/`, distinct
+from this record's `experiments/0469/ci760/` failure/repair evidence. No future
+qualification artifact or digest is asserted.'''
+assert old_para in new[name]
+new[name] = new[name].replace(old_para, '''Full06 and base/derived Q0467 remain immutable evidence for their original
+active test bytes. Full07 was frozen/cold-reviewed but never launched; the
+latest user-authorized actual-target regression and lifecycle repair supersede
+that unexecuted plan. [ADR0470](0470-bound-artificial-test-consumer-lifetimes.md)
+tracks fresh Full08 and distinct Q0470 qualification. No Q0469/full-workload
+result was produced; old qualification does not transfer across changed tests.
+This record's `experiments/0469/ci760/` evidence stays immutable.''')
+last = '''Full07 has not started; no Q0469 result exists. Runtime tests were not rerun
+for this documentation-only proposal. Local links, diff and strict OpenSpec
+remain to be checked before the repaired tree is frozen for qualification.'''
+assert last in new[name]
+new[name] = new[name].replace(last, '''Independent official-ZIP review now corroborates all three portable shards:
+their four ordered inventories and counts are identical. Exactly the two
+diagnostic `[95]`→`[45]` and `[38]`→`[78]` renames recover the original reviewed
+portable digest. One new regression collects the actual fallback function
+under simulated Darwin/Linux constants in two fresh subprocesses; it requires
+four unique ordered IDs to agree. Removing only the existing `ids` keyword
+causes the actual regression to fail on two IDs; the symbolic source passes.
+The original 26 cases/assertions and lowercase symbolic labels stay unchanged.
+This additional test requires genuine recollection/review; the initial baseline
+file/digests above retain their earlier scope. Full08/Q0470 and hosted admission
+remain pending; no new scientific measurement or qualification is inferred.''')
+
+name = 'docs/adr/README.md'
+lines = new[name].splitlines()
+lines[0] = ('- [0469 — Stabilize portable errno test identities](0469-stabilize-portable-errno-test-identities.md) '
+    '— CI760 terminal failure and all-three-shard inventory corroboration retained; symbolic IDs and '
+    'an actual-target Darwin/Linux collection regression preserve the original cases. Unlaunched '
+    'Full07 is superseded; fresh Full08/Q0470 continues in ADR0470.')
+lines[1] = lines[1].replace('successor qualification is tracked in ADR0469.', 'identity repair is retained in ADR0469 and bounded copy lifetime/fresh qualification in ADR0470.')
+lines[2] = lines[2].replace('Full07/Q0469,', 'Fresh Full08/Q0470,')
+new[name] = ('- [0470 — Bound artificial test-consumer lifetimes](' + ADR + ') — measured '
+    'synthetic-copy retention; release only authenticated registered function-copy payloads after '
+    'all phases pass, preserving failure diagnostics and native package inputs. Focused 34/Ruff '
+    'pass; fresh Full08/Q0470 and hosted admission pending.\n' + '\n'.join(lines) + '\n')
+
+new['docs/adr/' + ADR] = '''# 0470 — Bound artificial test-consumer lifetimes
+
+Date: 2027-01-01
+Decision status: accepted
+Implementation: test-only lifecycle implementation and 34 focused checks/Ruff pass; full qualification pending
+Scope / milestone: E47.7h qualification storage and portable identity regression; unchanged scientific scope
+Base revision: published `1b5dfd0166abb38ab37a3045c886111d21beb6d3`; current test/harness repair is uncommitted at this checkpoint
+Related OpenSpec: [exact portable coverage](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-exact-e47-regression-coverage-across-portable-shards)
+Supersedes / Superseded by: none; extends [ADR0468](0468-preserve-independent-test-archives-with-cow.md) and [ADR0469](0469-stabilize-portable-errno-test-identities.md); supersedes only the unexecuted Full07 plan
+
+## Context and constraints
+
+The measured two-root disk scan found about 418 GiB logical/417 GiB allocated,
+4,661,162 files and 191,818 directories. Distinct full-run pytest roots retain
+many independent artificial `controls.tar.gz` copies; closed Full02/03/05
+pytest cohorts occupy about 44/40/39 GiB allocated. A separate
+`PYTEST_DEBUG_TEMPROOT` per generation prevents pytest's ordinary recent-session
+retention from pruning across generations. CoW reduces initial Darwin copy
+allocation but does not bound retained mutable-copy lifetime or Linux copies.
+
+Source/manifest review covers the current builders and named large historical
+main-checks, CI-performance and CI756 cohorts. Exact Dec25 saved builder sources
+match their frozen snapshot: copy only `src` and explicit collector files,
+manufacture detached controls, then archive `manifest.json` plus its explicit
+file list from a separate raw-controls root. No nested history/self-archive
+growth is established. The two large CI-performance development checkouts do
+separately contain docs/Git history and need their own custody/liveness review.
+Unknown unique data and actual native qualification packages remain protected.
+
+Blanket `tmp_path_retention_policy=failed` would remove the two passed formal
+native collectors' fixed/dynamic package inputs before post-session qualification.
+Failed tests and teardown diagnostics must survive. ENOSPC remains a failure;
+resource cleanup cannot relax coverage, scientific gates or evidence custody.
+
+## Options considered
+
+- Keep every mutable artificial copy: simple diagnostics but measured repeated
+  generations consume substantial disk despite independent CoW support.
+- Globally discard passed pytest temp paths: simple, but destroys required
+  passed native packages and unrelated outputs before their consumers run.
+- Release only registered successful artificial-copy payloads after all phases:
+  bounded ownership and lifetime while preserving diagnostics and native inputs.
+
+## Decision and rationale
+
+`copy_template` registers each successfully copied, resolved destination and
+its device/inode. The existing conftest observes setup/call/teardown reports
+without requesting an additional temp fixture. Only registered descendants of
+the already-requested function `tmp_path` are eligible, and all three phases
+must pass without xfail/XPASS. Failed, skipped and xfailed cases keep their
+copies; partial failed copies were never registered and stay available.
+Module/session parents and independently created outputs stay outside cleanup.
+
+Before removing any clone payload, reject linked ancestors/root, open with
+`O_NOFOLLOW|O_DIRECTORY`, and authenticate the opened device/inode against the
+registration. Remove child entries relative to that descriptor using fd-safe
+operations. Keep the tiny empty top directory: deleting its pathname after
+an identity check would reintroduce a regular-directory replacement race.
+Cleanup refusal becomes a teardown failure and preserves foreign contents.
+The original independent-copy/metadata behavior and operational errno failures
+remain unchanged; no scientific source, native fixture or acceptance change.
+
+Add one actual-target collection regression for the ADR0469 fix. Two fresh
+collect-only subprocesses import the actual fallback test under Darwin/Linux
+errno constants; require four unique ordered IDs to agree. The original 26
+cases/assertions and lowercase symbolic labels remain unchanged. Exact coverage
+still needs genuine collection and reviewed baseline extension for new tests.
+
+## Consequences and revisit conditions
+
+Successful artificial payloads no longer accumulate once their whole function
+test has completed. Small empty directories, shared parents and independent
+outputs remain under pytest's normal ownership. Legacy cleanup is separate:
+authenticate closed synthetic duplicates, original descriptors and liveness,
+preserve parent/failure logs and actual scientific/native evidence, and retain
+actual deletion receipts. No deletion amount is asserted before those receipts.
+
+Full07 was frozen/cold-reviewed but no native/full workload launched. The latest
+authorized regression/lifecycle repair supersedes its unexecuted intent; preserve
+that plan and all earlier Full/Q evidence. Fresh Full08 and distinct Q0470
+base/derived qualification are pending for the changed active tree. No future
+qualification artifact, hash, commit or successful hosted run is asserted.
+Publication/actual remote, all seven real successful exact-head hosted jobs and
+fresh scientific preflight precede new all-seven measurements. Continue the
+full campaign automatically after actual gates; E47.7/f/g/h, model validation,
+physical validation, actual unreset closure and M3/task3.9 remain open. Schedules
+stay PAUSED. Revisit only on measured retention, ownership, portability or
+diagnostic failure; preserve the original mission, source184 and scientific gates.
+
+## Evidence and verification
+
+The [copy helper](../../tests/immutable_test_template.py),
+[conftest hook](../../tests/conftest.py),
+[actual-target ID regression](../../tests/test_immutable_test_template.py) and
+[session lifecycle regressions](../../tests/test_immutable_test_template_lifecycle.py)
+are the maintained implementation. The original 27 focused cases plus seven
+lifecycle cases pass (34 total); Ruff passes. Fresh sessions verify success
+after teardown, setup/call/teardown/skip/xfail/XPASS retention, independent
+copies and parent, passed fixed/dynamic package-input analogues, outside/`..`
+scope, root/ancestor symlinks, root inode replacement including an injected
+open-boundary swap, and propagated ENOSPC with retained partial bytes.
+
+Actual expected-old-source failures make both regressions meaningful: removing
+only symbolic IDs fails the actual new ID test on exactly two node IDs; the
+same complete-session lifecycle test fails against exact old helper/conftest
+because a passed owned clone retains payload. Independent review also found
+and reproduced a regular-directory swap defect in the first external cleanup
+proposal; the fd-authenticated revision closes it and preserves the refusal
+witness. All three official CI760 shard ZIPs match their official size/SHA,
+CRC-verified inventories and each other; only the two diagnostic errno renames
+recover the old baseline. These finite checks do not substitute for fresh
+full portable/live/native qualification, reviewed inventory or hosted admission.
+'''
+
+for name, text in new.items():
+    path = O / 'proposed' / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+for name, text in old.items():
+    path = O / 'original' / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+patch = ''.join(''.join(difflib.unified_diff(old.get(name, '').splitlines(True), text.splitlines(True),
+    fromfile='a/' + name if name in old else '/dev/null', tofile='b/' + name)) for name, text in new.items())
+(O / 'documentation.patch').write_text(patch)
+manifest = {'canonical_writes': False, 'status': 'draft pending actual compact retention map and root latest collection/cleanup facts',
+    'files': [{'path': name, 'before_sha256': hashlib.sha256(old[name].encode()).hexdigest() if name in old else None,
+        'proposed_path': str(O / 'proposed' / name), 'proposed_sha256': hashlib.sha256(text.encode()).hexdigest()}
+        for name, text in new.items()], 'patch_sha256': hashlib.sha256(patch.encode()).hexdigest(),
+    'current_state_lines': len(new['CURRENT_STATE.md'].splitlines()), 'task_checkboxes_unchanged': True,
+    'future_full08_qualification': None, 'future_publication': None}
+(O / 'manifest.json').write_text(json.dumps(manifest, sort_keys=True, indent=2) + '\n')
+print(json.dumps({'root': str(O), 'files': len(new), 'current_state_lines': manifest['current_state_lines']}, sort_keys=True))

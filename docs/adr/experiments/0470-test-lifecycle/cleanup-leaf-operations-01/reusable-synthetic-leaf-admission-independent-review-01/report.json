@@ -1,0 +1,50 @@
+{
+  "schema": "ariadna-external-synthetic-leaf-actual-admission-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "scope": "actual saved root42/32 admission/raw/protection/retained byte binding; no runner main or ownership requery",
+  "admissions": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-01/admission42.json",
+      "bytes": 17354,
+      "sha256": "ad532d77055677b13d7abb86137ef3786959a42211fc92e2662e9f8dbeff446d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-01/admission32.json",
+      "bytes": 14919,
+      "sha256": "fda35ffaf67ad0e8b0b5e17f598f7ed89d841a5b3477d6a9a86dcf3a8dbb0abf"
+    }
+  ],
+  "actual_root_raw": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-command-01.process.json",
+    "bytes": 6034,
+    "sha256": "1a85c441555d9bc0693fdfd186316cae020468e7190e926e88f2e95dc2365fe9"
+  },
+  "protection": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-01/protection.json",
+    "bytes": 1867,
+    "sha256": "1ded7dfd8e2adac27b72aacefbcaa8232354644f5e9e1df1a4cbb31c3af389d1"
+  },
+  "observation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-01/observation.json",
+    "bytes": 8143,
+    "sha256": "6e76592b89730dd73feb26b443dac9626a9a82c1705460c2e6fc57d567587174"
+  },
+  "original_known_birth_counts": [
+    10,
+    7
+  ],
+  "active_saved_full08_role_count": 5,
+  "passive_saved_core_count": 6,
+  "checks_passed": 273,
+  "fresh_small_files_read": 83,
+  "fresh_small_bytes_read": 62156310,
+  "large_archive_payload_reads": 0,
+  "cleanup_executed": false,
+  "qualification_authority": false,
+  "limits": [
+    "Active identities are authenticated original recorded observations, not a new reviewer OS query.",
+    "Protection freshness is checked by the actual runner at each invocation; this saved report cannot extend its 300-second window.",
+    "Actual dryrun/execute ownership, candidate/anchor hashes and journal/current absence must be audited separately after natural terminal."
+  ]
+}

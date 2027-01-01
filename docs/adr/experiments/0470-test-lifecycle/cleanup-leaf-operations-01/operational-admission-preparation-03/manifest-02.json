@@ -1,0 +1,34 @@
+{
+  "added_protected_keep": [
+    {
+      "bytes": 523782749,
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-qualified-template0/repo/controls.tar.gz",
+      "sha256": "77483ea8bc4f90dd61a0a6ee0afab2ffa1b7a93692b790549f87a88a19bb1f1d"
+    }
+  ],
+  "archive_reads": false,
+  "cleanup_executed": false,
+  "original_manifest": {
+    "bytes": 1427,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-03/manifest.json",
+    "sha256": "7f44f35749a03d3a5398f3ac946209242bb4519b4b5266311e576e0056f78355"
+  },
+  "prepared_time_ns": 1798802086888025000,
+  "replacement_draft": {
+    "bytes": 53257,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-03/admission38.draft-02.json",
+    "sha256": "4917ebf20c904a23b0b1b1538f7799f6287df2291449939eb14c22405a76b84c"
+  },
+  "schema": "ariadna-bounded-admission-preparation-amendment-v1",
+  "sole_delta": "Append frozen descriptor of one unused but deliberately preserved original E46 anchor to protected_keep. No approval/protection/source/gate fields changed.",
+  "supersedes_for_future_use": {
+    "bytes": 52972,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-03/admission38.draft.json",
+    "sha256": "76ff4f136d37f3f5aa2e69e0ccef26020679182bc5736a428eff40007041aed6"
+  },
+  "unchanged_exact3_draft": {
+    "bytes": 15209,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-03/admission3.draft.json",
+    "sha256": "adc7fe26bc0b407d4cbfa7e4c48cfe27c4fd8179990d324ee3a121c4d44ea03a"
+  }
+}

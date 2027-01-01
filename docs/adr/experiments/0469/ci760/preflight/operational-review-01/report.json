@@ -1,0 +1,517 @@
+{
+  "actual_AC_and_both_PreventSystemSleep_on_behalf_assertions": true,
+  "actual_operational_check_passed": true,
+  "head_supplied_by_root": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+  "limitations": [
+    "Current OS read-only operational evidence, not successful preflight/CI/scientific authority.",
+    "No historic trace proves that every instant was protected; utility-mode configuration/man semantics, contemporaneous births and current real assertions support launch-time coverage. Forced sleep/power loss remain outside this evidence.",
+    "On AC only; future power changes and natural actor exits are not predicted.",
+    "Output metadata only. Ongoing stdout/receipts/readonly preparation payloads were not hashed or reconstructed.",
+    "Only the exact maintained identity function was AST-extracted for libproc/sysctl OS reads; no project module or scientific/native-entry implementation was imported.",
+    "No API/network reruns, new actors, signals, settings or canonical/index/claim/process mutations occurred."
+  ],
+  "natural_completion_pending": {
+    "CI_watch_raw_receipt_absent": true,
+    "preflight_raw_receipt_absent": true
+  },
+  "preflight_advancing": true,
+  "preflight_cpu_seconds_delta": "28.15",
+  "qualification_sha256_supplied_by_root": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52",
+  "review_completed": true,
+  "same_four_exact_kernel_birth_identities": true,
+  "sample_wall_seconds_delta": "30.034178",
+  "samples": [
+    {
+      "AC_raw": {
+        "argv": [
+          "/usr/bin/pmset",
+          "-g",
+          "batt"
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/batt-0.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/batt-0.stdout",
+          "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+        },
+        "time_ns_after": 1798790866400704000,
+        "time_ns_before": 1798790866393704000
+      },
+      "actual_utility_assertion_blocks": {
+        "CI_assertion": "74613(caffeinate): [0x000350720007901b] 00:03:36 PreventSystemSleep named: \"caffeinate command-line tool\"  \n\tDetails: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74612)\n\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.\n",
+        "preflight_assertion": "74639(caffeinate): [0x000350730007901c] 00:03:35 PreventSystemSleep named: \"caffeinate command-line tool\"  \n\tDetails: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74638)\n\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.\nNo kernel assertions.\n"
+      },
+      "assertions_raw": {
+        "argv": [
+          "/usr/bin/pmset",
+          "-g",
+          "assertions"
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/assertions-0.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/assertions-0.stdout",
+          "sha256": "183eb3798c1de96c11a80f5ab71ed91a4cced46f555cafece26b1deaa228ad09"
+        },
+        "time_ns_after": 1798790866409840000,
+        "time_ns_before": 1798790866400868000
+      },
+      "identities": {
+        "CI_assertion": {
+          "argv": [
+            "/usr/bin/caffeinate",
+            "-s",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+            "--head",
+            "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+            "--run-id",
+            "53110471414",
+            "--run-attempt",
+            "1",
+            "--start-sequence",
+            "1"
+          ],
+          "birth": [
+            1798790649,
+            591257
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/usr/bin/caffeinate",
+          "pid": 74613,
+          "ppid": 74612
+        },
+        "CI_watcher": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+            "--head",
+            "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+            "--run-id",
+            "53110471414",
+            "--run-attempt",
+            "1",
+            "--start-sequence",
+            "1"
+          ],
+          "birth": [
+            1798790649,
+            588289
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 74612,
+          "ppid": 74610
+        },
+        "preflight": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "-m",
+            "space_nav.research_e47.native_entry",
+            "preflight",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json",
+            "/Users/agrudin/dev/my/ariadna",
+            "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+            "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+          ],
+          "birth": [
+            1798790650,
+            990600
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 74638,
+          "ppid": 74634
+        },
+        "preflight_assertion": {
+          "argv": [
+            "/usr/bin/caffeinate",
+            "-s",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "-m",
+            "space_nav.research_e47.native_entry",
+            "preflight",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json",
+            "/Users/agrudin/dev/my/ariadna",
+            "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+            "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+          ],
+          "birth": [
+            1798790650,
+            993079
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/usr/bin/caffeinate",
+          "pid": 74639,
+          "ppid": 74638
+        }
+      },
+      "output_metadata_only": {
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.process.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.stderr": {
+          "bytes": 0,
+          "mtime_ns": 1798790649588187732
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.stdout": {
+          "bytes": 7728,
+          "mtime_ns": 1798790831602812643
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.process.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.stderr": {
+          "bytes": 0,
+          "mtime_ns": 1798790650990490742
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.stdout": {
+          "bytes": 0,
+          "mtime_ns": 1798790650990409783
+        },
+        "readonly_directory": {
+          "exists": false,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json-readonly"
+        }
+      },
+      "ps_raw": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "74638,74639,74612,74613",
+          "-o",
+          "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-0.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-0.stdout",
+          "sha256": "9853ce648918fc12e1243720fe1580fcea172b56437bc8b01f2ee158cf044ec3"
+        },
+        "time_ns_after": 1798790866393503000,
+        "time_ns_before": 1798790866387762000
+      },
+      "ps_rows": {
+        "74612": [
+          "74612",
+          "74610",
+          "03:37",
+          "0:00.03",
+          "0.0",
+          "16720",
+          "S",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py --head 1b5dfd0166abb38ab37a3045c886111d21beb6d3 --run-id 53110471414 --run-attempt 1 --start-sequence 1"
+        ],
+        "74613": [
+          "74613",
+          "74612",
+          "03:37",
+          "0:00.01",
+          "0.0",
+          "1680",
+          "S",
+          "/usr/bin/caffeinate -s /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py --head 1b5dfd0166abb38ab37a3045c886111d21beb6d3 --run-id 53110471414 --run-attempt 1 --start-sequence 1"
+        ],
+        "74638": [
+          "74638",
+          "74634",
+          "03:36",
+          "3:28.80",
+          "92.2",
+          "1597472",
+          "U",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB -m space_nav.research_e47.native_entry preflight /Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+        ],
+        "74639": [
+          "74639",
+          "74638",
+          "03:36",
+          "0:00.01",
+          "0.0",
+          "1696",
+          "S",
+          "/usr/bin/caffeinate -s /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB -m space_nav.research_e47.native_entry preflight /Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+        ]
+      },
+      "time_ns": 1798790866386381000
+    },
+    {
+      "AC_raw": {
+        "argv": [
+          "/usr/bin/pmset",
+          "-g",
+          "batt"
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/batt-1.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/batt-1.stdout",
+          "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+        },
+        "time_ns_after": 1798790896433855000,
+        "time_ns_before": 1798790896427046000
+      },
+      "actual_utility_assertion_blocks": {
+        "CI_assertion": "74613(caffeinate): [0x000350720007901b] 00:04:06 PreventSystemSleep named: \"caffeinate command-line tool\"  \n\tDetails: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74612)\n\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.\n",
+        "preflight_assertion": "74639(caffeinate): [0x000350730007901c] 00:04:05 PreventSystemSleep named: \"caffeinate command-line tool\"  \n\tDetails: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74638)\n\tLocalized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.\nNo kernel assertions.\n"
+      },
+      "assertions_raw": {
+        "argv": [
+          "/usr/bin/pmset",
+          "-g",
+          "assertions"
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/assertions-1.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/assertions-1.stdout",
+          "sha256": "19bba2be357e164d5d46d3293dbcfbc51c2f6c79015706e5b7e25c290ada5bd0"
+        },
+        "time_ns_after": 1798790896443092000,
+        "time_ns_before": 1798790896434021000
+      },
+      "identities": {
+        "CI_assertion": {
+          "argv": [
+            "/usr/bin/caffeinate",
+            "-s",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+            "--head",
+            "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+            "--run-id",
+            "53110471414",
+            "--run-attempt",
+            "1",
+            "--start-sequence",
+            "1"
+          ],
+          "birth": [
+            1798790649,
+            591257
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/usr/bin/caffeinate",
+          "pid": 74613,
+          "ppid": 74612
+        },
+        "CI_watcher": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+            "--head",
+            "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+            "--run-id",
+            "53110471414",
+            "--run-attempt",
+            "1",
+            "--start-sequence",
+            "1"
+          ],
+          "birth": [
+            1798790649,
+            588289
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 74612,
+          "ppid": 74610
+        },
+        "preflight": {
+          "argv": [
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "-m",
+            "space_nav.research_e47.native_entry",
+            "preflight",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json",
+            "/Users/agrudin/dev/my/ariadna",
+            "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+            "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+          ],
+          "birth": [
+            1798790650,
+            990600
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+          "pid": 74638,
+          "ppid": 74634
+        },
+        "preflight_assertion": {
+          "argv": [
+            "/usr/bin/caffeinate",
+            "-s",
+            "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+            "-IB",
+            "-m",
+            "space_nav.research_e47.native_entry",
+            "preflight",
+            "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json",
+            "/Users/agrudin/dev/my/ariadna",
+            "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+            "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+          ],
+          "birth": [
+            1798790650,
+            993079
+          ],
+          "coalitions": [
+            18427,
+            69648
+          ],
+          "executable": "/usr/bin/caffeinate",
+          "pid": 74639,
+          "ppid": 74638
+        }
+      },
+      "output_metadata_only": {
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.process.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.stderr": {
+          "bytes": 0,
+          "mtime_ns": 1798790649588187732
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01.stdout": {
+          "bytes": 9660,
+          "mtime_ns": 1798790891640471088
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.process.json": null,
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.stderr": {
+          "bytes": 0,
+          "mtime_ns": 1798790650990490742
+        },
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.stdout": {
+          "bytes": 0,
+          "mtime_ns": 1798790650990409783
+        },
+        "readonly_directory": {
+          "exists": false,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json-readonly"
+        }
+      },
+      "ps_raw": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "74638,74639,74612,74613",
+          "-o",
+          "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-1.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-1.stdout",
+          "sha256": "f2050979f5de29b2127a8c6bbf887666ee5aa29f29c9188b9ce27c4d5e070153"
+        },
+        "time_ns_after": 1798790896426832000,
+        "time_ns_before": 1798790896421010000
+      },
+      "ps_rows": {
+        "74612": [
+          "74612",
+          "74610",
+          "04:07",
+          "0:00.03",
+          "0.0",
+          "16864",
+          "S",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py --head 1b5dfd0166abb38ab37a3045c886111d21beb6d3 --run-id 53110471414 --run-attempt 1 --start-sequence 1"
+        ],
+        "74613": [
+          "74613",
+          "74612",
+          "04:07",
+          "0:00.01",
+          "0.0",
+          "1680",
+          "S",
+          "/usr/bin/caffeinate -s /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py --head 1b5dfd0166abb38ab37a3045c886111d21beb6d3 --run-id 53110471414 --run-attempt 1 --start-sequence 1"
+        ],
+        "74638": [
+          "74638",
+          "74634",
+          "04:06",
+          "3:56.95",
+          "91.8",
+          "1659712",
+          "R",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB -m space_nav.research_e47.native_entry preflight /Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+        ],
+        "74639": [
+          "74639",
+          "74638",
+          "04:06",
+          "0:00.01",
+          "0.0",
+          "1696",
+          "S",
+          "/usr/bin/caffeinate -s /opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB -m space_nav.research_e47.native_entry preflight /Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json /Users/agrudin/dev/my/ariadna /Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+        ]
+      },
+      "time_ns": 1798790896420559000
+    }
+  ],
+  "schema": "ariadna-published-y-preflight-utility-power-operational-review-v1",
+  "sources": {
+    "installed_man_plain": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-temporary-power-assertion-proposal-01/caffeinate-man-plain.txt",
+      "sha256": "7c85557254fd85d003c1c632e588ce829ad9485bf8d433a62c6271291abd48e0"
+    },
+    "maintained_OS_identity": {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/owner.py",
+      "sha256": "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86"
+    },
+    "observer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/observe.py",
+      "sha256": "623c53dd649ac59382b111627e938e6c4c0fea4022a9f980fd6995f310cd49fc"
+    }
+  },
+  "utility_mode_from_launch": {
+    "evidence": "Exact caffeinate -s PY... utility argv, PPID to its utility, contemporaneous kernel births, and pmset explicitly asserting on behalf of the corresponding utility PID.",
+    "observed": true,
+    "semantics": "Installed caffeinate manual says utility-mode assertions persist for the utility execution duration; -s is valid on AC. These are launch-time utility wrappers, not later -w assertions."
+  }
+}

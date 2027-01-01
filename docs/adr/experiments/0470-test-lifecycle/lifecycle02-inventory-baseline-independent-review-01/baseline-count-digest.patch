@@ -1,0 +1,12 @@
+--- a/scripts/ci_portable_shard_weights.json
++++ b/scripts/ci_portable_shard_weights.json
+@@ -1,7 +1,7 @@
+ {
+   "baseline_policy": "Exact whole portable inventory must match. Any new/renamed test or IDs-only repair needs explicitly reviewed baseline extension/rebinding preserving coverage; no automatic removal.",
+-  "baseline_portable_count": 12949,
+-  "baseline_portable_sorted_sha256": "374b00f793faebf739fe9fce802a7717df6be96f060809f7c0c5a57a7920fb6b",
++  "baseline_portable_count": 12957,
++  "baseline_portable_sorted_sha256": "d1f8401011bc20eb4d361352d5f60c8b3e3bba886e1562af3589eb8c35753abc",
+   "baseline_rebinding": {
+     "actual_portable_shard_counts": [
+       3907,

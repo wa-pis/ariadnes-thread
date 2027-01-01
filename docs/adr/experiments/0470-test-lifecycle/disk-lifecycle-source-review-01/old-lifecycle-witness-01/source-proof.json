@@ -1,0 +1,22 @@
+{
+  "canonical_writes": false,
+  "files": [
+    {
+      "sha256": "fdcaee02d9fbb5831f0d565412bc42ea0d5ac2f017a90af58e92968c4a4771b6",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/original/tests/immutable_test_template.py",
+      "witness": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests/immutable_test_template.py"
+    },
+    {
+      "sha256": "4ac88cdbc6f368913414c2e511d9808f2e8e57f56b6a7203b102f3f1bb3ee550",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/original/tests/conftest.py",
+      "witness": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests/conftest.py"
+    },
+    {
+      "sha256": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92",
+      "source": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/lifecycle-proposal-02/proposed/tests/test_immutable_test_template_lifecycle.py",
+      "witness": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests/test_immutable_test_template_lifecycle.py"
+    }
+  ],
+  "only_test_to_execute": "test_actual_session_releases_only_successful_function_copies_after_all_phases",
+  "purpose": "Execute the actual new regression against exact old helper/conftest bytes, without scientific work."
+}

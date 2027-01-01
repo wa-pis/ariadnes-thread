@@ -1,0 +1,101 @@
+{
+  "actual_net_available_change_bytes": -16384,
+  "after_ownership": {
+    "foreign_matches": [],
+    "known_pid_ps_raw": {
+      "argv": [
+        "/bin/ps",
+        "-p",
+        "19164,19165,19170,19172,19175,40296,40297,40302,40304,40307",
+        "-o",
+        "pid=,lstart=,comm="
+      ],
+      "cpu_s_host_recorder": 0.004823999999999999,
+      "elapsed_s": 0.006232790998183191,
+      "maxrss_bytes_host_recorder": 2015232,
+      "pid": 17775,
+      "raw_wait_status": 256,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 1,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lsof_raw": {
+      "argv": [
+        "/usr/sbin/lsof",
+        "-nP",
+        "-FpcftDins"
+      ],
+      "cpu_s_host_recorder": 0.140014,
+      "elapsed_s": 0.14272170898038894,
+      "maxrss_bytes_host_recorder": 10895360,
+      "pid": 17772,
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b4fe45cd7821da656f8c74144234c63b3c21b850c04ef8f595bcda2b4de16ea0"
+    },
+    "visibility": "actual lsof/ps-visible host processes; no privileged universal visibility claim"
+  },
+  "all26_empty_root_directories_retained": false,
+  "available_after_kib": 31233656,
+  "available_before_kib": 31233672,
+  "capacity_note": "Only actual df change is observable; concurrent APFS/host activity prevents assigning every capacity change causally to this cleanup",
+  "cleanup_performed": false,
+  "completed_roots": [],
+  "df_after": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   971350180 914386868  31233656    97% 9679975 312336560    3%   /System/Volumes/Data\n",
+  "df_after_raw": {
+    "argv": [
+      "/bin/df",
+      "-k",
+      "/Users/agrudin/ariadna/e47-implementation-20261229"
+    ],
+    "cpu_s_host_recorder": 0.001298,
+    "elapsed_s": 0.002623125008540228,
+    "maxrss_bytes_host_recorder": 1359872,
+    "pid": 17770,
+    "raw_wait_status": 0,
+    "resource_scope": "direct host child; excludes virtual-machine process resources",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1e68799c8b25361d89e421c9810581365f98f4c7365cb9f05ffda4eb260f15c4"
+  },
+  "df_before": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   971350180 914386852  31233672    97% 9679970 312336720    3%   /System/Volumes/Data\n",
+  "df_before_raw": {
+    "argv": [
+      "/bin/df",
+      "-k",
+      "/Users/agrudin/ariadna/e47-implementation-20261229"
+    ],
+    "cpu_s_host_recorder": 0.0019479999999999999,
+    "elapsed_s": 0.003784165979595855,
+    "maxrss_bytes_host_recorder": 1359872,
+    "pid": 17768,
+    "raw_wait_status": 0,
+    "resource_scope": "direct host child; excludes virtual-machine process resources",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "da2a11ce271bb30586cd07cfc24b60d97fe9269d7378d0f9de6e99e7fc54e222"
+  },
+  "execute_requested": false,
+  "finished_at_ns": 1798796906570738000,
+  "journal": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-dryrun-01/operations.jsonl",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "overlays": {
+    "bytes": 1375128,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-recovery-overlays-02.zip",
+    "sha256": "67b96249f0548e5990ec5ceb7cdc818cb74350bc3cd806a4c82e25d821c6bfd0"
+  },
+  "plan": {
+    "bytes": 3428533,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-cleanup-plan-02.json",
+    "sha256": "86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a"
+  },
+  "schema": "ariadna-exact26-closed-artificial-payload-cleanup-v1",
+  "started_at_ns": 1798796896990159000,
+  "success": true
+}

@@ -1,0 +1,13 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/full-launch.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py
+@@ -271,8 +271,8 @@
+             "-IB",
+             str(FULL / "validate-full-for-retention-v3.py"),
+             sha(FULL / "retain-e47.py"),
+-            "docs/adr/experiments/0469-qualification",
+-            "docs/adr/experiments/0469-base-qualification.json",
++            "docs/adr/experiments/0470-qualification",
++            "docs/adr/experiments/0470-base-qualification.json",
+         ],
+     )
+     verdict = L.read(Path(PLAN["commands_directory"]) / "root-verdict.stdout")

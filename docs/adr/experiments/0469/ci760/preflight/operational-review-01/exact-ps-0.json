@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "74638,74639,74612,74613",
+    "-o",
+    "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+  ],
+  "returncode": 0,
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-published-y-preflight-operational-review-01/exact-ps-0.stdout",
+    "sha256": "9853ce648918fc12e1243720fe1580fcea172b56437bc8b01f2ee158cf044ec3"
+  },
+  "time_ns_after": 1798790866393503000,
+  "time_ns_before": 1798790866387762000
+}

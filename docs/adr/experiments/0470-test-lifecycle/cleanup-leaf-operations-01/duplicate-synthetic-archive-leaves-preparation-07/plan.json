@@ -1,0 +1,1247 @@
+{
+  "candidate_count": 15,
+  "candidates": [
+    {
+      "case_relative_repo": "e47-native-entry0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110242554,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/qualification.json",
+          "sha256": "73a795a5392f49b229c07c8fdf1ea84f4cda5d01b8e54833fc0e7acc0afc9cb1"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/committed-qualification.json",
+          "sha256": "73a795a5392f49b229c07c8fdf1ea84f4cda5d01b8e54833fc0e7acc0afc9cb1"
+        },
+        {
+          "bytes": 1191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/cold.py",
+          "sha256": "3c2c98e25577051151dcaf792b6ae275838a34d1003e6698b3db717c857977fd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110242551,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "e47-native-entry1/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110410620,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/committed-qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 1191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/cold.py",
+          "sha256": "3c2c98e25577051151dcaf792b6ae275838a34d1003e6698b3db717c857977fd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110410617,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/e47-native-entry1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_actual_cold_persisted_cov0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110412560,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/committed-qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110412557,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_actual_cold_persisted_cov1/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110413304,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/committed-qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110413301,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_actual_cold_inventory_qua0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110414052,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2489396,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/fixture.json",
+          "sha256": "3a8ff3d386588d868f6339429fca025597ef35cd20c9a1b0d0862b433f1442a8"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/qualification.json",
+          "sha256": "a28374916128fb7081f5466bb7a0051cbbe81d6261e5d26f120794bfc35895bf"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/committed-qualification.json",
+          "sha256": "a28374916128fb7081f5466bb7a0051cbbe81d6261e5d26f120794bfc35895bf"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110414049,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_semantic_starting_plan_re0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110521673,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2489396,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/fixture.json",
+          "sha256": "3a8ff3d386588d868f6339429fca025597ef35cd20c9a1b0d0862b433f1442a8"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/qualification.json",
+          "sha256": "0245ab8a6d28ea6b0b2a8d3be488e0e491b6c3842066d52ed9d18e35eb5cf653"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/committed-qualification.json",
+          "sha256": "0245ab8a6d28ea6b0b2a8d3be488e0e491b6c3842066d52ed9d18e35eb5cf653"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110521670,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_semantic_starting_plan_re1/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110575742,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2489317,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/fixture.json",
+          "sha256": "7bea1ab2bba2257c17f83e07d7c35306f7ffeea557eeab443907eb0e818f6259"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/qualification.json",
+          "sha256": "d1f5f86ca8e3a1070294151f0d1b4e5558f8ada6f0474e27404b55f9968a1d81"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/committed-qualification.json",
+          "sha256": "d1f5f86ca8e3a1070294151f0d1b4e5558f8ada6f0474e27404b55f9968a1d81"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110575739,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_semantic_starting_plan_re1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_persisted_recursive_store0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110411066,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/committed-qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110411063,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_persisted_recursive_store1/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110411815,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/committed-qualification.json",
+          "sha256": "86fe147e0091e73eeb15171ffcc4b966f9340bf5c88df824818254067de2bf67"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110411812,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_persisted_recursive_store1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_validation_input_must_be_0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110629213,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 2489396,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/fixture.json",
+          "sha256": "3a8ff3d386588d868f6339429fca025597ef35cd20c9a1b0d0862b433f1442a8"
+        },
+        {
+          "bytes": 148683,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/qualification.json",
+          "sha256": "40525cf1125db6effd0bb0bb813b956038de09eb8ccb9fb8014c8e7377c4f99d"
+        },
+        {
+          "bytes": 148683,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/committed-qualification.json",
+          "sha256": "40525cf1125db6effd0bb0bb813b956038de09eb8ccb9fb8014c8e7377c4f99d"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110629210,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_validation_input_must_be_0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "e47-native-entry0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110992921,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599305952453770,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+        "sha256": "88340e290fb5b378d0cf29a4c68c03a5196314712d87648774b1e6c47e1f5bbb",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148460,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/qualification.json",
+          "sha256": "02ab313ef9f96d4c81dd7f89e0f70cd606b9e4ebe341b82ff141ec52520a0017"
+        },
+        {
+          "bytes": 148460,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/committed-qualification.json",
+          "sha256": "02ab313ef9f96d4c81dd7f89e0f70cd606b9e4ebe341b82ff141ec52520a0017"
+        },
+        {
+          "bytes": 1191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/cold.py",
+          "sha256": "3c2c98e25577051151dcaf792b6ae275838a34d1003e6698b3db717c857977fd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110992918,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/e47-native-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "e47-native-entry0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 109795965,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593093468217057,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/controls.tar.gz",
+        "sha256": "c6a597249fc147dae1a42d8cd1d6349baff8cd3bd992ed357ab032ecf85ab57b",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "generation": "continuous-qualification-20261230/model-validation-cold-01",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/qualification.json",
+          "sha256": "dd5abd13112ed0aba2b654d3469f58f4b4b8a5c1f0334a725ae03ab3398adc21"
+        },
+        {
+          "bytes": 148444,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/committed-qualification.json",
+          "sha256": "dd5abd13112ed0aba2b654d3469f58f4b4b8a5c1f0334a725ae03ab3398adc21"
+        },
+        {
+          "bytes": 1191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/cold.py",
+          "sha256": "3c2c98e25577051151dcaf792b6ae275838a34d1003e6698b3db717c857977fd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 109795962,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/e47-native-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_actual_cold_inventory_qua0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 109796817,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593093468217057,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+        "sha256": "c6a597249fc147dae1a42d8cd1d6349baff8cd3bd992ed357ab032ecf85ab57b",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "generation": "continuous-qualification-20261230/model-validation-cold-01",
+      "neighbors_keep": [
+        {
+          "bytes": 2489396,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/fixture.json",
+          "sha256": "3a8ff3d386588d868f6339429fca025597ef35cd20c9a1b0d0862b433f1442a8"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/qualification.json",
+          "sha256": "6693ef83a89a836d05a278464b481834f589e606d78b22e7de5121ce3bd8b4b7"
+        },
+        {
+          "bytes": 148673,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/committed-qualification.json",
+          "sha256": "6693ef83a89a836d05a278464b481834f589e606d78b22e7de5121ce3bd8b4b7"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 109796814,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/test_actual_cold_inventory_qua0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "e47-native-entry0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110710613,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798598510091289025,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+        "sha256": "14a84dfcedd008db3685a2e867bcf59cc1f32d0f2c8a13ff49d121d3ad2cf8a0",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01/pre-freeze-focused-01",
+      "neighbors_keep": [
+        {
+          "bytes": 2513538,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/fixture.json",
+          "sha256": "af784a8fac6148a3eb1c4c786e95fd5cd22ce35f494fd74941d157087a9bad76"
+        },
+        {
+          "bytes": 148450,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/qualification.json",
+          "sha256": "b26d6e2811ca88d0fb4bc87b39c4a662ed9360e6059d7b15a8ae319f785fec5a"
+        },
+        {
+          "bytes": 148450,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/committed-qualification.json",
+          "sha256": "b26d6e2811ca88d0fb4bc87b39c4a662ed9360e6059d7b15a8ae319f785fec5a"
+        },
+        {
+          "bytes": 1191,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/cold.py",
+          "sha256": "3c2c98e25577051151dcaf792b6ae275838a34d1003e6698b3db717c857977fd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110710610,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_relative_repo": "test_validation_input_must_be_0/repo",
+      "classification": "D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110711060,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798598510091289025,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/controls.tar.gz",
+        "sha256": "14a84dfcedd008db3685a2e867bcf59cc1f32d0f2c8a13ff49d121d3ad2cf8a0",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01/pre-freeze-focused-01",
+      "neighbors_keep": [
+        {
+          "bytes": 2489396,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/fixture.json",
+          "sha256": "3a8ff3d386588d868f6339429fca025597ef35cd20c9a1b0d0862b433f1442a8"
+        },
+        {
+          "bytes": 148689,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/qualification.json",
+          "sha256": "7a3678e0ac8d67c99c3172c276ec7283155631e9c74f0f39ef78c9e21f23a44c"
+        },
+        {
+          "bytes": 148689,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/committed-qualification.json",
+          "sha256": "7a3678e0ac8d67c99c3172c276ec7283155631e9c74f0f39ef78c9e21f23a44c"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110711057,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/test_validation_input_must_be_0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/controls.tar.gz"
+    }
+  ],
+  "cleanup_performed": false,
+  "excluded_pack_bytes_variants_keep": [],
+  "groups": [
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 109875792,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593558365493907,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+        "sha256": "4d0ea56aa77f1c91b8e6bafbe17d326a73dcf7f5e04dd23ab61a2bace538a735",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "anchor_name": "ignition-qualified-template0",
+      "generation": "continuous-qualification-20261230",
+      "generation_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 2951913,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/before.json",
+          "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+        },
+        {
+          "bytes": 2951913,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/after.json",
+          "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+        },
+        {
+          "bytes": 597,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/result.json",
+          "sha256": "3cd9322ba897f64f238decc349b7fd237546952bb497dd3a74d14622dee25732"
+        },
+        {
+          "bytes": 975,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-exit.json",
+          "sha256": "e898e236594807753f3b5a9443dacefce8741c664fd969c88bd4f56757b7adf8"
+        },
+        {
+          "bytes": 3507,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-start.json",
+          "sha256": "ae341203a16ca73259208b0f5b8953bc0f1ce212defb6ab727e42bd0d4c081cd"
+        },
+        {
+          "bytes": 1001,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/worker-spawn.json",
+          "sha256": "fdc3bb079d8eca83eb92cd547f56c3ffc492c4a793e6a26603fee0849d4a17b5"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/child.json",
+          "sha256": "8863c30a4002e77ea6cd8f816b59eb6d2da28169c473b174268a2b2c32620588"
+        },
+        {
+          "bytes": 93492,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/make.stdout",
+          "sha256": "281925ecb452a7c01056ed5305615dc9096402988c80aec635063832b1251176"
+        },
+        {
+          "bytes": 145,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/make.stderr",
+          "sha256": "28ee1b4cb82e7c0785d72251dae5c7c6284f20de72eee1182052e8bdaadc3398"
+        },
+        {
+          "bytes": 123404,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/qualification.json",
+          "sha256": "8e0e14fdb473fa63ba0b9bdb31cf73f135a090f04ddfaebdd732cb98f57c4da9"
+        },
+        {
+          "bytes": 2447869,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/fixture.json",
+          "sha256": "6dd35e66880dbf0ba813c29e3d0105316d0a1d147fc6704931355af513903905"
+        }
+      ],
+      "no_scientific_qualification_authority_claimed": true,
+      "pytest_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0",
+      "status": "failed full Make raw512/exit2; original observer terminal and native known births absent"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110790617,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599305952453770,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/controls.tar.gz",
+        "sha256": "88340e290fb5b378d0cf29a4c68c03a5196314712d87648774b1e6c47e1f5bbb",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "anchor_name": "ignition-qualified-template0",
+      "generation": "continuous-qualification-20261230-retry01",
+      "generation_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 2951953,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/before.json",
+          "sha256": "6e6ff7ffccbd239b4c01595ed131a6676824ef0c56e267b818c994f6ee3467f3"
+        },
+        {
+          "bytes": 2951953,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/after.json",
+          "sha256": "6e6ff7ffccbd239b4c01595ed131a6676824ef0c56e267b818c994f6ee3467f3"
+        },
+        {
+          "bytes": 597,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/result.json",
+          "sha256": "7c2b51f130f7b58dbb028fd73e0d7cd0c813f2e265823eb15ba0140fa426f4cd"
+        },
+        {
+          "bytes": 982,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/observer-exit.json",
+          "sha256": "046b20fa3818fdd22c4efe7de69fc40c1e92ec65019e5327d414b3ca82c651cc"
+        },
+        {
+          "bytes": 3555,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/observer-start.json",
+          "sha256": "624323c31fff3830ad3b3b7d3c423488701b334da028984437de210c1eaa62d3"
+        },
+        {
+          "bytes": 1017,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/worker-spawn.json",
+          "sha256": "47e65cf75c69b920f45541021b59aaaade21014033cfb3b433c36e2250aa6899"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/child.json",
+          "sha256": "1b8ee6c6778d5ff5c79d2c69f2512b648e0fc52fe9e4c3a37f06001fc8afb2ed"
+        },
+        {
+          "bytes": 7203,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/make.stdout",
+          "sha256": "a470d5a3553bceac2324118e1d042df89cf9b5ebef1a6a97e93c0ffde087d7c8"
+        },
+        {
+          "bytes": 145,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/make.stderr",
+          "sha256": "28ee1b4cb82e7c0785d72251dae5c7c6284f20de72eee1182052e8bdaadc3398"
+        },
+        {
+          "bytes": 123404,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/qualification.json",
+          "sha256": "5ec5dc3211e3c1bebe545311fbb9142fb29bfceeb387106a7d4445a8181290a5"
+        },
+        {
+          "bytes": 2447869,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/ignition-qualified-template0/repo/fixture.json",
+          "sha256": "6dd35e66880dbf0ba813c29e3d0105316d0a1d147fc6704931355af513903905"
+        }
+      ],
+      "no_scientific_qualification_authority_claimed": true,
+      "pytest_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0",
+      "status": "failed full Make raw512/exit2; original observer terminal and native known births absent"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 109697013,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798593093468217057,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/controls.tar.gz",
+        "sha256": "c6a597249fc147dae1a42d8cd1d6349baff8cd3bd992ed357ab032ecf85ab57b",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "anchor_name": "ignition-qualified-template0",
+      "generation": "continuous-qualification-20261230/model-validation-cold-01",
+      "generation_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 67867,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/before.json",
+          "sha256": "50778ce0a72794fdb01e700400a44505efb971f5da5ca69dad9efe7013de7917"
+        },
+        {
+          "bytes": 67867,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/after.json",
+          "sha256": "50778ce0a72794fdb01e700400a44505efb971f5da5ca69dad9efe7013de7917"
+        },
+        {
+          "bytes": 1493,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/process.json",
+          "sha256": "907c80463e29561c370834b2b4f2f675976dbb13730a2d97700aaa2715832347"
+        },
+        {
+          "bytes": 1175,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/started.json",
+          "sha256": "802b1adb6010757108f00e890d77868ba930f9cee8fc0d80d280ebb9893fb417"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/child.json",
+          "sha256": "7515522e736523f1694319d18b0538270174697c3afa2414322b237bdaccf488"
+        },
+        {
+          "bytes": 7559,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/review.json",
+          "sha256": "55a8b50b8ab4b6fc078611611ee8a67e222124a7e09d9dcfe070e9d6b6b7652f"
+        },
+        {
+          "bytes": 111,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/stdout",
+          "sha256": "faae14871f1ec556ab9462cc6b845f88829b71551f3ae577d70b64e58a72b915"
+        },
+        {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 123404,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/qualification.json",
+          "sha256": "0224333b8cd4cfeaf5f5a1ff471fd0975cd0bbe5b27a22e1660a4266fa49f560"
+        },
+        {
+          "bytes": 2447869,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp/ignition-qualified-template0/repo/fixture.json",
+          "sha256": "6dd35e66880dbf0ba813c29e3d0105316d0a1d147fc6704931355af513903905"
+        }
+      ],
+      "no_scientific_qualification_authority_claimed": true,
+      "pytest_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/model-validation-cold-01/basetemp",
+      "status": "completed actual cold route raw0; explicit manufactured data/evaluator/OS facts and no native science/real claims"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 556085248,
+        "bytes": 556083969,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110684130,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798598510091289025,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/controls.tar.gz",
+        "sha256": "14a84dfcedd008db3685a2e867bcf59cc1f32d0f2c8a13ff49d121d3ad2cf8a0",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAyHtjY/Y0lNc="
+        }
+      },
+      "anchor_name": "ignition-qualified-template0",
+      "generation": "continuous-qualification-20261230-retry01/pre-freeze-focused-01",
+      "generation_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 130408,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/result.json",
+          "sha256": "0ed6c578d88dafed2cab4a26e4681b0cf4f1eb9dd7237add4f906d0cae2f36ed"
+        },
+        {
+          "bytes": 206,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest.stdout",
+          "sha256": "46dcd5aec0a8cd5a46ea6d4df502156dde9075de18382ce7940b5ae596008cb2"
+        },
+        {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/ruff.stdout",
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/ruff.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 45,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/openspec.stdout",
+          "sha256": "e100704efd79d707c2c8e21e8f643cd71afcf906342dc7ad0830859d153b0cf0"
+        },
+        {
+          "bytes": 0,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/openspec.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 123404,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/qualification.json",
+          "sha256": "7cb0c84015a5ad99711e3f3e29b9bb8a2db01138efa8e70f5851e6500f488b4c"
+        },
+        {
+          "bytes": 2447869,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest/ignition-qualified-template0/repo/fixture.json",
+          "sha256": "6dd35e66880dbf0ba813c29e3d0105316d0a1d147fc6704931355af513903905"
+        }
+      ],
+      "no_scientific_qualification_authority_claimed": true,
+      "pytest_root": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest",
+      "status": "completed focused pytest raw0; native_science0/claims0; historical test bytes identical before/after"
+    }
+  ],
+  "historical_source_roles": [
+    {
+      "frozen_sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48",
+      "raw_capture": {
+        "bytes": 652,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.process.json",
+        "sha256": "6282c643be6d6b07c2348fe138cf4e1386fb96d5e13782754950679de2423a6f"
+      },
+      "relative": "tests/test_native_ignition_entry.py",
+      "source": {
+        "bytes": 24175,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.stdout",
+        "sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48"
+      }
+    },
+    {
+      "frozen_sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80",
+      "raw_capture": {
+        "bytes": 635,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.process.json",
+        "sha256": "0f4115ce1e74c7caea025c2904df0c7836bb87050f1c21eeeeb41d17272baee0"
+      },
+      "relative": "tests/test_e47_native_entry.py",
+      "source": {
+        "bytes": 24802,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.stdout",
+        "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+      }
+    },
+    {
+      "frozen_sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825",
+      "raw_capture": {
+        "bytes": 651,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.process.json",
+        "sha256": "5344fc7c0f645fe2c3a1fc69c5cef18a143c3902a4f3ec645a3308bfa5bc7c36"
+      },
+      "relative": "tests/test_e47_validation_entry.py",
+      "source": {
+        "bytes": 25325,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.stdout",
+        "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+      }
+    }
+  ],
+  "limits": [
+    "Nested cold route exposes a combined test/config seal plus explicit manufactured scope; its outer full before and completed focused source maps preserve the same actual historical3 test bytes. No additional unrecorded per-file source seal is invented.",
+    "Focused result has actual waited pytest0 but no process birth fields; source scope/native0/claims0 and fresh FD/cwd/known-PID checks remain explicit."
+  ],
+  "logical_bytes": 8341259535,
+  "nested_cold_pid_absence_after": {
+    "bytes": 527,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.process.json",
+    "sha256": "bfc8137e2141ac18e3c8ad2a85e08e45818d24826f31ef19bfef2c964eb4243b"
+  },
+  "nested_cold_pid_absence_before": {
+    "bytes": 527,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.process.json",
+    "sha256": "175404396471bb88166db901a72aee782b0701d95cc6cfa73ef8c27d64e4c6ba"
+  },
+  "ownership_after": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-known-births.json",
+      "sha256": "5fb71e0245ed21b484a31bef49d015d770fcb7329831f275beaf43eff607f795"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.process.json",
+      "sha256": "c1366531cbeca554f2fff6e1e851ad6debbb908deb770364b7aa7611ca82afbb"
+    }
+  },
+  "ownership_before": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-known-births.json",
+      "sha256": "f85d8e6b5456e8683f7b58b17bdd21aa72063d07d1533199f2c6ccd594420ac4"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 500,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.process.json",
+      "sha256": "51faa02a652180feb5a4388aae512eb0effb62ba44e53fd31a12168267eb5ffa"
+    }
+  },
+  "prepared_time_ns": 1798800218686257000,
+  "preparer": {
+    "bytes": 11539,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare.py",
+    "sha256": "11ab0656071c82576a17481dcc9cd516910f0763375e69e968dbcdf32a4c154a"
+  },
+  "preserve": [
+    "all four actual archive anchors",
+    "all original before/after/actual raw/test source and whole source provenance",
+    "all neighboring unique runs/failures/cancellations/claims",
+    "all scientific ancestors/Q/claims and Full04/06 qualified native fixtures",
+    "all canonical/support/active Full08 paths"
+  ],
+  "protected_q_and_intent": [
+    {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+    },
+    {
+      "bytes": 893062,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+      "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+    },
+    {
+      "bytes": 26922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/intent.json",
+      "sha256": "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2"
+    }
+  ],
+  "read_only_shared_verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  },
+  "restore_recipe": "Copy the group-specific actual matching preserved module archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. No neighboring source/raw/unique simulated run is selected.",
+  "root_action_required": true,
+  "root_preconditions": [
+    "exact leaf dependency exclusion bound to this plan",
+    "fresh actual native-host FD/cwd and original known process absence",
+    "rehash retained anchors and candidate files before unlink",
+    "owned nofollow parent/file identity and metadata guards",
+    "leaf-only unlink; no tree deletion; measure actual df before and after"
+  ],
+  "schema": "ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1",
+  "source": {
+    "bytes": 24256,
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_native_ignition_entry.py",
+    "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+  },
+  "source_roles": [
+    {
+      "bytes": 24256,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_native_ignition_entry.py",
+      "sha256": "bfc74dd2027be30116b81dd3ca63dd7e951d0d3e3a6d1ed686fc4f456c84da31"
+    },
+    {
+      "bytes": 24829,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_native_entry.py",
+      "sha256": "df5ec543b10c8100dfe302c672f476e0b39ad0a61ea164467c5769843366f65e"
+    },
+    {
+      "bytes": 28208,
+      "path": "/Users/agrudin/dev/my/ariadna/tests/test_e47_validation_entry.py",
+      "sha256": "4126b972b7cf83224f92ba3de34ff5a0c7ec94a89d811a48afcef71a2dd09c57"
+    }
+  ],
+  "st_blocks_bytes_not_reclaim_guarantee": 8341278720,
+  "transitive_dependency_review_required_before_unlink": true
+}

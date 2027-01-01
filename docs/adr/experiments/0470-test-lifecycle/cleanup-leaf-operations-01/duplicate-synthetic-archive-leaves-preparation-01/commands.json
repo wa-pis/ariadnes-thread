@@ -1,0 +1,41 @@
+{
+  "actual": {
+    "actual_receipt": null,
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-command-01",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/cleanup-leaves.py",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb",
+      "--execute"
+    ],
+    "must_not_run_until_root_source_review": true
+  },
+  "dryrun": {
+    "actual_receipt": null,
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-command-01",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/cleanup-leaves.py",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb"
+    ],
+    "must_not_run_until_root_source_review": true
+  }
+}

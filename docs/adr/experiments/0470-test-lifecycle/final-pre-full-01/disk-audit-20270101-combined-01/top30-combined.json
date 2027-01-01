@@ -1,0 +1,330 @@
+{
+  "allocated_sum_bytes": 696376860672,
+  "candidate_buckets": 60,
+  "deletions": 0,
+  "guaranteed_reclaim_bytes": 0,
+  "input_catalogs": [
+    {
+      "bytes": 35497,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-system-01/top30-nonoverlap.json",
+      "sha256": "8c004ab99367ada4db99a7b05b846395f857b623479ad25f0caca9dd0264a08b"
+    },
+    {
+      "bytes": 41161,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/top30-consumers.json",
+      "sha256": "f8f035fe8b498c64275fe166980a76ed17d4ac58303c72956ff871638be3a45b"
+    }
+  ],
+  "limitations": [
+    "Ranks merge the two saved top30 catalogs at their original observation times; no fresh space measurement.",
+    "These are measured nonoverlapping directory buckets, not an exhaustive filesystem partition; permission-denied and parent direct-file residuals remain omitted.",
+    "Logical and st_blocks/du allocation counts do not establish exclusive physical extents or guaranteed reclaim on APFS; sparse/compressed/CoW/hardlink effects remain.",
+    "Foreign/personal/software/scientific data remain preserved; no cleanup authority follows from rank."
+  ],
+  "new_scans": 0,
+  "passed": true,
+  "pathname_nonoverlap": true,
+  "rows": [
+    {
+      "catalog": "project",
+      "file_count": 1129689,
+      "measured_allocated_bytes": 62156161024,
+      "measured_logical_bytes": 59957383735,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e46-recovery-20261228",
+      "purpose": "Recovery/interruption scientific evidence",
+      "rank": 1
+    },
+    {
+      "catalog": "project",
+      "file_count": 488100,
+      "measured_allocated_bytes": 47556378624,
+      "measured_logical_bytes": 48405331198,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02",
+      "purpose": "Full Make qualification generation incl pytest fixtures",
+      "rank": 2
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 47340072960,
+      "measured_logical_bytes": 47339557888,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Library/Application Support/com.apple.wallpaper",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 3
+    },
+    {
+      "catalog": "project",
+      "file_count": 303780,
+      "measured_allocated_bytes": 43337322496,
+      "measured_logical_bytes": 44637133307,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03",
+      "purpose": "Full Make qualification generation incl pytest fixtures",
+      "rank": 4
+    },
+    {
+      "catalog": "project",
+      "file_count": 304044,
+      "measured_allocated_bytes": 42290302976,
+      "measured_logical_bytes": 43588191936,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05",
+      "purpose": "Full Make qualification generation incl pytest fixtures",
+      "rank": 5
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 39553134592,
+      "measured_logical_bytes": 39552054272,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Yandex.Disk.localized",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 6
+    },
+    {
+      "catalog": "project",
+      "file_count": 52611,
+      "measured_allocated_bytes": 35584024576,
+      "measured_logical_bytes": 38667025826,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/ci-performance-20261228",
+      "purpose": "CI performance or fixture engineering checkout/test/env",
+      "rank": 7
+    },
+    {
+      "catalog": "project",
+      "file_count": 487761,
+      "measured_allocated_bytes": 30746447872,
+      "measured_logical_bytes": 30322159589,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/main-checks-20261225T063000Z",
+      "purpose": "CI performance or fixture engineering checkout/test/env",
+      "rank": 8
+    },
+    {
+      "catalog": "project",
+      "file_count": 325627,
+      "measured_allocated_bytes": 26890412032,
+      "measured_logical_bytes": 26354241127,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01",
+      "purpose": "CI performance or fixture engineering checkout/test/env",
+      "rank": 9
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 26417979392,
+      "measured_logical_bytes": 26606505984,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Downloads",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 10
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 22930132992,
+      "measured_logical_bytes": 22648846336,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Pictures",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 11
+    },
+    {
+      "catalog": "project",
+      "file_count": 101874,
+      "measured_allocated_bytes": 19160821760,
+      "measured_logical_bytes": 19230234713,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230",
+      "purpose": "Earlier qualification generation",
+      "rank": 12
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 18596188160,
+      "measured_logical_bytes": 18602536960,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Applications/Diablo III",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 13
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 18274971648,
+      "measured_logical_bytes": 18309949440,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/dev/csv-workbench/build",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 14
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 18073022464,
+      "measured_logical_bytes": 51539608576,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-three-servers",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 15
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 17749078016,
+      "measured_logical_bytes": 16528590848,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/.cache/uv/archive-v0",
+      "purpose": "cache-candidate-needs-owner-provenance",
+      "rank": 16
+    },
+    {
+      "catalog": "project",
+      "file_count": 351436,
+      "measured_allocated_bytes": 17507831808,
+      "measured_logical_bytes": 16950870705,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification",
+      "purpose": "Scientific/qualification/provenance packet",
+      "rank": 17
+    },
+    {
+      "catalog": "project",
+      "file_count": 6833,
+      "measured_allocated_bytes": 17243463680,
+      "measured_logical_bytes": 17227867528,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/custody",
+      "purpose": "Scientific/qualification/provenance packet",
+      "rank": 18
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 17000460288,
+      "measured_logical_bytes": 64215747584,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Library/Containers/com.docker.docker",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 19
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 16463478784,
+      "measured_logical_bytes": 16525654016,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Library/Application Support/Steinberg",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 20
+    },
+    {
+      "catalog": "project",
+      "file_count": 17279,
+      "measured_allocated_bytes": 15777415168,
+      "measured_logical_bytes": 15736830789,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/dev/my/ariadna/docs",
+      "purpose": "Canonical repository docs",
+      "rank": 21
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 14763270144,
+      "measured_logical_bytes": 14599171072,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Documents",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 22
+    },
+    {
+      "catalog": "project",
+      "file_count": 96772,
+      "measured_allocated_bytes": 14028021760,
+      "measured_logical_bytes": 14109437158,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01",
+      "purpose": "Earlier qualification generation",
+      "rank": 23
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 13787914240,
+      "measured_logical_bytes": 21474837504,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/.colima/_lima/_disks/colima",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 24
+    },
+    {
+      "catalog": "project",
+      "file_count": 58,
+      "measured_allocated_bytes": 11904372736,
+      "measured_logical_bytes": 11904191582,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/dev/my/ariadna/.git",
+      "purpose": "Canonical repository .git",
+      "rank": 25
+    },
+    {
+      "catalog": "project",
+      "file_count": 5137,
+      "measured_allocated_bytes": 11081633792,
+      "measured_logical_bytes": 11070174096,
+      "measurement": "native scandir/stat st_blocks; hardlink/CoW sharing caveats",
+      "path": "/Users/agrudin/ariadna/ariadnes-thread",
+      "purpose": "Historical checkout or CI integration",
+      "rank": 26
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 8697438208,
+      "measured_logical_bytes": 27917288448,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-hard-cpu",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 27
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 8633376768,
+      "measured_logical_bytes": 25769804800,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/.colima/_lima/_disks/colima-pg17-stored-ndjson",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 28
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 6509846528,
+      "measured_logical_bytes": 6531630080,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Users/agrudin/Library/Application Support/Google",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 29
+    },
+    {
+      "catalog": "system-user",
+      "file_count": null,
+      "measured_allocated_bytes": 6321885184,
+      "measured_logical_bytes": 6312968192,
+      "measurement": "native du allocation/apparent; per-file KiB rounding",
+      "path": "/Applications/DaVinci Resolve",
+      "purpose": "preserve-unique-or-foreign-data",
+      "rank": 30
+    }
+  ],
+  "schema": "ariadna-saved-system-project-combined-top30-v1"
+}

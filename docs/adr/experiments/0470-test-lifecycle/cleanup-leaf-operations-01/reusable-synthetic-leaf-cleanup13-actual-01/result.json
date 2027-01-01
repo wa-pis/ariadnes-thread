@@ -1,0 +1,52 @@
+{
+  "after_ownership": {
+    "bytes": 853,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-actual-01/after-ownership.json",
+    "sha256": "df60d25280d6c4d4f1920518e0f2e280237447f31081cd769830d407edfa3589"
+  },
+  "binding": {
+    "bytes": 15569,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission13.json",
+    "sha256": "d49817deaef11aeb2fe04584f58c4bcfa71eafc481611c372d5f585d3100af04"
+  },
+  "capacity_scope": "observed native df; concurrent APFS/host activity; no exclusive reclaim guarantee",
+  "cleanup_performed": true,
+  "df_after_available_bytes": 82150731776,
+  "df_after_raw": {
+    "bytes": 533,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-actual-01/df-after.process.json",
+    "sha256": "fec16c95d7a66a0b2c50e16455756104fcfd4c361f9e5b595fcdd7e3064cb987"
+  },
+  "df_before_available_bytes": 74890878976,
+  "logical_bytes_unlinked": 7261724847,
+  "no_automatic_retry": true,
+  "plan": {
+    "bytes": 56076,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+    "sha256": "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c"
+  },
+  "qualification_authority": false,
+  "removed": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/test_authority_refusal_precede0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-legacy-neighbors-01/pytest/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_fully_rehashed_wrong_runt0/wrong-runtime-repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest/test_persisted_recursive_store1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/e47-native-entry1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_fully_rehashed_wrong_runt0/wrong-runtime-repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_persisted_recursive_store0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/ci756-runtime-fixture-repair-01/runs/mac-v3-multimodule-01/pytest/test_persisted_recursive_store1/repo/controls.tar.gz"
+  ],
+  "removed_count": 13,
+  "review": {
+    "bytes": 9049,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-06/exact13-leaf-dependency-exclusion.json",
+    "sha256": "5ba482a1a2bbba32f8753bcca5ce6d70d970202652f1c0587ad83384fe3efeac"
+  },
+  "schema": "ariadna-external-synthetic-leaf-result-v1",
+  "success": true
+}

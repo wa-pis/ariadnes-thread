@@ -1,0 +1,37 @@
+{
+  "schema": "ariadna-project-disk-audit-delivery-v1",
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/project-disk-report-final.md",
+    "bytes": 8874,
+    "sha256": "06e6a3c6b8e9c4a5cc683155b463c189d9f2677d7edb148239c11261c7540e30"
+  },
+  "top30": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/top30-consumers.json",
+    "bytes": 41161,
+    "sha256": "f8f035fe8b498c64275fe166980a76ed17d4ac58303c72956ff871638be3a45b"
+  },
+  "exact_candidate_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-cleanup-plan-02.json",
+    "bytes": 3428533,
+    "sha256": "86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a"
+  },
+  "recovery_overlay": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-recovery-overlays-02.zip",
+    "bytes": 1375128,
+    "sha256": "67b96249f0548e5990ec5ceb7cdc818cb74350bc3cd806a4c82e25d821c6bfd0"
+  },
+  "ownership_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/post-verification-fd-check.json",
+    "bytes": 2490,
+    "sha256": "8de73c0fa4266c9b5702f7fe6050169808fd42a4a3f6bb9263a68ceb2a7c2456"
+  },
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/members.json",
+    "bytes": 9896,
+    "sha256": "d5351083f3aa3b8d9122231387ce787306fbcd951cc300e846861800dc270364"
+  },
+  "cleanup_performed": false,
+  "candidate_count": 26,
+  "candidate_st_blocks_upper_bound": 13744553984,
+  "guaranteed_reclaim_bytes": 0
+}

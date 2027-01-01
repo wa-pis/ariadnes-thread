@@ -1,0 +1,245 @@
+"""Read saved collection evidence and propose exactly two baseline-field edits."""
+import ast
+import difflib
+import hashlib
+import json
+from pathlib import Path
+import zipfile
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+R = Path("/Users/agrudin/dev/my/ariadna")
+OUT = Path(__file__).parent
+NEW = B / "lifecycle02-genuine-collection-01"
+checked = {}
+checks = []
+
+
+def need(condition, label):
+    if not condition:
+        raise ValueError(label)
+    checks.append(label)
+
+
+def descriptor(path, expected=None):
+    path = Path(path)
+    need(path.is_file() and not path.is_symlink(), "regular: " + str(path))
+    data = path.read_bytes()
+    value = {"path": str(path), "sha256": hashlib.sha256(data).hexdigest(),
+             "bytes": len(data)}
+    if expected is not None:
+        need(value["sha256"] == expected, "pin: " + str(path))
+    checked[str(path)] = value
+    return value
+
+
+def pinned(value):
+    descriptor(value["path"], value["sha256"])
+    return Path(value["path"])
+
+
+def load(path):
+    descriptor(path)
+    return json.loads(Path(path).read_bytes())
+
+
+def digest(value):
+    return hashlib.sha256((json.dumps(value, sort_keys=True, indent=2,
+                                     allow_nan=False) + "\n").encode("ascii")).hexdigest()
+
+
+def write(name, value):
+    path = OUT / name
+    path.write_text(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+    return descriptor(path)
+
+
+old_path = R / "scripts/ci_portable_shard_weights.json"
+original = old_path.read_bytes()
+old_pin = descriptor(old_path, "78f4f0e10c7d1a076ecea1ce4ce091735211c4f483b0c2fde867f65779f51acc")
+weights = json.loads(original)
+need(len(weights["weights_s"]) == 359, "359 unchanged scheduling weights")
+process_path = B / "lifecycle02-genuine-four-inventories-01.process.json"
+descriptor(process_path, "5dc2b3eb1e4108cd8354e0b08c8c36d9cf78b80a543f464933cfcb36487f88c6")
+process = load(process_path)
+need(process["raw_wait_status"] == process["returncode"] == 0, "actual collection natural raw0")
+for stream in ("stdout", "stderr"):
+    descriptor(B / ("lifecycle02-genuine-four-inventories-01." + stream),
+               process[stream + "_sha256"])
+need(process["stderr_sha256"] == hashlib.sha256(b"").hexdigest(), "actual collection stderr empty")
+need(process["argv"][:3] == [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12", "-IB", "-c"],
+    "actual collection isolated Python command")
+need('sys.path.insert(0,str(Path("scripts").resolve()))' in process["argv"][3]
+     and 'ci_runner.collect(p,"after")' in process["argv"][3]
+     and str(NEW) in process["argv"][3], "actual saved ci_runner entry and output")
+descriptor(R / "scripts/ci_runner.py",
+           "5e7d845c7fddac06f0358840544bdfc7659b926827d01f9f9501a258e263c5f2")
+descriptor(R / "scripts/ci_shards.py")
+lanes = {}
+old_lanes = {}
+additions = {}
+lane_options = {"all": [], "portable": ["--offline"], "live": ["-m", "live"],
+                "archive": ["--run-archive", "-m", "archive"]}
+for lane in lane_options:
+    prior = weights["baseline_rebinding"]["inputs"][lane]
+    for operand in prior.values():
+        pinned(operand)
+    old_lanes[lane] = Path(prior["inventory"]["path"]).read_text().splitlines()
+    path = NEW / (lane + ".after")
+    descriptor(path)
+    nodes = path.read_text().splitlines()
+    lanes[lane] = nodes
+    nodeids = NEW / ("collect-" + lane + ".after/nodeids.txt")
+    need(path.read_bytes() == nodeids.read_bytes(), lane + " inventory equals raw nodeids")
+    descriptor(nodeids)
+    summary = load(NEW / ("collect-" + lane + ".after/summary.json"))
+    raw = load(NEW / ("collect-" + lane + ".after.result.json"))
+    need(raw["returncode"] == summary["exitstatus"] == 0
+         and not summary["collection_errors"] and summary["incomplete"] == nodes,
+         lane + " actual successful collect-only status")
+    need(summary["complete"] is False and summary["reports"] == {},
+         lane + " honest collect-only, no execution claim")
+    need(summary["selected"] == nodes, lane + " summary exact ordered inventory")
+    need(raw["command"] == [process["argv"][0], "-m", "pytest", "-p", "ci_report",
+                           "--collect-only", "-q", *lane_options[lane]],
+         lane + " exact maintained selection flags")
+    descriptor(NEW / ("collect-" + lane + ".after.stdout"))
+    stderr = NEW / ("collect-" + lane + ".after.stderr")
+    descriptor(stderr)
+    need(stderr.read_bytes() == b"", lane + " collection stderr empty")
+    need(nodes and len(nodes) == len(set(nodes)) and "" not in nodes, lane + " unique nonempty nodes")
+    previous = old_lanes[lane]
+    need(set(previous) <= set(nodes), lane + " all previous nodes preserved")
+    need(previous == [node for node in nodes if node in set(previous)],
+         lane + " previous relative ordering preserved")
+    additions[lane] = [node for node in nodes if node not in set(previous)]
+need(set(lanes["all"]) == set(lanes["portable"]) | set(lanes["live"])
+     and not (set(lanes["portable"]) & set(lanes["live"]))
+     and set(lanes["archive"]) <= set(lanes["all"]), "exact maintained four-inventory partition")
+expected_added = [
+    "tests/test_immutable_test_template.py::test_fallback_collection_ids_are_stable_across_platform_errno_values",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_releases_only_successful_function_copies_after_all_phases",
+    *["tests/test_immutable_test_template_lifecycle.py::test_actual_session_refuses_substituted_clone_roots[" + mode + "]"
+      for mode in ("root", "root-link", "ancestor-link", "root-open-race")],
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_keeps_partial_enospc_copy_and_propagates_the_error",
+    "tests/test_immutable_test_template_lifecycle.py::test_actual_session_keeps_copies_outside_function_temp_including_dot_dot",
+]
+need(additions["all"] == additions["portable"] == expected_added, "exact eight declared additions only")
+need(additions["live"] == additions["archive"] == [], "live and archive unchanged")
+counts = {lane: len(nodes) for lane, nodes in lanes.items()}
+need(counts == {"all": 13489, "portable": 12957, "live": 532, "archive": 53}, "actual counts")
+need(load(NEW / "collections.after.json") == {"counts": counts, "errors": {}, "success": True},
+     "saved collection verdict independently reconstructed")
+need(digest(sorted(old_lanes["portable"])) == weights["baseline_portable_sorted_sha256"]
+     and len(old_lanes["portable"]) == weights["baseline_portable_count"],
+     "original baseline authenticates previous actual portable inventory")
+
+# Reconstruct saved original CI758 and both numeric-errno platform identities,
+# rather than treating an old boolean as coverage evidence.
+base = weights["baseline_rebinding"]
+errno_map = load(pinned(base["bijection_evidence"]))["mappings"]
+need(errno_map == base["old_to_new_bijections"], "exact saved Linux and Darwin errno bijections")
+oem_desc = base["previous_rebinding"]["previous_rebinding"]["inputs"]["bijection"]
+oem_map = load(pinned(oem_desc))
+need(len(oem_map) == 7 and len(set(oem_map.values())) == 7, "seven original OEM identities bijective")
+original_ci = pinned(weights["reference_inputs"]["original_ordered_portable_inventory"])
+ci_nodes = original_ci.read_text().splitlines()
+mapped_ci = [oem_map.get(node, node) for node in ci_nodes]
+need(len(mapped_ci) == len(set(mapped_ci)) == 12898 and set(mapped_ci) <= set(lanes["portable"]),
+     "all original CI758 portable nodes preserved through exact seven OEM renames")
+analysis = load(pinned(base["source_and_saved_data_analysis"]))
+darwin = {}
+linux = {}
+archive_path = pinned(base["official_linux_archive"])
+pinned(base["official_linux_metadata"])
+with zipfile.ZipFile(archive_path) as archive:
+    for lane in lane_options:
+        old_darwin_path = pinned(analysis["darwin_inventories"][lane])
+        darwin[lane] = old_darwin_path.read_text().splitlines()
+        member = analysis["linux_inventory_members"][lane]
+        data = archive.read(member["archive_member"])
+        need(len(data) == member["bytes"] and hashlib.sha256(data).hexdigest() == member["sha256"],
+             lane + " official saved Linux member exact")
+        linux[lane] = data.decode().splitlines()
+        for platform, source in (("darwin", darwin[lane]), ("linux", linux[lane])):
+            mapped = [errno_map[platform].get(node, node) for node in source]
+            need(mapped == old_lanes[lane] and len(mapped) == len(set(mapped)),
+                 lane + " " + platform + " exact bijective ordered preservation")
+need(len(set(lanes["portable"]) - set(mapped_ci)) == 59,
+     "all 59 reviewed additions since original CI758 retained")
+
+for relative, expected in {
+    "tests/immutable_test_template.py": "207fb3f19b3fed95ed511e0cbdf93d8200ba645d447f2e3af0e24f2108b752bb",
+    "tests/conftest.py": "729c16d3aa8a44d28897ed23a85b1a546f1f3d79fdacd4dd4731a15453e708ec",
+    "tests/test_immutable_test_template_lifecycle.py": "7275f6f01b01f00ba0a9c66bcea571a8a296b9e1380fe1cfeba4ab045cf8af92",
+    "tests/test_immutable_test_template.py": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4",
+}.items():
+    descriptor(R / relative, expected)
+old_test = ast.parse(pinned(base["immutable_reviewed_test_source"]).read_text())
+current_test = ast.parse((R / "tests/test_immutable_test_template.py").read_text())
+new_function = "test_fallback_collection_ids_are_stable_across_platform_errno_values"
+current_test.body = [node for node in current_test.body
+                     if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                     or node.name != new_function]
+need(ast.dump(old_test, include_attributes=False) == ast.dump(current_test, include_attributes=False),
+     "existing immutable-template tests AST unchanged; sole added ID-regression function")
+
+new_digest = digest(sorted(lanes["portable"]))
+need(new_digest == "d1f8401011bc20eb4d361352d5f60c8b3e3bba886e1562af3589eb8c35753abc",
+     "new actual full-node digest")
+candidate_bytes = original.replace(b'"baseline_portable_count": 12949',
+                                   b'"baseline_portable_count": 12957').replace(
+    weights["baseline_portable_sorted_sha256"].encode(), new_digest.encode(), 1)
+candidate = json.loads(candidate_bytes)
+changed_keys = [key for key in weights if weights[key] != candidate[key]]
+need(changed_keys == ["baseline_portable_count", "baseline_portable_sorted_sha256"],
+     "only count and full-node digest fields changed")
+need(candidate["weights_s"] == weights["weights_s"] and len(candidate["weights_s"]) == 359,
+     "all 359 weights and complete historical metadata unchanged")
+files = list(dict.fromkeys(node.split("::", 1)[0] for node in lanes["portable"]))
+scheduling = {name: candidate["weights_s"].get(name, 1.0) for name in files}
+totals = [0.0, 0.0, 0.0]
+assignment = {}
+for name in sorted(files, key=lambda value: (-scheduling[value], value)):
+    shard = min(range(3), key=lambda value: (totals[value], value))
+    assignment[name] = shard
+    totals[shard] += scheduling[name]
+partitions = [[node for node in lanes["portable"] if assignment[node.split("::", 1)[0]] == i]
+              for i in range(3)]
+need(sum(map(len, partitions)) == 12957
+     and set().union(*map(set, partitions)) == set(lanes["portable"])
+     and all(not (set(partitions[i]) & set(partitions[j])) for i in range(3) for j in range(i)),
+     "same scheduling algorithm produces disjoint complete three-shard union")
+(OUT / "original-weights.json").write_bytes(original)
+(OUT / "reviewed-weights.json").write_bytes(candidate_bytes)
+patch = "".join(difflib.unified_diff(original.decode().splitlines(keepends=True),
+                                    candidate_bytes.decode().splitlines(keepends=True),
+                                    fromfile="a/scripts/ci_portable_shard_weights.json",
+                                    tofile="b/scripts/ci_portable_shard_weights.json"))
+(OUT / "baseline-count-digest.patch").write_text(patch)
+outputs = {name: descriptor(OUT / name) for name in (
+    "original-weights.json", "reviewed-weights.json", "baseline-count-digest.patch")}
+need(old_path.read_bytes() == original, "canonical baseline unchanged by independent review")
+report = {
+    "schema": "ariadna-lifecycle02-actual-inventory-baseline-review-v1",
+    "passed": True, "scope": "Saved genuine collect-only evidence and exact two-field baseline proposal",
+    "counts": counts, "new_portable_sorted_sha256": new_digest, "added_nodes": expected_added,
+    "changed_baseline_fields": changed_keys, "unchanged_scheduling_weights": 359,
+    "partition_counts": list(map(len, partitions)), "scheduling_weight_totals_only_s": totals,
+    "saved_coverage": {"ci758_original_portable": 12898, "ci760_linux_portable": len(linux["portable"]),
+                       "darwin_prior_portable": len(darwin["portable"]),
+                       "previous_current_portable": len(old_lanes["portable"])},
+    "collection_process": checked[str(process_path)], "original_baseline": old_pin,
+    "outputs": outputs, "checked_file_count": len(checked),
+    "checked_bytes": sum(value["bytes"] for value in checked.values()),
+    "check_count": len(checks), "checks": checks, "inputs": list(checked.values()),
+    "limitations": [
+        "No collection, tests, scientific/native execution, network or canonical writes occurred in this reviewer.",
+        "Saved historical Linux/Darwin inventories and CI758 bijections establish coverage preservation, not execution of eight new tests on Linux.",
+        "This is no hosted-CI success, full-qualification result or scientific launch authority.",
+        "Historical baseline metadata is preserved verbatim; this separate report binds the new eight-node extension."
+    ],
+}
+report_pin = write("report.json", report)
+print(json.dumps({"passed": True, "report": report_pin, "outputs": outputs,
+                  "counts": counts, "partition_counts": list(map(len, partitions))}, sort_keys=True))

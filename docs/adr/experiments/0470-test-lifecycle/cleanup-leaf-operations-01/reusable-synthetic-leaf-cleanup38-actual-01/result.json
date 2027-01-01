@@ -1,0 +1,77 @@
+{
+  "after_ownership": {
+    "bytes": 703,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup38-actual-01/after-ownership.json",
+    "sha256": "f749fee19371abf72033204f887a198b8d09ca72f2f24094b53ede67e48fdb29"
+  },
+  "binding": {
+    "bytes": 54410,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-03/admission38.json",
+    "sha256": "d1e9559ca87c46ac680cb1fd2e63a6e3fe4e324f9ec0b4bb7ebb3a12825727e3"
+  },
+  "capacity_scope": "observed native df; concurrent APFS/host activity; no exclusive reclaim guarantee",
+  "cleanup_performed": true,
+  "df_after_available_bytes": 111821381632,
+  "df_after_raw": {
+    "bytes": 546,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup38-actual-01/df-after.process.json",
+    "sha256": "eacb7358d600bb2d2dcc71d9559d84c00ade4e115f6bee5b6faa5c45a916b711"
+  },
+  "df_before_available_bytes": 91920277504,
+  "logical_bytes_unlinked": 19903744462,
+  "no_automatic_retry": true,
+  "plan": {
+    "bytes": 120844,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+    "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+  },
+  "qualification_authority": false,
+  "removed": [
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/continuation-complete-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/ignition-complete-cold0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authenticated_saved_right0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej2/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej3/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej4/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej5/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej6/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej7/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej8/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej9/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej10/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej11/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_actual_cold_preflight_rej12/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede28/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede29/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede30/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede31/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede32/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede33/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede34/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede35/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede36/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede37/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede39/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_authority_refusal_precede40/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p2/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_first_failure_has_exact_p3/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_original_cancellation_is_1/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-1/test_preflight_applies_dispatc1/repo/controls.tar.gz"
+  ],
+  "removed_count": 38,
+  "review": {
+    "bytes": 18179,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/exact38-e46-leaf-dependency-exclusion.json",
+    "sha256": "9e64a0603cc4411846d3c9aaea467c69b84e3df7d70e7f9a2d2456aa22d15790"
+  },
+  "schema": "ariadna-external-synthetic-leaf-result-v1",
+  "success": true
+}

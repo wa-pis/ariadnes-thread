@@ -1,0 +1,55 @@
+{
+  "actual_anchors_and_all39_bytes_rehashed": true,
+  "dependency_review": {
+    "bytes": 12838,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json",
+    "sha256": "bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb"
+  },
+  "df_before": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   971350180 906953156  38667364    96% 9828491 386673640    2%   /System/Volumes/Data\n",
+  "df_before_raw": {
+    "bytes": 534,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01/df-before.process.json",
+    "sha256": "e1a3d04d09f9b9e958ae79e9f3b7966daf581e24862c790e43f322bed9a99926"
+  },
+  "execute": false,
+  "ownership_before": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01/admission-before-known-births.json",
+      "sha256": "0013f74ac5b9584a859e7a3a2fea072c21f50481cc11d6374ae74ad480a481fe"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 511,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01/admission-before-lsof.process.json",
+      "sha256": "bcf8482f50c22b52ee61be8355d8900762c7a604bea0349c09a0346f9e200f10"
+    }
+  },
+  "ownership_ready": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01/admission-ready-known-births.json",
+      "sha256": "04d52730d36f26cdb6e34bfa94c51c9faee9dd702938626603e5914b77bc702d"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dryrun-01/admission-ready-lsof.process.json",
+      "sha256": "22b1862554a1dfa08e57ccb5537683624e53a123291cc06866116276db3c6ec8"
+    }
+  },
+  "plan": {
+    "bytes": 132060,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+    "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2"
+  },
+  "schema": "ariadna-exact39-archive-leaf-cleanup-admission-v1",
+  "time_ns": 1798798782470054000,
+  "verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  }
+}

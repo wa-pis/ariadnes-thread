@@ -1,0 +1,43 @@
+{
+  "bijections": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/prospective-bijections.json",
+    "sha256": "4df9b53b243b7ae5536dc798de597f45c90524680b3715a76e31a99949a1b2a3"
+  },
+  "candidate_test_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/test_immutable_test_template.py",
+    "sha256": "fa4d578544dd7ac13261127089d43c1cc929d79883587536e7a2412447aeda7e"
+  },
+  "canonical_mutations": false,
+  "ci_full_or_physical_authority": false,
+  "file_count": 12,
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/members.json",
+    "sha256": "d2f2748a4f97357aab52a7124917ef68f2aa4599cac42b24294595d3a1a5e763"
+  },
+  "negative_controls": 5,
+  "new_baseline_issued": false,
+  "original_source_snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/original-test-source.py.txt",
+    "sha256": "551186f5b4fc317cc3a32450ed656836095c1f48a074037c057cf11781053db8"
+  },
+  "original_weights_snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/original-weights.json",
+    "sha256": "06d22acba1b1d564316036a601be09b3403c1b505885f2ce6aeffd354f8bf200"
+  },
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/stable-errno-ids.patch",
+    "sha256": "bb5798696131a74cd83b015d48ed975a12d8f691cf4634bf8ff2cd6f2f21468b"
+  },
+  "pytest_or_native_execution": false,
+  "raw_saved_data_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/saved-data-check-01.process.json",
+    "sha256": "8e7c0cac3d8060e9ecc67f13082b140d0ddb6f5c60d8257a60df5b02830ef7d5"
+  },
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci760-portable-baseline-failure-analysis-01/report.json",
+    "sha256": "4a2df2b1ece2cb9b358a63e12fe70af5527218f3fde4bf85f6d353eb285ffe53"
+  },
+  "saved_data_checks": 133,
+  "schema": "ariadna-ci760-errno-ids-prospective-repair-delivery-v1",
+  "total_bytes": 111309
+}

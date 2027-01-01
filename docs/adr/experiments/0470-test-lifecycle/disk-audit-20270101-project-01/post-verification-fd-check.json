@@ -1,0 +1,104 @@
+{
+  "schema": "ariadna-post-verification-closed-consumer-visible-fd-check-v1",
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-cleanup-plan-02.json",
+    "bytes": 3428533,
+    "sha256": "86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a"
+  },
+  "snapshot": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/visible-open-files-post-verification-01.stdout",
+    "bytes": 2117194,
+    "sha256": "0eb02f6be0e761f256e96646eb5a48018a4af1300af68dc0ce86d262baa606fe"
+  },
+  "snapshot_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/visible-open-files-post-verification-01.process.json",
+    "bytes": 500,
+    "sha256": "d3a37a260b9a8a6fe17bf2b67533b6ea89aa1f6fe8613b4d3bc38eb574c6d7ed"
+  },
+  "candidate_path_fd_and_cwd_matches": [],
+  "known_old_owner_pids": [
+    {
+      "pid": 40296,
+      "birth": [
+        1798662513,
+        138451
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 40297,
+      "birth": [
+        1798662513,
+        238326
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 40302,
+      "birth": [
+        1798662513,
+        403970
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 40307,
+      "birth": [
+        1798662513,
+        522619
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 40304,
+      "birth": [
+        1798662513,
+        508815
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 19164,
+      "birth": [
+        1798753316,
+        853860
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 19165,
+      "birth": [
+        1798753316,
+        943946
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 19170,
+      "birth": [
+        1798753317,
+        95507
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 19175,
+      "birth": [
+        1798753317,
+        223172
+      ],
+      "visible_lsof_pid_present": false
+    },
+    {
+      "pid": 19172,
+      "birth": [
+        1798753317,
+        200404
+      ],
+      "visible_lsof_pid_present": false
+    }
+  ],
+  "known_old_pids_present": false,
+  "cleanup_performed": false,
+  "limit": "No matching visible FD/cwd or old PID in lsof; exact root-owned fresh checks remain required at actual deletion"
+}

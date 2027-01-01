@@ -1,0 +1,29 @@
+{
+  "actual_raw_proof": {
+    "bytes": 656,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/prepare-01.process.json",
+    "sha256": "c8542eaec6167917f913c5c3265113520cf63d345225a0a5f8fe163f241a13cb"
+  },
+  "candidate_count": 42,
+  "cleanup_performed_by_this_agent": false,
+  "dependency_exclusion": {
+    "bytes": 13509,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-04/exact42-leaf-dependency-exclusion.json",
+    "sha256": "72509d333817f105853c9f130022b3643daf7dea46b2e765d127ae3f0a4cfa82"
+  },
+  "logical_bytes": 23197320720,
+  "note": "No new per-batch executor; root generic runner owns reviewed admission and deletion. All original descriptor bytes remain unchanged.",
+  "plan": {
+    "bytes": 153154,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+    "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+  },
+  "read_only_preparer": {
+    "bytes": 10446,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/prepare.py",
+    "sha256": "9ebc5fc0d46685a0192b6da61bc491cd9727e0818a53ccd763982ce2b80fdc8c"
+  },
+  "retained_actual_anchor_count": 4,
+  "root_generic_runner_admission_and_actual_execution": null,
+  "schema": "ariadna-exact42-archive-leaf-proof-delivery-v1"
+}

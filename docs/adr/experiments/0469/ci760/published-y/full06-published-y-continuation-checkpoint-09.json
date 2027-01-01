@@ -1,0 +1,127 @@
+{
+  "actual_remote_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-actual-remote-01.process.json",
+    "sha256": "2494072d94184037da09166ac4499b52a96fc99cf539a489ea106f66499b50d1"
+  },
+  "actual_remote_head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+  "authority": "Operational checkpoint only; no new scientific/native or execution authority.",
+  "authorization": "Standing complete scientific campaign grant remains active; no additional confirmation/quota; no periodic automation.",
+  "candidate_independent_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-candidate-independent-audit-01.process.json",
+    "sha256": "a5a89429efa5c89248a9c27c347f5f5ee2d24668d61731e9733f25988c5f7cfd"
+  },
+  "candidate_independent_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-candidate-independent-review-01/report.json",
+    "sha256": "e2f091621c25c50fa3c13ad0afc95e4f0e434ea96c45f81dac6ba734174959ea"
+  },
+  "candidate_members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/members.json",
+    "sha256": "11d025c81a1e431997f341845b6026a07ed4326aeab923e68680d1528986104e"
+  },
+  "canonical_q": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+    "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+  },
+  "checkout_clean": true,
+  "ci": {
+    "actual_seven_job_terminal_success": false,
+    "admission_issued": false,
+    "first_observation": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observation-0001/observation.json",
+      "sha256": "7be1cd246df2133a8f55d77e2da25341147fc13010173beaf5bfc7a68a7e783a"
+    },
+    "head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+    "run_attempt": 1,
+    "run_id": 53110471414,
+    "run_number": 760,
+    "url": "https://github.com/wa-pis/ariadnes-thread/actions/runs/53110471414",
+    "watcher_capture_prefix": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-ci-watch-01",
+    "watcher_exec_session": 67453,
+    "watcher_utility": "/usr/bin/caffeinate -s PY -IB ci-seven-job-admission-preparation-01/watch.py"
+  },
+  "commit_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-commit-01.process.json",
+    "sha256": "4793a0bee8fc76c6132e06288fefb664d47c2b299298cdccc7a80558509bed66"
+  },
+  "latest_scientific_accepted_state": {
+    "accepted_corrections": 2,
+    "closure": false,
+    "model": "coordinate-invalidated; validation-required",
+    "new_all7_measurements": false,
+    "reserve_kg": 159.93371319719733,
+    "run": "/Users/agrudin/ariadna/e47-science-20261230/pareto-01/run",
+    "t2_position_m": 8847124243.405794,
+    "t2_velocity_m_s": 14.757633746443615,
+    "t3_position_m": 8847124245.296345,
+    "t3_velocity_m_s": 14.75763403731907
+  },
+  "local_head": "1b5dfd0166abb38ab37a3045c886111d21beb6d3",
+  "next": [
+    "complete new-y zeroarc preflight; preserve natural caffeinate terminal",
+    "wait actual CI760 seven completed successful jobs and strict9d59 root admission",
+    "unchanged a2c materializer with actual Q/y/CI/preflight and fresh requester identity",
+    "qualified native science-owner freeze/launch with new claim and all7-01 fresh namespace; add AC-only extra-s at launch",
+    "observe real all7 measurements/model validation and continue E47.7 autonomously through actual unreset closure or genuine blocker"
+  ],
+  "observed_time_ns": 1798790727708408000,
+  "preflight": {
+    "capture_prefix": "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01",
+    "exec_session": 21421,
+    "expected_receipt": "/Users/agrudin/ariadna/e47-implementation-20261229/science-preflight-0467-actual-01.json",
+    "scientific_execution_authority": false,
+    "successful_receipt_exists": false,
+    "terminal_receipt_exists": false,
+    "utility": "/usr/bin/caffeinate -s PY -IB -m space_nav.research_e47.native_entry preflight ..."
+  },
+  "previous": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-producer-running-checkpoint-08.json",
+    "sha256": "2a5a2f94fe46afa71f595251c50d65d209e103d5726754c254bda6f80b6db09f"
+  },
+  "prior_published_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "producer_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.process.json",
+    "sha256": "fba5f8a61fa2e81c4fc3289039125f2eb3d39ac206cc8fc138bf4946fbde913d"
+  },
+  "producer_cpu_s": 1754.7150880000002,
+  "producer_extra_power_natural_receipt": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.process.json",
+    "sha256": "2484646ae20ddf785e8d068a05fd78d2efd27e0976c7780bbe59014fb2cde868"
+  },
+  "producer_monotonic_elapsed_s": 1812.5029561250121,
+  "producer_os_sleep_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/report.json",
+    "sha256": "ed47e54ab504ee1257a84cd6ac8702154c83f54f106fef09380ff524fe35a236"
+  },
+  "push_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-push-01.process.json",
+    "sha256": "7b1890a1e51ee22977ef39d29aee0ee755d2ddbda3700d3df288f18e633b550d"
+  },
+  "qualification_only_local_x": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "retention_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-canonical-retention-01.process.json",
+    "sha256": "c1a26e25e872da31ef58a9e47459d7a42bcb1dc52332c735cd33653001295f34"
+  },
+  "retention_independent_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/report.json",
+    "sha256": "b44217f0644e4e58de3195a91f706c98205ac6efc757d63e673ed8e1aeedaa68"
+  },
+  "retention_inputs": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-inputs.final-01.json",
+    "sha256": "779dcd41a4e3bd326cc139ad7f90d9d6982072bd5c687184f9d70c4fac452296"
+  },
+  "retention_result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-canonical-retention-actual-01/result.json",
+    "sha256": "700dd3850f06fc9b6532a2ba08fbc227115eeb88335732f39ad1678a0d6fdfea"
+  },
+  "retention_terminal_map": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467/retention-closure-01/retention-map.json",
+    "sha256": "5e5f8f56a8a04d8873f7f2ad61b9eae9dd72f433559f78a336c950df1ffe0d85"
+  },
+  "schema": "ariadna-e47-operational-continuation-checkpoint-v1",
+  "source184_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "stage_preparation": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-final-y-prestage-01.json",
+    "sha256": "156ac58ad4c6bdb03ffac391135e7c4334b54d11734bda77495b3760146bd2ef"
+  },
+  "workflow_sha256": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+}

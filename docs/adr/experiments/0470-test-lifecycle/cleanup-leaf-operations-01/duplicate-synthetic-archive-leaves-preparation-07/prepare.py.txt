@@ -1,0 +1,96 @@
+"""Read-only exact15 remaining closed continuous-qualification input archive proof."""
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229');R=Path('/Users/agrudin/dev/my/ariadna');OUT=Path(__file__).parent
+HELPER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py';HELPER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+HIST=B/'duplicate-synthetic-archive-leaves-preparation-05/plan.json';HIST_SHA='bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df'
+SPECS=(('continuous-qualification-20261230','pytest/pytest-of-agrudin/pytest-0',('e47-native-entry0/repo','e47-native-entry1/repo','test_actual_cold_persisted_cov0/repo','test_actual_cold_persisted_cov1/repo','test_actual_cold_inventory_qua0/repo','test_semantic_starting_plan_re0/repo','test_semantic_starting_plan_re1/repo','test_persisted_recursive_store0/repo','test_persisted_recursive_store1/repo','test_validation_input_must_be_0/repo'),'full'),('continuous-qualification-20261230-retry01','pytest/pytest-of-agrudin/pytest-0',('e47-native-entry0/repo',),'full'),('continuous-qualification-20261230/model-validation-cold-01','basetemp',('e47-native-entry0/repo','test_actual_cold_inventory_qua0/repo'),'cold'),('continuous-qualification-20261230-retry01/pre-freeze-focused-01','pytest',('e47-native-entry0/repo','test_validation_input_must_be_0/repo'),'focused'))
+
+
+def require(value,message):
+    if not value:raise RuntimeError(message)
+
+
+def sha(path):
+    value=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(4*1024*1024):value.update(block)
+    return value.hexdigest()
+
+
+def read(path):return json.loads(path.read_bytes())
+
+
+def put(path,value):
+    with path.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+
+
+def main():
+    require(sha(HELPER)==HELPER_SHA and sha(HIST)==HIST_SHA,'pinned actual verifier/historical source proof changed')
+    spec=importlib.util.spec_from_file_location('readonly_archive_leaf',HELPER);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);h.OUT=OUT
+    historical=read(HIST)['historical_source_roles']
+    historical_map={x['relative']:x['frozen_sha256'] for x in historical}
+    for item in historical:require(h.descriptor(Path(item['source']['path']))==item['source'],'actual historical source bytes changed')
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json']
+    protected_pins=[h.descriptor(p) for p in protected]
+    paths=[B/gen/sub/case/'controls.tar.gz' for gen,sub,cases,_ in SPECS for case in cases]
+    require(len(paths)==15 and len(set(paths))==15,'wrong exact15 namespace')
+    owners_before=h.owner_check('ownership-before',[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths])
+    ps,pid_before=h.raw('nested-cold-pid-before',['/bin/ps','-p','28004','-o','pid=,lstart=,comm='],(1,));require(ps=='','old nested cold PID exists/reused; inspect separately')
+    groups=[];candidates=[]
+    for gen,sub,cases,mode in SPECS:
+        root=B/gen;temporary=root/sub;keep=[]
+        if mode=='full':
+            before=read(root/'before.json');result=read(root/'result.json');terminal=read(root/'supervisor/observer-exit.json')
+            require(before['head']=='9cc084f6e8886dd7f779404722b3d7f0648a274b' and all(before['files'][n]['sha256']==s for n,s in historical_map.items()),'actual frozen historical test bytes differ')
+            require(result['exit_code']==2 and result['raw_wait_status']==512 and terminal['returncode']==2 and terminal['raw_wait_status']==512,'old full not terminal failed')
+            keep=[root/n for n in ('before.json','after.json','result.json','supervisor/observer-exit.json','supervisor/observer-start.json','supervisor/worker-spawn.json','child.json','make.stdout','make.stderr')]
+            status='failed full Make raw512/exit2; original observer terminal and native known births absent'
+        elif mode=='cold':
+            before=read(root/'before.json');after=read(root/'after.json');p=read(root/'process.json')
+            require(p['returncode']==0 and p['raw_wait_status']==0 and p['tests_and_configuration_unchanged'] is True and p['sources_unchanged'] is True,'old cold not successfully sealed')
+            require('Manufactured fixture data/evaluator/OS facts' in p['scope'] and 'no real native science or real claims' in p['scope'],'cold process scope differs')
+            require(before['head']==after['head']=='9cc084f6e8886dd7f779404722b3d7f0648a274b' and before['test_and_configuration_sha256']==after['test_and_configuration_sha256'],'cold source/config custody changed')
+            require(sha(root/'stdout')==p['stdout_sha256'] and sha(root/'stderr')==p['stderr_sha256'],'cold raw streams changed')
+            keep=[root/n for n in ('before.json','after.json','process.json','started.json','child.json','review.json','stdout','stderr')]
+            status='completed actual cold route raw0; explicit manufactured data/evaluator/OS facts and no native science/real claims'
+        else:
+            p=read(root/'result.json');pytest=next(x for x in p['records'] if x['name']=='pytest')
+            require(p['passed'] is True and p['native_science']==0 and p['claims_consumed']==0 and pytest['exit_code']==0 and pytest['raw_wait_status']==0,'focused route not complete/nonphysical')
+            require(all(p['source_and_test_pins_before'][n]==p['source_and_test_pins_after'][n]==s for n,s in historical_map.items()),'focused actual old test bytes changed')
+            keep=[root/n for n in ('result.json','pytest.stdout','pytest.stderr','ruff.stdout','ruff.stderr','openspec.stdout','openspec.stderr')]
+            status='completed focused pytest raw0; native_science0/claims0; historical test bytes identical before/after'
+        anchor_path=temporary/'ignition-qualified-template0/repo/controls.tar.gz';anchor=h.checked_file(anchor_path)
+        q=read(anchor_path.parent/'qualification.json');parts=q['controlled_evidence']['parts']
+        require(parts==[{'path':'controls.tar.gz','bytes':anchor['bytes'],'sha256':anchor['sha256']}],'retained real archive anchor differs')
+        keep += [anchor_path.parent/'qualification.json',anchor_path.parent/'fixture.json']
+        groups.append({'generation':gen,'generation_root':str(root),'pytest_root':str(temporary),'anchor_name':'ignition-qualified-template0','anchor_keep':anchor,'lifecycle_and_template_metadata_keep':[h.descriptor(p) for p in keep],'status':status,'no_scientific_qualification_authority_claimed':True})
+        for case in cases:
+            repo=temporary/case;path=repo/'controls.tar.gz';q=read(repo/'qualification.json')
+            require(q['controlled_evidence']['parts']==parts,'candidate archive descriptor differs')
+            item=h.checked_file(path);require(item['bytes']==556083969 and item['sha256']==anchor['sha256'],'archive differs from retained original')
+            require((item['device'],item['inode'])!=(anchor['device'],anchor['inode']),'archive shares retained anchor inode')
+            s=repo.lstat();require(s.st_uid==os.geteuid() and repo.is_dir() and not repo.is_symlink(),'foreign or symlink repo')
+            neighbors=[repo/n for n in ('fixture.json','qualification.json','committed-qualification.json')]
+            for name in ('cold.py','cold_ignition.py','cold-e47.py','run/process.json','run/request.json'):
+                p=repo.parent/name
+                if p.is_file():neighbors.append(p)
+            candidates.append({'path':str(path),'generation':gen,'case_relative_repo':case,'file':item,'parent':{'path':str(repo),'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode&0o7777,'uid':s.st_uid},'restore_from':str(anchor_path),'neighbors_keep':[h.descriptor(p) for p in neighbors],'classification':'D/F: duplicate input archive in original manufactured E47 test fixtures; unique run/failure/cancel/claim evidence and original source/raw receipts remain untouched'})
+            print(json.dumps({'verified':str(path),'sha256':item['sha256']}),flush=True)
+    owners_after=h.owner_check('ownership-after',[c['file'] for c in candidates])
+    ps,pid_after=h.raw('nested-cold-pid-after',['/bin/ps','-p','28004','-o','pid=,lstart=,comm='],(1,));require(ps=='','old nested cold PID exists/reused')
+    for item in [g['anchor_keep'] for g in groups]+[c['file'] for c in candidates]:
+        s=Path(item['path']).lstat();require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==tuple(item[k] for k in ('device','inode','bytes','mtime_ns','mode','uid','gid')),'archive changed during proof')
+    for p,pin in zip(protected,protected_pins):
+        require(h.descriptor(p)==pin,'protected Q/intent changed')
+        require(all(c['path'] not in p.read_text() for c in candidates),'protected Q directly references candidate')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),'source':h.descriptor(R/'tests/test_native_ignition_entry.py'),'source_roles':[h.descriptor(R/n) for n in historical_map],'historical_source_roles':historical,'preparer':h.descriptor(Path(__file__)),'read_only_shared_verifier':h.descriptor(HELPER),'groups':groups,'candidates':candidates,'candidate_count':15,'logical_bytes':sum(c['file']['bytes'] for c in candidates),'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),'ownership_before':owners_before,'ownership_after':owners_after,'nested_cold_pid_absence_before':pid_before,'nested_cold_pid_absence_after':pid_after,'protected_q_and_intent':protected_pins,'excluded_pack_bytes_variants_keep':[],'cleanup_performed':False,'root_action_required':True,'transitive_dependency_review_required_before_unlink':True,'restore_recipe':'Copy the group-specific actual matching preserved module archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. No neighboring source/raw/unique simulated run is selected.','preserve':['all four actual archive anchors','all original before/after/actual raw/test source and whole source provenance','all neighboring unique runs/failures/cancellations/claims','all scientific ancestors/Q/claims and Full04/06 qualified native fixtures','all canonical/support/active Full08 paths'],'root_preconditions':['exact leaf dependency exclusion bound to this plan','fresh actual native-host FD/cwd and original known process absence','rehash retained anchors and candidate files before unlink','owned nofollow parent/file identity and metadata guards','leaf-only unlink; no tree deletion; measure actual df before and after'],'limits':['Nested cold route exposes a combined test/config seal plus explicit manufactured scope; its outer full before and completed focused source maps preserve the same actual historical3 test bytes. No additional unrecorded per-file source seal is invented.','Focused result has actual waited pytest0 but no process birth fields; source scope/native0/claims0 and fresh FD/cwd/known-PID checks remain explicit.']}
+    put(OUT/'plan.json',plan);print(json.dumps({'plan':h.descriptor(OUT/'plan.json'),'candidate_count':15,'logical_bytes':plan['logical_bytes'],'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':main()

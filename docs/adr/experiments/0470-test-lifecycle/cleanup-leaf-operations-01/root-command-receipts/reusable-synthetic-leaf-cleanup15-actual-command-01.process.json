@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+    "--plan",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+    "--plan-sha256",
+    "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0",
+    "--dependency-review",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+    "--dependency-review-sha256",
+    "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa",
+    "--admission",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-02/admission15.json",
+    "--admission-sha256",
+    "682f1cfc36bee975030ca02fe3cfdc2d7ccce00f55a2b4af3cb16799900b0b0f",
+    "--output",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-actual-01",
+    "--execute"
+  ],
+  "cpu_s_host_recorder": 5.990441,
+  "elapsed_s": 6.442960000014864,
+  "maxrss_bytes_host_recorder": 135790592,
+  "pid": 61748,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "b2828bdb502eba06343f5e9583c9cfaa8fc365a06b796b6fbe9e2249644f5fc8"
+}

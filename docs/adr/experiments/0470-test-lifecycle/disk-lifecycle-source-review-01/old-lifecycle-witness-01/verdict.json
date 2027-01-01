@@ -1,0 +1,17 @@
+{
+  "canonical_writes": false,
+  "elapsed_s": 0.2566033329931088,
+  "failed_assertion": "assert list((root / \"first\").iterdir()) == []",
+  "raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/run-01.process.json",
+    "sha256": "216e00838410beb3b22b7d0474061f6d8442c98562a28db4c65b99fdb2a27708"
+  },
+  "returncode": 1,
+  "scientific_imports_or_execution": false,
+  "source_proof": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/source-proof.json",
+    "sha256": "ff06ca2b6b33e3067efa387e8c84a958a2c2da3bf1993e33e967cbcd5046d626"
+  },
+  "successful_clone_payloads_retained": true,
+  "verdict": "Expected old-lifecycle failure: same new complete-session regression confirms successful owned clone payloads remain with exact old helper/conftest bytes."
+}

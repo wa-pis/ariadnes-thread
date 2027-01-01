@@ -1,0 +1,108 @@
+"""Exact3 original manufactured final183 archive-leaf dependency review."""
+import hashlib
+import json
+from pathlib import Path
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+ROOT = B / 'qualification/native-entry-final183-persisted-attempt-01'
+OUT = Path(__file__).parent
+PLAN = B / 'duplicate-synthetic-archive-leaves-preparation-08/plan.json'
+PLAN_SHA = 'cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08'
+GRAPH = B / 'scientific-lineage-dependency-review-01/dependency-graph.json'
+GRAPH_SHA = '33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482'
+checks = []
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(path.is_file() and not any(p.is_symlink() for p in (path, *path.parents)) and sha(path) == row['sha256']
+         and path.stat().st_size == row.get('bytes', path.stat().st_size), 'exact regular saved operand: ' + path.name)
+    return path
+
+
+def strings(value):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from strings(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, str):
+        yield value
+
+
+need(sha(PLAN) == PLAN_SHA and sha(GRAPH) == GRAPH_SHA, 'immutable exact3 plan and loader graph')
+plan = read(PLAN)
+paths = [str(ROOT / 'pytest' / case / 'repo/controls.tar.gz') for case in ('e47-native-entry0', 'test_actual_cold_persisted_cov0', 'test_actual_cold_persisted_cov1')]
+need([c['path'] for c in plan['candidates']] == paths and plan['candidate_count'] == len(set(paths)) == 3, 'exact ordered three leaves')
+need(plan['logical_bytes'] == sum(c['file']['bytes'] for c in plan['candidates']) == 1668251907, 'exact logical size')
+graph_paths = [Path(s) for s in strings(read(GRAPH)) if s.startswith('/')]
+need(all(Path(p) != q and not Path(p).is_relative_to(q) and not q.is_relative_to(Path(p)) for p in paths for q in graph_paths),
+     'no scientific-parent/Q33/native-package namespace edge')
+group = plan['groups'][0]
+for row in group['lifecycle_and_template_metadata_keep'] + plan['protected_q_and_intent']:
+    pin(row)
+start, result, summary = read(ROOT / 'started.json'), read(ROOT / 'result.json'), read(ROOT / 'summary.json')
+need(start['manufactured_only'] is True and result['native_dispatches'] == result['canonical_writes'] == result['raw_wait_status'] == result['returncode'] == 0
+     and result['source_before'] == result['source_after'], 'original waited manufactured completion and unchanged source')
+need(summary['actual_native_dispatches'] == summary['canonical_writes'] == 0
+     and summary['tracked_source_and_test_pins_unchanged'] is True and 'controls.tar.gz' not in json.dumps(summary), 'summary retains evidence, not archive payload edge')
+for role in plan['historical_source_roles']:
+    pin(role['source'])
+    need(result['source_before'][role['relative']] == result['source_after'][role['relative']] == role['source']['sha256'] == role['frozen_sha256'],
+         'actual historical tested source before/after: ' + role['relative'])
+    text = Path(role['source']['path']).read_text()
+    need('manufactured' in text and (('tudatpy' in text and 'spiceypy' in text) if role['relative'].endswith('test_e47_native_entry.py') else ('all stores, OS and Git facts are manufactured' in text and 'from test_e47_native_entry import native_fixture' in text)), 'actual old source explicit manufactured scope and native guard inheritance')
+catalog = R / 'docs/adr/experiments/0462-qualification/focused-artifacts.json'
+rows = [x for x in read(catalog)['artifacts'] if str(ROOT) + '/' in x.get('original', {}).get('path', '')]
+need(len(rows) == 5 and {Path(x['original']['path']).name for x in rows} == {'result.json', 'started.json', 'summary.json', 'stdout', 'stderr'},
+     'old qualification retains exactly five named small records, no pytest directory')
+for row in rows:
+    pin(row['original'])
+    target = dict(row['retained'], path=str(R / row['retained']['path']))
+    pin(target)
+    need(row['original']['sha256'] == target['sha256'], 'original and retained focused bytes identical')
+for row in plan['protected_q_and_intent']:
+    need(not any(p in Path(row['path']).read_text() for p in paths), 'no exact archive leaf in current Q/intent')
+need(len({c['restore_from'] for c in plan['candidates']}) == 1 and group['anchor_keep']['path'] not in paths,
+     'one original matching independent anchor preserved')
+report = {'schema': 'ariadna-exact-synthetic-leaf-dependency-exclusion-v1', 'reviewed': True, 'passed': True,
+          'observed_time_ns': time.time_ns(), 'plan': {'path': str(PLAN), 'sha256': PLAN_SHA}, 'candidate_count': 3,
+          'candidate_paths': paths, 'generations': [group['generation']], 'logical_bytes': plan['logical_bytes'],
+          'mandatory_runtime_or_parent_audit_edge_found': False,
+          'classification': ['D completed manufactured final183 cold-entry fixture input', 'E temporary copied archive input', 'F matching retained actual original module archive per separate preparer proof'],
+          'reason': 'Old0462 focused catalog authenticates five explicit original/retained result/started/stdout/stderr/summary files. The summary references preserved qualification/case/stream evidence and never an input controls archive. Maintained scientific loaders and descriptor auditors do not recursively interpret arbitrary pinned JSON contents as new loader roots. These exact3 archive leaves are outside all original scientific-run/parent/native package namespaces.',
+          'graph': {'path': str(GRAPH), 'sha256': GRAPH_SHA}, 'old0462_focused_catalog': desc(catalog),
+          'actual_original_and_retained_records': rows, 'historical_source_evidence': plan['historical_source_roles'],
+          'preserved_anchors': [group['anchor_keep']['path']],
+          'preserve': ['all five original and canonical focused records plus entire unique summary/case/qualification/wrapper/raw/event/claim diagnostics',
+                       'actual original ignition-qualified-template0 archive and qualification/fixture metadata',
+                       'all original scientific parents/Q/grants/permanent claims; native Full04/06 packages; active Full08/support/canonical checkout'],
+          'limits': ['Dependency exclusion only; actual anchor/leaf recovery equality and current owner/FD/no-follow guards remain separate root gates.',
+                     'Original result records no native birth; current PID absence must remain a separate ESRCH-only fact, never a fabricated original identity.',
+                     'Current generic03 generation/historical-raw schema does not admit this older qualification/final183 container; an explicit reviewed operational adapter is required.',
+                     'No archive payload reads/project API/native import/cleanup/canonical mutation by reviewer.',
+                     'Old tests require restoration of exact bytes before rerun; logical duplicate size is not exclusive APFS reclaim.'],
+          'checks_passed': len(checks), 'large_payload_reads': 0, 'cleanup_executed': False, 'scientific_execution_authorized': False}
+(OUT / 'exact3-final183-leaf-dependency-exclusion.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(OUT / 'exact3-final183-leaf-dependency-exclusion.json'), 'passed': True, 'checks': len(checks)}))

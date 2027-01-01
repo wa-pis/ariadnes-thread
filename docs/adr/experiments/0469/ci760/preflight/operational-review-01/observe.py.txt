@@ -1,0 +1,182 @@
+"""Two exact-PID OS-only preflight/power samples; no project/native-entry import."""
+import ast
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import time
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+R = Path("/Users/agrudin/dev/my/ariadna")
+OUT = Path(__file__).parent
+PY = "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12"
+HEAD = "1b5dfd0166abb38ab37a3045c886111d21beb6d3"
+QSHA = "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+OWNER = R / "src/space_nav/research_e47/owner.py"
+MAN = B / "full06-temporary-power-assertion-proposal-01/caffeinate-man-plain.txt"
+PREFLIGHT = [PY, "-IB", "-m", "space_nav.research_e47.native_entry", "preflight",
+             str(B / "science-preflight-0467-actual-01.json"), str(R),
+             str(R / "docs/adr/experiments/0467-qualification.json"), QSHA]
+WATCH = [PY, "-IB", str(B / "ci-seven-job-admission-preparation-01/watch.py"),
+         "--head", HEAD, "--run-id", "53110471414", "--run-attempt", "1",
+         "--start-sequence", "1"]
+PIDS = {"preflight": 74638, "preflight_assertion": 74639,
+        "CI_watcher": 74612, "CI_assertion": 74613}
+
+
+def require(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def desc(p):
+    require(p.is_file() and not p.is_symlink(), "regular source required")
+    return {"path": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+
+
+def put(name, value):
+    with (OUT / name).open("x") as stream:
+        stream.write(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+def raw(label, argv):
+    start = time.time_ns()
+    done = subprocess.run(argv, capture_output=True, check=False, stdin=subprocess.DEVNULL)
+    for suffix, data in (("stdout", done.stdout), ("stderr", done.stderr)):
+        with (OUT / (label + "." + suffix)).open("xb") as stream:
+            stream.write(data)
+    value = {"argv": argv, "time_ns_before": start, "time_ns_after": time.time_ns(),
+             "returncode": done.returncode, "stdout": desc(OUT / (label + ".stdout")),
+             "stderr": desc(OUT / (label + ".stderr"))}
+    put(label + ".json", value)
+    require(done.returncode == 0 and done.stderr == b"", "OS read failed: " + label)
+    return done.stdout.decode(), value
+
+
+def metadata():
+    # Ongoing output is stat-only: no active stream hashing or receipt reconstruction.
+    result = {}
+    paths = [B / ("science-preflight-0467-actual-01" + suffix)
+             for suffix in (".json", ".process.json", ".stdout", ".stderr")]
+    paths += [B / ("full06-final-y-ci-watch-01" + suffix)
+              for suffix in (".process.json", ".stdout", ".stderr")]
+    directory = B / "science-preflight-0467-actual-01.json-readonly"
+    # native_entry uses <output.name>-readonly under the same parent.
+    result["readonly_directory"] = {"path": str(directory), "exists": directory.exists()}
+    if directory.is_dir():
+        paths += [p for p in directory.iterdir() if p.is_file()]
+    for p in sorted(paths):
+        require(not p.is_symlink(), "unexpected output symlink")
+        if p.exists():
+            s = p.stat()
+            result[str(p)] = {"bytes": s.st_size, "mtime_ns": s.st_mtime_ns}
+        else:
+            result[str(p)] = None
+    return result
+
+
+require(desc(OWNER)["sha256"] == "d8da57d560ea4b51dcf9e7490d5a7318b2cd87fdc151dcb89f28fca2a29a3c86",
+        "maintained identity source changed")
+# Execute ONLY the exact maintained OS identity function, not its project module.
+node = next(n for n in ast.parse(OWNER.read_text()).body
+            if isinstance(n, ast.FunctionDef) and n.name == "identity")
+namespace = {"require": require, "sys": sys, "os": os, "struct": struct, "Record": dict}
+exec(compile(ast.Module(body=[node], type_ignores=[]), str(OWNER) + ":identity-only", "exec"), namespace)
+identity = namespace["identity"]
+man = MAN.read_text()
+require("If a utility is specified" in man
+        and "duration of the utility's execution" in man
+        and "valid only when system is running on AC power" in man,
+        "saved installed caffeinate semantics differ")
+sources = {"maintained_OS_identity": desc(OWNER), "installed_man_plain": desc(MAN),
+           "observer": desc(Path(__file__))}
+samples = []
+for index in range(2):
+    if index:
+        time.sleep(30)
+    started = time.time_ns()
+    identities = {name: identity(pid) for name, pid in PIDS.items()}
+    for name, argv in (("preflight", PREFLIGHT), ("CI_watcher", WATCH)):
+        require(identities[name]["argv"] == argv, "actual utility argv differs: " + name)
+    for actor, utility, argv in (("preflight_assertion", "preflight", PREFLIGHT),
+                                ("CI_assertion", "CI_watcher", WATCH)):
+        require(identities[actor]["argv"] == ["/usr/bin/caffeinate", "-s", *argv]
+                and identities[actor]["ppid"] == identities[utility]["pid"],
+                "utility-mode caffeinate argv/PPID differs")
+        require(identities[utility]["birth"] <= identities[actor]["birth"],
+                "utility/actor birth ordering differs")
+        gap = (identities[actor]["birth"][0] - identities[utility]["birth"][0]
+               + (identities[actor]["birth"][1] - identities[utility]["birth"][1]) / 10**6)
+        require(0 <= gap < 2, "utility/actor births are not contemporaneous")
+    text, ps = raw("exact-ps-" + str(index), ["/bin/ps", "-p", ",".join(map(str, PIDS.values())),
+                                           "-o", "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="])
+    rows = {int(row[0]): row for line in text.splitlines() if (row := line.split(None, 7))}
+    require(set(rows) == set(PIDS.values()), "exact current process set differs")
+    for name, item in identities.items():
+        require(int(rows[item["pid"]][1]) == item["ppid"]
+                and rows[item["pid"]][7] == " ".join(item["argv"]), "ps/kernel identity differs")
+    batt, batt_raw = raw("batt-" + str(index), ["/usr/bin/pmset", "-g", "batt"])
+    require("Now drawing from 'AC Power'" in batt, "AC power required for -s")
+    assertions, assertions_raw = raw("assertions-" + str(index), ["/usr/bin/pmset", "-g", "assertions"])
+    require(re.search(r"PreventSystemSleep\s+1", assertions), "system-sleep assertion inactive")
+    blocks = re.split(r"(?m)^\s*pid ", assertions)[1:]
+    actor_blocks = {}
+    for actor, utility in (("preflight_assertion", "preflight"), ("CI_assertion", "CI_watcher")):
+        actor_id, utility_id = PIDS[actor], PIDS[utility]
+        found = [block for block in blocks if block.startswith(str(actor_id) + "(caffeinate):")
+                 and "PreventSystemSleep" in block
+                 and "asserting on behalf of" in block
+                 and "(pid " + str(utility_id) + ")" in block]
+        require(len(found) == 1, "unique actual on-behalf assertion missing")
+        actor_blocks[actor] = found[0]
+    samples.append({"time_ns": started, "identities": identities, "ps_rows": rows,
+                    "ps_raw": ps, "AC_raw": batt_raw, "assertions_raw": assertions_raw,
+                    "actual_utility_assertion_blocks": actor_blocks, "output_metadata_only": metadata()})
+require(samples[0]["identities"] == samples[1]["identities"], "exact kernel identity changed between samples")
+
+
+def cpu(value):
+    parts = value.split(":")
+    return sum(Decimal(part) * 60 ** (len(parts) - i - 1) for i, part in enumerate(parts))
+
+
+delta = cpu(samples[1]["ps_rows"][74638][3]) - cpu(samples[0]["ps_rows"][74638][3])
+require(delta > 0, "preflight CPU did not advance in the observed interval")
+wall = Decimal(samples[1]["time_ns"] - samples[0]["time_ns"]) / 10**9
+for source in sources.values():
+    require(desc(Path(source["path"])) == source, "source changed during observation")
+report = {
+    "schema": "ariadna-published-y-preflight-utility-power-operational-review-v1",
+    "review_completed": True, "actual_operational_check_passed": True,
+    "head_supplied_by_root": HEAD, "qualification_sha256_supplied_by_root": QSHA,
+    "sources": sources, "samples": samples,
+    "preflight_cpu_seconds_delta": str(delta), "sample_wall_seconds_delta": str(wall),
+    "preflight_advancing": True, "same_four_exact_kernel_birth_identities": True,
+    "actual_AC_and_both_PreventSystemSleep_on_behalf_assertions": True,
+    "utility_mode_from_launch": {
+        "observed": True,
+        "evidence": "Exact caffeinate -s PY... utility argv, PPID to its utility, contemporaneous kernel births, and pmset explicitly asserting on behalf of the corresponding utility PID.",
+        "semantics": "Installed caffeinate manual says utility-mode assertions persist for the utility execution duration; -s is valid on AC. These are launch-time utility wrappers, not later -w assertions.",
+    },
+    "natural_completion_pending": {
+        "preflight_raw_receipt_absent": not (B / "science-preflight-0467-actual-01.process.json").exists(),
+        "CI_watch_raw_receipt_absent": not (B / "full06-final-y-ci-watch-01.process.json").exists(),
+    },
+    "limitations": [
+        "Current OS read-only operational evidence, not successful preflight/CI/scientific authority.",
+        "No historic trace proves that every instant was protected; utility-mode configuration/man semantics, contemporaneous births and current real assertions support launch-time coverage. Forced sleep/power loss remain outside this evidence.",
+        "On AC only; future power changes and natural actor exits are not predicted.",
+        "Output metadata only. Ongoing stdout/receipts/readonly preparation payloads were not hashed or reconstructed.",
+        "Only the exact maintained identity function was AST-extracted for libproc/sysctl OS reads; no project module or scientific/native-entry implementation was imported.",
+        "No API/network reruns, new actors, signals, settings or canonical/index/claim/process mutations occurred.",
+    ],
+}
+put("report.json", report)
+print(json.dumps({"report": desc(OUT / "report.json"), "preflight_cpu_delta_s": str(delta),
+                  "sample_wall_delta_s": str(wall), "operational_check_passed": True}, sort_keys=True))

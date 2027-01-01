@@ -1,0 +1,181 @@
+"""Render one finite disk addendum from explicit saved metadata/receipts only."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+EMPTY = hashlib.sha256(b'').hexdigest()
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def pinned(item):
+    path = Path(item['path'])
+    require(path.is_absolute() and '..' not in path.parts, 'explicit absolute metadata path required')
+    require(not path.name.endswith(('.tar.gz', '.zip', '.tgz')), 'archive payload read refused')
+    data = path.read_bytes()
+    require(len(data) == item['bytes'] and hashlib.sha256(data).hexdigest() == item['sha256'],
+            'saved metadata pin differs: ' + str(path))
+    return data
+
+
+def load(item):
+    return json.loads(pinned(item))
+
+
+def normalize(stage):
+    if stage['result'] is None:
+        require(stage['raw'] is None, 'future result/raw must remain jointly null')
+        return None
+    result, raw, plan = load(stage['result']), load(stage['raw']), load(stage['plan'])
+    require(result['success'] is True and result['cleanup_performed'] is True, 'cleanup did not succeed')
+    require(raw['raw_wait_status'] == raw['returncode'] == 0 and raw['stderr_sha256'] == EMPTY,
+            'actual raw command did not pass cleanly')
+    prefix = stage['raw']['path'].removesuffix('.process.json')
+    require(Path(prefix + '.stderr').read_bytes() == b'', 'actual stderr is not empty')
+    require(hashlib.sha256(Path(prefix + '.stdout').read_bytes()).hexdigest() == raw['stdout_sha256'],
+            'actual raw stdout differs')
+    require(all(result['plan'][k] == stage['plan'][k] for k in ('path', 'sha256')),
+            'actual result binds another original plan')
+    if stage['kind'] == 'roots':
+        require(len(result['completed_roots']) == plan['candidate_count'] == 26
+                and result['all26_empty_root_directories_retained'] is True,
+                'actual26 root completion differs')
+        require([r['candidate'] for r in result['completed_roots']] == [c['path'] for c in plan['candidates']]
+                and all(r['empty_root_retained'] is True for r in result['completed_roots']), 'actual26 scope differs')
+        entries = []
+        for candidate in plan['candidates']:
+            files = [r for r in candidate['inventory'].values() if r['kind'] == 'file']
+            entries.append({'path': candidate['path'], 'bytes': sum(r['bytes'] for r in files), 'files': len(files)})
+        logical = sum(r['bytes'] for r in entries)
+        require(logical == plan['logical_bytes'], 'root logical release differs')
+        before, after = result['available_before_kib'] * 1024, result['available_after_kib'] * 1024
+    else:
+        require(result['removed'] == [c['path'] for c in plan['candidates']]
+                and result['removed_count'] == plan['candidate_count'], 'actual leaf scope/order differs')
+        entries = [{'path': c['path'], 'bytes': c['file']['bytes'], 'files': 1} for c in plan['candidates']]
+        logical = sum(r['bytes'] for r in entries)
+        require(logical == result['logical_bytes_unlinked'] == plan['logical_bytes'], 'leaf logical release differs')
+        before, after = result['df_before_available_bytes'], result['df_after_available_bytes']
+    return {**stage, 'entries': entries, 'logical': logical, 'count': len(entries),
+            'before': before, 'after': after, 'delta': after - before,
+            'wall_s': raw['elapsed_s'], 'cpu_s': raw.get('cpu_s_host_recorder')}
+
+
+def gb(value):
+    return '—' if value is None else f'{value / 10**9:.9f}'
+
+
+def link(path, label=None):
+    return f'[{label or Path(path).name}]({path})'
+
+
+def render(inputs):
+    stages = [normalize(s) for s in inputs['stages']]
+    actual = [s for s in stages if s is not None]
+    roots = [r['path'] for s in actual if s['kind'] == 'roots' for r in s['entries']]
+    leaves = [r['path'] for s in actual if s['kind'] == 'leaves' for r in s['entries']]
+    require(len(roots) == len(set(roots)) and len(leaves) == len(set(leaves)), 'repeated actual cleanup operand')
+    require(not any(Path(p).is_relative_to(Path(root)) for p in leaves for root in roots),
+            'later leaf overlaps previously emptied root')
+    logical = sum(s['logical'] for s in actual)
+    observed = sum(s['delta'] for s in actual)
+    removed = Counter()
+    for path in inputs['baseline_rows']:
+        removed[path] = sum(r['bytes'] for s in actual for r in s['entries']
+                            if Path(r['path']).is_relative_to(Path(path)))
+    pending = sum(s is None for s in stages)
+    lines = ['# Единое дополнение: фактическая адресная очистка', '',
+        ('**Драфт: две операции пока null.**' if pending else '**Все перечисленные операции подтверждены фактическими квитанциями.**'), '',
+        'Исходные comparison01 и actual39 остаются неизменными. GB=10⁹B. «Было» — сохранённый единичный scan; «осталось» — exact logical subtraction только удалённых operands из того среза. Это не новый размер каталогов: более поздние логи/metadata и текущий Full08 в арифметику не добавлены. `st_blocks` — allocation references, не exclusive APFS blocks. Нового рескана, archive hashing или canonical записи нет.', '',
+        '| Каталог | Было GB | Удалено GB | Расчётный остаток GB | Что/почему сохранено |',
+        '|---|---:|---:|---:|---|']
+    reasons = [
+        'C: preparation/refusal/source evidence; Full не запускался.',
+        'C/D/F: interrupted Full02 raw/source/claim evidence, соседние JSON/cold.py, recovery anchors и unreviewed live/native inputs; failed .cow.tmp не включён в эти планы.',
+        'C/D/F: watchdog/failure/source/raw/claim diagnostics, overlays, module anchors и прочие не допущенные payloads; 13 пустых consumer roots сохранены.',
+        'C: Q0465 fixed/dynamic native package operands и authentic full/owner proof; эти fixture inputs не очищались.',
+        'C/D/F: ENOSPC и failure/error/source/raw/claim diagnostics, overlays/anchors, не допущенные payloads; 13 пустых consumer roots сохранены.',
+        'C: Q0467 fixed/dynamic native package operands и authentic full/owner proof; эти fixture inputs не очищались.',
+        'C: never-launched preparation/supersession proof; Full07 не получил qualification authority.']
+    fullpaths = [str(WORK / name) for name in inputs['full_names']]
+    for index, (path, reason) in enumerate(zip(fullpaths, reasons), 1):
+        row = inputs['baseline_rows'][path]; remain = row['logical_bytes'] - removed[path]
+        require(remain >= 0, 'negative original-slice remainder')
+        lines.append(f'| {link(path, "Full" + str(index).zfill(2))} | {gb(row["logical_bytes"])} | {gb(removed[path])} | {gb(remain)} | {reason} |')
+    lines += [f'| {link(inputs["full08_root"], "Full08")} | — | 0.000000000 | — | A/C: активный frozen run; manual cleanup его operands не затрагивает. Размер не покрыт исходным scan. |', '',
+        '| Историческая metadata Full | Birth UTC из saved scan | Files в saved scan | Allocation references GB до очисток | Исход |', '|---|---|---:|---:|---|']
+    outcomes = ['not launched', 'portable PASS; live interrupted SIGTERM', 'portable watchdog failure; live not run',
+                'local full PASS → historical Q0465', 'portable ENOSPC/failures; live not run',
+                'local full PASS → historical Q0467', 'not launched; later superseded before source changes']
+    for index, (path, outcome) in enumerate(zip(fullpaths, outcomes), 1):
+        row = inputs['baseline_rows'][path]
+        born = datetime.fromtimestamp(row['directory_birthtime_ns'] / 1e9, timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+        lines.append(f'| Full{index:02} | {born} | {row["files"]:,} | {gb(row["allocated_bytes_st_blocks"])} | {outcome} |')
+    lines += ['', 'File counts выше исторические. 26 emptied roots содержали ровно 5 200 regular files; leaf batches учитываются отдельно. Арифметический file decrement не заменяет свежий scan, поэтому текущие file counts/allocations не выдумываются.', '',
+        '| Другой закрытый/смешанный cohort | Было GB | Адресно удалено GB | Расчётный остаток GB | Граница |', '|---|---:|---:|---:|---|']
+    for path in inputs['other_roots']:
+        row = inputs['baseline_rows'][path]
+        lines.append(f'| {link(path)} | {gb(row["logical_bytes"])} | {gb(removed[path])} | {gb(row["logical_bytes"] - removed[path])} | Сохранены anchors, unique diagnostics/claims/raw/source и все не выбранные plan operands; это не blanket permanent KEEP всего root. |')
+    nested = inputs['nested_e46_pytest_root']; row = inputs['baseline_rows'][nested]
+    lines += [f'| ↳ {link(nested, "E46 qualification-pytest-01 (часть E46, не слагаемое)")} | {gb(row["logical_bytes"])} | {gb(removed[nested])} | {gb(row["logical_bytes"] - removed[nested])} | pytest-1 synthetic leaves адресны; science-01 и обязательный native pytest-2 исключены. |', '',
+        '| Операция | Exact operands | Logical удалено B | df available до B | df после B | Наблюдённая Δ B | Raw |', '|---|---:|---:|---:|---:|---:|---|']
+    for spec, stage in zip(inputs['stages'], stages):
+        if stage is None:
+            lines.append(f'| {spec["label"]} | null | null | null | null | null | pending actual receipt |')
+        else:
+            lines.append(f'| {link(stage["result"]["path"], stage["label"])} | {stage["count"]} | {stage["logical"]:,} | {stage["before"]:,} | {stage["after"]:,} | {stage["delta"]:+,} | {link(stage["raw"]["path"], "0 / empty stderr")} |')
+    lines += ['', f'Подтверждённый итог: **{len(roots)} emptied roots + {len(leaves)} archive leaves; {logical:,} B logical**. Сумма {len(actual)} коротких наблюдённых `df` stage deltas: **{observed:,} B**. Это не exclusive physical reclaim и не непрерывная net delta между первым и последним checkpoint: между окнами работали host/APFS/Full08, а часть старых CoW blocks была shared. У batch24 `df` уменьшился на 2 846 720 B при exact logical unlink 13 255 611 840 B; causal physical reclaim ему не приписывается.', '',
+        f'Последний включённый `df-after`: **{actual[-1]["after"]:,} B available**; это исторический момент операции, не обещание свободной ёмкости на будущий запуск. Перед запуском/новой очисткой нужна свежая фактическая `df` и ownership/protection admission. Permanent retained footprint и runtime peak различаются; hard quota/универсальная верхняя граница не установлены.', '',
+        '## Защищённая научная цепочка и классы данных', '',
+        '| Scientific run namespace | Files saved | Logical B saved | Allocation-reference B saved |', '|---|---:|---:|---:|']
+    for row in inputs['scientific_run_rows']:
+        lines.append(f'| {link(row["path"], Path(row["path"]).parent.name + "/run")} | {row["files"]:,} | {row["logical_bytes"]:,} | {row["allocated_bytes_st_blocks"]:,} |')
+    science = inputs['scientific_run_rows']
+    lines += [f'| Итого только эти 4 namespaces | {sum(r["files"] for r in science):,} | {sum(r["logical_bytes"] for r in science):,} | {sum(r["allocated_bytes_st_blocks"] for r in science):,} |', '',
+        'Это protected active scientific chain, не все global unique B и не exclusive APFS footprint. E46 science-01/run вложен в E46 root выше: складывать родителя и этот компонент нельзя. Original parent custody проверяет целые scientific namespaces; принятая пара T2/T3 не разрешает удалить остальные исходные run bytes. Сохраняются Q0467 retained33 inputs (56 560 332 B), named E45 baseline34, original Q/source/raw/lineage/permanent claims и canonical 32 native archive parts.', '',
+        'A — активные runtime/fixtures; B — уникальная scientific lineage; C — обязательные qualification/audit/recovery receipts; D — воспроизводимые synthetic inputs; E — staging/cache после доказанной ненужности; F — проверенные duplicates. Большой parent root может содержать несколько классов. D/E/F освобождаются только exact reviewed plan с retained recovery/ownership proof; неизвестные unique files остаются до отдельного решения. Исторический TOP30 и component view находятся в comparison01; их родительские/дочерние строки не складываются повторно.', '',
+        'Full04/06 сохранены: source review нашёл по 5 explicit loader operands для каждой из четырёх fixed/dynamic fixture roots, а не зависимость на каждый sibling pytest consumer. Освобождение extracted native members потребовало бы отдельного archive/member recovery proof. Эти операции этого не делали. Full06 retained pytest allocation refs около 5.738 GB — конечный retained fixture срез, а не peak всего qualification.', '',
+        '## Текущая lifecycle причина и повторяемое обслуживание', '']
+    raw = load(inputs['full08_empty_roots_raw']); observation = json.loads(pinned(inputs['full08_empty_roots_stdout']))
+    require(raw['raw_wait_status'] == raw['returncode'] == 0 and raw['stderr_sha256'] == EMPTY, 'current13 observation raw differs')
+    require(len(observation['rows']) == 13 and all(r['exists'] and r['empty'] and r['entries'] == 0 for r in observation['rows']), 'current13 not all empty')
+    size_text = pinned(inputs['full08_current_size']).decode()
+    size_rows = [line.split('\t',1) for line in size_text.splitlines() if '\t' in line]
+    totals = [int(a) * 1024 for a,b in size_rows if b == inputs['full08_root'] + '/pytest/pytest-of-agrudin/pytest-0']
+    require(len(totals) == 1, 'saved bounded Full08 du total missing')
+    lines += [f'Реальное read-only наблюдение {link(inputs["full08_empty_roots_stdout"]["path"], "13 current Full08 consumer roots")}: все существуют и пусты (13/13, 0 entries), {link(inputs["full08_empty_roots_raw"]["path"], "raw0 / empty stderr")}. Это прямое свидетельство cleanup passed mutable clones: старые 13×520 MB retained clone payloads здесь не повторились. Это не qualification verdict и не новый scientific запуск. Более ранний bounded `du` pytest checkpoint равен {totals[0]:,} B allocation refs; он исторический и не подменяет текущий размер.', '',
+        'Причина накопления: отдельные поколенческие pytest temporary roots плюс сохранявшиеся после passed tests mutable consumer copies; current bounded fixture builder не копирует весь historical archive в каждый тест. Старые ci-performance/source checkouts и отдельные cache/source trees требуют своей provenance/owner/dependency проверки, а не считаются автоматически permanent или мусором.', '',
+        'Штатная postqualification/abandoned процедура теперь имеет внешний reusable guarded runner: terminal owner evidence → existing retainer/extract обязательных inputs → verify selected retained mapping/recovery/independent exact dependency exclusion → fresh native PID/FD/cwd/protection snapshot → recorded dry-run → recorded exact-leaf execute → preserved-data guards/partial journal/df. Точка вызова после retainer, не owner finally до чтения fixture inputs. Source02/03/04 уже имеют реальные успешные batch receipts в таблице; source04 добавил только явно reviewed старые final183/E46 namespaces. Это отдельная bounded maintenance validation, не Full08 runtime/scientific authority. Maintained source freeze не изменялся, поэтому внешний runner сам по себе не требует Full09.', '',
+        'Отдельная ранняя root admission assertion про три используемых E46 backups отказала до admission/deletion. Коррекция различает два фактически используемых recovery archives и третий явно protected retained anchor; source04 guards не менялись. Original отказ и коррекция сохранены root как root-admission03-extra-anchor-check-correction-01.json.', '',
+        'Никаких directory/glob/age deletions, автоматического retry после partial failure или подмены required native inputs одним suite-summary. ENOSPC до write-ahead/unlink сохраняет текущий candidate; после unlink квитанция честно перечисляет уже удалённые leaves. Полная CAS/immutable shared-store миграция отложена: дубликаты подтверждены, но менять lineage/native loader contracts ради неё в frozen Full08 нельзя.', '',
+        f'Основа: {link(inputs["historical_comparison"]["path"], "comparison01")}, {link(inputs["historical_actual39"]["path"], "неизменный actual39")}, {link(inputs["dependency_report"]["path"], "scientific dependency report")}. Все числа этого дополнения получены из pinned saved metadata и actual receipts; live filesystem scan/project API/science не запускались.', '']
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--inputs', type=Path, required=True)
+    parser.add_argument('--inputs-sha256', required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    data = args.inputs.read_bytes()
+    require(hashlib.sha256(data).hexdigest() == args.inputs_sha256, 'input pin differs')
+    require(args.output.is_absolute() and args.output.is_relative_to(WORK)
+            and '..' not in args.output.parts and not args.output.exists(), 'fresh external output required')
+    output = render(json.loads(data))
+    with args.output.open('x') as stream:
+        stream.write(output)
+    print(json.dumps({'output': str(args.output), 'bytes': len(output.encode()),
+        'sha256': hashlib.sha256(output.encode()).hexdigest(), 'fresh_scan': False,
+        'canonical_writes': False, 'qualification_authority': False}))
+
+
+if __name__ == '__main__':
+    main()

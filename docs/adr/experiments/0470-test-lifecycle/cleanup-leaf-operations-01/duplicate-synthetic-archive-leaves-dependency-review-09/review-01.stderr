@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review.py", line 138, in <module>
+    need('synthetic_bundle' in native and 'artificial_arc' in native and 'synthetic_bundle' in factory
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review.py", line 26, in need
+    raise RuntimeError(label)
+RuntimeError: authenticated old native fixture factory/evaluator explicitly synthetic

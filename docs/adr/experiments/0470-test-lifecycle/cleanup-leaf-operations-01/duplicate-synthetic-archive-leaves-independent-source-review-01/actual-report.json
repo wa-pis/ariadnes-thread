@@ -1,0 +1,123 @@
+{
+  "schema": "ariadna-exact39-cleanup-independent-actual-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "executor": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/cleanup-leaves.py",
+    "bytes": 10608,
+    "sha256": "af933032aab45f6474688b23411c99c2fa281a3e5f82c9c3aeb56f98b4c32f04"
+  },
+  "verifier": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "bytes": 15021,
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  },
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+    "bytes": 132060,
+    "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2"
+  },
+  "source_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-independent-source-review-01/report.json",
+    "bytes": 3756,
+    "sha256": "f10f8fa945f0ed9ed36d91725a9c7147115a4912af93e3496f2853ff94f2f2b7"
+  },
+  "actual_capture": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-command-01.process.json",
+    "bytes": 1068,
+    "sha256": "5326d9e0a617bf15534c227ae1b3a2611f960ea58df7b8c34b61830fdefd0e98"
+  },
+  "result": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/result.json",
+    "bytes": 9704,
+    "sha256": "e13bdf22c0668aea5fc17d300ca869ebec75acc74cc1826ef29e170251942c4e"
+  },
+  "journal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/journal.jsonl",
+    "bytes": 40392,
+    "sha256": "eb572c45efbf8acad41865a0574f4588a07e097a1fea9ccc613adbf3a42cc15a"
+  },
+  "raw_returncode": 0,
+  "raw_wait_status": 0,
+  "elapsed_s": 12.335108165978454,
+  "exact_removed_count": 39,
+  "journal_rows": 78,
+  "current_absent_leaves": 39,
+  "preserved_parent_identities": 39,
+  "neighbor_content_descriptors_rehashed": 156,
+  "anchors": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+      "metadata_and_xattrs_match": true,
+      "payload_rehashed_by_this_review": false
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+      "metadata_and_xattrs_match": true,
+      "payload_rehashed_by_this_review": false
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+      "metadata_and_xattrs_match": true,
+      "payload_rehashed_by_this_review": false
+    }
+  ],
+  "owner_checks": [
+    {
+      "phase": "before",
+      "births": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-before-known-births.json",
+        "bytes": 2945,
+        "sha256": "a5c582c2b82b1232bafcb20fa3de6918855c829a802cc31d97006864ee17f0c6"
+      },
+      "lsof_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-before-lsof.process.json",
+        "bytes": 500,
+        "sha256": "8f37df52952eda93b96c13e3a7bc2c4c2ba8da9ff6586e7fdebf17a20d02ac2e"
+      },
+      "matches": 0
+    },
+    {
+      "phase": "ready",
+      "births": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-ready-known-births.json",
+        "bytes": 2945,
+        "sha256": "c4e9f7d105ea1f86c5dec9950448258c0f00532c89e7bfdeecd984100792a539"
+      },
+      "lsof_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-ready-lsof.process.json",
+        "bytes": 512,
+        "sha256": "24fa706ac0b4b3b7c463ac9deadafb7c276c6783489e6220726ef4976a53b37b"
+      },
+      "matches": 0
+    },
+    {
+      "phase": "after",
+      "births": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-after-known-births.json",
+        "bytes": 2945,
+        "sha256": "bdddf1213ddf601a26cbf1d36f8632ec72d160cc5c4385d61d3c31e2e331036f"
+      },
+      "lsof_capture": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-actual-01/admission-after-lsof.process.json",
+        "bytes": 501,
+        "sha256": "1e4c85ca4c27a9b42454213edd5d387702890fdddcf2d81702676850099e828d"
+      },
+      "matches": 0
+    }
+  ],
+  "protected_q_intent_source_unchanged": true,
+  "logical_bytes_unlinked": 20280858156,
+  "df_before_available_bytes": 39471525888,
+  "df_after_available_bytes": 59752558592,
+  "observed_net_available_delta_bytes": 20281032704,
+  "limitations": [
+    "Candidate and anchor payload equality is authenticated through the raw0 execution of pinned executor/verifier and exact admission/journal, not another20GB hash.",
+    "Three surviving anchors have fresh independent metadata/xattr identity checks;156 small neighboring diagnostic bytes and declared protected records were independently rehashed.",
+    "No independent fresh global lsof run: all three genuine executor lsof/birth captures and streams were reauthenticated. Visibility remains limited to the recorded host-visible scope.",
+    "Observed native host df delta is not a guaranteed exclusive reclaim attribution; concurrent Full08/APFS/system allocation continues.",
+    "The executor uses disclosed cooperative closed-temp ownership; no adversarial inode-conditional unlink guarantee is claimed."
+  ],
+  "canonical_or_claim_mutation_by_reviewer": false,
+  "scientific_execution_authorized": false
+}

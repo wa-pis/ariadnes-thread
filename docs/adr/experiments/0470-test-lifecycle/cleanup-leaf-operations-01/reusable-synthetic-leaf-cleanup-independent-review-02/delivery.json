@@ -1,0 +1,53 @@
+{
+  "schema": "ariadna-reusable-synthetic-leaf-independent-actual-delivery-v1",
+  "passed": true,
+  "scope": "actual admission02 and exact13/15 real source03 cleanup journals/current absence/metadata/small custody",
+  "reports": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/admission-report.json",
+      "bytes": 2454,
+      "sha256": "269192a0a3907a4ee58871a1b0ebfac30f96ff79386e952caeaecc12aa0e84e5"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/actual13-report.json",
+      "bytes": 4398,
+      "sha256": "0aea7b694006e7a84ff6d6474f6f9c0d6c2ab6e602c4a671242ee9897afc20cb"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/actual15-report.json",
+      "bytes": 4414,
+      "sha256": "db6e54251b97a15bb23cccb77da8c69f15b9d0929229f63f805f0ca414c6a125"
+    }
+  ],
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/members.json",
+    "bytes": 4015,
+    "sha256": "19f38cd7f13abad9e837bac2ba09aa38368102092ffcc5da73b5452a78c9f20d"
+  },
+  "actual_root_admission": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-command-02.process.json",
+    "bytes": 628,
+    "sha256": "3082590cbca252833b6a73e259d32bb177dfcae88d3143b6a7a7a1fa8d898aea"
+  },
+  "own_recorded_raw": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/admission-review-01.process.json",
+      "bytes": 917,
+      "sha256": "86d8d65038b255dbb2de133ecf1f019d2f3d91ff20fc3d265ea5b55628a52485"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/actual13-review-01.process.json",
+      "bytes": 943,
+      "sha256": "8dac35e6c060fceb2cbf9204e4d46bfa36d5d5c69f43ea7ac56c1135fb0c8c3d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup-independent-review-02/actual15-review-01.process.json",
+      "bytes": 954,
+      "sha256": "f1ae0c9ae19782ac6f139ddeb5ed8980099b407e989fdb409271cdea1cc18d32"
+    }
+  ],
+  "large_payload_reads": 0,
+  "canonical_writes": 0,
+  "cleanup_or_process_mutation_by_reviewer": false,
+  "qualification_authority": false
+}

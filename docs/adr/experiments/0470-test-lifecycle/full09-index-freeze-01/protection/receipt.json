@@ -1,0 +1,44 @@
+{
+  "acquired": true,
+  "automatic_release_or_retry": false,
+  "before_raw_index_backup": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-actual-01/index.before.bin",
+  "index_identity": {
+    "ctime_ns": 1798805244098994196,
+    "dev": 16777232,
+    "gid": 20,
+    "ino": 134473876,
+    "mode": 33188,
+    "mtime_ns": 1798805244098519068,
+    "nlink": 1,
+    "size": 3068517,
+    "uid": 501
+  },
+  "index_sha256": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+  "lock": "/Users/agrudin/dev/my/ariadna/.git/index.lock",
+  "lock_identity": {
+    "ctime_ns": 1798813521107581941,
+    "dev": 16777232,
+    "gid": 20,
+    "ino": 135183655,
+    "mode": 33152,
+    "mtime_ns": 1798813521107581941,
+    "nlink": 1,
+    "size": 663,
+    "uid": 501
+  },
+  "lock_sha256": "0d9f06762735bccdeb80a992497c99d1a33f68899a70683f7929bac392012d04",
+  "marker": {
+    "automatic_stale_cleanup_or_retry": false,
+    "created_time_ns": 1798813521106390000,
+    "generation": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-09",
+    "hold_until": "genuine Full09 base-retainer last frozen gate and raw0, or separately verified natural failed-remediation release",
+    "index_sha256": "4ea75f730aa3eb8b89327bc350a79424de350bf6261c14f47fe8efa952290c4f",
+    "owner_token": "87aee85e-576e-4dbd-8104-26e684260abf",
+    "ownership_receipt": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-actual-01/receipt.json",
+    "schema": "ariadna-owned-cooperative-index-freeze-v1"
+  },
+  "protection": "cooperating Git writers only; direct writes remain guarded by original strict snapshots",
+  "schema": "ariadna-owned-index-freeze-acquisition-v1",
+  "source_sha256": "c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4",
+  "strict_full_and_retainer_gates_changed": false
+}

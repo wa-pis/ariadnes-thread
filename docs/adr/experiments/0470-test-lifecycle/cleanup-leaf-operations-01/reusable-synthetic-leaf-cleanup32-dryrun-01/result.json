@@ -1,0 +1,38 @@
+{
+  "after_ownership": {
+    "bytes": 1619,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup32-dryrun-01/after-ownership.json",
+    "sha256": "8d3495048fc8a893bcf5214f2dcf26edbc64469cd2b9d291e3735dac42d940a5"
+  },
+  "binding": {
+    "bytes": 14919,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-root-admission-01/admission32.json",
+    "sha256": "fda35ffaf67ad0e8b0b5e17f598f7ed89d841a5b3477d6a9a86dcf3a8dbb0abf"
+  },
+  "capacity_scope": "observed native df; concurrent APFS/host activity; no exclusive reclaim guarantee",
+  "cleanup_performed": false,
+  "df_after_available_bytes": 73749458944,
+  "df_after_raw": {
+    "bytes": 534,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup32-dryrun-01/df-after.process.json",
+    "sha256": "d7ef1b60c2e2534c02eae7f78b09fc1ae058a5338454502b65d134a035b6c865"
+  },
+  "df_before_available_bytes": 73750233088,
+  "logical_bytes_unlinked": 0,
+  "no_automatic_retry": true,
+  "plan": {
+    "bytes": 112851,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+    "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+  },
+  "qualification_authority": false,
+  "removed": [],
+  "removed_count": 0,
+  "review": {
+    "bytes": 12180,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-05/exact32-leaf-dependency-exclusion.json",
+    "sha256": "77a7e2f18488cddf4be5e99ebdf1ec97552c3cd4c07e1f8a0a0f85047533253a"
+  },
+  "schema": "ariadna-external-synthetic-leaf-result-v1",
+  "success": true
+}

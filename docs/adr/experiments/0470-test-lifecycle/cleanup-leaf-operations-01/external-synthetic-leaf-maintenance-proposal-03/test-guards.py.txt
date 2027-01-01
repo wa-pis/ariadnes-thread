@@ -1,0 +1,533 @@
+"""Tiny owned-file tests of the external runner, never project/old cleanup plans."""
+import copy
+import errno
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location('external_leaf_runner', HERE / 'run-cleanup.py')
+runner = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(runner)
+OBSERVED = []
+
+
+def write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return path
+
+
+class Guards(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        utility = runner.utilities()
+        child = subprocess.Popen([sys.executable, '-IB', '-c',
+            "import time; print('ready',flush=True); time.sleep(30)"], stdout=subprocess.PIPE)
+        try:
+            assert child.stdout.readline() == b'ready\n'
+            cls.dead_birth = runner.birth(child.pid, utility)
+            cls.dead_pid = child.pid
+        finally:
+            child.terminate()
+            child.wait()
+            child.stdout.close()
+        cls.terminal = int(time.time())
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory(prefix='tiny-owned-', dir=HERE)
+        self.base = Path(self.temporary.name).resolve()
+        self.patch_work = patch.object(runner, 'WORK', self.base)
+        self.patch_work.start()
+        self.utility = runner.utilities()
+        self.utility.B = self.base  # Isolated fixture root only; production WORK is unchanged on disk.
+        self.generation = self.base / 'numerical-ci-qualification-20990101-01'
+        self.parent = self.generation / 'pytest/pytest-of-unit/pytest-0/test_synthetic0/repo'
+        self.leaves = [write(self.parent / f'controls-{i}.tar.gz', b'tiny synthetic archive\n' + bytes([i]))
+                       for i in range(2)]
+        self.backups = [write(self.generation / f'pytest/template/anchor-{i}.tar.gz', p.read_bytes())
+                        for i, p in enumerate(self.leaves)]
+        self.neighbor = write(self.parent / 'fixture.json', b'{"artificial":true}\n')
+        self.original = write(self.base / 'evidence-original.json', b'{"failure":false}\n')
+        self.retained = write(self.base / 'evidence-retained.json', self.original.read_bytes())
+        self.closed = write(self.base / 'closed-owner.json', b'{"tiny_owned_child_exited":true}\n')
+        self.support = write(self.base / 'support/source.txt', b'protected source\n')
+        self.protection = {'schema': 'ariadna-maintenance-protection-v1',
+            'observed_at_ns': time.time_ns(), 'active_roots': [],
+            'protected_roots': [str(self.base / 'support')],
+            'observations': [runner.descriptor(self.closed)]}
+        self.protection_path = self.base / 'protection.json'
+        self.plan = {'schema': 'ariadna-external-synthetic-leaf-plan-v1',
+            'mode': 'postqualification', 'generation_roots': [str(self.generation)],
+            'known_processes': [{'pid': self.dead_pid, 'birth': self.dead_birth,
+                                  'terminal_seconds': self.terminal}],
+            'closed_owner_proofs': [runner.descriptor(self.closed)],
+            'protected_keep': [runner.descriptor(self.support)],
+            'retained_mapping': [{'original': runner.descriptor(self.original),
+                                   'retained': runner.descriptor(self.retained)}], 'candidates': []}
+        for path, backup in zip(self.leaves, self.backups):
+            row = path.parent.stat()
+            self.plan['candidates'].append({'path': str(path), 'classification': 'D/F',
+                'synthetic': True, 'file': self.utility.checked_file(path),
+                'backup': self.utility.checked_file(backup),
+                'parent': {'path': str(path.parent), 'device': row.st_dev, 'inode': row.st_ino,
+                           'uid': row.st_uid, 'mode': row.st_mode & 0o7777},
+                'neighbors_keep': [runner.descriptor(self.neighbor)]})
+        self.review_changes = {}
+        self.output_number = 0
+        self.commit()
+
+    def commit(self):
+        self.protection_path.write_text(json.dumps(self.protection))
+        self.plan['protection'] = runner.descriptor(self.protection_path)
+        self.plan_path = self.base / 'plan.json'
+        self.plan_path.write_text(json.dumps(self.plan))
+        self.plan_pin = runner.descriptor(self.plan_path)
+        review = {'schema': 'ariadna-external-synthetic-leaf-review-v1', 'plan': self.plan_pin,
+            'candidate_paths': [c['path'] for c in self.plan['candidates']],
+            'reviewed': True, 'passed': True, 'independent': True, 'owners_closed': True,
+            'retained_mapping_verified': True, 'synthetic_only': True,
+            'mandatory_dependency_found': False, **self.review_changes}
+        self.review_path = self.base / 'review.json'
+        self.review_path.write_text(json.dumps(review))
+        self.review_pin = runner.descriptor(self.review_path)
+
+    def run_owned(self, execute=True):
+        self.output_number += 1
+        self.output = self.base / f'output-{self.output_number}'
+        return runner.run(self.plan_pin, self.review_pin, self.output, execute, self.utility)
+
+    def intact(self):
+        self.assertTrue(all(path.is_file() for path in self.leaves))
+        self.assertEqual(self.original.read_bytes(), self.retained.read_bytes())
+        self.assertEqual(self.neighbor.read_bytes(), b'{"artificial":true}\n')
+
+    def tearDown(self):
+        refusals = []
+        for out in self.base.iterdir():
+            if out.is_dir() and out.name.startswith(('output-', 'existing-')):
+                for proof in out.iterdir():
+                    if proof.name.endswith('-refused-owner.json'):
+                        for row in json.loads(proof.read_text())['foreign_matches']:
+                            refusals.append({k: row[k] for k in ('pid', 'command', 'fd') if k in row})
+        OBSERVED.append({'case': self.id(), 'scope': 'tiny owned temporary files only',
+                         'production_plan_used': False, 'qualification_authority': False,
+                         'refused_owners': refusals})
+        self.patch_work.stop()
+        self.temporary.cleanup()
+
+    def test_dry_run_then_actual_success_preserves_roots_backups_evidence(self):
+        dry = self.run_owned(False)
+        self.assertFalse(dry['cleanup_performed'])
+        self.assertEqual(dry['removed_count'], 0)
+        self.intact()
+        result = self.run_owned(True)
+        self.assertEqual(result['removed_count'], 2)
+        self.assertFalse(result['qualification_authority'])
+        self.assertTrue(self.parent.is_dir())
+        self.assertFalse(any(path.exists() for path in self.leaves))
+        for backup, expected in zip(self.backups, self.plan['candidates']):
+            self.assertEqual(self.utility.checked_file(backup), expected['backup'])
+        self.assertEqual(self.original.read_bytes(), self.retained.read_bytes())
+
+    def test_actual_native_birth_refuses_active_original_owner(self):
+        self.plan['known_processes'] = [{'pid': os.getpid(),
+            'birth': runner.birth(os.getpid(), self.utility), 'terminal_seconds': int(time.time())}]
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, 'original known process still active'):
+            self.run_owned()
+        self.intact()
+
+    def test_actual_open_foreign_fd_refuses(self):
+        child = subprocess.Popen([sys.executable, '-IB', '-c',
+            "import sys,time; f=open(sys.argv[1],'rb'); print('ready',flush=True); time.sleep(30)",
+            str(self.leaves[0])], stdout=subprocess.PIPE)
+        try:
+            self.assertEqual(child.stdout.readline(), b'ready\n')
+            with self.assertRaisesRegex(RuntimeError, 'active .*FD/cwd owner'):
+                self.run_owned()
+            self.intact()
+        finally:
+            child.terminate()
+            child.wait()
+            child.stdout.close()
+
+    def test_actual_open_backup_fd_refuses_before_mutation(self):
+        child = subprocess.Popen([sys.executable, '-IB', '-c',
+            "import sys,time; f=open(sys.argv[1],'r+b'); print('ready',flush=True); time.sleep(30)",
+            str(self.backups[0])], stdout=subprocess.PIPE)
+        try:
+            self.assertEqual(child.stdout.readline(), b'ready\n')
+            with self.assertRaisesRegex(RuntimeError, 'active .*FD/cwd owner'):
+                self.run_owned()
+            self.intact()
+            self.assertEqual(self.backups[0].read_bytes(), self.leaves[0].read_bytes())
+        finally:
+            child.terminate()
+            child.wait()
+            child.stdout.close()
+
+    def test_leaf_replaced_after_writeahead_is_preserved(self):
+        original_append = runner.append
+        old = self.leaves[0].with_name('owned-original-kept')
+        def replace(journal, event):
+            original_append(journal, event)
+            if event['phase'] == 'before_unlink':
+                self.leaves[0].rename(old)
+                self.leaves[0].write_bytes(b'unregistered replacement')
+        with patch.object(runner, 'append', replace):
+            with self.assertRaisesRegex(RuntimeError, 'leaf replaced after write-ahead'):
+                self.run_owned()
+        self.assertEqual(self.leaves[0].read_bytes(), b'unregistered replacement')
+        self.assertEqual(old.read_bytes(), self.backups[0].read_bytes())
+        self.assertEqual(json.loads((self.output / 'failure.json').read_text())['completed_removed'], [])
+
+    def test_parent_replaced_after_writeahead_is_preserved(self):
+        original_append = runner.append
+        old = self.parent.with_name('repo-original-kept')
+        def replace(journal, event):
+            original_append(journal, event)
+            if event['phase'] == 'before_unlink':
+                self.parent.rename(old)
+                write(self.leaves[0], b'unregistered parent content')
+        with patch.object(runner, 'append', replace):
+            with self.assertRaisesRegex(RuntimeError, 'parent path no longer bound owned inode'):
+                self.run_owned()
+        self.assertEqual(self.leaves[0].read_bytes(), b'unregistered parent content')
+        self.assertEqual((old / self.leaves[0].name).read_bytes(), self.backups[0].read_bytes())
+
+    def test_missing_actual_backup_refuses(self):
+        self.backups[0].unlink()
+        with self.assertRaises(FileNotFoundError):
+            self.run_owned()
+        self.intact()
+
+    def test_writeahead_enospc_propagates_before_unlink(self):
+        def full(journal, event):
+            raise OSError(errno.ENOSPC, 'injected tiny journal ENOSPC')
+        with patch.object(runner, 'append', full):
+            with self.assertRaises(OSError) as raised:
+                self.run_owned()
+        self.assertEqual(raised.exception.errno, errno.ENOSPC)
+        self.intact()
+        failure = json.loads((self.output / 'failure.json').read_text())
+        self.assertEqual(failure['completed_removed'], [])
+        self.assertTrue(failure['no_automatic_retry'])
+
+    def test_after_unlink_enospc_reports_honest_partial(self):
+        original_append = runner.append
+        def full(journal, event):
+            if event['phase'] == 'unlinked':
+                raise OSError(errno.ENOSPC, 'injected post-unlink ENOSPC')
+            original_append(journal, event)
+        with patch.object(runner, 'append', full):
+            with self.assertRaises(OSError) as raised:
+                self.run_owned()
+        self.assertEqual(raised.exception.errno, errno.ENOSPC)
+        self.assertFalse(self.leaves[0].exists())
+        self.assertTrue(self.leaves[1].exists())
+        failure = json.loads((self.output / 'failure.json').read_text())
+        self.assertEqual(failure['completed_removed'], [str(self.leaves[0])])
+        self.assertTrue(failure['no_automatic_retry'])
+        self.assertFalse((self.output / 'result.json').exists())
+        self.assertEqual(self.backups[0].read_bytes(), b'tiny synthetic archive\n\x00')
+
+    def test_scope_and_cold_proof_refusals(self):
+        original_plan, original_protection = copy.deepcopy(self.plan), copy.deepcopy(self.protection)
+        cases = ('active_root', 'traversal', 'canonical', 'missing_cold', 'missing_mapping',
+                 'protected_overlap', 'stale_protection', 'support_namespace')
+        for case in cases:
+            with self.subTest(case=case):
+                self.plan, self.protection = copy.deepcopy(original_plan), copy.deepcopy(original_protection)
+                self.review_changes = {}
+                if case == 'active_root':
+                    self.protection['active_roots'] = [str(self.generation)]
+                elif case == 'traversal':
+                    self.plan['candidates'][0]['path'] = str(self.parent) + '/../outside'
+                elif case == 'canonical':
+                    self.plan['candidates'][0]['path'] = str(runner.CANONICAL / 'controls.tar.gz')
+                elif case == 'missing_cold':
+                    self.review_changes['owners_closed'] = False
+                elif case == 'missing_mapping':
+                    self.plan['retained_mapping'] = []
+                elif case == 'protected_overlap':
+                    self.plan['protected_keep'].append(runner.descriptor(self.leaves[0]))
+                elif case == 'stale_protection':
+                    self.protection['observed_at_ns'] = time.time_ns() - 301 * 10**9
+                else:
+                    self.plan['generation_roots'] = [str(self.base / 'support')]
+                self.commit()
+                with self.assertRaises(RuntimeError):
+                    self.run_owned()
+                self.intact()
+
+    def test_symlink_and_hardlink_leaf_refusals(self):
+        link = self.parent / 'extra-hardlink'
+        os.link(self.leaves[0], link)
+        with self.assertRaisesRegex(RuntimeError, 'independent file'):
+            self.run_owned()
+        link.unlink()
+        old = self.leaves[0].with_name('original-kept')
+        self.leaves[0].rename(old)
+        self.leaves[0].symlink_to(self.backups[0])
+        with self.assertRaisesRegex(RuntimeError, 'symlink path refused'):
+            self.run_owned()
+        self.assertEqual(self.backups[0].read_bytes(), old.read_bytes())
+        self.assertTrue(self.leaves[0].is_symlink())
+
+    def existing_inputs(self, wrong_anchor=False, owners_closed=True):
+        source = {'schema': 'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1',
+            'cleanup_performed': False, 'candidate_count': len(self.leaves),
+            'logical_bytes': sum(p.stat().st_size for p in self.leaves),
+            'groups': [{'generation': self.generation.name, 'anchor_keep': c['backup'],
+                        'lifecycle_and_template_metadata_keep': [runner.descriptor(self.closed)]}
+                       for c in self.plan['candidates']],
+            'protected_q_and_intent': [runner.descriptor(self.support)],
+            'source': runner.descriptor(Path(__file__)),
+            'source_roles': [runner.descriptor(Path(__file__))],
+            'preparer': runner.descriptor(Path(__file__)), 'candidates': []}
+        for i, original in enumerate(self.plan['candidates']):
+            source['candidates'].append({k: v for k, v in original.items()
+                                        if k not in ('backup', 'synthetic')})
+            source['candidates'][-1].update({'classification': 'D/F: synthetic tiny test archive',
+                'restore_from': str(self.backups[1 if wrong_anchor and i == 0 else i]),
+                'generation': self.generation.name})
+        source_path = self.base / 'existing-frozen-plan.json'
+        source_path.write_text(json.dumps(source))
+        source_pin = runner.descriptor(source_path)
+        exact_plan = {k: source_pin[k] for k in ('path', 'sha256')}
+        binding = {k: self.plan[k] for k in ('mode', 'generation_roots', 'protection',
+                    'known_processes', 'closed_owner_proofs', 'retained_mapping', 'protected_keep')}
+        binding.update({'schema': 'ariadna-external-synthetic-leaf-admission-v1',
+            'plan': exact_plan, 'reviewed': True, 'owners_closed': owners_closed,
+            'retained_mapping_verified': True})
+        binding_path = self.base / 'binding.json'
+        binding_path.write_text(json.dumps(binding))
+        exclusion = {'schema': 'ariadna-exact-synthetic-leaf-dependency-exclusion-v1',
+            'plan': exact_plan, 'candidate_paths': [str(p) for p in self.leaves],
+            'reviewed': True, 'passed': True, 'mandatory_runtime_or_parent_audit_edge_found': False}
+        exclusion_path = self.base / 'existing-independent-exclusion.json'
+        exclusion_path.write_text(json.dumps(exclusion))
+        return source_pin, runner.descriptor(exclusion_path), runner.descriptor(binding_path)
+
+    def test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success(self):
+        source_pin, review_pin, binding_pin = self.existing_inputs(owners_closed=False)
+        with self.assertRaisesRegex(RuntimeError, 'root maintenance admission missing/refused'):
+            runner.run(source_pin, review_pin, self.base / 'existing-refused', True,
+                       self.utility, binding_pin)
+        self.intact()
+        source_pin, review_pin, binding_pin = self.existing_inputs()
+        original_source = Path(source_pin['path']).read_bytes()
+        result = runner.run(source_pin, review_pin, self.base / 'existing-success', True,
+                            self.utility, binding_pin)
+        self.assertEqual(result['removed_count'], 2)
+        self.assertEqual(result['binding'], binding_pin)
+        self.assertEqual(Path(source_pin['path']).read_bytes(), original_source)
+        self.assertTrue(all(p.exists() for p in self.backups))
+        self.assertFalse(any(p.exists() for p in self.leaves))
+
+    def test_existing_plan_wrong_anchor_refused(self):
+        source_pin, review_pin, binding_pin = self.existing_inputs(wrong_anchor=True)
+        with self.assertRaisesRegex(RuntimeError, 'independent actual backup required'):
+            runner.run(source_pin, review_pin, self.base / 'wrong-anchor-refused', True,
+                       self.utility, binding_pin)
+        self.intact()
+
+    def test_nested_historical_capture_and_excluded_variant_are_authenticated(self):
+        source_pin, review_pin, binding_pin = self.existing_inputs()
+        source_path = Path(source_pin['path'])
+        source, binding, review = (json.loads(Path(p['path']).read_bytes())
+                                  for p in (source_pin, binding_pin, review_pin))
+        relative, head = 'tests/test_historical_factory.py', '1' * 40
+        prefix = self.base / 'source-git-01'
+        stdout = write(prefix.with_suffix('.stdout'), b'# historical manufactured factory\n')
+        stderr = write(prefix.with_suffix('.stderr'), b'')
+        frozen = runner.descriptor(stdout)['sha256']
+        raw_path = self.base / 'source-git-01.process.json'
+        raw_path.write_text(json.dumps({'argv': ['/usr/bin/git', '--no-optional-locks', '-C',
+            str(runner.CANONICAL), 'show', head + ':' + relative], 'raw_wait_status': 0,
+            'returncode': 0, 'stdout_sha256': frozen, 'stderr_sha256': runner.digest(stderr)}))
+        before = self.generation / 'before.json'
+        before.write_text(json.dumps({'head': head, 'files': {relative: {'sha256': frozen}}}))
+        for group in source['groups']:
+            group['frozen_head'] = head
+            group['lifecycle_and_template_metadata_keep'].append(runner.descriptor(before))
+        source['historical_source_roles'] = [{'relative': relative, 'frozen_sha256': frozen,
+            'source': runner.descriptor(stdout), 'raw_capture': runner.descriptor(raw_path)}]
+        variant = write(self.generation / 'pytest/variant/repo/controls.tar.gz', b'kept tiny variant\n')
+        source['excluded_pack_bytes_variants_keep'] = [runner.descriptor(variant)]
+        source_path.write_text(json.dumps(source))
+        source_pin = runner.descriptor(source_path)
+        binding['plan'] = review['plan'] = {k: source_pin[k] for k in ('path', 'sha256')}
+        Path(binding_pin['path']).write_text(json.dumps(binding))
+        Path(review_pin['path']).write_text(json.dumps(review))
+        binding_pin = runner.descriptor(Path(binding_pin['path']))
+        review_pin = runner.descriptor(Path(review_pin['path']))
+        stderr.write_bytes(b'failed capture')
+        with self.assertRaisesRegex(RuntimeError, 'historical source raw capture did not pass'):
+            runner.run(source_pin, review_pin, self.base / 'historical-refused', True,
+                       self.utility, binding_pin)
+        self.intact()
+        stderr.write_bytes(b'')
+        result = runner.run(source_pin, review_pin, self.base / 'historical-success', True,
+                            self.utility, binding_pin)
+        self.assertEqual(result['removed_count'], 2)
+        self.assertEqual(variant.read_bytes(), b'kept tiny variant\n')
+        self.assertEqual(runner.descriptor(variant), source['excluded_pack_bytes_variants_keep'][0])
+        self.assertEqual(stdout.read_bytes(), b'# historical manufactured factory\n')
+
+    def test_actual42_and32_metadata_only_binding_shapes(self):
+        actual_work = HERE.parent
+        cases = [('04', 'e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727', 42, 4),
+                 ('05', 'bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df', 32, 1)]
+        for number, expected_sha, count, anchors in cases:
+            with self.subTest(original_plan=number):
+                path = actual_work / f'duplicate-synthetic-archive-leaves-preparation-{number}/plan.json'
+                self.assertEqual(runner.digest(path), expected_sha)
+                source = json.loads(path.read_bytes())
+                roots = list(dict.fromkeys(str(actual_work / g['generation']) for g in source['groups']))
+                # Shape-only manufactured binding: never emitted as operational admission,
+                # never calls run(), ownership(), project APIs or giant archive hashing.
+                fixture_binding = {'schema': 'ariadna-external-synthetic-leaf-admission-v1',
+                    'plan': {'path': str(path), 'sha256': expected_sha}, 'reviewed': True,
+                    'owners_closed': True, 'retained_mapping_verified': True,
+                    **{k: self.plan[k] for k in ('mode', 'protection', 'known_processes',
+                        'closed_owner_proofs', 'retained_mapping', 'protected_keep')},
+                    'generation_roots': roots}
+                with patch.object(runner, 'WORK', actual_work):
+                    normalized = runner.bind_existing(source, fixture_binding, runner.descriptor(path))
+                self.assertEqual(len(normalized['candidates']), count)
+                self.assertEqual(len({c['backup']['path'] for c in normalized['candidates']}), anchors)
+                self.assertTrue(all('path' in p and 'sha256' in p and 'bytes' in p
+                                    for p in normalized['protected_keep']))
+                self.assertTrue(all(c['backup']['sha256'] == c['file']['sha256']
+                                    for c in normalized['candidates']))
+                self.assertEqual(runner.digest(path), expected_sha)
+
+    def test_absence_only_requires_esrch_and_explicit_scope(self):
+        self.plan['known_processes'] = [{'pid': self.dead_pid, 'birth': None,
+            'terminal_seconds': self.terminal, 'require_absent': True}]
+        self.commit()
+        self.assertEqual(self.run_owned(False)['removed_count'], 0)
+        self.intact()
+        self.plan['known_processes'][0]['terminal_seconds'] = None
+        self.commit()
+        self.assertEqual(self.run_owned(False)['removed_count'], 0)
+        self.intact()
+        self.plan['known_processes'][0]['pid'] = os.getpid()
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, 'exact wrapper PID must be absent'):
+            self.run_owned()
+        self.intact()
+        self.plan['known_processes'][0].update(pid=self.dead_pid, require_absent=False)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, 'explicit ESRCH-only scope'):
+            self.run_owned()
+        self.intact()
+
+    def test_explicit_nested_ci_scope_and_wrong_namespace_refusal(self):
+        old = self.generation
+        nested = self.base / 'ci756-runtime-fixture-repair-01/runs/mac-unit-01'
+        nested.parent.mkdir(parents=True)
+        old.rename(nested)
+        self.generation = nested
+        self.parent = nested / self.parent.relative_to(old)
+        self.leaves = [nested / p.relative_to(old) for p in self.leaves]
+        self.backups = [nested / p.relative_to(old) for p in self.backups]
+        self.neighbor = nested / self.neighbor.relative_to(old)
+        self.plan['generation_roots'] = [str(nested)]
+        self.plan['pytest_roots'] = [str(nested / 'wrong-namespace')]
+        for candidate, leaf, backup in zip(self.plan['candidates'], self.leaves, self.backups):
+            candidate.update(path=str(leaf), file=self.utility.checked_file(leaf),
+                backup=self.utility.checked_file(backup),
+                neighbors_keep=[runner.descriptor(self.neighbor)])
+            candidate['parent']['path'] = str(self.parent)
+        self.commit()
+        with self.assertRaisesRegex(RuntimeError, 'declared pytest namespace differs'):
+            self.run_owned()
+        self.intact()
+        self.plan['pytest_roots'] = [str(nested / 'pytest')]
+        self.commit()
+        result = self.run_owned()
+        self.assertEqual(result['removed_count'], 2)
+        self.assertTrue(self.parent.is_dir())
+        self.assertTrue(all(p.exists() for p in self.backups))
+
+    def test_alternate_before_after_and_focused_witness_refusals(self):
+        relative, frozen = 'tests/factory.py', 'a' * 64
+        before, after = self.base / 'before.json', self.base / 'after.json'
+        saved = {'head': 'b' * 40, 'test_and_configuration_sha256': {relative: frozen}}
+        before.write_text(json.dumps(saved));after.write_text(json.dumps(saved))
+        group = {'lifecycle_and_template_metadata_keep': [runner.descriptor(before), runner.descriptor(after)]}
+        runner.historical_witness(group, relative, frozen)
+        saved['test_and_configuration_sha256'][relative] = 'c' * 64
+        after.write_text(json.dumps(saved))
+        group['lifecycle_and_template_metadata_keep'][1] = runner.descriptor(after)
+        with self.assertRaisesRegex(RuntimeError, 'historical source differs'):
+            runner.historical_witness(group, relative, frozen)
+        result_path = self.base / 'result.json'
+        result = {'passed': True, 'native_science': 0, 'claims_consumed': 0,
+            'full_qualification': False, 'source_and_test_pins_before': {relative: frozen},
+            'source_and_test_pins_after': {relative: frozen}}
+        result_path.write_text(json.dumps(result))
+        group = {'lifecycle_and_template_metadata_keep': [runner.descriptor(result_path)]}
+        runner.historical_witness(group, relative, frozen)
+        result['source_and_test_pins_after'][relative] = 'd' * 64
+        result_path.write_text(json.dumps(result))
+        group['lifecycle_and_template_metadata_keep'] = [runner.descriptor(result_path)]
+        with self.assertRaisesRegex(RuntimeError, 'focused historical before/after source witness differs'):
+            runner.historical_witness(group, relative, frozen)
+
+    def test_actual06_and07_metadata_only_binding_shapes(self):
+        actual_work = HERE.parent
+        cases = [('06', 'bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c', 13, 3),
+                 ('07', 'b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0', 15, 4)]
+        for number, expected_sha, count, anchors in cases:
+            with self.subTest(original_plan=number):
+                path = actual_work / f'duplicate-synthetic-archive-leaves-preparation-{number}/plan.json'
+                self.assertEqual(runner.digest(path), expected_sha)
+                source = json.loads(path.read_bytes())
+                roots = list(dict.fromkeys(str(actual_work / g['generation']) for g in source['groups']))
+                pytest_roots = list(dict.fromkeys(g.get('pytest_root', str(actual_work / g['generation'] / 'pytest'))
+                                                 for g in source['groups']))
+                fixture_binding = {'schema': 'ariadna-external-synthetic-leaf-admission-v1',
+                    'plan': {'path': str(path), 'sha256': expected_sha}, 'reviewed': True,
+                    'owners_closed': True, 'retained_mapping_verified': True,
+                    **{k: self.plan[k] for k in ('mode', 'protection', 'known_processes',
+                        'closed_owner_proofs', 'retained_mapping', 'protected_keep')},
+                    'generation_roots': roots, 'pytest_roots': pytest_roots}
+                with patch.object(runner, 'WORK', actual_work):
+                    normalized = runner.bind_existing(source, fixture_binding, runner.descriptor(path))
+                    missing = dict(fixture_binding);missing.pop('pytest_roots')
+                    with self.assertRaisesRegex(RuntimeError, 'nested roots require explicit'):
+                        runner.bind_existing(source, missing, runner.descriptor(path))
+                self.assertEqual(len(normalized['candidates']), count)
+                self.assertEqual(len({c['backup']['path'] for c in normalized['candidates']}), anchors)
+                self.assertEqual(normalized['pytest_roots'], pytest_roots)
+                self.assertTrue(all('path' in p and 'sha256' in p and 'bytes' in p
+                                    for p in normalized['protected_keep']))
+                self.assertEqual(runner.digest(path), expected_sha)
+
+
+if __name__ == '__main__':
+    began = time.monotonic()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Guards)
+    result = unittest.TextTestRunner(stream=sys.stdout, verbosity=2).run(suite)
+    packet = {'scope': 'external tiny owned-file maintenance guards, no project tests/API',
+              'tests_run': result.testsRun, 'success': result.wasSuccessful(),
+              'failures': len(result.failures), 'errors': len(result.errors),
+              'elapsed_s': time.monotonic() - began, 'observations': OBSERVED,
+              'runner': runner.descriptor(HERE / 'run-cleanup.py'),
+              'test_source': runner.descriptor(Path(__file__)), 'qualification_authority': False}
+    report = HERE / 'unit-observations.json'
+    with report.open('x') as stream:
+        json.dump(packet, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+    raise SystemExit(0 if result.wasSuccessful() else 1)

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 376, in <module>
+    main()
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 342, in main
+    preflight(remote=False)
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py", line 65, in preflight
+    L.verify(descriptor)
+  File "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py", line 101, in verify
+    require(filepin(path) == pin, "pinned bytes changed: " + str(path))
+  File "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py", line 71, in require
+    raise ValueError(message)
+ValueError: pinned bytes changed: /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/prepare-retention-config.py

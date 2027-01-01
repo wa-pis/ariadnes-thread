@@ -1,0 +1,166 @@
+{
+  "actual_read_only_process": {
+    "bytes": 653,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare-01.process.json",
+    "sha256": "dcfa757ffb5d8c5f00262360fec9af2b1ec5c8647117a39ddb4ce0eab149af7d"
+  },
+  "candidate_count": 15,
+  "cleanup_performed": false,
+  "independent_dependency_exclusion": {
+    "bytes": 8872,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+    "sha256": "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa"
+  },
+  "limits": [
+    "Source and payload evidence is read-only. Independent exclusion is a separate narrow maintained dependency-graph finding.",
+    "Current fresh admission, process ownership, protected closure and exact source operands are rechecked by the root-owned generic executor.",
+    "APFS shared allocation can yield no physical reclamation. No future cleanup or qualification result asserted."
+  ],
+  "logical_bytes": 8341259535,
+  "members": [
+    {
+      "bytes": 527,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.process.json",
+      "sha256": "bfc8137e2141ac18e3c8ad2a85e08e45818d24826f31ef19bfef2c964eb4243b"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.recorder.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 481,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.recorder.stdout",
+      "sha256": "bb247cb1879e9c6299bc501fce38e5cfad42b8bcc7b837ef701a3f7702ec3d51"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-after.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 527,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.process.json",
+      "sha256": "175404396471bb88166db901a72aee782b0701d95cc6cfa73ef8c27d64e4c6ba"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.recorder.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 481,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.recorder.stdout",
+      "sha256": "6537caa9b34a989259efc7b634dd0bc6ae0ddf8dd3b8d94b1854d056daaa7a84"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/nested-cold-pid-before.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-known-births.json",
+      "sha256": "5fb71e0245ed21b484a31bef49d015d770fcb7329831f275beaf43eff607f795"
+    },
+    {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.process.json",
+      "sha256": "c1366531cbeca554f2fff6e1e851ad6debbb908deb770364b7aa7611ca82afbb"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.recorder.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 463,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.recorder.stdout",
+      "sha256": "de42584db3f348b5018aeaace0828f0081aa51cdab7a725482aa91ebb2fd0c76"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2216440,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-after-lsof.stdout",
+      "sha256": "a84b5f470a22bf8233aff7e890688bbf8a96ef0d3edc97a604385df38010ca64"
+    },
+    {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-known-births.json",
+      "sha256": "f85d8e6b5456e8683f7b58b17bdd21aa72063d07d1533199f2c6ccd594420ac4"
+    },
+    {
+      "bytes": 500,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.process.json",
+      "sha256": "51faa02a652180feb5a4388aae512eb0effb62ba44e53fd31a12168267eb5ffa"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.recorder.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 462,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.recorder.stdout",
+      "sha256": "b35ade47a565c79acce28b8e75e3b8f3bb67308be360ab3710ad37c86697608a"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2215614,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/ownership-before-lsof.stdout",
+      "sha256": "f0510a1be01b51d28f9fc70be69729a98a8f5df3839b66e0ceff26b7ee974d5d"
+    },
+    {
+      "bytes": 67396,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+      "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+    },
+    {
+      "bytes": 653,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare-01.process.json",
+      "sha256": "dcfa757ffb5d8c5f00262360fec9af2b1ec5c8647117a39ddb4ce0eab149af7d"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4241,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare-01.stdout",
+      "sha256": "7317a18b4a3d0b104cec00c50fba0b01015b1d4d5f516571b10bf4e3619409a7"
+    },
+    {
+      "bytes": 11539,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/prepare.py",
+      "sha256": "11ab0656071c82576a17481dcc9cd516910f0763375e69e968dbcdf32a4c154a"
+    }
+  ],
+  "plan": {
+    "bytes": 67396,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+    "sha256": "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0"
+  },
+  "prepared_time_ns": 1798800539513281000,
+  "root_execution_required": true,
+  "schema": "ariadna-exact-synthetic-archive-leaf-readonly-preparation-delivery-v1",
+  "st_blocks_bytes_not_reclaim_guarantee": 8341278720
+}

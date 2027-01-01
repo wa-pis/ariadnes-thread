@@ -1,0 +1,62 @@
+{
+  "bindings": {
+    "32": {
+      "closed_proof_count": 7,
+      "draft": {
+        "bytes": 13766,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-01/admission32.draft.json",
+        "sha256": "1cd244c28bbef7ac05f9048f4e432939afa0b4eab73e171d323f7180d8ed5dde"
+      },
+      "known_birth_sources": [
+        {
+          "bytes": 1954,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full02-temp-archive-assessment-01/preparation-03/old-births-after.json",
+          "sha256": "badece9ff05f7b234629a7796d2c6be3648d69df306e8bac5598477db8e5c9d6"
+        },
+        {
+          "bytes": 2945,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/ownership-after-known-births.json",
+          "sha256": "67908f447cd25c06cadeed014df6597e613a92773163cadaa47e93537db29df8"
+        }
+      ],
+      "known_process_count": 7,
+      "protected_pin_count": 35,
+      "source_plan": {
+        "bytes": 112851,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+        "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+      }
+    },
+    "42": {
+      "closed_proof_count": 9,
+      "draft": {
+        "bytes": 16201,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-01/admission42.draft.json",
+        "sha256": "d751425ec78ed8dc8a299c8ebd0d153cabe677bd4ff281b0dd0d267ac52e3711"
+      },
+      "known_birth_sources": [
+        {
+          "bytes": 2269,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/extra-births-after.json",
+          "sha256": "a76e3c18385515b02437370f192daa779fb66a5044a5ca22b0ed7e1472f6c394"
+        }
+      ],
+      "known_process_count": 10,
+      "protected_pin_count": 40,
+      "source_plan": {
+        "bytes": 153154,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-04/plan.json",
+        "sha256": "e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727"
+      }
+    }
+  },
+  "no_archive_hashing": true,
+  "no_canonical_writes": true,
+  "no_native_process_queries": true,
+  "no_source_or_admission_api_execution": true,
+  "retention_mapping": {
+    "bytes": 3417,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-01/retained-mapping-proof.json",
+    "sha256": "4aac9ea20a05862ea57c3ba1d8e4d7b04cf39e0324cc4708698f295f190a2d10"
+  }
+}

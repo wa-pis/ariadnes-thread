@@ -1,0 +1,56 @@
+{
+  "actual_allocated_reclaim_bytes": null,
+  "candidate_count": 24,
+  "canonical_changed": false,
+  "cleanup_performed": false,
+  "commands": {
+    "bytes": 2144,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/commands.json",
+    "sha256": "5f6bed228cb93e9ba53d29e7c288c56e438620f410b97143162bd04213463b68"
+  },
+  "dependency_exclusion": {
+    "bytes": 8196,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-03/exact24-leaf-dependency-exclusion.json",
+    "sha256": "623ee9ff3fcd3fcb5b37987a13ccabd5c4797c2de7578ce70aa36af5d46f0c54"
+  },
+  "executor": {
+    "bytes": 12759,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/cleanup-leaves.py",
+    "sha256": "76687008c69602fd6f3a978f46e633e7f01dd34c5c53473200dd508ca833b4cc"
+  },
+  "executor_diff": {
+    "bytes": 9978,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/executor-vs15.diff",
+    "sha256": "6f5c601713aa9fcd2a2fdee92248bb36f93c69a92a862fe12256b15a1f9f3756"
+  },
+  "executor_executed": false,
+  "logical_bytes": 13255611840,
+  "plan": {
+    "bytes": 86450,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/plan.json",
+    "sha256": "a32a065daee600448acf1b4aa4abfbc473067f37fa37c754877a8d796c150a91"
+  },
+  "prior_cow_shared_blocks_may_make_actual_reclaim_near_zero": true,
+  "read_only_actual_proof": {
+    "bytes": 653,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/prepare-01.process.json",
+    "sha256": "9cec0e34a571107d3813a0e198f46532c577e37241dfe46b06aef7c6c6ec9cc5"
+  },
+  "read_only_verifier": {
+    "bytes": 10218,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/prepare.py",
+    "sha256": "320cb86bc97fff308cf3076e04362446085555fe48cab1264f8c00c1af458ac3"
+  },
+  "root_review_and_execution_required": true,
+  "schema": "ariadna-exact24-duplicate-archive-leaf-cleanup-preparation-v1",
+  "shared_read_only_verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  },
+  "source_checks": {
+    "bytes": 843,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-03/source-checks.json",
+    "sha256": "9ca2d26061d2d9bfd44e920f869f25f93ae3367287fc3a7ac9ce8f6fc3e87bab"
+  }
+}

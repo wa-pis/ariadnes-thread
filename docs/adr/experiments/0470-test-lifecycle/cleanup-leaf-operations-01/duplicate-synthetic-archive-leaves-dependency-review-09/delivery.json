@@ -1,0 +1,45 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-review-delivery-v1",
+  "passed": true,
+  "report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/exact38-e46-leaf-dependency-exclusion.json",
+    "bytes": 18179,
+    "sha256": "9e64a0603cc4411846d3c9aaea467c69b84e3df7d70e7f9a2d2456aa22d15790"
+  },
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/members.json",
+    "bytes": 2420,
+    "sha256": "6e892c3f78ea3e6444a0493a98b5755a0a5d2be3029d52be5b6601b6a1cb142e"
+  },
+  "final_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review-02.py",
+    "bytes": 13036,
+    "sha256": "72bc4c7601da2de7be6705a27c134017bc9d535e4b0780d51c4e9a830d95647a"
+  },
+  "final_raw_process": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review-02.process.json",
+    "bytes": 662,
+    "sha256": "91f2dbf3c87d3f817ebed305128559247bf8d472a45cb78e0fef751f87664d9f"
+  },
+  "candidate_count": 38,
+  "large_archive_payload_reads": 0,
+  "canonical_writes": 0,
+  "cleanup_executed": false,
+  "failed_attempt_preserved": {
+    "source": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review.py",
+      "bytes": 12980,
+      "sha256": "79c0c250a4d18f34a79aaf0eca833b1de9642062e244e8e411ff62a7f8fc6a3b"
+    },
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/review-01.process.json",
+      "bytes": 662,
+      "sha256": "88854ca24ff8d834db50da561e273c5d6ede6319af795da34481871b632d365a"
+    },
+    "reason": "Reviewer predicate incorrectly expected local artificial_arc definition; actual authenticated old factory imports and calls the artificial evaluator. Sole predicate corrected in distinct02; no input or gate changed."
+  },
+  "limitations": [
+    "Dependency exclusion only; actual source/anchor/leaf/FD/no-follow cleanup admission remains separate.",
+    "Generic03 E46 namespace is not admitted; reviewed operational adapter required."
+  ]
+}

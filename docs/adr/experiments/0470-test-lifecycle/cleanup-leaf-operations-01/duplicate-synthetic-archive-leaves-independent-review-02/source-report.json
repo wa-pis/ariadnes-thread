@@ -1,0 +1,63 @@
+{
+  "schema": "ariadna-exact15-cleanup-independent-source-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "executor": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/cleanup-leaves.py",
+    "sha256": "57f23e8cf2b291bbba4ab261bfd2a1835492d98970b1b6e1bd552e4f3c86340e",
+    "bytes": 12574
+  },
+  "verifier": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/prepare.py",
+    "sha256": "938bf26472bb3730d9a97def26862f9fc82f35b63f0b0c288794a0e527f36ce5",
+    "bytes": 10257
+  },
+  "shared_verifier": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6",
+    "bytes": 15021
+  },
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/plan.json",
+    "sha256": "da3b540975183fdb0268e1a18253c0e0d5004cab303e4e6f52b00198655d7a60",
+    "bytes": 76776
+  },
+  "commands": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/commands.json",
+    "sha256": "28a4c0b31f8b78da3302bda9aaede3fa7fcbe97d24b5f580a88e9cd8c68b3b9f",
+    "bytes": 2144
+  },
+  "dependency_exclusion": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-02/exact15-leaf-dependency-exclusion.json",
+    "sha256": "fc7b02c99fafbb4ddda4392c21f7d8ce0d0c9b3ede27a66663965ae8ed74f51d",
+    "bytes": 6470
+  },
+  "checks": [
+    "pin cleanup-leaves.py",
+    "pin prepare.py",
+    "pin plan.json",
+    "pin commands.json",
+    "unchanged helper require",
+    "unchanged helper sha",
+    "unchanged helper load_exact",
+    "unchanged helper put",
+    "extra10 native-birth guard matches genuine verifier source",
+    "exact15 ordered leaf-only exclusion",
+    "five recovery anchors",
+    "95 neighbor descriptors",
+    "Full03/05 owner completion pinned before birth guard",
+    "only bound-directory exact leaf unlink, no broad deletion",
+    "typed dryrun CLI",
+    "typed actual CLI"
+  ],
+  "check_count": 16,
+  "blocking_findings": [],
+  "scope": "Pinned source/AST/CLI and saved-plan review only, no destructive or diagnostic helper main executed.",
+  "limitations": [
+    "Cooperative closed-temp scope and visible-host lsof limitations are inherited unchanged from exact39.",
+    "POSIX stat-to-unlink is not adversarial inode-conditional unlink; actual closed-owner/FD and exact metadata admission remain mandatory.",
+    "Actual byte equality/current storage/execution/reclaim evidence is separately reviewed after genuine terminal receipt."
+  ],
+  "cleanup_executed_by_reviewer": false,
+  "scientific_execution_authorized": false
+}

@@ -1,0 +1,57 @@
+{
+  "dependencies": [
+    {
+      "bytes": 7368,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-08/exact3-final183-leaf-dependency-exclusion.json",
+      "sha256": "adcd2477474aecbb19d3dd83a932a2b8c3705e24a71c5fbf997d8a3dbaa37c3e"
+    },
+    {
+      "bytes": 18179,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-09/exact38-e46-leaf-dependency-exclusion.json",
+      "sha256": "9e64a0603cc4411846d3c9aaea467c69b84e3df7d70e7f9a2d2456aa22d15790"
+    }
+  ],
+  "future_authority": {
+    "protection": null,
+    "qualification_authority": false,
+    "retained_mapping_verified": false,
+    "reviewed": false,
+    "root_approval": null,
+    "runner_execution": null
+  },
+  "historical_facts": {
+    "e46": {
+      "heads_equated": false,
+      "later_published_equal_source_head": "9e74fa07831fad3b283495308df186c7b9173f86",
+      "protected_native_fixture_roots": [
+        "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-2/test_frozen_ignition_clock_ori0",
+        "/Users/agrudin/ariadna/e46-recovery-20261228/qualification-pytest-01/pytest-of-agrudin/pytest-2/test_dynamic_native_prefix_ori0"
+      ],
+      "result": "qualification-full-02 exit_code0/interruptionnull; snapshots equal; complete ordered suites; PID49958+49989 absence from saved proof",
+      "separate_raw_wait_or_native_birth_not_invented": true,
+      "tested_checkout_clean": false,
+      "tested_head": "16c64a24b06ae73c5a7ef3f35bb7db0a8d0aee6c"
+    },
+    "final183": {
+      "missing_birth_or_head_not_invented": true,
+      "result": "raw_wait_status=0/returncode=0/native_dispatches0/canonical_writes0; source_before==after; started.manufactured_only; PID26926 absence from saved proof"
+    }
+  },
+  "plans": [
+    {
+      "bytes": 17759,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-08/plan.json",
+      "sha256": "cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08"
+    },
+    {
+      "bytes": 120844,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-09/plan.json",
+      "sha256": "c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e"
+    }
+  ],
+  "schema": "ariadna-leaf-admission-saved-provenance-v1",
+  "source04": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/run-cleanup.py",
+    "sha256": null
+  }
+}

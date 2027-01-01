@@ -1,0 +1,114 @@
+"""Finite read-only official inventory check and external old-ID witness setup."""
+import ast
+import hashlib
+import io
+import json
+from pathlib import Path
+import zipfile
+
+W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = W / 'disk-lifecycle-source-review-01'
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n').encode('ascii')
+
+
+def publish(path, value):
+    with path.open('xb') as stream:
+        stream.write(encoded(value))
+
+
+def main():
+    witness = OUT / 'old-auto-id-witness-01'
+    witness.mkdir()
+    test = R / 'tests/test_immutable_test_template.py'
+    helper = R / 'tests/immutable_test_template.py'
+    current = test.read_bytes()
+    original_line = b'    ids=["exdev", "enotsup", "enosys", "einval"],\n'
+    assert current.count(original_line) == 1
+    old_auto = current.replace(original_line, b'', 1)
+    before, after = ast.parse(current), ast.parse(old_auto)
+    target = 'test_archive_clone_fallback_uses_ordinary_independent_copy'
+    f = next(f for f in before.body if isinstance(f, ast.FunctionDef) and f.name == target)
+    decorator = next(d for d in f.decorator_list if isinstance(d, ast.Call) and
+                     any(k.arg == 'ids' for k in d.keywords))
+    decorator.keywords = [k for k in decorator.keywords if k.arg != 'ids']
+    assert ast.dump(before, include_attributes=False) == ast.dump(after, include_attributes=False)
+    (witness / test.name).write_bytes(old_auto)
+    (witness / helper.name).write_bytes(helper.read_bytes())
+    (witness / 'pytest.ini').write_text('[pytest]\n')
+    publish(witness / 'source-proof.json', {
+        'active_source': {'path': str(test), 'sha256': sha(current)},
+        'witness_source': {'path': str(witness / test.name), 'sha256': sha(old_auto)},
+        'helper': {'source': str(helper), 'sha256': sha(helper.read_bytes())},
+        'only_change': 'Remove the existing fallback parametrize ids keyword; keep the new actual-target regression.',
+        'normalized_ast_equal_after_removing_that_keyword': True,
+        'canonical_writes': False,
+    })
+
+    meta_path = W / 'ci760-all-shard-identity-corroboration-01/artifacts-01.stdout'
+    artifacts = json.loads(meta_path.read_bytes())['artifacts']
+    baseline_path = W / 'ci760-portable-baseline-failure-analysis-01/original-weights.json'
+    baseline = json.loads(baseline_path.read_bytes())
+    inventories = []
+    reports = []
+    expected_counts = {'all.after': 13481, 'portable.after': 12949,
+                       'live.after': 532, 'archive.after': 53}
+    prefix = 'tests/test_immutable_test_template.py::' + target
+    mapping = {prefix + '[95]': prefix + '[45]', prefix + '[38]': prefix + '[78]'}
+    for shard in (1, 2, 3):
+        artifact = next(a for a in artifacts if a['name'] == f'validation-portable-shard-{shard}-53110471414-1')
+        path = (W / f'ci760-all-shard-identity-corroboration-01/shard-{shard}-download-01.stdout'
+                if shard != 3 else W / 'ci760-failed-shard3-01/artifact-download-01.stdout')
+        raw = path.read_bytes()
+        assert len(raw) == artifact['size_in_bytes']
+        assert sha(raw) == artifact['digest'].removeprefix('sha256:')
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            names = [name for name in archive.namelist() if name.endswith('.after')]
+            assert set(names) == set(expected_counts) and len(names) == 4
+            # ZipFile.read verifies the CRC of each read member. No other member is read.
+            inventory = {name: archive.read(name).decode('utf-8').splitlines() for name in names}
+        for name, count in expected_counts.items():
+            assert len(inventory[name]) == len(set(inventory[name])) == count
+        portable = inventory['portable.after']
+        assert all(portable.count(old) == 1 and new not in portable for old, new in mapping.items())
+        mapped = [mapping.get(node, node) for node in portable]
+        mapped_sha = sha(encoded(sorted(mapped)))
+        assert mapped_sha == baseline['baseline_portable_sorted_sha256']
+        assert mapped_sha == '698c9b08d6edfcb1e0b2c94cd9af7d9e6f0fe2ba67dd6ea668e9dccf34f4de9e'
+        inventories.append(inventory)
+        reports.append({'shard': shard, 'artifact_id': artifact['id'], 'path': str(path),
+                        'zip_bytes': len(raw), 'zip_sha256': sha(raw),
+                        'four_read_members_crc_verified': True,
+                        'counts': {name: len(inventory[name]) for name in expected_counts},
+                        'ordered_inventory_sha256': {name: sha(encoded(inventory[name])) for name in expected_counts},
+                        'diagnostic_rename_count': sum(a != b for a, b in zip(portable, mapped)),
+                        'diagnostically_mapped_sorted_sha256': mapped_sha})
+    assert inventories[0] == inventories[1] == inventories[2]
+    source = (R / 'scripts/ci_shards.py').read_bytes()
+    digest_function = next(n for n in ast.parse(source).body if isinstance(n, ast.FunctionDef) and n.name == 'digest')
+    assert 'json.dumps(value, sort_keys=True, indent=2, allow_nan=False)' in ast.get_source_segment(source.decode(), digest_function)
+    publish(OUT / 'ci760-three-official-shards-report.json', {
+        'metadata': {'path': str(meta_path), 'sha256': sha(meta_path.read_bytes())},
+        'old_baseline': {'path': str(baseline_path), 'sha256': sha(baseline_path.read_bytes())},
+        'digest_source': {'path': str(R / 'scripts/ci_shards.py'), 'sha256': sha(source),
+                          'function': ast.get_source_segment(source.decode(), digest_function)},
+        'artifacts': reports, 'all_three_ordered_inventories_equal': True,
+        'only_diagnostic_renames': mapping, 'actual_baseline_modified': False,
+        'archive_members_read': 'Only the four *.after members per ZIP; their CRCs verified on read.',
+        'verdict': 'All three official shards agree; exactly the two platform errno IDs explain the old baseline refusal.',
+        'canonical_writes': False,
+    })
+    print(json.dumps({'witness': str(witness), 'official_artifacts': 3,
+                      'all_three_ordered_inventories_equal': True,
+                      'old_baseline_recovered_by_exactly_two_diagnostic_renames': True}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

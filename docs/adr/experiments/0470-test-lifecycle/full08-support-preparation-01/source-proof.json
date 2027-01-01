@@ -1,0 +1,164 @@
+{
+  "canonical_or_claim_changes": false,
+  "canonical_targets": [
+    "docs/adr/experiments/0470-qualification",
+    "docs/adr/experiments/0470-base-qualification.json",
+    "docs/adr/experiments/0470-qualification.json"
+  ],
+  "controller": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc",
+  "full08_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08",
+  "future_actual_results": null,
+  "label": "org.ariadna.e47.paretoqualification08",
+  "native_workload_or_source_helper_main_executed": false,
+  "old07_superseded_before_workload": true,
+  "operational_launch_plan_created": false,
+  "power_checker": "Root rebinds existing powerchecker03 to genuine new intent; no power framework created",
+  "prepared_at_utc": "2027-01-01T09:49:38Z",
+  "schema": "ariadna-full08-path-only-support-preparation-v1",
+  "source184": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "source_copies": [
+    {
+      "ast_parsed": true,
+      "exact_reverse_bytes": true,
+      "original": {
+        "bytes": 12895,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/full-launch.py",
+        "sha256": "df100fa43ec2a3e5cdab5327791cfee96c0067ed47481806a675690350443205"
+      },
+      "prepared": {
+        "bytes": 12895,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+        "sha256": "ee7a255460a2dc58711f60422b6370720925a348f9fd043c2e8859de76940da8"
+      },
+      "substitutions": [
+        {
+          "new": "docs/adr/experiments/0470-qualification",
+          "old": "docs/adr/experiments/0469-qualification",
+          "old_occurrences": 1
+        },
+        {
+          "new": "docs/adr/experiments/0470-base-qualification.json",
+          "old": "docs/adr/experiments/0469-base-qualification.json",
+          "old_occurrences": 1
+        }
+      ]
+    },
+    {
+      "ast_parsed": true,
+      "exact_reverse_bytes": true,
+      "original": {
+        "bytes": 12194,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/prepare-retention-config.py",
+        "sha256": "b83e77780a0645e622a405915eddb6593fbf445b2c77db684d812644a3060269"
+      },
+      "prepared": {
+        "bytes": 12194,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/prepare-retention-config.py",
+        "sha256": "c4b22289d7f5aa08619e7daba38b01cce2ce8bc6ffe051ad1bbb6fa33c88d2ad"
+      },
+      "substitutions": [
+        {
+          "new": "docs/adr/experiments/0470-qualification",
+          "old": "docs/adr/experiments/0469-qualification",
+          "old_occurrences": 1
+        },
+        {
+          "new": "docs/adr/experiments/0470-base-qualification.json",
+          "old": "docs/adr/experiments/0469-base-qualification.json",
+          "old_occurrences": 1
+        }
+      ]
+    },
+    {
+      "ast_parsed": true,
+      "exact_reverse_bytes": true,
+      "original": {
+        "bytes": 46003,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/retain-e47.py",
+        "sha256": "c3f6aff39c519c9833fa10420b80a58d0e7ce2d3aa0ada581828477d92bb29d0"
+      },
+      "prepared": {
+        "bytes": 46003,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/retain-e47.py",
+        "sha256": "078a7c15ac2e2c79fe4595b25eb469394f02f99c5833db858739716f0bd2cf77"
+      },
+      "substitutions": [
+        {
+          "new": "docs/adr/experiments/0470-qualification",
+          "old": "docs/adr/experiments/0469-qualification",
+          "old_occurrences": 1
+        },
+        {
+          "new": "docs/adr/experiments/0470-base-qualification.json",
+          "old": "docs/adr/experiments/0469-base-qualification.json",
+          "old_occurrences": 1
+        }
+      ]
+    },
+    {
+      "ast_parsed": true,
+      "exact_reverse_bytes": true,
+      "original": {
+        "bytes": 6631,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py",
+        "sha256": "1707003345c6e050c2d1cfb543d017b5481fe9557e17dbe45c4a675813148ebd"
+      },
+      "prepared": {
+        "bytes": 6631,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/validate-full-for-retention-v3.py",
+        "sha256": "9c5f935cfc04e0dbdf252acc99b18f23fff71b6838345e301b2ec1ed93d19fd2"
+      },
+      "substitutions": [
+        {
+          "new": "docs/adr/experiments/0470-qualification",
+          "old": "docs/adr/experiments/0469-qualification",
+          "old_occurrences": 1
+        },
+        {
+          "new": "docs/adr/experiments/0470-base-qualification.json",
+          "old": "docs/adr/experiments/0469-base-qualification.json",
+          "old_occurrences": 1
+        }
+      ]
+    },
+    {
+      "ast_parsed": true,
+      "exact_reverse_bytes": true,
+      "original": {
+        "bytes": 8839,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/observe-full07.py",
+        "sha256": "3274991b336731d26d34b479991884439ddadf53c7dd1029be31b66bc67d46f7"
+      },
+      "prepared": {
+        "bytes": 8839,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/observe-full08.py",
+        "sha256": "47842a29d8cdba94c39431a1b53d2bb96a82936cdd989cea4708b49b42fe618f"
+      },
+      "substitutions": [
+        {
+          "new": "numerical-ci-qualification-20270101-08",
+          "old": "numerical-ci-qualification-20270101-07",
+          "old_occurrences": 1
+        },
+        {
+          "new": "full08-support-preparation-01",
+          "old": "full07-support-preparation-01",
+          "old_occurrences": 1
+        },
+        {
+          "new": "Full08",
+          "old": "Full07",
+          "old_occurrences": 1
+        },
+        {
+          "new": "full08",
+          "old": "full07",
+          "old_occurrences": 2
+        }
+      ]
+    }
+  ],
+  "source_originals_preserved": true,
+  "stage_created": false,
+  "workflow": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+}

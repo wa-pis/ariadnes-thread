@@ -1,0 +1,128 @@
+"""Read-only actual42/32 maintenance admission and saved-identity binding review."""
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+A = B / 'reusable-synthetic-leaf-root-admission-01'
+F = B / 'numerical-ci-qualification-20270101-08'
+OUT = Path(__file__).parent
+checks, files = [], {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    data = path.read_bytes()
+    files[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink(), 'regular saved operand: ' + path.name)
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size), 'saved pin: ' + path.name)
+    return path
+
+
+prefix = B / 'reusable-synthetic-leaf-root-admission-command-01'
+raw = read(prefix.with_suffix('.process.json'))
+need(raw['raw_wait_status'] == raw['returncode'] == 0, 'actual admission producer raw0')
+need(sha(prefix.with_suffix('.stdout')) == raw['stdout_sha256'] and sha(prefix.with_suffix('.stderr')) == raw['stderr_sha256']
+     and prefix.with_suffix('.stderr').stat().st_size == 0, 'actual admission original streams')
+need(raw['argv'][:3] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12', '-IB', '-c'], 'actual readonly root admission argv')
+result = read(A / 'result.json')
+need(result['success'] is True and result['current_native_births_match'] is True
+     and result['retained_mapping_actual_bytes_verified'] is True and result['production_cleanup_executed'] is False,
+     'actual admission outcome only, no cleanup')
+protection = read(A / 'protection.json')
+observation = read(A / 'observation.json')
+for row in protection['observations']:
+    pin(row)
+live, release = read(F / 'live-admission.json'), read(F / 'release.json')
+pin(observation['original_live_admission']); pin(observation['original_release'])
+expected = {'native_owner': live['native_owner'], 'controller': live['controller'], **release['identities']}
+need(set(observation['current_native_births']) == set(expected), 'saved actual five-role namespace')
+for name, original in expected.items():
+    actual = observation['current_native_births'][name]
+    need(actual['pid'] == original['pid'] and actual['expected_birth'] == actual['actual_birth'] == original['birth'],
+         'actual kernel birth matched pinned active Full08 role: ' + name)
+passive = observation['actual_passive_observer_snapshot']
+need(all(passive['alive_by_pinned_birth'].values()) and len(passive['alive_by_pinned_birth']) == 6
+     and not any(passive['terminal_files'].values()), 'saved passive six-core alive/nonterminal observation')
+need(0 <= observation['observed_at_ns'] - passive['observed_time_ns'] < 90 * 10**9, 'actual passive snapshot was fresh at admission')
+need(str(F) in protection['active_roots'] and '/Users/agrudin/dev/my/ariadna' in protection['protected_roots']
+     and '/Users/agrudin/ariadna/e47-science-20261230' in protection['protected_roots'], 'canonical/scientific/live Full08 protected namespaces')
+admissions = []
+for count, expected_sha, suffix in ((42, 'ad532d77055677b13d7abb86137ef3786959a42211fc92e2662e9f8dbeff446d', '04'),
+                                    (32, 'fda35ffaf67ad0e8b0b5e17f598f7ed89d841a5b3477d6a9a86dcf3a8dbb0abf', '05')):
+    path = A / ('admission' + str(count) + '.json')
+    need(sha(path) == expected_sha, 'actual admission pin: ' + str(count))
+    value = read(path)
+    need(value['schema'] == 'ariadna-external-synthetic-leaf-admission-v1'
+         and all(value[k] is True for k in ('reviewed', 'owners_closed', 'retained_mapping_verified')),
+         'actual explicit maintenance admission flags: ' + str(count))
+    plan_path = pin(value['plan'])
+    plan = read(plan_path)
+    need(plan_path == B / ('duplicate-synthetic-archive-leaves-preparation-' + suffix) / 'plan.json'
+         and plan['candidate_count'] == len(plan['candidates']) == count, 'actual admission binds exact original plan: ' + str(count))
+    need(value['generation_roots'] == list(dict.fromkeys(str(B / g['generation']) for g in plan['groups'])),
+         'actual ordered generation roots: ' + str(count))
+    need(pin(value['protection']) == A / 'protection.json', 'same original protection operand: ' + str(count))
+    for row in value['closed_owner_proofs'] + value['protected_keep']:
+        pin(row)
+    for pair in value['retained_mapping']:
+        pin(pair['original']); pin(pair['retained'])
+        need(pair['original']['path'] != pair['retained']['path']
+             and pair['original']['sha256'] == pair['retained']['sha256']
+             and pair['original']['bytes'] == pair['retained']['bytes'], 'actual original/retained mapping independently rehashed')
+    pin(value['root_approval']['runner']); pin(value['root_approval']['source_review']); pin(value['root_approval']['latest_user_authorization'])
+    need(value['root_approval']['runner']['sha256'] == '8925b9a86b412a0c62c36c435dced59874085f6153b8f20fde51414ff40ddfd0'
+         and value['root_approval']['source_review']['sha256'] == '14c7cfcc006dfe824ff2e822fc0c82a02cb9770e0692e185a838aa94ad9f0581',
+         'root approval binds independently reviewed held runner02')
+    if count == 42:
+        actual = []
+        for root in value['generation_roots']:
+            completion, terminal = read(Path(root) / 'owner-completion.json'), read(Path(root) / 'result.json')
+            need(completion['success'] is False and completion['cancelled'] is False and completion['power_assertion_released'] is True
+                 and terminal['success'] is False and terminal['exit_code'] == 2 and terminal['raw_wait_status'] == 512,
+                 'genuine failed original full terminal and power cleanup')
+            for identity in [completion['native_owner'], completion['controller'], *completion['known'].values()]:
+                fact = {'pid': identity['pid'], 'birth': identity['birth'], 'terminal_seconds': completion['completed_time_ns'] // 10**9}
+                if fact not in actual:
+                    actual.append(fact)
+        need(actual == value['known_processes'] and len(actual) == 10, 'all ten original native births bound to actual completed owners')
+    else:
+        end = read(B / 'numerical-ci-qualification-20261230-02/supervisor/observer-exit.json')
+        old = read(B / 'full02-temp-archive-assessment-01/preparation-03/old-births-after.json')
+        saved = {row['pid']: row['expected_birth'] for row in old['rows']}
+        need(end['raw_wait_status'] == 15 and end['returncode'] == -15
+             and len(value['known_processes']) == 7
+             and all(row['birth'] == saved[row['pid']] and row['terminal_seconds'] == end['time_ns'] // 10**9 for row in value['known_processes']),
+             'seven actual historical Full02 births and real interrupted terminal preserved')
+    admissions.append(desc(path))
+report = {'schema': 'ariadna-external-synthetic-leaf-actual-admission-review-v1',
+          'reviewed': True, 'passed': True, 'scope': 'actual saved root42/32 admission/raw/protection/retained byte binding; no runner main or ownership requery',
+          'admissions': admissions, 'actual_root_raw': desc(prefix.with_suffix('.process.json')),
+          'protection': desc(A / 'protection.json'), 'observation': desc(A / 'observation.json'),
+          'original_known_birth_counts': [10, 7], 'active_saved_full08_role_count': len(expected), 'passive_saved_core_count': 6,
+          'checks_passed': len(checks), 'fresh_small_files_read': len(files), 'fresh_small_bytes_read': sum(files.values()),
+          'large_archive_payload_reads': 0, 'cleanup_executed': False, 'qualification_authority': False,
+          'limits': ['Active identities are authenticated original recorded observations, not a new reviewer OS query.',
+                     'Protection freshness is checked by the actual runner at each invocation; this saved report cannot extend its 300-second window.',
+                     'Actual dryrun/execute ownership, candidate/anchor hashes and journal/current absence must be audited separately after natural terminal.']}
+(OUT / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(OUT / 'report.json'), 'passed': True, 'checks': len(checks)}))

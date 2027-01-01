@@ -1,0 +1,210 @@
+"""Finite read-only check of the actual Full09 lock, selected history and docs."""
+
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+seen = {}
+checks = []
+
+
+def need(value, label):
+    if not value:
+        raise ValueError(label)
+    checks.append(label)
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def ident(s):
+    return {k: getattr(s, 'st_' + k) for k in (
+        'dev', 'ino', 'uid', 'gid', 'mode', 'nlink', 'size', 'mtime_ns', 'ctime_ns')}
+
+
+def read(path, digest=None, size=None):
+    path = Path(path)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = ident(os.fstat(fd))
+        need(stat.S_ISREG(before['mode']), 'regular ' + str(path))
+        if size is not None:
+            need(before['size'] == size, 'size ' + str(path))
+        with os.fdopen(os.dup(fd), 'rb') as stream:
+            raw = stream.read()
+        need(before == ident(os.fstat(fd)) == ident(path.lstat()),
+             'stable identity ' + str(path))
+    finally:
+        os.close(fd)
+    digest_actual = sha(raw)
+    if digest is not None:
+        need(digest_actual == digest, 'sha256 ' + str(path))
+    seen[str(path)] = {'path': str(path), 'sha256': digest_actual, 'bytes': len(raw)}
+    return raw
+
+
+def data(path, digest=None):
+    return json.loads(read(path, digest))
+
+
+def pin(desc):
+    return read(desc['path'], desc['sha256'], desc.get('bytes'))
+
+
+def capture(prefix, argv):
+    receipt = data(str(prefix) + '.process.json')
+    stdout = read(str(prefix) + '.stdout', receipt['stdout_sha256'])
+    stderr = read(str(prefix) + '.stderr', receipt['stderr_sha256'])
+    need(receipt['argv'] == argv, 'exact recorded argv ' + str(prefix))
+    need(receipt['raw_wait_status'] == receipt['returncode'] == 0 and not stderr,
+         'successful raw process ' + str(prefix))
+    return receipt, stdout
+
+
+started = time.time_ns()
+manifest_path = B / 'full08-failed-freeze-full09-current-nine-doc-proposal-02/manifest.json'
+manifest = data(manifest_path, '8c77bdbff6ffbc9d324f1aa821a6d6823ee7e567ed2999fa340a51a7bd2ac53c')
+selection = json.loads(pin(manifest['small_failure_retention_selection']))
+target = R / selection['canonical_target_root']
+need(selection['count'] == len(selection['members']) == 32, 'exact32 selection')
+need(len({row['target'] for row in selection['members']}) == 32, 'unique selected paths')
+payload_bytes = 0
+for row in selection['members']:
+    original = pin(row['source'])
+    retained = read(target / row['target'], row['source']['sha256'], row['source']['bytes'])
+    need(original == retained, 'exact retained failure operand ' + row['target'])
+    payload_bytes += len(retained)
+need(payload_bytes == selection['bytes'] == 63524, 'exact32 payload bytes')
+need(read(target / 'selection.json') == read(manifest['small_failure_retention_selection']['path']),
+     'retained selection exact')
+mapping = data(target / 'retention-map.json')
+need(mapping['selection_sha256'] == manifest['small_failure_retention_selection']['sha256']
+     and mapping['passive_failure_evidence_only'] is True
+     and mapping['new_qualification_authority'] is False, 'passive map binding')
+expected_mapping = [{'source': row['source'], 'retained': {
+    'path': (target / row['target']).relative_to(R).as_posix(),
+    'bytes': row['source']['bytes'], 'sha256': row['source']['sha256']}}
+    for row in selection['members']]
+need(mapping['members'] == expected_mapping, 'exact32 map membership')
+need(len(manifest['documents']) == len(set(manifest['scope'])) == 9, 'exact9 document scope')
+doc_bytes = 0
+for row in manifest['documents']:
+    proposed = pin(row['proposed'])
+    need(read(R / row['target'], row['proposed']['sha256'], row['proposed']['bytes']) == proposed,
+         'current document equals reviewed proposal ' + row['target'])
+    read(B / 'full09-current-document-application-actual-01/before' / row['target'],
+         row['before']['sha256'], row['before']['bytes'])
+    doc_bytes += len(proposed)
+application = data(B / 'full09-current-document-application-actual-01/result.json')
+need(application == {
+    'schema': 'ariadna-full09-current-document-application-v1', 'success': True,
+    'copied_failure_payload_files': 32, 'applied_documents': 9,
+    'manifest_sha256': sha(read(manifest_path)), 'source_or_test_or_baseline_changed': False,
+    'qualification_or_science_authority': False, 'git_index_written': False},
+    'actual document application result')
+py = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+apply_process, apply_stdout = capture(B / 'full09-current-document-application-command-01',
+    [py, '-IB', str(B / 'apply-full09-current-documents-01.py'),
+     str(manifest_path), '8c77bdbff6ffbc9d324f1aa821a6d6823ee7e567ed2999fa340a51a7bd2ac53c'])
+need(json.loads(apply_stdout) == application, 'root application stdout binding')
+
+lock_root = B / 'full09-index-freeze-protection-actual-01'
+receipt = data(lock_root / 'receipt.json')
+lock_raw = read(receipt['lock'], receipt['lock_sha256'])
+lock_identity = ident(Path(receipt['lock']).lstat())
+need(lock_identity == receipt['lock_identity'], 'actual lock full identity matches acquisition')
+need(json.loads(lock_raw) == receipt['marker'] and read(lock_root / 'intent.json') == lock_raw,
+     'actual lock marker exact intent and receipt')
+created = data(lock_root / 'created-inode.json')
+need(all(created[k] == lock_identity[k] for k in ('dev', 'ino', 'uid', 'gid', 'mode', 'nlink'))
+     and created['size'] == 0, 'exclusive created inode became actual marker')
+index_raw = read(R / '.git/index', receipt['index_sha256'])
+need(ident((R / '.git/index').lstat()) == receipt['index_identity'],
+     'actual index full identity unchanged since lock acquisition')
+backup = read(receipt['before_raw_index_backup'], receipt['index_sha256'], len(index_raw))
+need(backup == index_raw, 'actual exact raw index backup equals current')
+need(receipt['acquired'] is True and receipt['automatic_release_or_retry'] is False
+     and receipt['strict_full_and_retainer_gates_changed'] is False,
+     'cooperative protection only no automatic release or gate change')
+need(receipt['marker']['generation'] == str(B / 'numerical-ci-qualification-20270101-09')
+     and receipt['marker']['ownership_receipt'] == str(lock_root / 'receipt.json')
+     and receipt['marker']['index_sha256'] == receipt['index_sha256']
+     and receipt['marker']['automatic_stale_cleanup_or_retry'] is False,
+     'exact Full09 ownership and held index binding')
+acquire_source = B / 'full09-index-freeze-protection-preparation-01/acquire-index-lock.py'
+read(acquire_source, 'c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4')
+need(receipt['source_sha256'] == seen[str(acquire_source)]['sha256'], 'actual acquisition source binding')
+acquire_process, acquire_stdout = capture(B / 'full09-index-freeze-acquisition-command-01',
+    [py, '-IB', str(acquire_source)])
+need(json.loads(acquire_stdout) == {'acquired': True, 'receipt': str(lock_root / 'receipt.json'),
+     'index_sha256': receipt['index_sha256'], 'lock_inode': lock_identity['ino']},
+     'root acquisition compact stdout binding')
+
+support = B / 'full09-support-preparation-01'
+delivery = data(support / 'delivery-02.json', 'dfdbf741db63b9015678453cc70b33886be30208e8d2ca34470f08d8e6fc0f21')
+members = json.loads(pin(delivery['original_members']))
+for name, desc in members.items():
+    read(support / name, desc['sha256'], desc['bytes'])
+need(len(members) == 16 and sum(d['bytes'] for d in members.values()) == 171087,
+     'original16 support members preserved')
+old = json.loads(pin(delivery['superseded_commands_only']))
+new = json.loads(pin(delivery['current_commands']))
+proof = json.loads(pin(delivery['current_source_proof']))
+reversed_new = copy.deepcopy(new)
+command = 'passive_observer_system_assertion_BEFORE_launch'
+reversed_new['commands'][command][4] = old['commands'][command][4]
+need(reversed_new == old, 'sole corrected observer command operand')
+need(new['commands'][command][4] == str(support / 'observe-full09.py')
+     and (support / 'observe-full09.py').is_file()
+     and not (support / 'observe-full08.py').exists(), 'correct actual observer basename')
+for desc in delivery['source_pins_unchanged'].values():
+    pin(desc)
+need(proof['source_logic_or_gate_changes'] == 0 and proof['qualification_or_execution_authority'] is False,
+     'support correction has no authority or logic change')
+plan = data(support / 'bound-01/launch-plan.pending.json')
+need(all(set(d) == {'path', 'sha256'} for d in plan['support_operands'].values()),
+     'owner support descriptors strictly two keys')
+
+read(receipt['lock'], receipt['lock_sha256'], len(lock_raw))
+need(ident(Path(receipt['lock']).lstat()) == lock_identity, 'lock held unchanged at review end')
+read(R / '.git/index', receipt['index_sha256'], len(index_raw))
+need(ident((R / '.git/index').lstat()) == receipt['index_identity'], 'index unchanged at review end')
+report = {
+    'schema': 'ariadna-full09-lock-retention-independent-actual-review-v1',
+    'passed': True, 'started_time_ns': started, 'completed_time_ns': time.time_ns(),
+    'checks': len(checks), 'checked_unique_files': len(seen),
+    'checked_unique_bytes': sum(d['bytes'] for d in seen.values()),
+    'documents': {'count': 9, 'current_bytes': doc_bytes, 'exact_reviewed_proposal02': True},
+    'retained_history': {'payload_count': 32, 'payload_bytes': payload_bytes,
+                         'selection_and_map_exact': True, 'qualification_authority': False},
+    'index_lock': {'actual_identity': lock_identity, 'marker_sha256': receipt['lock_sha256'],
+                   'index_sha256': receipt['index_sha256'], 'index_bytes': len(index_raw),
+                   'exact_backup': True, 'held_unchanged_through_review': True,
+                   'cooperative_only': True, 'strict_gates_unchanged': True},
+    'support': {'source_only_pass': True, 'commands': delivery['current_commands'],
+                'single_json_operand_correction': True, 'sources_unchanged': True},
+    'actual_root_processes': {'application_elapsed_s': apply_process['elapsed_s'],
+                              'acquisition_elapsed_s': acquire_process['elapsed_s'],
+                              'both_raw_wait_status': 0, 'both_stderr_empty': True},
+    'limitations': ['Finite named file/identity check; no whole checkout or archive rehash.',
+                   'Marker prevents cooperating Git writers; no claim about direct writes or actor of Full08 index change.',
+                   'Support and current docs are not a Full09 qualification verdict. Full09 remains pending natural completion and strict retainer gates.',
+                   'No Git/helper/project/native/scientific invocation, canonical mutation, lock release, process signal or settings change performed.'],
+    'previous_attempt': {'raw_prefix': str(OUT / 'review-01'), 'raw_wait_status': 256,
+        'reason': 'Reviewer expected full receipt in compact acquisition stdout; corrected only reader schema and top-level pending-plan support_operands location. Original source and raw preserved.'},
+    'inputs': list(seen.values()),
+}
+report_path = OUT / 'report.json'
+with report_path.open('xb') as stream:
+    stream.write((json.dumps(report, indent=2, sort_keys=True) + '\n').encode())
+print(json.dumps({'passed': True, 'checks': len(checks), 'report': {
+    'path': str(report_path), 'sha256': sha(report_path.read_bytes())},
+    'checked_unique_files': len(seen), 'checked_unique_bytes': report['checked_unique_bytes']}, sort_keys=True))

@@ -1,0 +1,29 @@
+{
+  "actual_utc": "2027-01-01T09:20:09.481737+00:00",
+  "checkout_freeze_released_before_new_authorized_implementation": true,
+  "claims_consumed": 0,
+  "intent": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-07/intent.json",
+    "sha256": "2b1a0526bcf71d3e2b8955de6c278d39134a081e8613399fa5e4c33f50fcad03"
+  },
+  "next_full_intent": null,
+  "next_full_output": null,
+  "original_intent_and_support_preserved": true,
+  "prohibited": "Do not launch/relabel this old intent after new source changes; fresh current-state full qualification required. Preserve all prior science/Q/claims.",
+  "reason": "New explicit user requirements: full storage audit/proven-temp cleanup/lifecycle repair if substantiated and meaningful ID regression; prepared Full07 has never launched and cannot qualify future changed tests.",
+  "schema": "ariadna-unexecuted-qualification-plan-supersession-v1",
+  "scientific_or_qualification_result_issued": false,
+  "unlaunched_outputs_confirmed_absent": [
+    "before.json",
+    "after.json",
+    "result.json",
+    "owner-completion.json",
+    "native-owner-terminal.json",
+    "make.stdout",
+    "make.stderr"
+  ],
+  "user_request": {
+    "path": "/Users/agrudin/.codex/attachments/d641736e-06a8-40bb-90e0-bd3e736d28af/Pasted text.txt",
+    "sha256": "8dc8cf6d81f42af2b961bcf5a1f11d7007b0c820fbcc6febcef080bb411c7642"
+  }
+}

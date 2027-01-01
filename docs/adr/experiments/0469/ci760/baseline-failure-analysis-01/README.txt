@@ -1,0 +1,11 @@
+Cause: the implicit numeric pytest IDs of errno.ENOTSUP and errno.ENOSYS differ between Darwin (45/78) and Linux (95/38). Counts and all other 12,947 portable IDs match; ordered inventories differ at exactly these two positions. The strict ci_shards.plan_for refusal is correct.
+
+Patch: add explicit exdev/enotsup/enosys/einval IDs to the existing four cases only. All errno expression values/order, test body, other decorators, assertions, source modules, scope and scheduling stay unchanged. No new test nodes are added; four existing cases are renamed bijectively.
+
+Saved-data regression: check-saved-inventories.py authenticates official Linux ZIP/metadata/raw captures and pinned Darwin inventories; it reproduces the old planner refusal, verifies exact ordered four-lane convergence under two explicit four-case mappings, unchanged file partitions/weights, module AST equality after removing the single ids keyword, and five omission/duplicate/unrelated/unmapped refusal controls. Raw0 is saved; this is not a CI/full qualification pass. No mirrored-ID implementation test was added.
+
+After root applies the reviewed patch: perform genuine maintained all/portable/live/archive collections under the exact final checkout, bind their raw result/summary/nodeid descriptors, and require exact mapped equality to BOTH saved Linux and Darwin inventories with counts 13481/12949/532/53 and unchanged live/archive. Only then issue a reviewed baseline rebinding from immutable original-weights.json (06d22...). Preserve previous provenance append-only, record both explicit bijections, use the actual newly collected portable digest, and leave all 359 weights_s entries/policies unchanged. Projected digest 374b00f793faebf739fe9fce802a7717df6be96f060809f7c0c5a57a7920fb6b is an expected cross-check only. This packet does not emit a new weights file or collection/CI authority.
+
+Why previous checks missed it: original Linux CI758 predates these four cases. The later Darwin-only 15-node addition passed preserved-old-node, allowed-module, count and lane-superset checks; those checks established no Linux identities for the newly added errno cases.
+
+Original source/weights byte snapshots are retained separately; historical descriptors in report.json remain verbatim. Canonical and preflight processes were untouched by this analysis.

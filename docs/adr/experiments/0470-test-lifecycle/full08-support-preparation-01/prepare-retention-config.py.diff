@@ -1,0 +1,13 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full07-support-preparation-01/bound-01/support-sources/prepare-retention-config.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/support-sources/prepare-retention-config.py
+@@ -177,8 +177,8 @@
+         'dedicated_owner_intent': pin(intent_path), 'dedicated_owner_evidence': pin(evidence_path),
+         'power_cleanup': cleanup, 'artifacts': artifacts,
+         'workflow_sha256': '4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae',
+-        'output_relative': 'docs/adr/experiments/0469-qualification',
+-        'qualification_relative': 'docs/adr/experiments/0469-base-qualification.json',
++        'output_relative': 'docs/adr/experiments/0470-qualification',
++        'qualification_relative': 'docs/adr/experiments/0470-base-qualification.json',
+         'preparation_specification': pin(spec_path), 'producer': pin(Path(__file__).resolve()),
+         'notes': ['Ready only in final mode after actual full0/freeze/owner/power verification.',
+             'This producer does not execute the retainer, write the canonical checkout or grant a claim.',

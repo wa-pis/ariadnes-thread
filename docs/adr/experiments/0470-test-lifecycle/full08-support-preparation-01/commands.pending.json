@@ -1,0 +1,145 @@
+{
+  "canonical_targets": [
+    "docs/adr/experiments/0470-qualification",
+    "docs/adr/experiments/0470-base-qualification.json",
+    "docs/adr/experiments/0470-qualification.json"
+  ],
+  "commands": {
+    "AC_read": [
+      "/usr/bin/pmset",
+      "-g",
+      "batt"
+    ],
+    "assertion_read": [
+      "/usr/bin/pmset",
+      "-g",
+      "assertions"
+    ],
+    "audit_only_after_natural_terminal": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "audit"
+    ],
+    "cold": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "cold"
+    ],
+    "freeze_entire_checkout": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "freeze"
+    ],
+    "launch_root_only": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "launch"
+    ],
+    "optional_direct_native_owner_system_assertion": [
+      "/usr/bin/caffeinate",
+      "-s",
+      "-w",
+      "<ACTUAL_FRESH_FULL08_NATIVE_OWNER_PID>"
+    ],
+    "passive_observer_system_assertion_BEFORE_launch": [
+      "/usr/bin/caffeinate",
+      "-s",
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/observe-full08.py",
+      "--intent-sha256",
+      "<ACTUAL_FULL08_FROZEN_INTENT_SHA256>",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-observations-01",
+      "--interval-s",
+      "30"
+    ],
+    "prepare_final_config_only_after_actual_success": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/prepare-retention-config.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/retention-spec.pending.json",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-08/retention-config.final.json",
+      "--final",
+      "--root-frozen-verdict-confirmed"
+    ],
+    "prepare_support": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "prepare"
+    ],
+    "retain_only_after_actual_final_config": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/retain-e47.py",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/postfull-retention-readiness-08/retention-config.final.json"
+    ],
+    "source_remote_preflight": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/full-launch.py",
+      "preflight",
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/preflight-root-01.json"
+    ]
+  },
+  "executed": false,
+  "full_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08",
+  "label": "org.ariadna.e47.paretoqualification08",
+  "recording_recipe": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+    "<FRESH_ROOT_PREFIX>",
+    "<EXACT_COMMAND_ARGV...>"
+  ],
+  "required_order": [
+    "Complete current fixture lifecycle/storage patch, focused regressions, genuine four inventories and exact reviewed baseline/doc checks before freeze. Preserve all prior actual evidence as history; no Full07 workload was launched.",
+    "Bind fresh requester in operational plan; verify source identities/exact0470dest absence/newFull08absence.",
+    "Prepare staged support; actual source/runtime/remote preflight.",
+    "Freeze entire checkout/index/claims/support; copy exact staged support before cold. Hold freeze through last retainer frozen check.",
+    "Actual cold admission. Fresh AC guard; start long-lived passive observer under caffeinate-s BEFORE native launch. Capture actual utility/actor kernelbirths, PPID/argv and active on-behalf PreventSystemSleep.",
+    "Launch unchanged maintained owner960 full mode. Passive observer reads actual qualified owner/observer births until natural terminal; do not treat short launcher process as the full-lifetime guard.",
+    "Optional direct -s-w nativeowner only after genuine live-admission identity/exactbirth/argv+freshAC; keep prelaunch observer assertion overlapping, preserve natural actor receipt. No new owner mechanism or app-coalition independence claim.",
+    "Actual complete Make/full-owner/cleanup natural success and source/full snapshot equality; audit/rootverdict. New native fixed+dynamic packs MUST come from Full08 own pytest samegeneration.",
+    "Final real config and0470base retention with all exact old active-file/source/runtime/head/status/index/claims gates unchanged; only after its natural raw0 last-frozen check release canonicalfreeze.",
+    "Future derive-current-accepted/all7Q recipe, finalpublication,7jobCI/preflight/science remain separate actual gates; no downstream adapters prepared here."
+  ],
+  "root_binding_before_commands": {
+    "actual_operational_plan_to_create": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/launch-plan.json",
+    "current_final_source_checks": "Root supplies actual current source/test/baseline/focused/all4collections/docs receipts, never inherits prior generation pass as Full08 qualification.",
+    "future_authority": "Keep every entry null; no Full08 outcome/native pack/Q/publication/CI/preflight guessed.",
+    "pending_plan": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-support-preparation-01/bound-01/launch-plan.pending.json",
+    "plan_source_fields": "Preserve source184/a2db, workflow425, controller960/nativefbb/component4b9/diagnostice1ca, original grants/cold/seed/source review. New bound paths/targets are exact prepared sources.",
+    "requester": "Fresh maintained identity(pid), exact kernel birth/argv/coalitions. Never copy old requester observation. Existing launcher reobserves it at prepare/preflight/freeze.",
+    "requester_observation": "Fresh actual external observation descriptor or null until actual; source helper record must be genuine."
+  },
+  "schema": "ariadna-full08-source-only-readiness-v1",
+  "short_launcher_caffeinate_is_insufficient": true,
+  "unknowns": {
+    "Full08_intent": null,
+    "ID_fixed_test_sha256": null,
+    "actual_head_status_index": null,
+    "actual_requester": null,
+    "all4collection_capture": null,
+    "baseQ0470": null,
+    "derivedQ0470": null,
+    "final_config": null,
+    "focused_capture": null,
+    "fresh_actual_remote": null,
+    "full_result": null,
+    "new7jobCI": null,
+    "new_baseline_sha256": null,
+    "new_publication": null,
+    "owner_completion": null,
+    "power_guard_native_identity": null,
+    "root_verdict": null,
+    "same_generation_native_parts": null,
+    "science_preflight": null
+  }
+}

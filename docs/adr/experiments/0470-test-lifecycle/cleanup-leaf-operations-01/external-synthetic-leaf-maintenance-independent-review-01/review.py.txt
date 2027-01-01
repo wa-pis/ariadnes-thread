@@ -1,0 +1,135 @@
+"""Read-only saved-source/raw review; never imports or runs the maintenance runner."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OLD = B / 'external-synthetic-leaf-maintenance-proposal-01'
+NEW = B / 'external-synthetic-leaf-maintenance-proposal-02'
+OUT = Path(__file__).parent
+checks = []
+checked = {}
+
+
+def need(value, label):
+    if not value:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    data = path.read_bytes()
+    checked[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(stat.S_ISREG(path.lstat().st_mode) and not path.is_symlink(), 'regular operand: ' + path.name)
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size),
+         'saved operand matches: ' + path.name)
+    return path
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def raw(prefix, expected_return=0):
+    process = read(prefix.with_suffix('.process.json'))
+    need(process['raw_wait_status'] == expected_return and process['returncode'] == expected_return,
+         'actual raw terminal: ' + prefix.name)
+    need(sha(prefix.with_suffix('.stdout')) == process['stdout_sha256']
+         and sha(prefix.with_suffix('.stderr')) == process['stderr_sha256'],
+         'actual raw streams: ' + prefix.name)
+    desc(prefix.with_suffix('.process.json'))
+    return process
+
+
+need(sha(NEW / 'delivery.json') == '7ba88d7d4d40332d9268677310a18eaa55ac8e754d804283de5050e95c899d4b', 'held02 delivery pin')
+delivery = read(NEW / 'delivery.json')
+for key in ('runner', 'tests', 'members', 'unit_raw', 'unit_observations', 'utility', 'previous_frozen_delivery'):
+    pin(delivery[key])
+for root in (OLD, NEW):
+    for row in read(root / 'members.json')['files'].values():
+        pin(row)
+need(delivery['runner']['sha256'] == '8925b9a86b412a0c62c36c435dced59874085f6153b8f20fde51414ff40ddfd0', 'held02 runner pin')
+need(delivery['tests']['sha256'] == '8340ed56bd55d0b4eca8d4529738ac23ec8aa60aed6073cf04dcb084097f2c8f', 'held02 tests pin')
+old_tree = ast.parse((OLD / 'run-cleanup.py').read_text())
+new_tree = ast.parse((NEW / 'run-cleanup.py').read_text())
+old_functions = {node.name: ast.dump(node, include_attributes=False) for node in old_tree.body if isinstance(node, ast.FunctionDef)}
+new_functions = {node.name: ast.dump(node, include_attributes=False) for node in new_tree.body if isinstance(node, ast.FunctionDef)}
+need(set(old_functions) == set(new_functions), 'function namespace unchanged')
+changed = [name for name in old_functions if old_functions[name] != new_functions[name]]
+need(changed == ['ownership', 'bind_existing'], 'only the two reviewed functions changed')
+source = (NEW / 'run-cleanup.py').read_text()
+need("(candidate['file'], candidate['backup'])" in source, 'ownership tracks both candidate and backup descriptors')
+need("source.get('excluded_pack_bytes_variants_keep', [])" in source, 'tiny excluded variants are protected operands')
+need("protected += [role['source'], role['raw_capture'], descriptor(stderr)]" in source,
+     'historical source, raw capture and stderr remain in before/after pin set')
+need("before['files'][role['relative']]['sha256'] == role['frozen_sha256']" in source,
+     'historical source binds actual frozen before')
+test_tree = ast.parse((NEW / 'test-guards.py').read_text())
+test_names = [node.name for node in ast.walk(test_tree) if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')]
+need(len(test_names) == 15 and len(set(test_names)) == 15, '15 distinct finite tests')
+for name in ('test_actual_open_backup_fd_refuses_before_mutation',
+             'test_nested_historical_capture_and_excluded_variant_are_authenticated',
+             'test_actual42_and32_metadata_only_binding_shapes'):
+    need(name in test_names, 'concrete regression case: ' + name)
+process = raw(NEW / 'unit-run-01')
+need((NEW / 'unit-run-01.stderr').stat().st_size == 0, 'final tests stderr empty')
+observations = read(NEW / 'unit-observations.json')
+need(observations['success'] is True and observations['tests_run'] == 15
+     and observations['failures'] == observations['errors'] == 0, 'actual15 saved outcome')
+need(observations['runner'] == delivery['runner'] and observations['test_source'] == delivery['tests'],
+     'actual test report binds held source bytes')
+for case in observations['observations']:
+    need(case['production_plan_used'] is False and case['qualification_authority'] is False,
+         'tiny-only scope: ' + case['case'].rsplit('.', 1)[-1])
+need(any(case['refused_owners'] for case in observations['observations']
+         if 'open_backup' in case['case']), 'real foreign backup FD was observed and refused')
+plans = []
+for suffix, expected_sha, count, anchors in (
+        ('04', 'e6c48b12193e6334df3e840236984540a6864e69c152e41dc77fde018d099727', 42, 4),
+        ('05', 'bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df', 32, 1)):
+    path = B / ('duplicate-synthetic-archive-leaves-preparation-' + suffix) / 'plan.json'
+    need(sha(path) == expected_sha, 'actual immutable plan pin: ' + suffix)
+    plan = read(path)
+    need(plan['candidate_count'] == len(plan['candidates']) == count, 'actual candidate count: ' + suffix)
+    need(len({c['restore_from'] for c in plan['candidates']}) == anchors, 'actual recovery anchor count: ' + suffix)
+    backups = {g['anchor_keep']['path']: g['anchor_keep'] for g in plan['groups']}
+    need(all(c['restore_from'] in backups and c['file']['sha256'] == backups[c['restore_from']]['sha256']
+             and c['file']['bytes'] == backups[c['restore_from']]['bytes'] for c in plan['candidates']),
+         'every saved candidate binds same-byte anchor: ' + suffix)
+    for role in plan.get('historical_source_roles', []):
+        pin(role['source']); pin(role['raw_capture'])
+        record = read(Path(role['raw_capture']['path']))
+        need(record['stdout_sha256'] == role['frozen_sha256'] == role['source']['sha256'],
+             'actual historical source/raw identity: ' + role['relative'])
+    plans.append(desc(path))
+report = {'schema': 'ariadna-external-synthetic-leaf-runner-source-review-v1',
+          'reviewed': True, 'passed': True, 'independent': True,
+          'scope': 'saved source/AST, original bounded raw tests, exact42/32 plan metadata; runner main not executed',
+          'runner': delivery['runner'], 'tests': delivery['tests'], 'actual_unit_process': desc(NEW / 'unit-run-01.process.json'),
+          'actual_tests': 15, 'actual_elapsed_s': process['elapsed_s'], 'changed_functions': changed,
+          'fixed_findings': ['historical wrapper descriptors flattened and bound to original git stdout/raw/frozen before',
+                             'excluded tiny variants retained as exact protected operands',
+                             'candidate and independent backup FD/inode/cwd ownership jointly checked'],
+          'plans': plans, 'checks_passed': len(checks), 'checks': checks,
+          'fresh_files_read': len(checked), 'fresh_small_bytes_read': sum(checked.values()),
+          'large_archive_payload_reads': 0, 'project_or_native_execution': False,
+          'qualification_authority': False, 'actual_cleanup_authorized_by_this_report': False,
+          'remaining_actual_gates': ['fresh root admission and <=300s protection snapshot',
+                                     'actual nofollow ownership, candidate/anchor hashes and native closed births',
+                                     'recorded dry run, root-reviewed explicit execution and honest post-action receipts'],
+          'limits': ['lsof is a host-visible point-in-time check under cooperative closed ownership, not an adversarial race proof',
+                     'old attempt02 failure owner was not reconstructable after unit temporary directory cleanup; cause remains unknown',
+                     'original failed source/raw attempts remain frozen; no Full08 qualification or future CI authority is implied']}
+(OUT / 'report.json').write_text(json.dumps(report, sort_keys=True, indent=2) + '\n')
+print(json.dumps({'report': desc(OUT / 'report.json'), 'passed': True, 'checks': len(checks)}))

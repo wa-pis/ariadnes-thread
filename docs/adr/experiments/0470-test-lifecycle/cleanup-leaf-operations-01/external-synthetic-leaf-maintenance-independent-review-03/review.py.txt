@@ -1,0 +1,117 @@
+"""Finite source/recorded19-test review of explicit nested synthetic leaf scope."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OLD = B / 'external-synthetic-leaf-maintenance-proposal-02'
+NEW = B / 'external-synthetic-leaf-maintenance-proposal-03'
+OUT = Path(__file__).parent
+checks, files = [], {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    data = path.read_bytes(); files[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(path.is_file() and not any(p.is_symlink() for p in (path, *path.parents)), 'regular saved operand: ' + path.name)
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size), 'exact held bytes: ' + path.name)
+    return path
+
+
+need(sha(NEW / 'delivery.json') == '37421ed05beb5c50386d82ea7742ae71927a75dd6a3a8d48a2c4ea15260c612e', 'held03 delivery')
+delivery = read(NEW / 'delivery.json')
+for key in ('runner', 'tests', 'members', 'unit_raw', 'unit_observations', 'utility', 'previous_delivery', 'inputs_pending'):
+    pin(delivery[key])
+for row in read(NEW / 'members.json')['files'].values():
+    pin(row)
+need(delivery['runner']['sha256'] == '19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1'
+     and delivery['tests']['sha256'] == 'f51d629a0a770acec9292dae95d68361e67f0b2bb8da81877e65c388ada50ecb', 'final runner/test source pins')
+old = {node.name: node for node in ast.parse((OLD / 'run-cleanup.py').read_text()).body if isinstance(node, ast.FunctionDef)}
+new = {node.name: node for node in ast.parse((NEW / 'run-cleanup.py').read_text()).body if isinstance(node, ast.FunctionDef)}
+need(set(new) - set(old) == {'generation_scope', 'historical_witness'} and not set(old) - set(new), 'only two explicit helper additions')
+changed = [name for name in old if ast.dump(old[name]) != ast.dump(new[name])]
+need(changed == ['ownership', 'bind_existing', 'static_contract'], 'only the three reviewed guard functions changed')
+unchanged = [name for name in old if name not in changed]
+need(all(name in unchanged for name in ('run', 'main', 'pin', 'parent_identity', 'append', 'utilities')), 'mutation/journal/CLI/pin/no-follow utility functions AST unchanged')
+# Pure path predicate only: manufactured lexical paths, no runner import or filesystem operation.
+namespace = {'WORK': B, 'GENERATION': re.compile(r'(numerical-ci-qualification-\d{8}-\d{2}|continuous-qualification-\d{8}(-retry\d{2})?)'), 'require': need, 're': re}
+exec(compile(ast.Module(body=[new['generation_scope']], type_ignores=[]), '<reviewed-pure-generation-scope>', 'exec'), namespace)
+scope = namespace['generation_scope']
+positive = [(B / 'numerical-ci-qualification-20261230-03', B / 'numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0'),
+            (B / 'ci756-runtime-fixture-repair-01/runs/mac-green-01', B / 'ci756-runtime-fixture-repair-01/runs/mac-green-01/pytest'),
+            (B / 'continuous-qualification-20261230/model-validation-cold-01', B / 'continuous-qualification-20261230/model-validation-cold-01/basetemp'),
+            (B / 'continuous-qualification-20261230-retry01/pre-freeze-focused-01', B / 'continuous-qualification-20261230-retry01/pre-freeze-focused-01/pytest')]
+for root, pytest in positive:
+    scope(root, pytest)
+for root, pytest in ((B / 'arbitrary-root', B / 'arbitrary-root/pytest'),
+                     (B / 'ci756-runtime-fixture-repair-01/runs/mac-green-01', B / 'ci756-runtime-fixture-repair-01/runs/mac-green-01/elsewhere'),
+                     (B / 'continuous-qualification-20261230/model-validation-cold-01', B / 'continuous-qualification-20261230/model-validation-cold-01/pytest'),
+                     (Path('/Users/agrudin/dev/my/ariadna'), Path('/Users/agrudin/dev/my/ariadna/pytest'))):
+    try:
+        scope(root, pytest)
+    except RuntimeError:
+        checks.append('pure manufactured invalid root/pytest scope refused')
+    else:
+        raise RuntimeError('invalid root scope admitted')
+text = (NEW / 'run-cleanup.py').read_text()
+need("known.get('require_absent') is True" in text and "require(current is None, 'birth unavailable: exact wrapper PID must be absent')" in text,
+     'missing historical birth is explicit ESRCH-only, never reused-PID admission')
+need("'absence_only': expected is None" in text and "terminal is None or" in text, 'nullable legacy facts reported truthfully')
+need("nested roots require explicit admission pytest roots" in text and "admission pytest roots differ" in text, 'nested root/pytest binding is explicit and exact')
+need("raw['pid'] == group['original_wrapper_pid']" in text, 'original isolated wrapper PID and raw0 authenticated')
+need("historical_witness(group, role['relative'], role['frozen_sha256'])" in text, 'every historical source checked against every real group witness')
+tests = [node.name for node in ast.walk(ast.parse((NEW / 'test-guards.py').read_text())) if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')]
+need(len(tests) == len(set(tests)) == 19, '19 distinct actual tiny regression cases')
+for name in ('test_absence_only_requires_esrch_and_explicit_scope', 'test_explicit_nested_ci_scope_and_wrong_namespace_refusal',
+             'test_alternate_before_after_and_focused_witness_refusals', 'test_actual06_and07_metadata_only_binding_shapes'):
+    need(name in tests, 'relevant real saved regression test: ' + name)
+raw_path = pin(delivery['unit_raw']); raw = read(raw_path)
+need(raw['raw_wait_status'] == raw['returncode'] == 0 and raw['argv'] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12', '-IB', str(NEW / 'test-guards.py')], 'actual final19 raw0 exact test CLI')
+prefix = raw_path.name.removesuffix('.process.json')
+need(sha(raw_path.with_name(prefix + '.stdout')) == raw['stdout_sha256']
+     and sha(raw_path.with_name(prefix + '.stderr')) == raw['stderr_sha256']
+     and raw_path.with_name(prefix + '.stderr').stat().st_size == 0, 'actual final19 original streams/empty stderr')
+observed = read(NEW / 'unit-observations.json')
+need(observed['success'] is True and observed['tests_run'] == 19 and observed['errors'] == observed['failures'] == 0
+     and observed['runner'] == delivery['runner'] and observed['test_source'] == delivery['tests'], 'actual19 result binds final held bytes')
+need(all(row['production_plan_used'] is False and row['qualification_authority'] is False for row in observed['observations']), 'all actual tests explicitly tiny/no qualification authority')
+plan_pins = []
+for suffix, digest in (('06', 'bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c'),
+                       ('07', 'b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0')):
+    path = B / ('duplicate-synthetic-archive-leaves-preparation-' + suffix) / 'plan.json'
+    need(sha(path) == digest, 'actual immutable metadata-only shape operand: ' + suffix)
+    plan_pins.append(desc(path))
+report = {'schema': 'ariadna-external-synthetic-leaf-runner-source-review-v1', 'reviewed': True, 'passed': True, 'independent': True,
+          'scope': 'explicit03 nested-root/absence-only/historical-witness source diff and actual19 saved tiny tests; no runner main or project API execution',
+          'runner': delivery['runner'], 'tests': delivery['tests'], 'actual_unit_process': delivery['unit_raw'],
+          'actual_tests': 19, 'actual_elapsed_s': raw['elapsed_s'], 'unchanged_original_functions': unchanged,
+          'changed_original_functions': changed, 'new_functions': ['generation_scope', 'historical_witness'],
+          'actual_metadata_only_plan_shapes': plan_pins, 'checks_passed': len(checks), 'fresh_small_files_read': len(files),
+          'fresh_small_bytes_read': sum(files.values()), 'large_payload_reads': 0, 'qualification_authority': False, 'cleanup_executed': False,
+          'limits': ['New root variants are explicit CI756/mac or continuous cold/focused containers; no arbitrary WORK or E46 science/qualification root is admitted.',
+                     'Unknown original birth/terminal is never invented: actual ESRCH is required and any live/reused PID is refused on that branch.',
+                     'Original raw source/semantic plan/actual admission/recovery/retained mapping and <=300s protection remain independent real-operation gates.',
+                     'Original03 attempt01 metadata-shape failures and attempt02 pre-null source/raw are retained, not relabelled as final19 pass.',
+                     'No Full08 qualification or actual future cleanup authority follows from this source-only report.']}
+(OUT / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(OUT / 'report.json'), 'passed': True, 'checks': len(checks)}))

@@ -1,0 +1,98 @@
+{
+  "actual_retention_map": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-test-lifecycle/retention-map.json",
+    "sha256": "bf094decaf8f6b5a62b164086bad2708a5edbebd3c5449e21168f1b6a146724f"
+  },
+  "canonical_writes": false,
+  "current_state_lines": 23,
+  "existing_science_source_or_normative_spec_edits": false,
+  "files": [
+    {
+      "before_sha256": "3f9305bb9f628e3fe6d950bb5a8e241bb4fe8fc5f4cddcfdb55faddde565ed84",
+      "path": "CURRENT_STATE.md",
+      "proposed_bytes": 6866,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/CURRENT_STATE.md",
+      "proposed_sha256": "349aa52a00fa137dd0f62eeb45f8067816e3ad6bffd2c50b17da6e9ee27e8651"
+    },
+    {
+      "before_sha256": "ef8412da125b548075c1fbee2085ff17928271ebf8ea1fd2ecaadd9cc90b574e",
+      "path": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+      "proposed_bytes": 14903,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+      "proposed_sha256": "e37d3e36aa9001cf53896dd4c1cb5b9052e78c2b644878ae122133aab6c51755"
+    },
+    {
+      "before_sha256": "14248ea173b7631eaaef699e0ddbe821c9e47ce1083429ba2adfbf21825d8155",
+      "path": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+      "proposed_bytes": 10034,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+      "proposed_sha256": "c6bf34f0bb44a4bddfb8c832a9d78d42a943b5de962e9ad98c90517953e9db3c"
+    },
+    {
+      "before_sha256": "aeee90c4c3a65b05de2a79c508a7595b20583962dcfd4c90b57b1aa81c581ec3",
+      "path": "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+      "proposed_bytes": 11410,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+      "proposed_sha256": "cc91a84d2afde4ea11316dd93baa7488d07fe974ed2c852ee8b9817fb154e376"
+    },
+    {
+      "before_sha256": "8694fff6f1d162170bff732684f6706e76d7b581044ceb3b5c09ef9d5f9e4791",
+      "path": "docs/adr/0469-stabilize-portable-errno-test-identities.md",
+      "proposed_bytes": 7185,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0469-stabilize-portable-errno-test-identities.md",
+      "proposed_sha256": "deae1429dd2d5271f72f4449a7455873debdbec35414a33934f4d6bfeffae451"
+    },
+    {
+      "before_sha256": null,
+      "path": "docs/adr/0470-bound-artificial-test-consumer-lifetimes.md",
+      "proposed_bytes": 10463,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/0470-bound-artificial-test-consumer-lifetimes.md",
+      "proposed_sha256": "ff0fb7e5e5d44e500f2e8db11ec98769409c7826fdbdb6277ddd0db7dcf3f1e3"
+    },
+    {
+      "before_sha256": "613534e81b652d63e5bcbf1fb51dc32d2aabd0a0ea0f9aaffad8589dffbad6f1",
+      "path": "docs/adr/README.md",
+      "proposed_bytes": 98745,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/docs/adr/README.md",
+      "proposed_sha256": "30f418bd5a8a1f131947b13aa04e3c9562823a0713ca7a414f36f3883b9b3566"
+    },
+    {
+      "before_sha256": "6cc0da81889df42485f54593f8d4a0181afc84fee3d0a03411830deba58fc70d",
+      "path": "openspec/ROADMAP.md",
+      "proposed_bytes": 22479,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/ROADMAP.md",
+      "proposed_sha256": "07c2d7d1919b2440c53d85165021af9f8bac5152d3183f0a411cf1712265a96e"
+    },
+    {
+      "before_sha256": "0536d486511ce30d35a572d6225a3ef0271e367fe9ffaff97c6825e053a21e46",
+      "path": "openspec/changes/refine-physical-trajectory/design.md",
+      "proposed_bytes": 153175,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/design.md",
+      "proposed_sha256": "ec40ffa7c8a1d56879cbe2283d1df0f68929166c2bb0da0b92648d2c0badf340"
+    },
+    {
+      "before_sha256": "34b772810b54a63fd1f9387d87115a2abfc7d908fe3e970fc4ece4d1f8be7587",
+      "path": "openspec/changes/refine-physical-trajectory/proposal.md",
+      "proposed_bytes": 24205,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/proposal.md",
+      "proposed_sha256": "a83a48a6dea369a3246262ea09eafcd355a1e9b785974ef7fb6f28027a00047a"
+    },
+    {
+      "before_sha256": "a111f09230eacf2d6ff4968b0ecb9c7c3613b6ab5f7e3eb985356025ba937a27",
+      "path": "openspec/changes/refine-physical-trajectory/tasks.md",
+      "proposed_bytes": 170486,
+      "proposed_path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/proposed/openspec/changes/refine-physical-trajectory/tasks.md",
+      "proposed_sha256": "2c668ed0686228cbe5702a8da35bf2323e79c447c551a01f315f05d95f1f11cd"
+    }
+  ],
+  "future_full08_qualification": null,
+  "future_publication": null,
+  "local_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-documentation-proposal-01/final-local-review.json",
+    "sha256": "3de38c180799653541efcf2fafaa29d7720c78bc0aa3745b666719854ba0e56d"
+  },
+  "maintained_post_full9_gate_edits": false,
+  "patch_sha256": "43bc4b4b12ef8e0d312956cfd07c9b2775e210f95915b4e2632b5d157aeab129",
+  "status": "frozen reviewable11-document delivery; actual lifecycle/four-inventory/baseline/cleanup facts only",
+  "task_checkboxes_unchanged": true
+}

@@ -1,0 +1,59 @@
+"""Tiny manufactured boundary witness; no real fixture/canonical path touched."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import tempfile
+
+OUT = Path(__file__).parent
+SOURCE = OUT.parent / "disk-lifecycle-source-review-01/lifecycle-proposal-01/proposed/tests/immutable_test_template.py"
+source_pin = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
+spec = importlib.util.spec_from_file_location("manufactured_lifecycle_helper", SOURCE)
+assert spec is not None and spec.loader is not None
+helper = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helper)
+with tempfile.TemporaryDirectory(prefix="ariadna-lifecycle-own-boundary-") as directory:
+    root = Path(directory).resolve(strict=True)
+    source = root / "source"
+    source.mkdir()
+    (source / "controls.tar.gz").write_bytes(b"tiny manufactured input")
+    owned = helper.copy_template(source, root / "owned")
+    replacement = root / "replacement"
+    replacement.mkdir()
+    (replacement / "keep.txt").write_text("unregistered manufactured data")
+    saved_root_inode = owned.stat().st_ino
+    replacement_inode = replacement.stat().st_ino
+    actual_rmtree = helper.shutil.rmtree
+    called = []
+
+    def replace_before_open(path, *args, **kwargs):
+        assert Path(path) == owned
+        called.append(str(path))
+        owned.rename(root / "original-moved")
+        replacement.rename(owned)
+        return actual_rmtree(path, *args, **kwargs)
+
+    replace_before_open.avoids_symlink_attacks = actual_rmtree.avoids_symlink_attacks
+    helper.shutil.rmtree = replace_before_open
+    try:
+        helper.finish_template_consumers(root, successful=True)
+    finally:
+        helper.shutil.rmtree = actual_rmtree
+    report = {
+        "schema": "ariadna-manufactured-cleanup-directory-replacement-witness-v1",
+        "source": {"path": str(SOURCE), "sha256": source_pin},
+        "manufactured_only": True, "canonical_or_saved_fixture_mutations": 0,
+        "injection_boundary": "after helper's registered-root lstat check, before actual shutil.rmtree begins",
+        "registered_inode": saved_root_inode, "replacement_inode": replacement_inode,
+        "fd_safe_rmtree": actual_rmtree.avoids_symlink_attacks,
+        "rmtree_calls": len(called),
+        "registered_original_survives_moved": (root / "original-moved/controls.tar.gz").is_file(),
+        "unregistered_replacement_contents_deleted": not (owned / "keep.txt").exists(),
+        "helper_reported_error": False
+    }
+    assert report["registered_original_survives_moved"]
+    assert report["unregistered_replacement_contents_deleted"]
+with (OUT / "root-replacement-witness-02.json").open("x") as stream:
+    json.dump(report, stream, sort_keys=True, indent=2)
+    stream.write("\n")
+print(json.dumps(report, sort_keys=True))

@@ -1,0 +1,138 @@
+"""Finite source04/recorded24-check review; never invoke maintenance main."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+import re
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+E = Path('/Users/agrudin/ariadna/e46-recovery-20261228')
+OLD = B / 'external-synthetic-leaf-maintenance-proposal-03'
+NEW = B / 'external-synthetic-leaf-maintenance-proposal-04'
+OUT = Path(__file__).parent
+checks, files = [], {}
+
+
+def need(ok, label):
+    if not ok:
+        raise RuntimeError(label)
+    checks.append(label)
+
+
+def sha(path):
+    need(path.stat().st_size < 1_000_000, 'small source/proof only')
+    data = path.read_bytes()
+    files[str(path)] = len(data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def desc(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def pin(row):
+    path = Path(row['path'])
+    need(path.is_file() and not any(p.is_symlink() for p in (path, *path.parents)), 'regular saved proof')
+    need(sha(path) == row['sha256'] and path.stat().st_size == row.get('bytes', path.stat().st_size), 'exact saved source/proof bytes')
+    return path
+
+
+delivery_path = pin({'path': str(NEW / 'delivery.json'), 'sha256': '9cdf8f887ccc2b619a805d4a2843d812a9a21fd4dd1d03323fd30501b85a4b94'})
+delivery = read(delivery_path)
+for field in ('source', 'test_source', 'members', 'source03_preserved', 'inputs_pending'):
+    pin(delivery[field])
+for row in read(NEW / 'members.json'):
+    pin(row)
+need(delivery['actual_admissions'] is None and delivery['actual_results'] is None
+     and delivery['project_cleanup_executed'] is delivery['qualification_authority'] is delivery['canonical_writes'] is False, 'future real authorities remain null and source-only')
+runner = pin({'path': str(NEW / 'run-cleanup.py'), 'sha256': 'b33fb7cf25d0eadcd838875c9e43adbf2a9cf926014efaa71d46c5e3057cbd22'})
+tests_path = pin({'path': str(NEW / 'test-guards.py'), 'sha256': '0ee5437b18296c7d1deb451e36caef60c7f11bfb4c327f811644312ed47ce911'})
+pin({'path': str(OLD / 'run-cleanup.py'), 'sha256': '19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1'})
+old = {n.name: n for n in ast.parse((OLD / 'run-cleanup.py').read_text()).body if isinstance(n, ast.FunctionDef)}
+new = {n.name: n for n in ast.parse(runner.read_text()).body if isinstance(n, ast.FunctionDef)}
+need(set(old) == set(new), 'no additional executable helper or service')
+changed = [name for name in old if ast.dump(old[name]) != ast.dump(new[name])]
+need(changed == ['ownership', 'generation_scope', 'historical_witness', 'bind_existing', 'static_contract'], 'exact five source guard changes')
+unchanged = [name for name in old if name not in changed]
+need(all(name in unchanged for name in ('run', 'main', 'pin', 'parent_identity', 'append', 'utilities', 'path_value')), 'mutation/journal/CLI/no-follow path and utility implementation AST unchanged')
+# Only this pure lexical scope predicate is executed, on manufactured paths.
+namespace = {'WORK': B, 'E46': E, 'E46_PYTEST': Path('qualification-pytest-01/pytest-of-agrudin/pytest-1'),
+             'FINAL183': Path('qualification/native-entry-final183-persisted-attempt-01'),
+             'GENERATION': re.compile(r'(numerical-ci-qualification-\d{8}-\d{2}|continuous-qualification-\d{8}(-retry\d{2})?)'),
+             're': re, 'require': need}
+exec(compile(ast.Module(body=[new['generation_scope']], type_ignores=[]), '<pure-lexical-source04-scope>', 'exec'), namespace)
+scope = namespace['generation_scope']
+for root, target in ((E, E / namespace['E46_PYTEST']), (B / namespace['FINAL183'], B / namespace['FINAL183'] / 'pytest'),
+                     (B / 'continuous-qualification-20261230/model-validation-cold-01', B / 'continuous-qualification-20261230/model-validation-cold-01/basetemp')):
+    scope(root, target)
+for root, target in ((E, E / 'science-01'), (E, E / namespace['E46_PYTEST'].parent / 'pytest-2'),
+                     (E / 'qualification-pytest-01', E / namespace['E46_PYTEST']),
+                     (B / 'qualification/native-entry-other', B / 'qualification/native-entry-other/pytest'),
+                     (B / namespace['FINAL183'], B / namespace['FINAL183'] / 'elsewhere'),
+                     (B / 'arbitrary-root', B / 'arbitrary-root/pytest')):
+    try:
+        scope(root, target)
+    except RuntimeError:
+        checks.append('manufactured wrong root/pytest namespace refused')
+    else:
+        raise RuntimeError('invalid source04 root scope admitted')
+text = runner.read_text()
+for term, label in (("for root in (WORK, E46)", 'foreign ancestor cwd applies explicitly to legacy E46 as well as WORK'),
+                    ("E46 / 'science-01'", 'real E46 scientific root explicitly protected'),
+                    ("E46 / E46_PYTEST.parent / 'pytest-2'", 'original native pytest2 explicitly protected'),
+                    ("backup.is_relative_to(E46 / E46_PYTEST)", 'external E46 backup allowance limited to declared exact portable namespace'),
+                    ("known[pid]['birth'] is None", 'legacy original receipts cannot invent native births'),
+                    ("known[pid].get('require_absent') is True", 'legacy original owner exact PID absence mandatory'),
+                    ("require(current is None, 'birth unavailable: exact wrapper PID must be absent')", 'any live/reused unknown-birth PID refuses'),
+                    ("role['tested_head'] == group['frozen_head']", 'tested dirty source head remains actual snapshot alias'),
+                    ("role['source_published_head'] == group['published_source_head']", 'later published equal blob head remains separate'),
+                    ("argv[5] == role['source_published_head'] + ':' + role['relative']", 'actual published Git source capture exact argv authenticated'),
+                    ("saved['source_before'][relative] == saved['source_after'][relative] == frozen", 'final183 held development source is sealed by actual before/after'),
+                    ("result['native_dispatches'] == result['canonical_writes'] == 0", 'actual final183 original completion excludes native/write authority'),
+                    ("complete['exact_make_check_passed']", 'E46 actual legacy Make completion authenticated'),
+                    ("source.get('excluded_pack_bytes_variants_keep', [])", 'both repinned and damaged variants remain protected')):
+    need(term in text, label)
+tests = [n.name for n in ast.walk(ast.parse(tests_path.read_text())) if isinstance(n, ast.FunctionDef) and n.name.startswith('test_')]
+need(len(tests) == len(set(tests)) == 24, '24 distinct tiny actual regression cases')
+for name in ('test_actual_foreign_cwd_in_external_e46_root_refuses', 'test_explicit_external_e46_namespace_backup_boundary_and_success',
+             'test_final183_held_source_and_actual_receipt_failures_then_success',
+             'test_e46_string_snapshots_preserve_dirty_tested_vs_published_source_alias',
+             'test_actual08_and09_metadata_only_binding_shapes'):
+    need(name in tests, 'relevant real saved regression test: ' + name)
+observed_path = NEW / 'unit-observations.json'
+observed = read(observed_path)
+need(observed['success'] is True and observed['tests_run'] == 24 and observed['errors'] == observed['failures'] == 0
+     and observed['runner'] == desc(runner) and observed['test_source'] == desc(tests_path), 'actual24 result binds exact final source bytes')
+need(all(row['production_plan_used'] is False and row['qualification_authority'] is False for row in observed['observations']), 'actual tests are tiny/no production or qualification authority')
+raw_path = NEW / 'unit-run-02.process.json'
+raw = read(raw_path)
+need(raw['raw_wait_status'] == raw['returncode'] == 0 and raw['argv'] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12', '-IB', str(tests_path)], 'actual final24 raw0 and exact test CLI')
+need(sha(NEW / 'unit-run-02.stdout') == raw['stdout_sha256'] and sha(NEW / 'unit-run-02.stderr') == raw['stderr_sha256']
+     and (NEW / 'unit-run-02.stderr').stat().st_size == 0, 'original actual24 streams and empty stderr')
+need('Ran 24 tests' in (NEW / 'unit-run-02.stdout').read_text() and (NEW / 'unit-run-02.stdout').read_text().rstrip().endswith('OK'), 'actual final24 natural success summary')
+plan_shapes = []
+for suffix, digest, count in (('08', 'cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08', 3),
+                              ('09', 'c5b3937433c50d79f7a7c2fbe56b17e71cff7fe8daa8d2828b4ac4d89bcaf50e', 38)):
+    path = pin({'path': str(B / ('duplicate-synthetic-archive-leaves-preparation-' + suffix) / 'plan.json'), 'sha256': digest})
+    plan = read(path)
+    need(plan['candidate_count'] == len(plan['candidates']) == count, 'exact existing metadata-only candidate count')
+    plan_shapes.append(desc(path))
+report = {'schema': 'ariadna-external-synthetic-leaf-runner-source-review-v1', 'reviewed': True, 'passed': True, 'independent': True,
+          'scope': 'explicit04 final183/E46 portable namespace and authentic original receipt variants; no maintenance main or project API execution',
+          'source_delivery': desc(delivery_path), 'runner': desc(runner), 'tests': desc(tests_path), 'actual_unit_process': desc(raw_path), 'unit_observations': desc(observed_path),
+          'actual_tests': 24, 'actual_elapsed_s': raw['elapsed_s'], 'unchanged_original_functions': unchanged,
+          'changed_original_functions': changed, 'actual_metadata_only_plan_shapes': plan_shapes,
+          'operational_binding_requirement': 'Add the unused third E46 declared anchor descriptor to protected_keep, so all3 promised actual anchors are explicitly pinned before/after. Only two actual recovery backups are used; no ownership-scope expansion is needed.',
+          'checks_passed': len(checks), 'fresh_small_files_read': len(files), 'fresh_small_bytes_read': sum(files.values()),
+          'large_payload_reads': 0, 'qualification_authority': False, 'cleanup_executed': False,
+          'limits': ['Source-only PASS. Actual root approval, exact dependency exclusion, <=300s current protection, owner/FD/no-follow/recovery and raw operation gates remain mandatory.',
+                     'Original legacy missing native birth/raw_wait facts remain missing; E46 exit_code/complete and final183 actual raw0 schemas are authenticated truthfully.',
+                     'Old24 attempt01 incorrect used-backup count is preserved; final02 correctly distinguishes two used recovery archives from three declared preserved templates.',
+                     'No active Full08 qualification, future physical launch or scientific execution authority follows from this report.']}
+target = OUT / 'report.json'
+target.write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': desc(target), 'passed': True, 'checks': len(checks)}))

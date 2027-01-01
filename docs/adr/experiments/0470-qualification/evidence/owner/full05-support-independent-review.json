@@ -1,0 +1,134 @@
+{
+  "base_qualification": "docs/adr/experiments/0467-base-qualification.json",
+  "binder": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full05-support-preparation-01/bind-full05.py",
+    "sha256": "e6ee9f01f39d59e498455b74c1194f4af8d6676564cb65f50520381fec2f04be"
+  },
+  "canonical_retention_authorized": false,
+  "canonical_writes": 0,
+  "checks": {
+    "current_production184_unchanged": true,
+    "extra_control_flow_refused": true,
+    "final_config_positional_cli_and_explicit_confirmation": true,
+    "fresh_output_refusal_before_first_write": true,
+    "future_authority_null": true,
+    "historical_cold_parent_and_inputs_unchanged": true,
+    "new_workflow_bound": true,
+    "old_owner_and_full_gates_preserved_by_finite_AST": true,
+    "original_pins_rehashed": true,
+    "prepare-retention-config.py_finite_AST": true,
+    "recorder_nested_path_fixed": true,
+    "retain-e47.py_finite_AST": true,
+    "spec_only_full_and_commands_rebound": true,
+    "validate-full-for-retention-v3.py_finite_AST": true
+  },
+  "fresh_full_output": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05",
+  "generated_previews": {
+    "full-launch.py": {
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-full-launch-actual-04/full-launch.py",
+        "sha256": "357e66e84c5163285f85c4d648d536bb63ce85c8b4932b42621120949955df3a"
+      },
+      "sha256": "68ceb3771707fc946a1e743ed439944a9395dd34144f82e892f4600cd301be47"
+    },
+    "prepare-retention-config.py": {
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/prepare-retention-config.py",
+        "sha256": "a4f88059385f87f3c52970409e20c80485bf65262d58d56265a78f523328acbd"
+      },
+      "sha256": "17cb15d8999d1d8a37e71efc895d516cfc7f388d14c4b572b3d12ab40b5fcca7"
+    },
+    "retain-e47.py": {
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retain-e47.py",
+        "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24"
+      },
+      "sha256": "af36ebbca9e560bb873bed982ffcea9b15f07537c6cd2e9a45a205c8b03f20b0"
+    },
+    "validate-full-for-retention-v3.py": {
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/validate-full-for-retention-v3.py",
+        "sha256": "72c767a37f577eae864aad1f9e3c501bf52b9f54f0e90ebf3110a861a4f86cea"
+      },
+      "sha256": "47b1477a38117c120f59ebfe1a1df1180d91e2e7a2fd62e3f4a0fefef99a7f3b"
+    }
+  },
+  "operands": {
+    "bound_delivery": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/BOUND-DELIVERY-04.md",
+      "sha256": "90fd19031281c33c8ad7353216f719766c8d2fd7641d3c42b7122446e468d89b"
+    },
+    "component_proof": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/core-qualified-01/proof.json",
+      "sha256": "4b9e7338e695354074e66a4847dec4a8f592c24154250a9716a9b63620ffc363"
+    },
+    "controller": {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py",
+      "sha256": "960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc"
+    },
+    "data/inventory.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/inventory.json",
+      "sha256": "5d2c60dd20baa88d1aba2ccff23c7a0840dd24e71e033247ed05f59eee8c56a6"
+    },
+    "data/runtime-comparison.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/runtime-comparison.json",
+      "sha256": "58fba4867a4a441d7c2f8a10e4258c528304f4190dbbd176e4a124069a4953a9"
+    },
+    "data/source-api-review.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-pre-full-actual-01/source-review-01/data/source-api-review.json",
+      "sha256": "1173d6d6bb58ded139966984c5adf96c21015b72714e2e5b5a17130668fe6c52"
+    },
+    "evidence": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-repository-owner-01/diagnostic-evidence-04.json",
+      "sha256": "e1ca04d97bba39eb08f8675035b6b87f6f1708946ffde925aa10b6db06321be6"
+    },
+    "expected-sources.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/expected-sources.json",
+      "sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+    },
+    "materialization.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/materialization.json",
+      "sha256": "8c253c342e2064311127f442139aeb7237d9bffec67b8d00c82ff8fb6d7d5c20"
+    },
+    "native_binary": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "sha256": "fbb19d42f8abf6fa01351661a7fc96cfd1b3e7e1c14a43d322a68d847f648326"
+    },
+    "prepare-retention-config.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/prepare-retention-config.py",
+      "sha256": "a4f88059385f87f3c52970409e20c80485bf65262d58d56265a78f523328acbd"
+    },
+    "retain-e47.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retain-e47.py",
+      "sha256": "f26a8eebc55970af302a2fa00912e9ca4be3f310ca27e2bcbeeb63e634f9ee24"
+    },
+    "retention-spec.example.json": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/retention-spec.example.json",
+      "sha256": "30cb87bc04b2be886d543499e2d863ebbf32f6982af86919c69217495dffe746"
+    },
+    "validate-full-for-retention-v3.py": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-successor-preparation-01/bound-selected-184-04/validate-full-for-retention-v3.py",
+      "sha256": "72c767a37f577eae864aad1f9e3c501bf52b9f54f0e90ebf3110a861a4f86cea"
+    }
+  },
+  "owner_or_project_imports": 0,
+  "passed": true,
+  "pending": [
+    "actual requester/binder execution",
+    "fresh preflight/freeze/full terminal",
+    "fresh same-generation fixed/dynamic fixtures",
+    "actual cleanup/root frozen verdict/final config/retainer",
+    "derived actual-current-parent Q",
+    "publication/exact-head seven-job CI/scientific preflight"
+  ],
+  "physical_execution_authorized": false,
+  "physical_or_native_dispatches": 0,
+  "provenance": "Historical0465 frozen-proposal seed/scoped cold parent are authenticated unchanged; future current-parent all7 Q must be genuinely derived separately from successful Full05 base, never carried from old Q.",
+  "retained_output": "docs/adr/experiments/0467-qualification",
+  "reviewed": true,
+  "schema": "ariadna-full05-support-independent-static-review-v1",
+  "scope": "Held external binder source and finite generated-source preview only; not execution/admission of any full run or Q.",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "workflow_sha256": "4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae"
+}

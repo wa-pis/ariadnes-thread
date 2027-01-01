@@ -1,0 +1,445 @@
+{
+  "actual_admission": {
+    "bytes": 4722,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/admission.json",
+    "sha256": "b37906ef9d71fdd4e6555c812cb4a52f9585aa7f539dfc5581b3e7df906e8c07"
+  },
+  "actual_execution": {
+    "bytes": 790,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-command-01.process.json",
+    "sha256": "ae3fb64d8b66e0d9e8277e4de17e427bef1603e04b10cce26ea1d49b85aec611"
+  },
+  "actual_net_available_change_bytes": 13759868928,
+  "actual_result": {
+    "bytes": 17567,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/result.json",
+    "sha256": "b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b"
+  },
+  "all26_original_root_inodes_retained_empty_now": [
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119115089,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930686423135,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej0/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119115610,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930732581397,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej1/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119115907,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930765269350,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej2/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119116195,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930796988963,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej3/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119116493,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930841975217,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej4/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119116770,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930877708109,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej5/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119117048,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930936873386,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej6/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119117343,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796930977853151,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej7/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119117635,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931029108785,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej8/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119117951,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931067553448,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej9/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119118282,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931120493553,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej10/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119118604,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931161603986,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej11/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 119118865,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931236819757,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej12/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126977088,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931286046376,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej0/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126977334,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931372181271,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej1/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126977581,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931415905557,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej2/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126977826,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931460108597,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej3/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126978072,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931547282291,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej4/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126978317,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931590544157,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej5/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126978563,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931686841378,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej6/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126978810,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931734805987,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej7/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126979056,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931803960880,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej8/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126979302,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931856169480,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej9/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126979547,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931896161029,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej10/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126979792,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796931973325149,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej11/repo"
+    },
+    {
+      "empty": true,
+      "metadata": {
+        "allocated_bytes_st_blocks": 0,
+        "bytes": 64,
+        "device": 16777232,
+        "flags": 0,
+        "inode": 126980038,
+        "kind": "directory",
+        "mode": 493,
+        "mtime_ns": 1798796932020404502,
+        "nlink": 2
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_preflight_rej12/repo"
+    }
+  ],
+  "available_after_kib": 44531152,
+  "available_before_kib": 31093780,
+  "candidate_count": 26,
+  "candidate_files_before": 5200,
+  "capacity_causality_limit": "Actual df increased; concurrent APFS/host activity prevents attributing every byte solely to this cleanup.",
+  "checks": 56989,
+  "journal": {
+    "bytes": 4965522,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-actual-01/operations.jsonl",
+    "sha256": "a753f47863aa1b4df5bee4abf3e7ada698bce49a300ad76a673671e66f293152"
+  },
+  "large_template_or_archive_bytes_rehashed_by_this_review": false,
+  "original_templates_full_byte_checks_basis": "Actual executor before mutation and after cleanup full-inventory checks succeeded in natural raw0 execution; current template metadata remain exact.",
+  "overlays": {
+    "bytes": 1375128,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-recovery-overlays-02.zip",
+    "sha256": "67b96249f0548e5990ec5ceb7cdc818cb74350bc3cd806a4c82e25d821c6bfd0"
+  },
+  "passed": true,
+  "plan": {
+    "bytes": 3428533,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-audit-20270101-project-01/cold-preflight-exact-cleanup-plan-02.json",
+    "sha256": "86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a"
+  },
+  "recovery_overlay_members_decompressed_rehashed": 40,
+  "removed_payload_objects": 6136,
+  "review_scope": "Independent of root execution; reviewer authored executor source, expressly disclosed. Saved raw/journal/full-recovery proof plus current small metadata and empty-directory checks; no repeated large payload hash.",
+  "schema": "ariadna-actual-closed-artificial-consumer-cleanup-review-v1",
+  "science_native_claim_or_canonical_actions_by_review": false,
+  "source": {
+    "bytes": 21890,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-executor-preparation-01/cleanup.py",
+    "sha256": "5d7a51057fa33ff479f3f55d2808e362593dffc74c534c8a6a47e89bb2d7565a"
+  },
+  "template_metadata_entries_checked": 474
+}

@@ -1,0 +1,84 @@
+"""Read-only exact13 old CI756 synthetic archive duplicate proof; no cleanup."""
+import hashlib
+import importlib.util
+import json
+import os
+import time
+from pathlib import Path
+
+B=Path('/Users/agrudin/ariadna/e47-implementation-20261229');R=Path('/Users/agrudin/dev/my/ariadna');OUT=Path(__file__).parent
+ROOT=B/'ci756-runtime-fixture-repair-01'
+HELPER=B/'duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py';HELPER_SHA='9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6'
+CASES={'mac-legacy-neighbors-01':('test_authority_refusal_precede0/repo','test_preflight_applies_dispatc0/repo'),'mac-green-01':('e47-native-entry0/repo','test_actual_cold_persisted_cov0/repo','test_actual_cold_persisted_cov1/repo','test_fully_rehashed_wrong_runt0/wrong-runtime-repo','test_persisted_recursive_store0/repo','test_persisted_recursive_store1/repo'),'mac-v3-multimodule-01':('e47-native-entry0/repo','e47-native-entry1/repo','test_fully_rehashed_wrong_runt0/wrong-runtime-repo','test_persisted_recursive_store0/repo','test_persisted_recursive_store1/repo')}
+
+
+def require(value,message):
+    if not value:raise RuntimeError(message)
+
+
+def sha(path):
+    value=hashlib.sha256()
+    with path.open('rb') as stream:
+        while block:=stream.read(4*1024*1024):value.update(block)
+    return value.hexdigest()
+
+
+def read(path):return json.loads(path.read_bytes())
+
+
+def put(path,value):
+    with path.open('x') as stream:json.dump(value,stream,sort_keys=True,indent=2);stream.write('\n')
+
+
+def main():
+    require(sha(HELPER)==HELPER_SHA,'read-only verifier changed')
+    spec=importlib.util.spec_from_file_location('readonly_archive_leaf',HELPER);h=importlib.util.module_from_spec(spec);spec.loader.exec_module(h);h.OUT=OUT
+    wrapper=ROOT/'run-focused.py';text=wrapper.read_text()
+    require("'tudatpy', 'spiceypy'" in text and 'manufactured_only' in text and 'native_imports' in text,'original wrapper is not native-blocking manufactured test runner')
+    protected=[R/'docs/adr/experiments/0465-qualification.json',R/'docs/adr/experiments/0467-base-qualification.json',R/'docs/adr/experiments/0467-qualification.json',B/'numerical-ci-qualification-20270101-08/intent.json']
+    protected_pins=[h.descriptor(p) for p in protected]
+    paths=[ROOT/'runs'/run/'pytest'/case/'controls.tar.gz' for run,cases in CASES.items() for case in cases]
+    require(len(paths)==13 and len(set(paths))==13,'wrong exact13 namespace')
+    owners_before=h.owner_check('ownership-before',[dict(path=str(p),device=p.lstat().st_dev,inode=p.lstat().st_ino) for p in paths])
+    ps_before,ps_before_receipt=h.raw('ci756-wrapper-pids-before',['/bin/ps','-p','20098,9508,94018','-o','pid=,lstart=,comm='],(1,));require(ps_before=='','original wrapper PID exists or was reused; inspect before proceeding')
+    groups=[];candidates=[];source_roles=[h.descriptor(wrapper)];raw_receipts=[]
+    for run,cases in CASES.items():
+        root=ROOT/'runs'/run;receipt=ROOT/(run+'.process.json');record=read(receipt)
+        require(record['returncode']==0 and record['raw_wait_status']==0 and record['stderr_sha256']==hashlib.sha256(b'').hexdigest(),'original test wrapper did not complete successfully')
+        require(sha(ROOT/(run+'.stdout'))==record['stdout_sha256'] and sha(ROOT/(run+'.stderr'))==record['stderr_sha256'],'original raw streams changed')
+        last=json.loads((ROOT/(run+'.stdout')).read_text().splitlines()[-1])
+        require(last['manufactured_only'] is True and last['native_imports']==[] and last['pytest_returncode']==0,'original native-blocked manufactured completion absent')
+        source=ROOT/('candidate-v3' if run=='mac-v3-multimodule-01' else 'candidate')
+        require(last['project_source']==str(source) and str(root) in record['argv'] and str(source) in record['argv'],'original command/source/output scope mismatch')
+        for name in ('tests/test_native_ignition_entry.py','tests/test_e47_native_entry.py','tests/test_e47_validation_entry.py'):
+            p=source/name;require(p.is_file(),'actual old candidate source absent');source_roles.append(h.descriptor(p))
+        temporary=root/'pytest';anchor_path=temporary/'ignition-qualified-template0/repo/controls.tar.gz';anchor=h.checked_file(anchor_path)
+        q=read(anchor_path.parent/'qualification.json');parts=q['controlled_evidence']['parts']
+        require(parts==[{'path':'controls.tar.gz','bytes':anchor['bytes'],'sha256':anchor['sha256']}],'actual archive anchor differs from saved qualification')
+        raw_keep=[receipt,ROOT/(run+'.stdout'),ROOT/(run+'.stderr'),root/'junit.xml',wrapper,anchor_path.parent/'qualification.json',anchor_path.parent/'fixture.json']
+        raw_receipts.append(h.descriptor(receipt))
+        groups.append({'generation':str(root.relative_to(B)),'generation_root':str(root),'anchor_name':'ignition-qualified-template0','anchor_keep':anchor,'lifecycle_and_template_metadata_keep':[h.descriptor(p) for p in raw_keep],'status':'completed isolated manufactured pytest wrapper raw0; native_imports[]; no native scientific propagation','no_scientific_qualification_authority_claimed':True,'original_wrapper_pid':record['pid'],'original_wrapper_raw':h.descriptor(receipt)})
+        for case in cases:
+            repo=temporary/case;path=repo/'controls.tar.gz';q=read(repo/'qualification.json')
+            require(q['controlled_evidence']['parts']==parts,'candidate archive descriptor differs')
+            item=h.checked_file(path);require(item['bytes']==558594219 and item['sha256']==anchor['sha256'],'archive is not byte-identical to retained actual template')
+            require((item['device'],item['inode'])!=(anchor['device'],anchor['inode']),'archive shares retained anchor inode')
+            s=repo.lstat();require(s.st_uid==os.geteuid() and repo.is_dir() and not repo.is_symlink(),'foreign or symlink repo')
+            neighbors=[repo/n for n in ('fixture.json','qualification.json','committed-qualification.json')]
+            for name in ('cold.py','cold_ignition.py','cold-e47.py','run/process.json','run/request.json'):
+                p=repo.parent/name
+                if p.is_file():neighbors.append(p)
+            candidates.append({'path':str(path),'generation':str(root.relative_to(B)),'case_relative_repo':case,'file':item,'parent':{'path':str(repo),'device':s.st_dev,'inode':s.st_ino,'mode':s.st_mode&0o7777,'uid':s.st_uid},'restore_from':str(anchor_path),'neighbors_keep':[h.descriptor(p) for p in neighbors],'classification':'D/F: duplicate input archive in old native-import-blocked manufactured CI756 fixture test; original JUnit/raw and all simulated run/failure records are preserved'})
+            print(json.dumps({'verified':str(path),'sha256':item['sha256']}),flush=True)
+    owners_after=h.owner_check('ownership-after',[c['file'] for c in candidates])
+    ps_after,ps_after_receipt=h.raw('ci756-wrapper-pids-after',['/bin/ps','-p','20098,9508,94018','-o','pid=,lstart=,comm='],(1,));require(ps_after=='','original wrapper PID exists or was reused')
+    for item in [g['anchor_keep'] for g in groups]+[c['file'] for c in candidates]:
+        s=Path(item['path']).lstat();require((s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_mode&0o7777,s.st_uid,s.st_gid)==tuple(item[k] for k in ('device','inode','bytes','mtime_ns','mode','uid','gid')),'archive changed during verification')
+    for p,pin in zip(protected,protected_pins):
+        require(h.descriptor(p)==pin,'protected Q/intent changed')
+        require(all(c['path'] not in p.read_text() for c in candidates),'protected Q directly references candidate')
+    plan={'schema':'ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1','prepared_time_ns':time.time_ns(),'source':h.descriptor(wrapper),'source_roles':source_roles,'preparer':h.descriptor(Path(__file__)),'read_only_shared_verifier':h.descriptor(HELPER),'groups':groups,'candidates':candidates,'candidate_count':13,'logical_bytes':sum(c['file']['bytes'] for c in candidates),'st_blocks_bytes_not_reclaim_guarantee':sum(c['file']['allocated_bytes_st_blocks'] for c in candidates),'ownership_before':owners_before,'ownership_after':owners_after,'original_wrapper_pids_absence_before':ps_before_receipt,'original_wrapper_pids_absence_after':ps_after_receipt,'original_closed_wrapper_receipts':raw_receipts,'protected_q_and_intent':protected_pins,'excluded_pack_bytes_variants_keep':[],'cleanup_performed':False,'root_action_required':True,'transitive_dependency_review_required_before_unlink':True,'restore_recipe':'Copy the run-specific actual matching preserved module archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. No neighboring source/raw/JUnit/simulated run is selected.','preserve':['all three actual archive anchors','all source candidate/baseline/versions/provenance and original CI756 raw/JUnit','all neighboring simulated runs/failures/claims','all scientific ancestors/Q/claims and Full04/06 qualified native fixtures','all canonical/support/active Full08 paths'],'root_preconditions':['exact leaf dependency exclusion bound to this plan','fresh actual native-host FD/cwd and original3 wrapper-PID absence or authenticated reused-birth proof','rehash actual retained anchors and candidate files before unlink','owned nofollow parent/file identity and metadata guards','leaf-only unlink; no tree deletion; measure actual df before and after'],'limits':['Original mac wrapper raw records have PID and actual wait0 but no exact native birth fields; no birth identity is invented. Current PID absence is separately recorded.','Retained candidate source files and explicit source-root argv/printed completion are pinned; no unsupported claim of a separate whole-tree source before/after seal for these focused runs.']}
+    put(OUT/'plan.json',plan);print(json.dumps({'plan':h.descriptor(OUT/'plan.json'),'candidate_count':13,'logical_bytes':plan['logical_bytes'],'cleanup_performed':False}),flush=True)
+
+
+if __name__=='__main__':main()

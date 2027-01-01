@@ -1,0 +1,68 @@
+from pathlib import Path
+import datetime,hashlib,json,os,stat,subprocess,time
+W=Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+O=W/'full09-dsstore-targeted-writer-observation-01'
+META=W/'full09-added-metadata-quarantine-02/backups-and-metadata.json'
+EXPECTED='895d152d2d4b1a928c46ed7db74d8a1ac27fa1129b6d65b16c3d1b7f8eb934f9'
+ROOT=Path('/Users/agrudin/ariadna/e47-science-20261230')
+def descriptor(p):
+ b=p.read_bytes();return {'path':str(p),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+def stamp():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def snapshot(paths):
+ rows=[]
+ for p in paths:
+  row={'path':str(p),'observed_utc':stamp()}
+  try:
+   s=p.lstat();row.update({'exists':True,'dev':s.st_dev,'ino':s.st_ino,'mode':s.st_mode,'size':s.st_size,'mtime_ns':s.st_mtime_ns,'ctime_ns':s.st_ctime_ns,'birthtime_s':getattr(s,'st_birthtime',None)})
+  except FileNotFoundError:row['exists']=False
+  rows.append(row)
+ return rows
+
+def run_native(argv,label):
+ out=O/(label+'.stdout');err=O/(label+'.stderr');started=stamp();t=time.monotonic()
+ with out.open('xb') as so,err.open('xb') as se:
+  p=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=so,stderr=se,cwd=str(O),close_fds=True)
+  _,status,usage=os.wait4(p.pid,0);p.returncode=os.waitstatus_to_exitcode(status)
+ record={'argv':argv,'started_utc':started,'ended_utc':stamp(),'pid':p.pid,'raw_wait_status':status,'returncode':p.returncode,'elapsed_s':time.monotonic()-t,'cpu_s':usage.ru_utime+usage.ru_stime,'stdout':descriptor(out),'stderr':descriptor(err)}
+ (O/(label+'.process.json')).write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')
+ return record,out.read_text(errors='replace')
+
+assert descriptor(META)['sha256']==EXPECTED
+meta=json.loads(META.read_text());paths=[Path(x['source']) for x in meta['files']]
+assert len(paths)==12 and len(set(paths))==12
+for p in paths:
+ assert p.name=='.DS_Store' and p.is_relative_to(ROOT)
+ assert p.relative_to(ROOT).parts[0] in ('first-01','scoped-01','pareto-01')
+parents=list(dict.fromkeys(p.parent for p in paths))
+for p in parents:
+ s=p.lstat();assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)
+before=snapshot(paths)
+(O/'targets.json').write_text(json.dumps({'metadata':descriptor(META),'known_dsstore_paths':[str(p) for p in paths],'parent_directories':[str(p) for p in parents],'before':before},indent=2,sort_keys=True)+'\n')
+records=[];handles=[];all_pids=set();window_start=time.monotonic();window_started=stamp()
+for i in range(6):
+ # Missing known leaves stay in the metadata record. lsof is restricted to their
+ # extant siblings and exact parent directory inodes, never a recursive +D scan.
+ current=snapshot(paths)
+ leaves=[r['path'] for r in current if r['exists'] and stat.S_ISREG(r['mode'])]
+ argv=['/usr/sbin/lsof','-nP','+c','0','-Fpcuftn','--',*leaves,*[str(p) for p in parents]]
+ record,text=run_native(argv,'lsof-%02d'%(i+1));record['candidate_lstat']=current;records.append(record)
+ process={};fd={}
+ for line in text.splitlines():
+  if not line:continue
+  tag,value=line[0],line[1:]
+  if tag=='p':process={'pid':int(value)};fd={};all_pids.add(int(value))
+  elif tag=='c':process['command']=value
+  elif tag=='u':process['uid']=value
+  elif tag=='f':fd={'fd':value}
+  elif tag=='t':fd['type']=value
+  elif tag=='n':handles.append({'sample':i+1,'sample_utc':record['started_utc'],**process,**fd,'name':value})
+ if i<5 and time.monotonic()-window_start<14:time.sleep(1)
+ else:break
+window_elapsed=time.monotonic()-window_start
+ps_records=[]
+if all_pids:
+ r,text=run_native(['/bin/ps','-p',','.join(str(p) for p in sorted(all_pids)),'-o','pid=,ppid=,comm=,args='],'matching-pids-ps-01');ps_records.append(r)
+after=snapshot(paths)
+report={'schema':'ariadna-exact-dsstore-writer-observation-v1','source':descriptor(Path(__file__)),'metadata':descriptor(META),'window_started_utc':window_started,'window_elapsed_s':window_elapsed,'samples':len(records),'lsof_records':records,'handles':handles,'matching_pid_ps_records':ps_records,'before':before,'after':after,'scope':'Only the 12 known .DS_Store leaves and their exact parent directories under three E47 scientific roots; no recursive walk, payload reads, global FD dump or process control.','native_executable_identity_limit':'lsof command field is recorded; matching PIDs only receive ps comm/args projection. Directory handles alone do not prove a cache writer.','concrete_writer_proved':False,'writer_visibility':'Report any captured matching file FD/access; absence over this short observation does not identify or exclude a writer.','scientific_or_canonical_writes':False,'index_writes':False,'process_control_or_os_settings':False,'new_qualification_authority':False}
+(O/'report.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'samples':len(records),'window_elapsed_s':window_elapsed,'lsof_returncodes':[r['returncode'] for r in records],'matching_handles':handles,'before_present':sum(r['exists'] for r in before),'after_present':sum(r['exists'] for r in after),'report':descriptor(O/'report.json')},indent=2))

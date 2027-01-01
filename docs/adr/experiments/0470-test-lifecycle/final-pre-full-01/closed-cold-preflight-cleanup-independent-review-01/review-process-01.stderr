@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/closed-cold-preflight-cleanup-independent-review-01/review.py", line 113, in <module>
+    for name in os.listxattr(path)}
+                ^^^^^^^^^^^^
+AttributeError: module 'os' has no attribute 'listxattr'

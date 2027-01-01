@@ -1,0 +1,166 @@
+"""Saved-receipt and current-metadata review, no cleanup or large payload rehash."""
+import argparse
+import hashlib
+import json
+import os
+import stat
+import zipfile
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = Path(__file__).parent
+AUDIT = B / 'disk-audit-20270101-project-01'
+ACTUAL = B / 'closed-cold-preflight-cleanup-actual-01'
+PLAN_SHA = '86820136660e60be799e429c80fa3b576e1eb2fad6638bde04cf217edcb6d82a'
+OVERLAY_SHA = '67b96249f0548e5990ec5ceb7cdc818cb74350bc3cd806a4c82e25d821c6bfd0'
+RESULT_SHA = 'b59ff8ac2019e227f74f9a5e5651051be026f685f80e02c2f01491223045406b'
+EXECUTOR = B / 'closed-cold-preflight-cleanup-executor-preparation-01/cleanup.py'
+EXECUTOR_SHA = '5d7a51057fa33ff479f3f55d2808e362593dffc74c534c8a6a47e89bb2d7565a'
+CHECKS = 0
+
+
+def check(condition, message):
+    global CHECKS
+    CHECKS += 1
+    if not condition:
+        raise RuntimeError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def descriptor(path):
+    return {'path': str(path), 'bytes': path.stat().st_size, 'sha256': sha(path)}
+
+
+def load(path, expected=None):
+    check(path.is_file() and not path.is_symlink(), f'nonregular {path}')
+    if expected:
+        check(sha(path) == expected, f'pin mismatch {path}')
+    return json.loads(path.read_bytes())
+
+
+def meta(path):
+    s = path.lstat()
+    check(not stat.S_ISLNK(s.st_mode), f'symlink {path}')
+    check(s.st_uid == os.geteuid(), f'foreign owner {path}')
+    return {'device': s.st_dev, 'inode': s.st_ino, 'mode': stat.S_IMODE(s.st_mode),
+            'mtime_ns': s.st_mtime_ns, 'bytes': s.st_size, 'nlink': s.st_nlink,
+            'flags': s.st_flags, 'allocated_bytes_st_blocks': s.st_blocks * 512,
+            'kind': 'file' if stat.S_ISREG(s.st_mode) else 'directory' if stat.S_ISDIR(s.st_mode) else 'REFUSE'}
+
+
+def raw(prefix, expected_code):
+    p = load(prefix.with_suffix('.process.json'))
+    check(p['returncode'] == expected_code, f'wrong raw code {prefix}')
+    check(p['raw_wait_status'] == expected_code << 8, f'wrong raw wait {prefix}')
+    check(prefix.with_suffix('.stderr').read_bytes() == b'', f'stderr {prefix}')
+    for suffix in ('stdout', 'stderr'):
+        check(sha(prefix.with_suffix('.' + suffix)) == p[suffix + '_sha256'], f'raw stream hash {prefix}')
+    return p
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--execution-prefix', type=Path, required=True)
+    args = parser.parse_args()
+    plan_path = AUDIT / 'cold-preflight-exact-cleanup-plan-02.json'
+    overlay_path = AUDIT / 'cold-preflight-exact-recovery-overlays-02.zip'
+    plan = load(plan_path, PLAN_SHA)
+    result = load(ACTUAL / 'result.json', RESULT_SHA)
+    check(sha(EXECUTOR) == EXECUTOR_SHA, 'executor source changed')
+    execution = raw(args.execution_prefix, 0)
+    check(execution['argv'] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12', '-IB', str(EXECUTOR), '--output', str(ACTUAL), '--execute'], 'wrong actual executor argv')
+    check(result['success'] is True and result['cleanup_performed'] is True and result['execute_requested'] is True, 'not actual successful cleanup')
+    check(result['all26_empty_root_directories_retained'] is True, 'not all26 roots retained')
+    check(result['plan']['sha256'] == PLAN_SHA and result['overlays']['sha256'] == OVERLAY_SHA, 'wrong actual operands')
+    check(sha(overlay_path) == OVERLAY_SHA, 'recovery overlay changed')
+    expected_members = {m['member']: m for m in plan['overlay_members']}
+    with zipfile.ZipFile(overlay_path) as z:
+        check(set(z.namelist()) == set(expected_members) and len(z.infolist()) == len(expected_members), 'overlay namespace')
+        for name, saved in expected_members.items():
+            value = z.read(name)
+            check(len(value) == saved['bytes'] and hashlib.sha256(value).hexdigest() == saved['sha256'], 'decompressed overlay byte mismatch')
+    admission = load(ACTUAL / 'admission.json')
+    check(admission['all_before_mutation_guards_passed'] is True and admission['execute_requested'] is True, 'admission guard')
+    check(admission['plan']['sha256'] == PLAN_SHA and admission['overlays']['sha256'] == OVERLAY_SHA, 'admission operand')
+    proof = admission['restore_proof']
+    check(proof['templates_fully_verified'] == 2 and proof['consumers_fully_verified'] == 26 and proof['candidate_files'] == 5200, 'full actual recovery proof counts')
+    check(proof['exact_namespace_and_all_bytes_restorable'] is True and proof['all_modes_mtimes_xattrs_recorded'] is True, 'recovery proof flags')
+    for label in ('before', 'admission', 'after'):
+        raw(ACTUAL / (label + '-lsof'), 0)
+        raw(ACTUAL / (label + '-known-pids'), 1)
+        check((ACTUAL / (label + '-known-pids.stdout')).read_bytes() == b'', 'old PID present')
+    for label in ('df-before', 'df-after'):
+        raw(ACTUAL / label, 0)
+    rows = [json.loads(line) for line in (ACTUAL / 'operations.jsonl').read_text().splitlines()]
+    check(sha(ACTUAL / 'operations.jsonl') == result['journal']['sha256'], 'journal pin')
+    check(not any(r['phase'] == 'failure' for r in rows), 'journal failure')
+    expected_paths = [c['path'] for c in plan['candidates']]
+    check([r['candidate'] for r in rows if r['phase'] == 'root_begin'] == expected_paths, 'root begin order')
+    check([r['candidate'] for r in rows if r['phase'] == 'root_complete'] == expected_paths, 'root completion order')
+    check([r['candidate'] for r in result['completed_roots']] == expected_paths, 'result root order')
+    before_objects = {}; removed_objects = {}
+    for row in rows:
+        check(row['candidate'] in expected_paths, 'journal outside exact26')
+        if row['phase'] in ('before_remove', 'removed'):
+            c = plan['candidates'][expected_paths.index(row['candidate'])]
+            rel = row['relative']
+            check(rel in c['inventory'] and rel != '.', 'journal foreign relative path')
+            key = row['candidate'], rel
+            table = before_objects if row['phase'] == 'before_remove' else removed_objects
+            check(key not in table, 'duplicate removal receipt')
+            table[key] = row
+            expected = c['inventory'][rel]
+            if row['phase'] == 'before_remove':
+                check(row['expected'] == {k: v for k, v in expected.items() if k not in ('sha256', 'xattrs_base64')}, 'removed inode/metadata mismatch')
+            else:
+                check(key in before_objects, 'removal missing admission')
+                check(row['kind'] == expected['kind'] and row['bytes'] == expected['bytes'], 'removal kind/size mismatch')
+    expected_objects = {(c['path'], rel) for c in plan['candidates'] for rel in c['inventory'] if rel != '.'}
+    check(set(before_objects) == set(removed_objects) == expected_objects, 'exact payload removal namespace')
+    empty_checks = []
+    for c, saved in zip(plan['candidates'], result['completed_roots']):
+        p = Path(c['path'])
+        current = meta(p)
+        check(current == saved['root_after'], 'empty root changed since actual cleanup')
+        check((current['device'], current['inode']) == (c['root_identity']['device'], c['root_identity']['inode']), 'root inode not preserved')
+        check(current['kind'] == 'directory' and list(p.iterdir()) == [], 'root not empty')
+        check(sha(Path(c['parent_wrapper_keep']['path'])) == c['parent_wrapper_keep']['sha256'], 'parent wrapper changed')
+        empty_checks.append({'path': str(p), 'metadata': current, 'empty': True})
+    template_metadata_files = 0
+    for group in plan['groups']:
+        anchor = Path(group['anchor_keep'])
+        for rel, expected in group['anchor_inventory'].items():
+            check(meta(anchor / rel) == {k: v for k, v in expected.items() if k not in ('sha256', 'xattrs_base64')}, 'recovery anchor metadata changed')
+            template_metadata_files += 1
+        for item in group['lifecycle_keep']:
+            check(sha(Path(item['path'])) == item['sha256'], 'protected full receipt changed')
+    for item in [plan['source'], *plan['protected_q_intent_no_candidate_reference']]:
+        check(sha(Path(item['path'])) == item['sha256'], 'protected source/Q/intent changed')
+    before_available = int((ACTUAL / 'df-before.stdout').read_text().splitlines()[1].split()[3])
+    after_available = int((ACTUAL / 'df-after.stdout').read_text().splitlines()[1].split()[3])
+    delta = (after_available - before_available) * 1024
+    check(delta == result['actual_net_available_change_bytes'] and before_available == result['available_before_kib'] and after_available == result['available_after_kib'], 'actual capacity arithmetic')
+    report = {'schema': 'ariadna-actual-closed-artificial-consumer-cleanup-review-v1', 'passed': True,
+              'review_scope': 'Independent of root execution; reviewer authored executor source, expressly disclosed. Saved raw/journal/full-recovery proof plus current small metadata and empty-directory checks; no repeated large payload hash.',
+              'checks': CHECKS, 'source': descriptor(EXECUTOR), 'plan': descriptor(plan_path), 'overlays': descriptor(overlay_path),
+              'actual_result': descriptor(ACTUAL / 'result.json'), 'actual_admission': descriptor(ACTUAL / 'admission.json'),
+              'actual_execution': descriptor(args.execution_prefix.with_suffix('.process.json')), 'journal': descriptor(ACTUAL / 'operations.jsonl'),
+              'candidate_count': 26, 'removed_payload_objects': len(expected_objects), 'candidate_files_before': 5200,
+              'all26_original_root_inodes_retained_empty_now': empty_checks, 'template_metadata_entries_checked': template_metadata_files,
+              'recovery_overlay_members_decompressed_rehashed': len(expected_members), 'large_template_or_archive_bytes_rehashed_by_this_review': False,
+              'original_templates_full_byte_checks_basis': 'Actual executor before mutation and after cleanup full-inventory checks succeeded in natural raw0 execution; current template metadata remain exact.',
+              'available_before_kib': before_available, 'available_after_kib': after_available,
+              'actual_net_available_change_bytes': delta,
+              'capacity_causality_limit': 'Actual df increased; concurrent APFS/host activity prevents attributing every byte solely to this cleanup.',
+              'science_native_claim_or_canonical_actions_by_review': False}
+    with (OUT / 'report.json').open('x') as f:
+        json.dump(report, f, indent=2, sort_keys=True)
+        f.write('\n')
+    print(json.dumps({'report': descriptor(OUT / 'report.json'), 'checks': CHECKS, 'actual_net_available_change_bytes': delta, 'current_empty_roots': 26, 'large_payload_rehash': False}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

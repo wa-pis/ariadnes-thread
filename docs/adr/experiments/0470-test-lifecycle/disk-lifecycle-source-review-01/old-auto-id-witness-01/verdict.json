@@ -1,0 +1,50 @@
+{
+  "active_source_unchanged_sha256": "32b3780961103fbd5a309fb37125fcc0fdbd57c6487f267c6406abb40dedd7c4",
+  "canonical_writes": false,
+  "elapsed_s": 0.5505008750187699,
+  "inner_calls": "Two collect-only subprocesses on the actual original fallback target; four cases each.",
+  "inventories": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/pytest-temp/test_fallback_collection_ids_a0/inventory-45-78.json",
+      "sha256": "488c25fda9584f32d2bd74146656fa0d7227d57b06e286b54610b230a6057107",
+      "value": {
+        "codes": [
+          18,
+          45,
+          78,
+          22
+        ],
+        "nodeids": [
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[45]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[78]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[22]"
+        ]
+      }
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-auto-id-witness-01/pytest-temp/test_fallback_collection_ids_a0/inventory-95-38.json",
+      "sha256": "d83aac7f6cf4ad5b6e8fe32ebd147b0992dff5cd8c9043251cd679dc5f6b5cf6",
+      "value": {
+        "codes": [
+          18,
+          95,
+          38,
+          22
+        ],
+        "nodeids": [
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[18]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[95]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[38]",
+          "::test_archive_clone_fallback_uses_ordinary_independent_copy[22]"
+        ]
+      }
+    }
+  ],
+  "old_26_tests_executed": false,
+  "ordered_node_id_difference_count": 2,
+  "returncode": 1,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "da03dd12e274c338831fbdac59e5493f9d34bc23c923b43bbaf4293fcda04e6e",
+  "verdict": "Expected old-auto-ID failure reproduced by executing only the new actual-target regression."
+}

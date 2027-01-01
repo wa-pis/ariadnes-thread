@@ -1,0 +1,18 @@
+2027-01-01 21:51:15 +0400 
+Assertion status system-wide:
+   BackgroundTask                 0
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             1
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     0
+   NetworkClientActive            0
+Listed by owning process:
+   pid 76275(caffeinate): [0x00039dfb00079d9b] 03:23:55 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 76274)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 481(mds_stores): [0x0003cda6000ba2ae] 00:00:32 BackgroundTask named: "com.apple.metadata.mds_stores.power"  
+No kernel assertions.

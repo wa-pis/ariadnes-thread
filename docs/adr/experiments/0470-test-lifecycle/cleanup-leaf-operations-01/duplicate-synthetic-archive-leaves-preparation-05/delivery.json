@@ -1,0 +1,76 @@
+{
+  "actual_raw_proof": {
+    "bytes": 663,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/prepare-01.process.json",
+    "sha256": "989cc48aee02b24de18e9cae06a639010f68419717ba5d7a2b846e66656dd188"
+  },
+  "candidate_count": 32,
+  "cleanup_performed_by_this_agent": false,
+  "dependency_exclusion": {
+    "bytes": 12180,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-05/exact32-leaf-dependency-exclusion.json",
+    "sha256": "77a7e2f18488cddf4be5e99ebdf1ec97552c3cd4c07e1f8a0a0f85047533253a"
+  },
+  "historical_source_captures": [
+    {
+      "bytes": 652,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.process.json",
+      "sha256": "6282c643be6d6b07c2348fe138cf4e1386fb96d5e13782754950679de2423a6f"
+    },
+    {
+      "bytes": 24175,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.stdout",
+      "sha256": "6c75a2fe591750daa30536aff12fd417dd0f9af10e530e39ce0e20dcfa4e3b48"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-1-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 635,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.process.json",
+      "sha256": "0f4115ce1e74c7caea025c2904df0c7836bb87050f1c21eeeeb41d17272baee0"
+    },
+    {
+      "bytes": 24802,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.stdout",
+      "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-2-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 651,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.process.json",
+      "sha256": "5344fc7c0f645fe2c3a1fc69c5cef18a143c3902a4f3ec645a3308bfa5bc7c36"
+    },
+    {
+      "bytes": 25325,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.stdout",
+      "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/source-git-3-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "logical_bytes": 17875015008,
+  "note": "No new per-batch executor; root generic runner owns reviewed legacy interrupted-run admission and deletion. Failed .cow.tmp, damaged variant and all native pytest-3 artifacts are excluded.",
+  "plan": {
+    "bytes": 112851,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/plan.json",
+    "sha256": "bbb81afb7e8a5c14e923c81a1218bd7371128b9582dbe6e63a49bb5db6e9b6df"
+  },
+  "read_only_preparer": {
+    "bytes": 12154,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-05/prepare.py",
+    "sha256": "47a72d830d9ab6131a6fea5d442f3d2ba6a519009e04d1a7213381bdc1340418"
+  },
+  "retained_actual_anchor_count": 1,
+  "root_generic_runner_admission_and_actual_execution": null,
+  "schema": "ariadna-exact32-legacy-archive-leaf-proof-delivery-v1"
+}

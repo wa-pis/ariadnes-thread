@@ -1,0 +1,28 @@
+2027-01-01 12:08:16 +0400 
+Assertion status system-wide:
+   BackgroundTask                 1
+   ApplePushServiceTask           0
+   UserIsActive                   0
+   PreventUserIdleDisplaySleep    0
+   SoftwareUpdateTask             0
+   PreventSystemSleep             1
+   PreventSystemSleepSecurityIndicator 0
+   ExternalMedia                  0
+   PreventUserIdleSystemSleep     1
+   NetworkClientActive            0
+Listed by owning process:
+   pid 74613(caffeinate): [0x000350720007901b] 00:04:06 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74612)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+   pid 374(apsd): [0x00035168000b9040] 00:00:00 ApplePushServiceTask named: "com.apple.apsd-lastpowerassertionlinger"  
+	Timeout will fire in 0 secs Action=<unknown action>
+   pid 384(dasd): [0x0003465a000b8e7e] 00:47:10 BackgroundTask named: "DASActivity:501:com.apple.photolibraryd.backgroundjobservice.hubble"  
+	Created for PID: 1074. 
+   pid 384(dasd): [0x0003464c000b8e43] 00:47:24 BackgroundTask named: "DASActivity:501:com.apple.Safari.SafeBrowsing.BrowsingDatabases.Update"  
+	Created for PID: 2327. 
+   pid 408(runningboardd): [0x0003516800019041] 00:00:00 PreventUserIdleSystemSleep named: "osservice<com.apple.dataaccess.dataaccessd(501)>408-2236-56011:com.apple.CFNetwork.StorageDB"  
+	Created for PID: 2236. 
+   pid 74639(caffeinate): [0x000350730007901c] 00:04:05 PreventSystemSleep named: "caffeinate command-line tool"  
+	Details: caffeinate asserting on behalf of '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12' (pid 74638)
+	Localized=THE CAFFEINATE TOOL IS PREVENTING SLEEP.
+No kernel assertions.

@@ -1,0 +1,49 @@
+{
+  "schema": "ariadna-full09-index-acquisition-independent-source-review-v1",
+  "verdict": "conditional-source-pass",
+  "no_unresolved_source_blocker": true,
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-index-freeze-protection-preparation-01/acquire-index-lock.py",
+    "bytes": 5188,
+    "sha256": "c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4"
+  },
+  "checks_passed": 26,
+  "checks": [
+    "exact acquisition source guard: RELEASE_SHA",
+    "exact acquisition source guard: OUTPUT = WORK / 'full09-index-freeze-protection-actual-01'",
+    "exact acquisition source guard: GIT = Path('/Users/agrudin/dev/my/ariadna/.git')",
+    "exact acquisition source guard: stat.S_ISREG(before.st_mode)",
+    "exact acquisition source guard: before.st_nlink == 1",
+    "exact acquisition source guard: ident(before) == ident(os.fstat(fd))",
+    "exact acquisition source guard: os.stat('index', dir_fd=gitfd, follow_symlinks=False)",
+    "exact acquisition source guard: Refusing an existing/foreign Git index.lock",
+    "exact acquisition source guard: 'index.before.bin'",
+    "exact acquisition source guard: 'owner_token': str(uuid.uuid4())",
+    "exact acquisition source guard: os.O_WRONLY | os.O_CREAT | os.O_EXCL",
+    "exact acquisition source guard: os.O_NOFOLLOW, 0o600, dir_fd=gitfd",
+    "exact acquisition source guard: 'created-inode.json'",
+    "exact acquisition source guard: count > 0",
+    "exact acquisition source guard: os.fsync(lockfd)",
+    "exact acquisition source guard: os.fsync(gitfd)",
+    "exact acquisition source guard: again == raw and again_identity == original",
+    "exact acquisition source guard: 'strict_full_and_retainer_gates_changed': False",
+    "exact acquisition source guard: 'automatic_release_or_retry': False",
+    "formal failed08 release precedes all acquisition output",
+    "existing lock refuses before output creation",
+    "exact raw index backup before lock creation",
+    "exact current index equality precedes acquired receipt",
+    "no release/delete/overwrite/rename API",
+    "no Git/helper/project/native execution",
+    "external records exclusive and fsynced"
+  ],
+  "finding": "Fixed project-scoped cooperative Git index.lock is acquired exclusively, with exact original index backup and durable ownership artifacts. The index bytes/identity are rechecked before acquired receipt. No marker release, retry, gate change, source edit or Git/project execution is provided.",
+  "actual_stage_requirements": "Root authorized actual acquisition must produce genuine raw0/receipt. Independently compare actual marker bytes/hash/dev/inode and raw backup before freeze; retain marker continuously through genuine full and base-retainer last gate. Release only exact owned inode/content after authorized success or verified failed remediation.",
+  "limits": [
+    "Cooperative Git file lock needs no keeper process; direct/noncooperating writes can bypass it and remain covered by unchanged strict raw-index/tree/head/status/claims gates.",
+    "Failure after exclusive creation may leave partial records and marker. Preserve evidence; no blind stale-lock cleanup or automatic retry.",
+    "Source-only review is no actual acquisition/full/Q authority. Existing Full08 strict failure remains unchanged."
+  ],
+  "helper_executed": false,
+  "real_index_lock_created": false,
+  "canonical_writes": false
+}

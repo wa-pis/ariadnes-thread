@@ -1,0 +1,188 @@
+"""One read-only scandir/lstat traversal of the two authorized project trees."""
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import time
+
+OUT = Path(__file__).absolute().parent
+ROOTS = [Path('/Users/agrudin/ariadna'), Path('/Users/agrudin/dev/my/ariadna')]
+DIR_REPORT_MIN = 32 * 1024 * 1024
+LARGE_FILE_MIN = 32 * 1024 * 1024
+COHORT_MIN = 1024 * 1024
+started = time.time_ns()
+counts = Counter()
+extensions = defaultdict(Counter)
+cohorts = {}
+hardlinks = {}
+errors = []
+root_results = []
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def emit(stream, value):
+    stream.write(json.dumps(value, sort_keys=True, separators=(',', ':')) + '\n')
+
+
+def blank(path, depth, metadata):
+    return {'path': str(path), 'depth': depth, 'files': 0, 'directories': 1,
+            'symlinks': 0, 'special': 0, 'logical_bytes': 0,
+            'allocated_bytes_st_blocks': int(getattr(metadata, 'st_blocks', 0)) * 512,
+            'unique_inode_allocated_bytes': int(getattr(metadata, 'st_blocks', 0)) * 512,
+            'direct_files': 0, 'direct_logical_bytes': 0, 'direct_allocated_bytes': 0,
+            'max_descendant_file_mtime_ns': 0, 'min_descendant_file_mtime_ns': None,
+            'directory_mtime_ns': metadata.st_mtime_ns,
+            'directory_birthtime_ns': int(getattr(metadata, 'st_birthtime', 0) * 1_000_000_000)}
+
+
+def merge(parent, child):
+    for key in ('files', 'directories', 'symlinks', 'special', 'logical_bytes',
+                'allocated_bytes_st_blocks', 'unique_inode_allocated_bytes'):
+        parent[key] += child[key]
+    parent['max_descendant_file_mtime_ns'] = max(parent['max_descendant_file_mtime_ns'], child['max_descendant_file_mtime_ns'])
+    low = child['min_descendant_file_mtime_ns']
+    if low is not None:
+        parent['min_descendant_file_mtime_ns'] = low if parent['min_descendant_file_mtime_ns'] is None else min(parent['min_descendant_file_mtime_ns'], low)
+
+
+def progress():
+    value = {'observed_at_utc': now(), 'file_count': counts['files'],
+             'directory_count': counts['directories'], 'logical_bytes': counts['logical_bytes'],
+             'allocated_bytes_st_blocks': counts['allocated_bytes_st_blocks'],
+             'errors': len(errors), 'scan_still_running': True}
+    temporary = OUT / 'progress.pending.json'
+    temporary.write_text(json.dumps(value, sort_keys=True) + '\n')
+    temporary.replace(OUT / 'progress.json')
+    print(json.dumps(value, sort_keys=True), flush=True)
+
+
+with (OUT / 'directories.jsonl').open('x') as dirs_out, (OUT / 'large-files.jsonl').open('x') as large_out:
+    for root in ROOTS:
+        root_meta = root.lstat()
+        aggregate = blank(root, 0, root_meta)
+        counts['directories'] += 1
+        counts['allocated_bytes_st_blocks'] += aggregate['allocated_bytes_st_blocks']
+        counts['unique_inode_allocated_bytes'] += aggregate['unique_inode_allocated_bytes']
+        stack = [(root, aggregate, os.scandir(root))]
+        while stack:
+            path, current, iterator = stack[-1]
+            try:
+                entry = next(iterator)
+            except StopIteration:
+                iterator.close()
+                stack.pop()
+                if current['logical_bytes'] >= DIR_REPORT_MIN or current['allocated_bytes_st_blocks'] >= DIR_REPORT_MIN or current['depth'] <= 6:
+                    emit(dirs_out, current)
+                if stack:
+                    merge(stack[-1][1], current)
+                else:
+                    root_results.append(current)
+                continue
+            child_path = Path(entry.path)
+            if child_path == OUT:
+                counts['excluded_audit_output_directories'] += 1
+                continue
+            try:
+                metadata = entry.stat(follow_symlinks=False)
+            except OSError as error:
+                errors.append({'path': str(child_path), 'operation': 'lstat', 'error': type(error).__name__, 'errno': error.errno})
+                continue
+            mode = metadata.st_mode
+            blocks = int(getattr(metadata, 'st_blocks', 0)) * 512
+            if stat.S_ISDIR(mode):
+                try:
+                    nested = os.scandir(child_path)
+                except OSError as error:
+                    errors.append({'path': str(child_path), 'operation': 'scandir', 'error': type(error).__name__, 'errno': error.errno})
+                    continue
+                counts['directories'] += 1
+                counts['allocated_bytes_st_blocks'] += blocks
+                counts['unique_inode_allocated_bytes'] += blocks
+                stack.append((child_path, blank(child_path, current['depth'] + 1, metadata), nested))
+                continue
+            if stat.S_ISREG(mode):
+                size = metadata.st_size
+                unique_blocks = blocks
+                if metadata.st_nlink > 1:
+                    key = (metadata.st_dev, metadata.st_ino)
+                    if key in hardlinks:
+                        unique_blocks = 0
+                        item = hardlinks[key]
+                        item['observed_links'] += 1
+                        if len(item['paths']) < 20:
+                            item['paths'].append(str(child_path))
+                    else:
+                        hardlinks[key] = {'device': metadata.st_dev, 'inode': metadata.st_ino,
+                                         'nlink': metadata.st_nlink, 'observed_links': 1,
+                                         'logical_bytes': size, 'allocated_bytes': blocks,
+                                         'paths': [str(child_path)]}
+                current['files'] += 1
+                current['direct_files'] += 1
+                current['logical_bytes'] += size
+                current['direct_logical_bytes'] += size
+                current['allocated_bytes_st_blocks'] += blocks
+                current['direct_allocated_bytes'] += blocks
+                current['unique_inode_allocated_bytes'] += unique_blocks
+                current['max_descendant_file_mtime_ns'] = max(current['max_descendant_file_mtime_ns'], metadata.st_mtime_ns)
+                current['min_descendant_file_mtime_ns'] = metadata.st_mtime_ns if current['min_descendant_file_mtime_ns'] is None else min(current['min_descendant_file_mtime_ns'], metadata.st_mtime_ns)
+                counts['files'] += 1
+                counts['logical_bytes'] += size
+                counts['allocated_bytes_st_blocks'] += blocks
+                counts['unique_inode_allocated_bytes'] += unique_blocks
+                suffix = child_path.suffix.lower() or '<no-suffix>'
+                group = extensions[suffix]
+                group['files'] += 1
+                group['logical_bytes'] += size
+                group['allocated_bytes_st_blocks'] += blocks
+                if size >= COHORT_MIN:
+                    key = (child_path.name, size)
+                    item = cohorts.setdefault(key, {'name': child_path.name, 'bytes_each': size, 'files': 0,
+                                                   'logical_bytes': 0, 'allocated_bytes_st_blocks': 0, 'sample_paths': []})
+                    item['files'] += 1
+                    item['logical_bytes'] += size
+                    item['allocated_bytes_st_blocks'] += blocks
+                    if len(item['sample_paths']) < 10:
+                        item['sample_paths'].append(str(child_path))
+                if size >= LARGE_FILE_MIN:
+                    emit(large_out, {'path': str(child_path), 'bytes': size, 'allocated_bytes_st_blocks': blocks,
+                                     'device': metadata.st_dev, 'inode': metadata.st_ino, 'nlink': metadata.st_nlink,
+                                     'mode': stat.S_IMODE(mode), 'mtime_ns': metadata.st_mtime_ns,
+                                     'atime_ns_untrusted': metadata.st_atime_ns,
+                                     'birthtime_ns': int(getattr(metadata, 'st_birthtime', 0) * 1_000_000_000),
+                                     'flags': int(getattr(metadata, 'st_flags', 0))})
+                if counts['files'] % 250000 == 0:
+                    progress()
+            elif stat.S_ISLNK(mode):
+                current['symlinks'] += 1
+                counts['symlinks'] += 1
+            else:
+                current['special'] += 1
+                counts['special'] += 1
+        print(json.dumps({'root_completed': str(root), 'root_files': aggregate['files'],
+                          'root_logical_bytes': aggregate['logical_bytes'], 'observed_at_utc': now()}, sort_keys=True), flush=True)
+
+result = {'schema': 'ariadna-project-single-metadata-traversal-v1',
+          'started_at_ns': started, 'finished_at_ns': time.time_ns(), 'finished_at_utc': now(),
+          'roots': root_results, 'counters': dict(counts), 'errors': errors,
+          'extensions': {key: dict(value) for key, value in sorted(extensions.items())},
+          'hardlink_inodes': list(hardlinks.values()),
+          'large_name_size_cohorts_not_content_proofs': sorted(cohorts.values(), key=lambda row: -row['logical_bytes'])[:500],
+          'excluded_output': str(OUT), 'directory_reporting_minimum_bytes_or_depth': [DIR_REPORT_MIN, 6],
+          'large_file_reporting_minimum_bytes': LARGE_FILE_MIN,
+          'no_payload_bytes_read_or_hashed': True, 'source_files_modified_or_deleted': False,
+          'limits': ['st_blocks*512 counts allocation visible per inode; APFS shared COW extents can appear in more than one inode. This is not a physical reclaim guarantee.',
+                     'Hardlink duplicate inode allocation is separately deducted globally; filesystem metadata and snapshots are outside these sums.',
+                     'Directory/file mtime, birthtime and atime are metadata, not trusted evidence of last use or safe disposal.',
+                     'The traversal spans a time interval; protected active logs can grow concurrently. Symlinks were not followed.',
+                     'Only this audit output directory was excluded to prevent self-generated growth; inaccessible/racing entries are reported.']}
+(OUT / 'scan-result.json').write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
+(OUT / 'progress.json').write_text(json.dumps({'scan_still_running': False, 'files': counts['files'], 'finished_at_utc': now()}, sort_keys=True) + '\n')
+print(json.dumps({'finished': True, 'files': counts['files'], 'directories': counts['directories'],
+                  'logical_bytes': counts['logical_bytes'], 'allocated_bytes_st_blocks': counts['allocated_bytes_st_blocks'],
+                  'errors': len(errors)}, sort_keys=True), flush=True)

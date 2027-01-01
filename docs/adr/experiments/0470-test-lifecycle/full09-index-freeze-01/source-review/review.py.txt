@@ -1,0 +1,43 @@
+"""Finite AST/source check, no real index lock acquisition."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = Path(__file__).parent
+source = B / 'full09-index-freeze-protection-preparation-01/acquire-index-lock.py'
+data = source.read_bytes()
+assert hashlib.sha256(data).hexdigest() == 'c30676507933c9ccc0dd5d3fe7a92ddc28a73eef8ecf4917dc493f4a79bef7b4'
+text = data.decode()
+tree = ast.parse(text)
+funcs = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+checks = []
+
+
+def need(ok, label):
+    assert ok, label
+    checks.append(label)
+
+
+for phrase in ('RELEASE_SHA', "OUTPUT = WORK / 'full09-index-freeze-protection-actual-01'", "GIT = Path('/Users/agrudin/dev/my/ariadna/.git')", 'stat.S_ISREG(before.st_mode)', 'before.st_nlink == 1', 'ident(before) == ident(os.fstat(fd))', "os.stat('index', dir_fd=gitfd, follow_symlinks=False)", "Refusing an existing/foreign Git index.lock", "'index.before.bin'", "'owner_token': str(uuid.uuid4())", 'os.O_WRONLY | os.O_CREAT | os.O_EXCL', 'os.O_NOFOLLOW, 0o600, dir_fd=gitfd', "'created-inode.json'", 'count > 0', 'os.fsync(lockfd)', 'os.fsync(gitfd)', 'again == raw and again_identity == original', "'strict_full_and_retainer_gates_changed': False", "'automatic_release_or_retry': False"):
+    need(phrase in text, 'exact acquisition source guard: ' + phrase)
+main = ast.get_source_segment(text, funcs['main'])
+need(main.index('sha(RELEASE.read_bytes())') < main.index('OUTPUT.mkdir()'), 'formal failed08 release precedes all acquisition output')
+need(main.index("os.stat('index.lock'") < main.index('OUTPUT.mkdir()'), 'existing lock refuses before output creation')
+need(main.index("'index.before.bin'") < main.index("os.open('index.lock'"), 'exact raw index backup before lock creation')
+need(main.index('again == raw and again_identity == original') < main.index("'receipt.json',"), 'exact current index equality precedes acquired receipt')
+need('os.unlink(' not in text and 'os.remove(' not in text and 'os.rename(' not in text and 'os.replace(' not in text, 'no release/delete/overwrite/rename API')
+need('subprocess' not in text and 'importlib' not in text and 'space_nav' not in text, 'no Git/helper/project/native execution')
+need("path.open('xb')" in text and 'os.fsync(stream.fileno())' in text, 'external records exclusive and fsynced')
+source_pin = {'path': str(source), 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+report = {'schema': 'ariadna-full09-index-acquisition-independent-source-review-v1',
+          'verdict': 'conditional-source-pass', 'no_unresolved_source_blocker': True,
+          'source': source_pin, 'checks_passed': len(checks), 'checks': checks,
+          'finding': 'Fixed project-scoped cooperative Git index.lock is acquired exclusively, with exact original index backup and durable ownership artifacts. The index bytes/identity are rechecked before acquired receipt. No marker release, retry, gate change, source edit or Git/project execution is provided.',
+          'actual_stage_requirements': 'Root authorized actual acquisition must produce genuine raw0/receipt. Independently compare actual marker bytes/hash/dev/inode and raw backup before freeze; retain marker continuously through genuine full and base-retainer last gate. Release only exact owned inode/content after authorized success or verified failed remediation.',
+          'limits': ['Cooperative Git file lock needs no keeper process; direct/noncooperating writes can bypass it and remain covered by unchanged strict raw-index/tree/head/status/claims gates.', 'Failure after exclusive creation may leave partial records and marker. Preserve evidence; no blind stale-lock cleanup or automatic retry.', 'Source-only review is no actual acquisition/full/Q authority. Existing Full08 strict failure remains unchanged.'],
+          'helper_executed': False, 'real_index_lock_created': False, 'canonical_writes': False}
+target = OUT / 'report.json'
+target.write_text(json.dumps(report, indent=2) + '\n')
+print(json.dumps({'report': {'path': str(target), 'bytes': target.stat().st_size, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()}, 'checks': len(checks)}))

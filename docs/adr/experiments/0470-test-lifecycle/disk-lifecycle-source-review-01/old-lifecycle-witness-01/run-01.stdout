@@ -1,0 +1,71 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_actual_session_releases_only_successful_function_copies_after_all_phases _
+
+tmp_path = PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/pytest-temp/test_actual_session_releases_o0')
+
+    def test_actual_session_releases_only_successful_function_copies_after_all_phases(tmp_path: Path) -> None:
+        process = _session(tmp_path, '''
+    import json
+    from pathlib import Path
+    import pytest
+    from immutable_test_template import copy_template
+    
+    @pytest.fixture(scope="session")
+    def parent(tmp_path_factory):
+        root = tmp_path_factory.mktemp("parent")
+        (root / "controls.tar.gz").write_bytes(b"original artificial package")
+        # A module/session consumer is not owned by any function tmp_path.
+        copy = copy_template(root, tmp_path_factory.mktemp("module") / "copy")
+        Path("shared.json").write_text(json.dumps([str(root), str(copy)]))
+        return copy
+    
+    @pytest.fixture
+    def consumer(request, parent, tmp_path):
+        first = copy_template(parent, tmp_path / "first")
+        second = copy_template(parent, tmp_path / "second")
+        (first / "controls.tar.gz").write_bytes(b"private mutation")
+        assert (second / "controls.tar.gz").read_bytes() == b"original artificial package"
+        assert (parent / "controls.tar.gz").read_bytes() == b"original artificial package"
+        # These represent passed native collector inputs and ordinary diagnostics:
+        # neither is a registered artificial consumer, so both survive this session.
+        (tmp_path / "native-controls.tar.gz").write_bytes(b"retained fixed inputs")
+        (tmp_path / "dynamic-native-controls.tar.gz").write_bytes(b"retained dynamic inputs")
+        (tmp_path / "diagnostic.log").write_text("keep independently created diagnostics")
+        Path(request.param + ".json").write_text(json.dumps(str(tmp_path)))
+        if request.param == "xpass":
+            request.node.add_marker(pytest.mark.xfail(reason="deliberate unexpected pass"))
+        if request.param == "setup":
+            pytest.fail("deliberate setup failure")
+        yield request.param
+        assert (first / "controls.tar.gz").read_bytes() == b"private mutation"
+        if request.param == "teardown":
+            pytest.fail("deliberate teardown failure")
+    
+    @pytest.mark.parametrize("consumer", ["success", "setup", "call", "teardown", "skipped", "xfail", "xpass"], indirect=True)
+    def test_case(consumer):
+        if consumer == "call":
+            pytest.fail("deliberate call failure")
+        if consumer == "xfail":
+            pytest.xfail("deliberate expected failure keeps its diagnostics")
+        if consumer == "skipped":
+            pytest.skip("deliberate skip preserves its diagnostics")
+    
+    def test_no_tmp_path_request(request):
+        assert "tmp_path" not in request.fixturenames
+    ''')
+        assert process.returncode == 1, process.stdout + process.stderr
+        assert "1 failed, 3 passed, 1 skipped, 1 xfailed, 1 xpassed, 2 errors" in process.stdout
+        for mode in ("success", "setup", "call", "teardown", "skipped", "xfail", "xpass"):
+            root = Path(json.loads((tmp_path / (mode + ".json")).read_text()))
+            if mode == "success":
+>               assert list((root / "first").iterdir()) == []
+E               AssertionError: assert [PosixPath('/...rols.tar.gz')] == []
+E                 
+E                 Left contains one more item: PosixPath('/Users/agrudin/ariadna/e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/pytest-temp/test_actual_session_releases_o0/temporary/test_case_success_0/first/controls.tar.gz')
+E                 Use -v to get more diff
+
+e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests/test_immutable_test_template_lifecycle.py:85: AssertionError
+=========================== short test summary info ============================
+FAILED e47-implementation-20261229/disk-lifecycle-source-review-01/old-lifecycle-witness-01/tests/test_immutable_test_template_lifecycle.py::test_actual_session_releases_only_successful_function_copies_after_all_phases
+1 failed in 0.15s

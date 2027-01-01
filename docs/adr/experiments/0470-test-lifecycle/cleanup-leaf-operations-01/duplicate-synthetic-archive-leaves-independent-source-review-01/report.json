@@ -1,0 +1,71 @@
+{
+  "schema": "ariadna-exact39-cleanup-independent-source-review-v1",
+  "reviewed": true,
+  "passed": true,
+  "sources": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/cleanup-leaves.py",
+      "sha256": "af933032aab45f6474688b23411c99c2fa281a3e5f82c9c3aeb56f98b4c32f04",
+      "bytes": 10608
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+      "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6",
+      "bytes": 15021
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/plan.json",
+      "sha256": "c070f3803c4fdcf8a743fbcf8da750cd0c23c7a3bc8dd42fbe805dadd8d4a9a2",
+      "bytes": 132060
+    }
+  ],
+  "dependency_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/exact39-leaf-dependency-exclusion.json",
+    "sha256": "bcaf85aa8131348eb7d870a7d92c64b2bb55a792454c44b2ffe9d8f9b452b7cb",
+    "bytes": 12838
+  },
+  "check_count": 26,
+  "checks": [
+    "pinned cleanup-leaves.py",
+    "pinned prepare-02.py",
+    "pinned plan.json",
+    "one exact leaf unlink via bound directory fd",
+    "no tree deletion, rename, replace or recursive cleanup",
+    "no project/scientific helper imports",
+    "out.parent==B",
+    "not out.exists()",
+    "review['mandatory_runtime_or_parent_audit_edge_found'] is False",
+    "review['candidate_paths']==expected",
+    "helper.checked_file(Path(anchor['path']))==anchor",
+    "helper.checked_file(path)==candidate['file']",
+    "os.O_DIRECTORY|os.O_NOFOLLOW",
+    "row=os.fstat(fd)",
+    "candidate['neighbors_keep']",
+    "current.st_nlink==1",
+    "os.stat(path.name,dir_fd=fd,follow_symlinks=False)",
+    "journal.flush();os.fsync(journal.fileno())",
+    "os.fsync(fd)",
+    "except BaseException as error:",
+    "no_automatic_retry",
+    "for fd in parent_fds:os.close(fd)",
+    "ordered unique exact39 paths",
+    "three retained recovery anchors",
+    "156 pinned neighboring diagnostic operands",
+    "exact independent dependency exclusion binding"
+  ],
+  "scope": "Source/AST and saved pinned plan only; neither helper was imported or executed, no candidate payload was rehashed or altered.",
+  "findings": [
+    "No blocking source defect found in the intended closed synthetic leaf scope.",
+    "Only exact listed leaf names can be unlinked through admitted owned parent FDs. There is no recursive deletion or namespace expansion.",
+    "Executor rehashes actual matching anchors and all candidates, checks visible open-FD/cwd ownership and original known births twice before action, then records each unlink in a flushed/fsynced journal.",
+    "Plan/source/Q/intent, neighboring bytes and anchors are checked again; parent FD identities are retained; failure retains journal and explicitly forbids automatic retry."
+  ],
+  "limitations": [
+    "This is cooperative closed-temp ownership, not adversarial inode-conditional unlink. A stat-to-unlink race remains a POSIX limitation and is disclosed in the executor; no concurrent writer is permitted by its actual ownership guards.",
+    "Host lsof visibility is explicit, not a claim of privileged universal process visibility.",
+    "Post-action anchor check uses device/inode/size/mtime and preserved neighbors use content descriptors; it is not an independent fresh full anchor hash after every unlink.",
+    "Future actual result/journal/metadata review is separate; this report does not attest execution or reclaimed bytes."
+  ],
+  "cleanup_executed_by_reviewer": false,
+  "scientific_execution_authorized": false
+}

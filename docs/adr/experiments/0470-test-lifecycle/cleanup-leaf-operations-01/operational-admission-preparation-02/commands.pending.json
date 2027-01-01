@@ -1,0 +1,92 @@
+[
+  {
+    "actual_admission": null,
+    "actual_result": null,
+    "candidate_count": 13,
+    "draft": {
+      "bytes": 14416,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-02/admission13.draft.json",
+      "sha256": "441da4904fe8ffa472fd0ac27c0f6dcb35ccfe671aa65e36004d3491b3212c13"
+    },
+    "dry_run_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+      "--plan",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-06/plan.json",
+      "--plan-sha256",
+      "bf86ee78f080f0510d2afc32cb6f08be1da7e93524be8ce9830a06918d43507c",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-06/exact13-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "5ba482a1a2bbba32f8753bcca5ce6d70d970202652f1c0587ad83384fe3efeac",
+      "--admission",
+      null,
+      "--admission-sha256",
+      null,
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-dryrun-01"
+    ],
+    "independent_dependency_review": {
+      "bytes": 9049,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-06/exact13-leaf-dependency-exclusion.json",
+      "sha256": "5ba482a1a2bbba32f8753bcca5ce6d70d970202652f1c0587ad83384fe3efeac"
+    },
+    "missing": [
+      "fresh protection descriptor",
+      "root-approved actual admission path/SHA"
+    ],
+    "recording_prefix": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup13-dryrun-command-01",
+    "runnable": false,
+    "source": {
+      "bytes": 28460,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+      "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+    }
+  },
+  {
+    "actual_admission": null,
+    "actual_result": null,
+    "candidate_count": 15,
+    "draft": {
+      "bytes": 26208,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/operational-admission-preparation-02/admission15.draft.json",
+      "sha256": "576a7ef9fd1bd7936b8bd4fefcbc3720dd133a14b097cdab3ed38cd638d70299"
+    },
+    "dry_run_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+      "--plan",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-07/plan.json",
+      "--plan-sha256",
+      "b0d886cda08df8d1b6113329ecd2ab3a4e42c55b15df20c39955ccd183f687d0",
+      "--dependency-review",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+      "--dependency-review-sha256",
+      "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa",
+      "--admission",
+      null,
+      "--admission-sha256",
+      null,
+      "--output",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-dryrun-01"
+    ],
+    "independent_dependency_review": {
+      "bytes": 8872,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-dependency-review-07/exact15-continuous-leaf-dependency-exclusion.json",
+      "sha256": "bd5bf00edafaff0645032388b504422304f5224ffa85f72378ba2fea59a0dffa"
+    },
+    "missing": [
+      "fresh protection descriptor",
+      "root-approved actual admission path/SHA"
+    ],
+    "recording_prefix": "/Users/agrudin/ariadna/e47-implementation-20261229/reusable-synthetic-leaf-cleanup15-dryrun-command-01",
+    "runnable": false,
+    "source": {
+      "bytes": 28460,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-03/run-cleanup.py",
+      "sha256": "19b36d5b34f2bba7ef92688054f55cbe67bb730df97c7dfccc5dc734f6f15cb1"
+    }
+  }
+]

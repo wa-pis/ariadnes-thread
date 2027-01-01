@@ -1,0 +1,195 @@
+"""Saved JSON/source dependency review; no project imports or scientific work."""
+import hashlib
+import json
+from pathlib import Path
+import time
+
+R = Path('/Users/agrudin/dev/my/ariadna')
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = B / 'scientific-lineage-dependency-review-01'
+S = Path('/Users/agrudin/ariadna/e47-science-20261230')
+
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def desc(path):
+    assert path.is_file() and not any(p.is_symlink() for p in (path, *path.parents))
+    return {'path': str(path), 'sha256': sha(path), 'bytes': path.stat().st_size}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def pinned(item):
+    p = Path(item['path'])
+    p = p if p.is_absolute() else R / p
+    assert sha(p) == item['sha256']
+    return p
+
+
+def save(name, value):
+    p = OUT / name
+    assert not p.exists()
+    p.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    return desc(p)
+
+
+sources = {
+    'src/space_nav/research_e47/native_entry.py': ['86-95 descriptors', '115-167 recursive parent/store', '213-254 receipt', '569-635 audit'],
+    'src/space_nav/research_e47/seed.py': ['69-86 physical aliases and original parent check', '108-185 review inputs', '228-244 input recheck', '305-324 open seed'],
+    'src/space_nav/research_e47/parent_check.py': ['91-100 pinned receipt operands', '103-140 whole run custody', '233-301 validate raw/source/Q/prefix'],
+    'src/space_nav/research_e41/continuation_store.py': ['76-125 named published E45 baseline members', '197-244 contiguous observation identities', '296-320 reused physical files', '526-602 physical profile/evidence'],
+    'src/space_nav/research_e41/continuation_entry.py': ['63-94 saved/archive/baseline boundary'],
+    'src/space_nav/research_e41/continuation_recovery.py': ['23-25 permanent state root', '95-104 claim paths', '148-178 claims and active-run lock'],
+    'src/space_nav/research_e41/storage.py': ['22-31 physical evidence file hashes'],
+    'src/space_nav/research_native_epoch/ignition_contract.py': ['417-447 static exact saved pins', '516-530 source receipts'],
+    'src/space_nav/research_native_epoch/continuation_inventory.py': ['23-49 exact current inventory'],
+    'src/space_nav/research_native_epoch/ignition_qualification.py': ['27-64 exact canonical parts and scratch extraction'],
+    'src/space_nav/research_native_epoch/continuation_qualification.py': ['114-124 dynamic saved-pack replay'],
+    'src/space_nav/research_native_epoch/ladder_entry.py': ['54-63 embedded arithmetic bridge'],
+    'src/space_nav/research_e33/admission.py': ['24-38 six original archive-role pins', '121-164 saved archive admission'],
+}
+source_rows = [dict(desc(R/name), line_evidence=lines) for name, lines in sources.items()]
+qpath = R/'docs/adr/experiments/0467-qualification.json'
+assert sha(qpath) == 'a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52'
+q = read(qpath)
+retained = []
+for name, expected in sorted(q['retained_inputs_sha256'].items()):
+    d = desc(R/name)
+    assert d['sha256'] == expected
+    retained.append(dict(d, relative_path=name, classification=['B unique original saved scientific/input evidence', 'C mandatory historical admission', 'A runtime-required static inventory'], load='ignition_contract.admit_static / continuation_inventory.current_inventory'))
+assert len(retained) == 33
+retained_file = save('q0467-retained-inputs.json', {'qualification': desc(qpath), 'count': 33,
+    'logical_bytes': sum(x['bytes'] for x in retained), 'all33_bytes_rehashed': True, 'files': retained})
+
+roots = [S/n/'run' for n in ('pareto-01', 'scoped-01', 'first-01')]
+roots.append(Path('/Users/agrudin/ariadna/e46-recovery-20261228/science-01/run'))
+lineage = []
+checks = []
+for index, root in enumerate(roots):
+    request, saved_q = read(root/'request.json'), read(root/'qualification.json')
+    assert sha(root/'qualification.json') == request['qualification_sha256']
+    row = {'root': str(root), 'classification': ['B unique scientific run', 'C recursive original-parent audit'],
+        'stage': request['stage'], 'qualified_head': request['qualified_head'],
+        'original_canonical_qualification_path': request['qualification_path'],
+        'authority_files': [desc(root/n) for n in ('request.json', 'base.json', 'qualification.json')],
+        'preservation': 'Keep the original scientific namespace; this review authorizes no deletion of scientific observations, incomplete tails, seals, events, or checkpoints.'}
+    if 'lineage' in saved_q:
+        l = saved_q['lineage']
+        row['parent'] = l['parent_run']
+        row['seed_operands'] = {k: desc(pinned(l[k])) for k in ('prefix', 'seed', 'seed_review')}
+    lineage.append(row)
+    if index < 3:
+        l = q['lineage'] if index == 0 else read(roots[index-1]/'qualification.json')['lineage']
+        sd = read(pinned(l['seed']))
+        check = sd['provenance']['parent_check']
+        rp = pinned(check)
+        receipt = read(rp)
+        before = read(pinned(receipt['before']))
+        after = read(pinned(receipt['after']))
+        assert before == after and before['parent_root'] == str(root)
+        process_path = pinned(receipt['process'])
+        process = read(process_path)
+        required = [desc(pinned(receipt[k])) for k in ('before', 'after', 'process', 'qualification', 'producer_source')]
+        required += [desc(pinned(process[k])) for k in ('stdout', 'stderr', 'executable')]
+        checks.append({'parent': str(root), 'receipt': desc(rp), 'operands': required,
+            'source_root': receipt['source_root'], 'source_file_count': len(before['inputs']['sources']),
+            'original_logical_repo': before['logical_repo'], 'whole_run_saved_file_count': len(before['parent_custody']['files']),
+            'ordered_events': before['parent_custody']['ordered_events'],
+            'runtime_requirement': 'parent_check.validate rehashes the original whole run namespace, old source Python path set, interpreter and exact Conda records; no current payload replay was run here.'})
+
+native = []
+fixtures = []
+for number in ('0465', '0467'):
+    qp = R/f'docs/adr/experiments/{number}-qualification.json'
+    sq = read(qp)
+    for key in ('controlled_evidence', 'dynamic_controlled_evidence'):
+        parts = []
+        for item in sq[key]['parts']:
+            p = R/item['path']
+            assert p.is_file() and p.stat().st_size == item['bytes']
+            parts.append(dict(item, absolute_path=str(p), bytes_rehashed_here=False))
+        native.append({'qualification': desc(qp), 'field': key, 'parts': parts,
+            'classification': ['C mandatory native qualification replay', 'A runtime-required by receipt'],
+            'note': 'Canonical saved parts are authenticated/extracted by saved_pack. This review reads their descriptors and stats, not their ~1GB payloads.'})
+    summary_path = pinned(sq['test_evidence'])
+    summary = read(summary_path)
+    config_path = R/f'docs/adr/experiments/{number}-qualification/retention-configuration.json'
+    config = read(config_path)
+    retainer_path = pinned(config['retainer'])
+    for key, prefix in [('fixed_fixture', 'native-controls'), ('dynamic_fixture', 'dynamic-native-controls')]:
+        root = Path(summary[key])
+        pack = read(root/(prefix+'-pack.json'))
+        mandatory = []
+        for name in (prefix+'-pack.json', prefix+'-audit.json', prefix+'/manifest.json', prefix+'/process.json'):
+            mandatory.append(desc(root/name))
+        archive = root/(prefix+'.tar.gz')
+        assert len(pack['parts']) == 1 and archive.stat().st_size == pack['parts'][0]['bytes']
+        mandatory.append({'path': str(archive), 'sha256': pack['parts'][0]['sha256'],
+            'bytes': archive.stat().st_size, 'bytes_rehashed_here': False})
+        manifest = read(root/prefix/'manifest.json')
+        fixtures.append({'qualification_number': number, 'root': str(root), 'role': key,
+            'classification': ['C original full-suite/native-package provenance'],
+            'summary': desc(summary_path), 'configuration': desc(config_path), 'retainer': desc(retainer_path),
+            'minimum_explicit_retainer_package_operands': mandatory,
+            'inner_manifest_member_count': len(manifest['files']),
+            'inner_manifest_logical_bytes': sum(i['bytes'] for i in manifest['files'].values()),
+            'scope': 'suite-summary alone is a saved pointer, not a recursive live directory pin. Original package replay explicitly opens these five files. Extracted inner files remain preserved; no duplicate recovery/extraction deletion proof is issued here.'})
+
+bp = R/'docs/adr/experiments/0455-recovery-result/result.json'
+baseline = read(bp)
+baseline_members = []
+for name, item in baseline['files'].items():
+    p = bp.parent/name
+    assert p.is_file() and p.stat().st_size == item['bytes']
+    baseline_members.append({'path': str(p), **item, 'bytes_rehashed_here': False})
+assert len(baseline_members) == 34
+
+claims_root = Path('/Users/agrudin/ariadna/e46-state/claims')
+claims = [desc(p) for p in sorted(claims_root.iterdir()) if p.is_file()]
+assert len(claims) == 5
+extras = {key: desc(pinned(q[key])) for key in ('test_evidence', 'qualified_worktree_snapshot', 'source_review', 'lifecycle_proof', 'standing_user_authorization', 'derived_selection_provenance')}
+fresh_operands = {k: desc(pinned(q['lineage'][k])) for k in ('prefix', 'seed', 'seed_review')}
+
+graph = {'schema': 'ariadna-saved-scientific-lineage-dependency-graph-v1', 'observed_time_ns': time.time_ns(),
+    'qualification': desc(qpath), 'classification_legend': {'A': 'active or runtime-required', 'B': 'unique scientific result/input', 'C': 'mandatory historical audit/replay evidence', 'D': 'artificial synthetic fixture', 'E': 'temporary consumer/scratch', 'F': 'proven same-byte duplicate; not alone a deletion authority'},
+    'q0467_current_lineage_operands': fresh_operands, 'scientific_chain': lineage,
+    'checked_parent_receipts': checks, 'q0467_retained33': retained_file,
+    'native_runtime_parts': native, 'full04_full06_historical_native_fixture_operands': fixtures,
+    'e45_published_baseline': {'report': desc(bp), 'loader': 'continuation_store.baseline:76-125',
+        'member_count': 34, 'logical_bytes': sum(x['bytes'] for x in baseline_members), 'members': baseline_members},
+    'q0467_extra_descriptors': extras, 'permanent_claims': claims,
+    'extra_field_semantics': 'native_entry.receipt does not specially replay test_evidence or qualified_worktree_snapshot or derived_selection_provenance. Their mandatory historical/full provenance is authenticated by retained producer/auditor and raw retainer evidence; they must not be credited as receipt-validated implicitly.',
+    'source_evidence': source_rows}
+graph_file = save('dependency-graph.json', graph)
+
+report = {'schema': 'ariadna-scientific-lineage-dependency-review-v1', 'reviewed': True, 'passed': True,
+    'scope': 'Source-only transitive dependency analysis plus exact saved JSON/33 small input byte authentication; no runtime qualification or scientific authority',
+    'graph': graph_file, 'retained33': retained_file,
+    'exact39_leaf_exclusion': desc(OUT/'exact39-leaf-dependency-exclusion.json'),
+    'facts': {'retained_inputs': 33, 'retained_input_bytes_rehashed': sum(x['bytes'] for x in retained),
+        'scientific_parent_runs': 4, 'checked_e47_whole_namespace_counts': [x['whole_run_saved_file_count'] for x in checks],
+        'canonical_native_parts': sum(len(x['parts']) for x in native), 'historical_native_fixture_roots': 4,
+        'historical_native_explicit_operands': 20, 'e45_baseline_members': 34, 'permanent_claims': 5},
+    'critical_rules': [
+        'Keep all original scientific runs and their checked source/raw receipts. E47 checked-parent custody explicitly binds the whole original regular-file namespace, not only the accepted T2/T3 pair.',
+        'The E46 leaf loader enumerates every contiguous observation case identity, then opens physical referenced rows/profile/reuse evidence; its unique scientific payload remains protected even where this source review has not proved an every-file runtime edge.',
+        'Keep exact33 saved canonical inputs, original Q Git blobs/request authority, lineage seed/prefix/review, old parent-check source snapshots/raw process streams, installed runtime/resources and permanent claims.',
+        'Keep canonical native archive parts and the bounded Full04/06 original native package operands. A suite-summary path does not protect all sibling pytest consumers by implication.',
+        'The exact39 artificial refusal-test archive leaves are outside this inspected maintained runtime/parent-audit closure. Their separate root-approved recovery/FD/executor proof is still required.',
+        'Canonical ADR0468 CoW receipts, maps, source and raw captures preserve empirical observations. Generic native_entry/seed/parent_check do not execute their saved CoW helpers or recursively dereference every embedded archive path. The current document source catalog opens explicit retained source files, not arbitrary strings nested inside those source JSON files.',
+        'Removing a closed synthetic source leaf later would invalidate a claim that its old after_pins still describe current storage. Preserve the completed historical record, append an explicit cleanup/backup transition and do not claim a fresh successful rerun of an old CoW helper after deleting operands.'
+    ],
+    'limits': ['No parent_store/parent_check/native_entry/retainer/producer main was run.',
+        'No scientific imports, native arcs, archive extraction, full tree scan, giant fixture payload rehash, cleanup, process signal or canonical/index/claim mutation.',
+        'Original full/raw/fixture and parent payload descriptors are reported as saved custody with small metadata checks, not a new whole-data integrity replay.',
+        'No blanket authorization for the additional Full03/05 archive leaves; only absence of a maintained scientific loader edge is established. Exact provenance/recovery/active-FD/executor review remains separate.',
+        'Filesystem allocation and APFS physical sharing/reclaim are outside this graph; no bytes-reclaimed prediction is made.'],
+    'physical_execution_authorized': False, 'cleanup_executed': False}
+report_file = save('report.json', report)
+print(json.dumps({'report': report_file, 'graph': graph_file, 'retained33': retained_file,
+    'passed': True, 'scientific_execution_authorized': False}))

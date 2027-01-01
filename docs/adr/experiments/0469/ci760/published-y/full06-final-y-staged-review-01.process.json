@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,subprocess\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\");r=\"/Users/agrudin/dev/my/ariadna\"\ndef git(*a):return subprocess.check_output([\"/usr/bin/git\",\"-C\",r,*a])\np=w/\"full06-final-y-stage-paths-01.nul\";raw=p.read_bytes()\nassert hashlib.sha256(raw).hexdigest()==\"e3e30292ca0e88d8950c44ad491e3248b73edd591abfbe003a5b6f769a751c47\"\nexpected={x.decode() for x in raw.split(b\"\\0\") if x}\nactual={x.decode() for x in git(\"diff\",\"--cached\",\"--name-only\",\"-z\").split(b\"\\0\") if x}\nassert expected==actual and len(actual)==358\nassert git(\"rev-parse\",\"HEAD\")==b\"7b43e41936bdaa89d71f646f47678bb0b39ee206\\n\" and git(\"branch\",\"--show-current\")==b\"dev\\n\"\nassert not git(\"diff\",\"--name-only\") and not git(\"ls-files\",\"--others\",\"--exclude-standard\")\nstatus=git(\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\").split(b\"\\0\")\nassert all(s[:3] in (b\"A  \",b\"M  \") for s in status if s)\nassert not git(\"diff\",\"--cached\",\"--name-only\",\"--\",\"src\",\"tests\",\"scripts\",\".github\",\"environment.yml\",\"pyproject.toml\",\"moon_to_mars.py\")\ndocs=[v[\"target\"] for v in json.loads((w/\"full06-derived-retention-inputs.final-01.json\").read_bytes())[\"documents\"]]\nsubprocess.check_call([\"/usr/bin/git\",\"-C\",r,\"diff\",\"--cached\",\"--check\",\"--\",*docs])\nprint(json.dumps({\"passed\":True,\"paths\":len(actual),\"modified_publication_markdown\":sum(s[:1]==b\"M\" for s in status if s),\"added_evidence_paths\":sum(s[:1]==b\"A\" for s in status if s),\"unstaged_or_untracked\":False,\"qualified_executable_test_workflow_paths_changed\":False,\"maintained_document_whitespace_check\":True},sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.703116,
+  "elapsed_s": 0.23869858399848454,
+  "maxrss_bytes_host_recorder": 16646144,
+  "pid": 74540,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "29fe091bda066357d89289cca4ef13ef374ec66ccd341bb154cb4ac7e80f239a"
+}

@@ -1,0 +1,46 @@
+{
+  "actual_owned_index_release": null,
+  "actual_quarantine03": {
+    "bytes": 633,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-command-03.process.json",
+    "sha256": "0ebbc85dceec4ad392db4e887c59e95b963cfedbe1fe0c8ed0dcc99e2fd332a6"
+  },
+  "actual_result03": {
+    "bytes": 956,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-03/result.json",
+    "sha256": "8f3d4fac8506dc219bf7fdd7f7e5bee78a5b12f45762efaf93b69bf3f691419f"
+  },
+  "actual_successful_base03_process": null,
+  "actual_successful_base_q": null,
+  "backed_up_bytes": 381172,
+  "backup_payload_files_selected_read_or_hashed_by_selector": false,
+  "canonical_or_index_writes_by_selector": false,
+  "canonical_writes_by_operation": false,
+  "combined_source04": {
+    "bytes": 14158,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-04.py",
+    "sha256": "64465c3190bef647eba810af6a635230cea53dc29cd494172e146f52846d14fd"
+  },
+  "elapsed_s": 45.21606987499399,
+  "failed_base01_and_base02_remain_failures": true,
+  "health_observation": {
+    "cache_path_count": 61,
+    "cache_reappeared": [],
+    "ended_utc": "2027-01-01T18:46:01.516878+00:00",
+    "owned_lock_sha256_matches": true,
+    "persistent_stability_claimed": false,
+    "samples": 3,
+    "started_utc": "2027-01-01T18:45:57.441666+00:00"
+  },
+  "latest_user_attachment_sha256": "d05b5924b5592ef32065e8b12a0dbecf2e03bdecc36fe9933c24546cb2a6f35f",
+  "measured_cost_limits": "Four saved Make UTC intervals cover53192.303s of24h;24495.684s inside the last10h. Nested pytest/CPU/sleep figures use distinct or nested scopes. Review/documentation/wait totals are not known; unallocated time is not classified as idle or waiting.",
+  "original_names_restored_at_actual_completion": true,
+  "qualification_or_copy_authority": false,
+  "quarantined_files": 61,
+  "raw_wait_status": 0,
+  "returncode": 0,
+  "schema": "ariadna-added-metadata-actual03-passive-summary-v1",
+  "scientific_payload_bytes_read_by_operation": 0,
+  "source_guards_changed": false,
+  "unknown_writer_or_mechanism": true
+}

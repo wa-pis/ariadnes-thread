@@ -1,0 +1,38 @@
+test_absence_only_requires_esrch_and_explicit_scope (__main__.Guards.test_absence_only_requires_esrch_and_explicit_scope) ... ok
+test_actual06_and07_metadata_only_binding_shapes (__main__.Guards.test_actual06_and07_metadata_only_binding_shapes) ... ok
+test_actual08_and09_metadata_only_binding_shapes (__main__.Guards.test_actual08_and09_metadata_only_binding_shapes) ... 
+  test_actual08_and09_metadata_only_binding_shapes (__main__.Guards.test_actual08_and09_metadata_only_binding_shapes) (original_plan='09') ... FAIL
+test_actual42_and32_metadata_only_binding_shapes (__main__.Guards.test_actual42_and32_metadata_only_binding_shapes) ... ok
+test_actual_foreign_cwd_in_external_e46_root_refuses (__main__.Guards.test_actual_foreign_cwd_in_external_e46_root_refuses) ... ok
+test_actual_native_birth_refuses_active_original_owner (__main__.Guards.test_actual_native_birth_refuses_active_original_owner) ... ok
+test_actual_open_backup_fd_refuses_before_mutation (__main__.Guards.test_actual_open_backup_fd_refuses_before_mutation) ... ok
+test_actual_open_foreign_fd_refuses (__main__.Guards.test_actual_open_foreign_fd_refuses) ... ok
+test_after_unlink_enospc_reports_honest_partial (__main__.Guards.test_after_unlink_enospc_reports_honest_partial) ... ok
+test_alternate_before_after_and_focused_witness_refusals (__main__.Guards.test_alternate_before_after_and_focused_witness_refusals) ... ok
+test_dry_run_then_actual_success_preserves_roots_backups_evidence (__main__.Guards.test_dry_run_then_actual_success_preserves_roots_backups_evidence) ... ok
+test_e46_string_snapshots_preserve_dirty_tested_vs_published_source_alias (__main__.Guards.test_e46_string_snapshots_preserve_dirty_tested_vs_published_source_alias) ... ok
+test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success (__main__.Guards.test_existing_frozen_plan_binding_requires_closed_proof_then_actual_success) ... ok
+test_existing_plan_wrong_anchor_refused (__main__.Guards.test_existing_plan_wrong_anchor_refused) ... ok
+test_explicit_external_e46_namespace_backup_boundary_and_success (__main__.Guards.test_explicit_external_e46_namespace_backup_boundary_and_success) ... ok
+test_explicit_nested_ci_scope_and_wrong_namespace_refusal (__main__.Guards.test_explicit_nested_ci_scope_and_wrong_namespace_refusal) ... ok
+test_final183_held_source_and_actual_receipt_failures_then_success (__main__.Guards.test_final183_held_source_and_actual_receipt_failures_then_success) ... ok
+test_leaf_replaced_after_writeahead_is_preserved (__main__.Guards.test_leaf_replaced_after_writeahead_is_preserved) ... ok
+test_missing_actual_backup_refuses (__main__.Guards.test_missing_actual_backup_refuses) ... ok
+test_nested_historical_capture_and_excluded_variant_are_authenticated (__main__.Guards.test_nested_historical_capture_and_excluded_variant_are_authenticated) ... ok
+test_parent_replaced_after_writeahead_is_preserved (__main__.Guards.test_parent_replaced_after_writeahead_is_preserved) ... ok
+test_scope_and_cold_proof_refusals (__main__.Guards.test_scope_and_cold_proof_refusals) ... ok
+test_symlink_and_hardlink_leaf_refusals (__main__.Guards.test_symlink_and_hardlink_leaf_refusals) ... ok
+test_writeahead_enospc_propagates_before_unlink (__main__.Guards.test_writeahead_enospc_propagates_before_unlink) ... ok
+
+======================================================================
+FAIL: test_actual08_and09_metadata_only_binding_shapes (__main__.Guards.test_actual08_and09_metadata_only_binding_shapes) (original_plan='09')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/external-synthetic-leaf-maintenance-proposal-04/test-guards.py", line 730, in test_actual08_and09_metadata_only_binding_shapes
+    self.assertEqual(len({c['backup']['path'] for c in normalized['candidates']}),anchors)
+AssertionError: 2 != 3
+
+----------------------------------------------------------------------
+Ran 24 tests in 11.995s
+
+FAILED (failures=1)

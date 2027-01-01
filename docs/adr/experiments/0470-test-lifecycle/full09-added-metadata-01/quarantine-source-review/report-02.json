@@ -1,0 +1,44 @@
+{
+  "actual_quarantine_or_recovery_proved": false,
+  "canonical_writes": false,
+  "earlier_review": {
+    "bytes": 1806,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-added-metadata-quarantine-source-review-01/report-01.json",
+    "sha256": "6fbdffe3c3ddc93322ac9c1d8322a362d5fc8d7468cd6af89193617184794a15"
+  },
+  "limits": [
+    "This review authenticates source and scope, not future execution success or payload revalidation.",
+    "Absence probe has its stated non-universal visibility limit; no hostile concurrent pathname-writer exclusion is claimed.",
+    "A partial runtime refusal preserves backups/journal and requires separate manual review; no automatic retry or rollback."
+  ],
+  "metadata_source": {
+    "bytes": 29831,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-native-recovery-preparation-01/verify-recovery.py",
+    "sha256": "6d7c008bbfa04935d64753e5cdb14b411b253157864fa3a5e72e62ed99ccda69"
+  },
+  "native_probe_executed": false,
+  "original_mutations": false,
+  "plan": {
+    "bytes": 16850,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full09-retainer-inventory-diagnosis-01/proven-added-metadata.json",
+    "sha256": "7911ca4d4fdc02228e4b22c25838e08b07a33b8162fb982fe885028e87a9205e"
+  },
+  "resolved_blocker": "Missing Python xattr APIs replaced by the exact pinned main-safe previously reviewed Darwin fd metadata implementation; no source execution performed by this reviewer.",
+  "reviewed_source_properties": [
+    "Only16 pinned nonmember cache paths; original exhaustive run maps and original64 owner map checked.",
+    "Owned regular nlink1 exact old dev/inode, fresh full identity and bytes, no symlink admission.",
+    "All16 exclusive fsynced payloads plus fd xattrs/lossless ACL/stat metadata durable before any unlink; parent WORK fsynced.",
+    "Exact16 candidate plus16 backup lsof absence refusal; no process action.",
+    "Owned index marker and current raw index guards; failed base raw1 and absent base/output required.",
+    "Write-ahead fsynced per-leaf journal, final post-journal fd/lstat equality, fd-relative leaf unlink and directory fsync.",
+    "Exclusive output/no retry, names-only complete three-run restoration guard; no scientific payload changes or qualification authority."
+  ],
+  "schema": "ariadna-addressed-metadata-quarantine-source-review-v1",
+  "source": {
+    "bytes": 9947,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/quarantine-proven-added-metadata-02.py",
+    "sha256": "9dc148ba1a64e9f5fae01786a3bc9f2294eb577ed5b712d2436eab83dab1fd71"
+  },
+  "source_executed_or_imported": false,
+  "verdict": "PASS_SOURCE_ONLY"
+}

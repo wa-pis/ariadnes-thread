@@ -1,0 +1,41 @@
+{
+  "actual_all10_stages": true,
+  "actual_archive_cleanup_leaves": 221,
+  "actual_full08_terminal_and_base_retainer_gate": null,
+  "bytes": 3981684,
+  "canonical_unchanged": true,
+  "count": 895,
+  "excluded_global_fd_bodies": 73,
+  "final_target_root": "docs/adr/experiments/0470-test-lifecycle/cleanup-leaf-operations-01",
+  "native_originals_deletion_ready": false,
+  "schema": "ariadna-cleanup-retention-selection-final-delivery-v1",
+  "scope": "Final compact append selection; all original855/877/888 manifests/deliveries preserved. Natural Full08 success/base-retainer last-frozen gate, independent aggregate selection review and root review remain required before later exclusive copying. No future measurements/qualification/physical authority included.",
+  "selection": {
+    "bytes": 353428,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/selection.json",
+    "sha256": "deca5e454d53c52f8f2e3bf4d9c962e30f9ac813cf09fcbf2d222cfe807f22a0"
+  },
+  "source_approval_or_copy_authority": false,
+  "supplements": [
+    {
+      "bytes": 8562,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/supplement-01.json",
+      "sha256": "f552d3ca1aa359be51753e39c5176e3940846ea5ecf91cf00bf856c5017545a0"
+    },
+    {
+      "bytes": 3661,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/supplement-02.json",
+      "sha256": "0d9f92639f9a3e9587e543822f53f27bd039fd2f727497e71d8a83ccad8522d2"
+    },
+    {
+      "bytes": 6011,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/supplement-03.json",
+      "sha256": "3a4865813d6b9a7c82b1c2c0135314fffdabfab788a3a2d58c75f473598c34ac"
+    },
+    {
+      "bytes": 4232,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full08-cleanup-leaf-retention-preparation-01/supplement-04.json",
+      "sha256": "aeb72ccd79d8cd44f947de5a95caca338c32c287ea0661779efc28a26c7147f6"
+    }
+  ]
+}

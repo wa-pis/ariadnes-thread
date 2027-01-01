@@ -1,0 +1,171 @@
+"""Read-only bounded assessment; saves small recovery sidecars, never deletes inputs."""
+import ast
+import hashlib
+import json
+import os
+import stat
+from pathlib import Path
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+R = Path('/Users/agrudin/dev/my/ariadna')
+OUT = Path(__file__).parent
+GENS = ('numerical-ci-qualification-20261230-03', 'numerical-ci-qualification-20261231-05')
+TEST = 'test_actual_cold_preflight_rejects_git_or_incomplete_qualification_before_preparation'
+SOURCE_SHA = '042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def desc(path):
+    s = path.lstat()
+    assert stat.S_ISREG(s.st_mode) and not path.is_symlink()
+    return {'path': str(path), 'sha256': sha(path), 'bytes': s.st_size}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def put(path, data):
+    with path.open('xb') as f:
+        f.write((json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n').encode())
+
+
+def metadata(path):
+    s = path.lstat()
+    assert stat.S_ISREG(s.st_mode) and not path.is_symlink()
+    return dict(path=str(path), bytes=s.st_size, allocated_bytes_st_blocks=s.st_blocks * 512,
+                device=s.st_dev, inode=s.st_ino, nlink=s.st_nlink, mode=stat.S_IMODE(s.st_mode),
+                mtime_ns=s.st_mtime_ns, flags=s.st_flags)
+
+
+def fd_records(path):
+    proc = {}; rec = None; result = []
+    for line in path.read_text(errors='replace').splitlines():
+        if not line:
+            continue
+        key, value = line[0], line[1:]
+        if key == 'p':
+            proc = {'pid': int(value)}; rec = None
+        elif key == 'c':
+            proc['command'] = value
+        elif key == 'f':
+            rec = dict(proc, fd=value); result.append(rec)
+        elif rec is not None:
+            rec[key] = value
+    return result
+
+
+def main():
+    source = R / 'tests/test_e46_entry.py'
+    assert sha(source) == SOURCE_SHA
+    function = next(x for x in ast.parse(source.read_bytes()).body if isinstance(x, ast.FunctionDef) and x.name == TEST)
+    source_function_sha = hashlib.sha256(ast.dump(function, include_attributes=False).encode()).hexdigest()
+    scan_rows = {x['path']: x for x in map(json.loads, (OUT / 'directories.jsonl').open())}
+    lsof = B / 'disk-audit-20270101-system-01/visible-open-files-01.stdout'
+    assert sha(lsof) == '6f0a7c1c3500107ac7f62b57817ac644b0a6c946ff4ef109b0cf4d86a08b0ce8'
+    lsof_process = read(lsof.with_suffix('.process.json'))
+    assert lsof_process.get('raw_wait_status') == 0 and lsof_process.get('returncode') == 0
+    fds = fd_records(lsof)
+    failures = read(B / 'full05-failure-independent-review-01/report.json')
+    assert all(TEST not in row['nodeid'] for key in ('failure_node_map', 'error_node_map') for row in failures[key])
+    output = OUT / 'cold-preflight-candidate-recovery-sidecars'
+    output.mkdir()
+    candidates = []; groups = []
+    for gen in GENS:
+        root = B / gen
+        before = read(root / 'before.json')
+        assert before['files']['tests/test_e46_entry.py']['sha256'] == SOURCE_SHA
+        result = read(root / 'result.json'); completion = read(root / 'owner-completion.json')
+        assert result['exit_code'] == 2 and result['raw_wait_status'] == 512 and result['success'] is False
+        assert completion['power_assertion_released'] is True and completion['cancelled'] is False
+        temporary = root / 'pytest/pytest-of-agrudin/pytest-0'
+        anchor = temporary / 'continuation-qualified-template0/repo'
+        aq = read(anchor / 'qualification.json')
+        afixed, adynamic = aq['controlled_evidence']['parts'], aq['dynamic_controlled_evidence']['parts']
+        assert len(afixed) == len(adynamic) == 1 and afixed[0]['bytes'] == 520022004
+        anchor_metadata = [metadata(anchor / part['path']) for part in afixed + adynamic]
+        anchor_sidecars = [desc(anchor / n) for n in ('qualification.json', 'committed-qualification.json', 'fixture.json')]
+        group = {'generation': gen, 'root': str(root), 'anchor_keep': str(anchor),
+                 'anchor_archives': anchor_metadata, 'anchor_sidecars': anchor_sidecars,
+                 'lifecycle_receipts_keep': [desc(root / x) for x in ('before.json', 'after.json', 'result.json', 'owner-completion.json', 'native-owner-terminal.json')],
+                 'trusted_terminal_completed_time_ns': completion['completed_time_ns'], 'candidate_count': 13}
+        groups.append(group)
+        for index in range(13):
+            parent = temporary / f'test_actual_cold_preflight_rej{index}'
+            repo = parent / 'repo'
+            assert repo.is_dir() and not repo.is_symlink() and (parent / 'cold.py').is_file()
+            assert not (parent / 'preflight.json').exists()
+            q = read(repo / 'qualification.json')
+            assert q['controlled_evidence']['parts'] == afixed and q['dynamic_controlled_evidence']['parts'] == adynamic
+            archives = [metadata(repo / part['path']) for part in afixed + adynamic]
+            assert all(x['bytes'] == y['bytes'] and x['inode'] != y['inode'] and x['nlink'] == 1 for x, y in zip(archives, anchor_metadata))
+            prefix = str(repo) + '/'
+            identities = {(x['device'], x['inode']) for x in archives}
+            matches = []
+            for f in fds:
+                name = f.get('n', '')
+                ident = None
+                try:
+                    ident = (int(f['D'], 16), int(f['i']))
+                except (KeyError, ValueError):
+                    pass
+                if name == str(repo) or name.startswith(prefix) or ident in identities:
+                    matches.append(f)
+            assert not matches, (repo, matches)
+            destination = output / gen / parent.name
+            destination.mkdir(parents=True)
+            recovery = []
+            for name in ('qualification.json', 'committed-qualification.json', 'fixture.json'):
+                p = repo / name
+                assert p.stat().st_size < 1_000_000
+                data = p.read_bytes()
+                target = destination / name
+                with target.open('xb') as f:
+                    f.write(data)
+                recovery.append({'original': desc(p), 'original_metadata': metadata(p), 'saved': desc(target)})
+            row = scan_rows[str(repo)]
+            candidates.append({'path': str(repo), 'generation': gen, 'case_index': index,
+                               'purpose': 'independent mutable artificial consumer; deliberately refused before ignition preparation',
+                               'scan': row, 'archive_metadata': archives,
+                               'archive_digests_are_saved_manifest_not_fresh_payload_hashes': afixed + adynamic,
+                               'recovery_sidecars': recovery, 'parent_wrapper_keep': desc(parent / 'cold.py'),
+                               'visible_open_fd_matches': matches,
+                               'root_log_and_failed_case_diagnostics_keep': True,
+                               'recovery': 'copy preserved generation-specific continuation-qualified-template0/repo then restore these three exact saved sidecars; rerun historical test only if needed',
+                               'proposed_action_only': 'remove this repo subtree after root rechecks closed ownership and pins; preserve its parent/cold.py and generation template',
+                               'reclaim_lower_bound_bytes': 0, 'reclaim_upper_bound_st_blocks_bytes': row['allocated_bytes_st_blocks']})
+    protected_inputs = [R / 'docs/adr/experiments/0465-qualification.json', R / 'docs/adr/experiments/0467-base-qualification.json',
+                        R / 'docs/adr/experiments/0467-qualification.json', B / 'numerical-ci-qualification-20270101-07/intent.json']
+    protected = []
+    for p in protected_inputs:
+        text = p.read_text()
+        assert all(c['path'] not in text for c in candidates)
+        protected.append(desc(p))
+    report = {'schema': 'ariadna-closed-artificial-cold-preflight-cleanup-candidate-v1',
+              'actual_cleanup_performed': False, 'canonical_changed': False,
+              'source': desc(source), 'source_test_ast_sha256': source_function_sha,
+              'source_same_as_both_frozen_full_before': True,
+              'source_asserts_scientific_imports_zero_and_no_ignition_preparation': True,
+              'full05_test_absent_from_all80_failure_and_error_nodes': True,
+              'full03_sole_failure_is_different_watchdog_test': 'See preserved Full03 result/log/failed-full03 evidence; no live lane ran',
+              'visible_fd_snapshot': desc(lsof), 'visible_fd_process': desc(lsof.with_suffix('.process.json')),
+              'visible_fd_limit': 'Snapshot of lsof-visible descriptors only, not a privileged global absence proof; root must refresh at deletion',
+              'protected_actual_q_and_current_intent_have_no_candidate_path_reference': protected,
+              'groups': groups, 'candidates': candidates, 'candidate_count': len(candidates),
+              'candidate_scan_logical_bytes': sum(x['scan']['logical_bytes'] for x in candidates),
+              'candidate_scan_st_blocks_bytes': sum(x['scan']['allocated_bytes_st_blocks'] for x in candidates),
+              'reclaim_lower_bound_bytes': 0,
+              'reclaim_limit': 'APFS shared extents, snapshots and open descriptors can prevent st_blocks total from becoming free capacity; measure actual df before/after a root-owned bounded cleanup',
+              'mandatory_preservation': ['Full04 and Full06 successful native fixtures and every retained Q operand', 'all science/recovery/custody/claims/canonical paths', 'all FullNN root logs, before/after, receipts and failure diagnostics', 'both generation-specific continuation-qualified-template anchors and three exact per-case saved sidecars'],
+              'not_in_scope': 'already-COW 27 archive leaves, Full02 closure-unknown roots, formal native fixture roots, whole FullNN or pytest roots'}
+    put(OUT / 'cold-preflight-cleanup-candidate-plan.json', report)
+    print(json.dumps({'candidate_count': len(candidates), 'logical_bytes': report['candidate_scan_logical_bytes'],
+                      'st_blocks_bytes': report['candidate_scan_st_blocks_bytes'], 'saved_sidecars': 78,
+                      'report': desc(OUT / 'cold-preflight-cleanup-candidate-plan.json'), 'cleanup_performed': False}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

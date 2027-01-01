@@ -1,0 +1,1394 @@
+{
+  "candidate_count": 15,
+  "candidates": [
+    {
+      "case_name": "continuation-complete-entry0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114907321,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798632318861004115,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+        "sha256": "6e796d346772cb0997a3b8f80d249fa914716167a7050c1742f735ffbbb18fc9",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-02",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/committed-qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 915,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/process.json",
+          "sha256": "300f3d9c59d07bc7fc2fe07e0d805372475d3f3cdd551d228f391c4da2d9b6ba"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/request.json",
+          "sha256": "04c8f57b8b9a8d7a84a14911b4ed872431b93bb60747ec1f2638a74970de26cd"
+        },
+        {
+          "bytes": 602,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run-audit.json",
+          "sha256": "1a2034a8a238cf7c31d3283525f15c996fde411c81b678dcaa536a759cd14bd5"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 114907318,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115018569,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798632318861004115,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+        "sha256": "6e796d346772cb0997a3b8f80d249fa914716167a7050c1742f735ffbbb18fc9",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-02",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/committed-qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 915,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/process.json",
+          "sha256": "1345b6a1a9bd2044d87e7d23d79a069cef9714d2f9d320744504797a991ef647"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/request.json",
+          "sha256": "49225eed871e8725d2b46102f5bd51b4b2b013c76243ca9d6f49a3584153e1b3"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 115018566,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses1",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 115018824,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798632318861004115,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+        "sha256": "6e796d346772cb0997a3b8f80d249fa914716167a7050c1742f735ffbbb18fc9",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-02",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/committed-qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 915,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/process.json",
+          "sha256": "1886d164250af8149ca563a021e71f4fc4c59e897aa0ac10f6c16de8dd0147a9"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/request.json",
+          "sha256": "04c8f57b8b9a8d7a84a14911b4ed872431b93bb60747ec1f2638a74970de26cd"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 115018821,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "continuation-complete-entry0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110119407,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798594955678191367,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+        "sha256": "f4c52ba9c3c7a2ea5f5ea5e4cfa7282b5260a399e17d849bd02324ddab4dc631",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/committed-qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 917,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/process.json",
+          "sha256": "7dee52aee0285183ac0543356ea8cd5c6e5068449688a5b389abf6b3c27deb07"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/request.json",
+          "sha256": "4e86acdf1c449544e1f7b5eaca06e57ec152fc4c9c22df2e33aba1884914e375"
+        },
+        {
+          "bytes": 604,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run-audit.json",
+          "sha256": "215ba7c6ed27a81c2132cecd4fe6e96a4e095fa451382eeb0c7ed5e56bd0d053"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110119403,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110232540,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798594955678191367,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+        "sha256": "f4c52ba9c3c7a2ea5f5ea5e4cfa7282b5260a399e17d849bd02324ddab4dc631",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/committed-qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 917,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/process.json",
+          "sha256": "f011d1c83bcf46f7e624c8a514adaf34cb869b924cb85d6dfa7b54ad40fce671"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/request.json",
+          "sha256": "724fa2fcc36f033f4d94ab81ac11b41ea7050eb6fef73e75ac1d35a9b97cda35"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110232537,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses1",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110232796,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798594955678191367,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+        "sha256": "f4c52ba9c3c7a2ea5f5ea5e4cfa7282b5260a399e17d849bd02324ddab4dc631",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/committed-qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 917,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/process.json",
+          "sha256": "9675f8014912cd1630159be94996af0139bd2292c728244dd17eb5bd4c0a9c78"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/request.json",
+          "sha256": "4e86acdf1c449544e1f7b5eaca06e57ec152fc4c9c22df2e33aba1884914e375"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110232793,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "continuation-complete-entry0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110870624,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599530513885952,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+        "sha256": "b3578a6db65cfc1b98c7214c3bf445eda9cfabf0ec7546b2618bc66951669045",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/committed-qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/process.json",
+          "sha256": "243325e9ea17ec0078f34a4eeb19e300b7d75d64a6c43d91aa6416ea1f0d9be4"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/request.json",
+          "sha256": "effa67e8034502f321270366b20f6dc7a8c66cba2848578917678412c614e4e9"
+        },
+        {
+          "bytes": 603,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run-audit.json",
+          "sha256": "3a9f51b9e0e853d5f27593fa670efb4a78767f6985b9a0e017a2b8adb2a56dfa"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110870621,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110980965,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599530513885952,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+        "sha256": "b3578a6db65cfc1b98c7214c3bf445eda9cfabf0ec7546b2618bc66951669045",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/committed-qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/process.json",
+          "sha256": "d2c147a571d4babaae00cbebea623d2e73e98cc6fe34d3c673d96315217d8d6b"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/request.json",
+          "sha256": "7d18c892d18b9730f3b8ad06fba4f792578342ecc20c4d108b1bc572d047822f"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110980962,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses1",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110981220,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599530513885952,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+        "sha256": "b3578a6db65cfc1b98c7214c3bf445eda9cfabf0ec7546b2618bc66951669045",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "continuous-qualification-20261230-retry01",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/committed-qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/process.json",
+          "sha256": "03bcc5cbfc5c5d5b0ff26e2c234efab795270962aba4538c51a9dcde75918787"
+        },
+        {
+          "bytes": 3947,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/request.json",
+          "sha256": "effa67e8034502f321270366b20f6dc7a8c66cba2848578917678412c614e4e9"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 110981217,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "continuation-complete-entry0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 118923437,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798663014500262096,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+        "sha256": "f9e78d3f452354c676b10270984c93609a64e9362aad36f2b9986b38b15da756",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-03",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/committed-qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/process.json",
+          "sha256": "17a04468ea8cfe6db6f3a98d53caecd890b4691b8d64c7656e1051fe93f03609"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/request.json",
+          "sha256": "7fed25a3bb84cf8917d799a898a1c4e40d03d78ed778a7d437867509412d4643"
+        },
+        {
+          "bytes": 603,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run-audit.json",
+          "sha256": "895e52bac42fea58cdc3a6a0c52e07d59efca865ea3d7876d2782f312cda9530"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 118923434,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 119119149,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798663014500262096,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+        "sha256": "f9e78d3f452354c676b10270984c93609a64e9362aad36f2b9986b38b15da756",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-03",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/committed-qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/process.json",
+          "sha256": "c365ecfffe4cec2caf1199439c76732cadabf71b2df667687db5de1af6234e67"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/request.json",
+          "sha256": "fb139bd4b2b40f3870ec4b791f4ee99cc2874c8226be094aada503c50c246298"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 119119146,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses1",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 119119407,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798663014500262096,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+        "sha256": "f9e78d3f452354c676b10270984c93609a64e9362aad36f2b9986b38b15da756",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261230-03",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/committed-qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/process.json",
+          "sha256": "50fd3d5c61e351917014a7fac0991d1fd08b2fc08fafdb28e5bd3d97df920c22"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/request.json",
+          "sha256": "7fed25a3bb84cf8917d799a898a1c4e40d03d78ed778a7d437867509412d4643"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 119119404,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "continuation-complete-entry0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 126870085,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798753780212311009,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+        "sha256": "88c03afc776ec9f450d1e19fca9b6227b34db1d3edae447596187738a023255f",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261231-05",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/committed-qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/process.json",
+          "sha256": "4c45da9725f2f16cec7814bcb86122ed229fa0d3de888d61c9cc391c910027f3"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run/request.json",
+          "sha256": "401e95b198ad20c6bc296d52e70501c19b288a568337263911eeb0edb87f3a79"
+        },
+        {
+          "bytes": 603,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/run-audit.json",
+          "sha256": "1162411ccf4145e37fa5aa8458e718f3b251fa46f0a242606a2709906d5438ef"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 126870082,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-complete-entry0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses0",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 126980286,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798753780212311009,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+        "sha256": "88c03afc776ec9f450d1e19fca9b6227b34db1d3edae447596187738a023255f",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261231-05",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/committed-qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/process.json",
+          "sha256": "b303467d3d7720916d918ef311384540c77d5718f044235e37c5198cb962ab2a"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/run/request.json",
+          "sha256": "5759bd236afcb2bce105fd2d73f1e44a4db0ad0d12e20368850680a9a4a4984d"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 126980283,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses0/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    },
+    {
+      "case_name": "test_actual_cold_audit_refuses1",
+      "classification": "D/F: copied input archive for manufactured complete_entry or refusal audit; all synthetic run/diagnostic JSON remains untouched",
+      "file": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 126980545,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798753780212311009,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+        "sha256": "88c03afc776ec9f450d1e19fca9b6227b34db1d3edae447596187738a023255f",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "generation": "numerical-ci-qualification-20261231-05",
+      "neighbors_keep": [
+        {
+          "bytes": 1061,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/cold.py",
+          "sha256": "517de17e132d5c8efdb941afd477cbc8d4c9e94a518a567ced3906f17577fb64"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/committed-qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 916,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/process.json",
+          "sha256": "440d675c01d2be4091636e8c210df640d59cf6090dc79ee6384ab922bb715468"
+        },
+        {
+          "bytes": 3946,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/run/request.json",
+          "sha256": "401e95b198ad20c6bc296d52e70501c19b288a568337263911eeb0edb87f3a79"
+        }
+      ],
+      "parent": {
+        "device": 16777232,
+        "inode": 126980542,
+        "mode": 493,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo",
+        "uid": 501
+      },
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/test_actual_cold_audit_refuses1/repo/controls.tar.gz",
+      "restore_from": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz"
+    }
+  ],
+  "cleanup_performed": false,
+  "extra_births_after": {
+    "bytes": 2269,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/extra-births-after.json",
+    "sha256": "0670929472c59848079e47cb2138de753b6e6db2cf54db98c9ee4d43848c1058"
+  },
+  "extra_births_before": {
+    "bytes": 2269,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/extra-births-before.json",
+    "sha256": "ecb155c09ceadc4d90ab4c48fb9ff42901f7a81f5c062baeefe86f9ae45e1be5"
+  },
+  "groups": [
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 114853805,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798632318861004115,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+        "sha256": "6e796d346772cb0997a3b8f80d249fa914716167a7050c1742f735ffbbb18fc9",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "frozen_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+      "generation": "numerical-ci-qualification-20261230-02",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 4696377,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/before.json",
+          "sha256": "a0ac468022f4c6a2148fd0e509e2f20be63282c5374bb06b0a05f10913f8da4e"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/qualification.json",
+          "sha256": "bc0112856086e5265e8c060cf901be2e3f093ccda8d116f91fc69647d13dc6dd"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 973,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/observer-exit.json",
+          "sha256": "f071624b80a9680dab88f3329caffc2c34f0c0fb1c0fe80fc2a1e74494fa264a"
+        },
+        {
+          "bytes": 3545,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/observer-start.json",
+          "sha256": "dfbc170127892b07f78b8ff63bf638d6e4d6973d3db6668c0776c4553c4a07c8"
+        },
+        {
+          "bytes": 1015,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/supervisor/worker-spawn.json",
+          "sha256": "b99a1b3a238dbadcf1f0c7d4611888d45c808dcb6069fea94db334262c4c6336"
+        },
+        {
+          "bytes": 18,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-02/child.json",
+          "sha256": "3f67d79d301833bc034db201f68e1e4c3f370c6ff91b9282a442d853907a1437"
+        }
+      ],
+      "no_successful_qualification_authority_claimed": true,
+      "status": "interrupted raw15/-15"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 109957773,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798594955678191367,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+        "sha256": "f4c52ba9c3c7a2ea5f5ea5e4cfa7282b5260a399e17d849bd02324ddab4dc631",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "frozen_head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+      "generation": "continuous-qualification-20261230",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 2951913,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/before.json",
+          "sha256": "85815be089b4f634d80e54283693ee61ef648dfcf61b643d96691e7d62970f08"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/qualification.json",
+          "sha256": "7f3a79865591b19a5c45233547c87fc670d67337dcc3b0ffb60fe49921f17b1f"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 975,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-exit.json",
+          "sha256": "e898e236594807753f3b5a9443dacefce8741c664fd969c88bd4f56757b7adf8"
+        },
+        {
+          "bytes": 3507,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/observer-start.json",
+          "sha256": "ae341203a16ca73259208b0f5b8953bc0f1ce212defb6ab727e42bd0d4c081cd"
+        },
+        {
+          "bytes": 1001,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/supervisor/worker-spawn.json",
+          "sha256": "fdc3bb079d8eca83eb92cd547f56c3ffc492c4a793e6a26603fee0849d4a17b5"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230/child.json",
+          "sha256": "8863c30a4002e77ea6cd8f816b59eb6d2da28169c473b174268a2b2c32620588"
+        }
+      ],
+      "no_successful_qualification_authority_claimed": true,
+      "status": "failed Make raw512/exit2"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 110817196,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798599530513885952,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+        "sha256": "b3578a6db65cfc1b98c7214c3bf445eda9cfabf0ec7546b2618bc66951669045",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "frozen_head": "9cc084f6e8886dd7f779404722b3d7f0648a274b",
+      "generation": "continuous-qualification-20261230-retry01",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 2951953,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/before.json",
+          "sha256": "6e6ff7ffccbd239b4c01595ed131a6676824ef0c56e267b818c994f6ee3467f3"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/qualification.json",
+          "sha256": "6a35c44772d578c3ac96839e5d2171c1679f00ddd758ae413183726d39ecfde8"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 982,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/observer-exit.json",
+          "sha256": "046b20fa3818fdd22c4efe7de69fc40c1e92ec65019e5327d414b3ca82c651cc"
+        },
+        {
+          "bytes": 3555,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/observer-start.json",
+          "sha256": "624323c31fff3830ad3b3b7d3c423488701b334da028984437de210c1eaa62d3"
+        },
+        {
+          "bytes": 1017,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/supervisor/worker-spawn.json",
+          "sha256": "47e65cf75c69b920f45541021b59aaaade21014033cfb3b433c36e2250aa6899"
+        },
+        {
+          "bytes": 19,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-qualification-20261230-retry01/child.json",
+          "sha256": "1b8ee6c6778d5ff5c79d2c69f2512b648e0fc52fe9e4c3a37f06001fc8afb2ed"
+        }
+      ],
+      "no_successful_qualification_authority_claimed": true,
+      "status": "failed Make raw512/exit2"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 118850381,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798663014500262096,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+        "sha256": "f9e78d3f452354c676b10270984c93609a64e9362aad36f2b9986b38b15da756",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "frozen_head": "ea9676c41b8e8c8bee094aca5467e86aaec9e5b4",
+      "generation": "numerical-ci-qualification-20261230-03",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 6687685,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/before.json",
+          "sha256": "b9d45f1246d8871e4037582bf1a6d371e27837b881a7b0c0c9d95ae78aa2c623"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/qualification.json",
+          "sha256": "5cb79cecdd4d0864ea193d7be12ac48bce9508d64ca940bf5da3877c7c5f8ee2"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 6687685,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/after.json",
+          "sha256": "b9d45f1246d8871e4037582bf1a6d371e27837b881a7b0c0c9d95ae78aa2c623"
+        },
+        {
+          "bytes": 864,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/result.json",
+          "sha256": "e968aa47eb5499ab837df025cfe8c378a541c259f8504c081f279d96c74e4f9d"
+        },
+        {
+          "bytes": 5629,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/owner-completion.json",
+          "sha256": "177e4a4a6e3a0147bb6d6f649966e164c2d12029126843cb66e1c6e3c0cd716a"
+        },
+        {
+          "bytes": 116,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-03/native-owner-terminal.json",
+          "sha256": "7aaaa21f16a31a7fdfc17973142cbdb8f2df5ffc3fd1299ef56b634754c431da"
+        }
+      ],
+      "no_successful_qualification_authority_claimed": true,
+      "status": "failed native-owner full Make raw512/exit2; cleanup released"
+    },
+    {
+      "anchor_keep": {
+        "allocated_bytes_st_blocks": 520024064,
+        "bytes": 520022004,
+        "device": 16777232,
+        "flags": 0,
+        "gid": 20,
+        "inode": 126816604,
+        "kind": "file",
+        "mode": 420,
+        "mtime_ns": 1798753780212311009,
+        "nlink": 1,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/controls.tar.gz",
+        "sha256": "88c03afc776ec9f450d1e19fca9b6227b34db1d3edae447596187738a023255f",
+        "uid": 501,
+        "xattrs_base64": {
+          "com.apple.provenance": "AQIAA/lCMza+deQ="
+        }
+      },
+      "frozen_head": "0b47656641fd924956f07073c8f34a38424b8657",
+      "generation": "numerical-ci-qualification-20261231-05",
+      "lifecycle_and_template_metadata_keep": [
+        {
+          "bytes": 8633345,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/before.json",
+          "sha256": "7fac748f610f8f9396869cb161e06d63fdba34c81956e828acf4724774e00aba"
+        },
+        {
+          "bytes": 125242,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/qualification.json",
+          "sha256": "0a61fe654f9e1e948b3be8a578cf25051a5e3b49fac3d79e9c4d72d2af8a55b5"
+        },
+        {
+          "bytes": 2445173,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/pytest/pytest-of-agrudin/pytest-0/continuation-qualified-template0/repo/fixture.json",
+          "sha256": "34a6b3490562b6f9d03a859296fec7235cab24eea23a9f7d53c7821427f8a6c2"
+        },
+        {
+          "bytes": 8633345,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/after.json",
+          "sha256": "7fac748f610f8f9396869cb161e06d63fdba34c81956e828acf4724774e00aba"
+        },
+        {
+          "bytes": 869,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/result.json",
+          "sha256": "532ef768fa9a882e1214beb0619b00d62758b522037d1299f71273a51954ce8e"
+        },
+        {
+          "bytes": 5633,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/owner-completion.json",
+          "sha256": "255b8b2d1d932033dc896254bd045a969337553f39c879bd9f31e0e9fdf2a8c5"
+        },
+        {
+          "bytes": 115,
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-05/native-owner-terminal.json",
+          "sha256": "3f49b3e5baf0fcb03b98eb650d6e83ece0ecbee952994e7826ae7584e2377356"
+        }
+      ],
+      "no_successful_qualification_authority_claimed": true,
+      "status": "failed native-owner full Make raw512/exit2; cleanup released"
+    }
+  ],
+  "logical_bytes": 7800330060,
+  "ownership_after": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/ownership-after-known-births.json",
+      "sha256": "be04024e6045f450e89d559b08c85a71e27b465935f0b8206995c7f1c84c5fc3"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 511,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/ownership-after-lsof.process.json",
+      "sha256": "6ddd0d9a9b361cc22523208b500a5b59d45be4cd117101b8e19397ad5f96cd1d"
+    }
+  },
+  "ownership_before": {
+    "foreign_matches": [],
+    "known_birth_absence": {
+      "bytes": 2945,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/ownership-before-known-births.json",
+      "sha256": "c8bf491f59a99787530f67e97652b1b1083a14d11e8ccd2ddb264a412cf2975f"
+    },
+    "scope": "host lsof-visible files plus exact known-PID native births; not privileged universal visibility",
+    "visible_lsof": {
+      "bytes": 501,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/ownership-before-lsof.process.json",
+      "sha256": "b29f0bc146e20a569f646ae08679fd67b604fe5a936c2314b89274514d798a43"
+    }
+  },
+  "prepared_time_ns": 1798798873379946000,
+  "preparer": {
+    "bytes": 10257,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-02/prepare.py",
+    "sha256": "938bf26472bb3730d9a97def26862f9fc82f35b63f0b0c288794a0e527f36ce5"
+  },
+  "preserve": [
+    "all five actual template anchors",
+    "all neighboring JSON/logs/wrappers and synthetic run trees",
+    "all scientific ancestors/Q/claims/receipts",
+    "Full02 pytest-3 and Full04/06 qualified native fixtures",
+    "all canonical/support/active Full08 paths"
+  ],
+  "protected_q_and_intent": [
+    {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    {
+      "bytes": 892496,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+    },
+    {
+      "bytes": 893062,
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+      "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+    },
+    {
+      "bytes": 26922,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20270101-08/intent.json",
+      "sha256": "7dafba8e2c75697f33ad1b9feb7bc3bf972e2d247a645b7515a4a03c32c51ab2"
+    }
+  ],
+  "read_only_shared_verifier": {
+    "bytes": 15021,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-01/prepare-02.py",
+    "sha256": "9ada8766735f2ed70681ed7b3b12d36c491ae24dde8a23549b1da5cc2773bfb6"
+  },
+  "restore_recipe": "Copy the generation-specific existing matching archive to the exact original path with a fresh independent inode; restore recorded mode/mtime/xattrs and rehash. All original run/diagnostic files remain in place.",
+  "root_action_required": true,
+  "root_preconditions": [
+    "exact leaf dependency exclusion bound to this plan",
+    "fresh actual native-host open-FD/cwd and old native process-birth checks",
+    "rehash actual retained anchors and candidate files before unlink",
+    "owned nofollow parent/file identity and metadata guards",
+    "leaf-only unlink; no tree deletion; measure actual df before and after"
+  ],
+  "schema": "ariadna-exact-duplicate-synthetic-archive-leaf-plan-v1",
+  "source": {
+    "bytes": 26971,
+    "path": "/Users/agrudin/dev/my/ariadna/tests/test_e46_entry.py",
+    "sha256": "042268b80d93e649de140f88e99e05e7a8e83e7fb87f9a3dab6b0f1516bee5e5"
+  },
+  "st_blocks_bytes_not_reclaim_guarantee": 7800360960,
+  "transitive_dependency_review_required_before_unlink": true
+}

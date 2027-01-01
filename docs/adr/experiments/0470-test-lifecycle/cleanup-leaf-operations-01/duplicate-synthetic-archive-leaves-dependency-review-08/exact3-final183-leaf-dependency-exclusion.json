@@ -1,0 +1,132 @@
+{
+  "schema": "ariadna-exact-synthetic-leaf-dependency-exclusion-v1",
+  "reviewed": true,
+  "passed": true,
+  "observed_time_ns": 1798801067018287000,
+  "plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/duplicate-synthetic-archive-leaves-preparation-08/plan.json",
+    "sha256": "cdf9ffbe4e7fdb34f2e2ed6f9677e5add41b631f5aeb1e5bd536090e980abb08"
+  },
+  "candidate_count": 3,
+  "candidate_paths": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/e47-native-entry0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov0/repo/controls.tar.gz",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/test_actual_cold_persisted_cov1/repo/controls.tar.gz"
+  ],
+  "generations": [
+    "qualification/native-entry-final183-persisted-attempt-01"
+  ],
+  "logical_bytes": 1668251907,
+  "mandatory_runtime_or_parent_audit_edge_found": false,
+  "classification": [
+    "D completed manufactured final183 cold-entry fixture input",
+    "E temporary copied archive input",
+    "F matching retained actual original module archive per separate preparer proof"
+  ],
+  "reason": "Old0462 focused catalog authenticates five explicit original/retained result/started/stdout/stderr/summary files. The summary references preserved qualification/case/stream evidence and never an input controls archive. Maintained scientific loaders and descriptor auditors do not recursively interpret arbitrary pinned JSON contents as new loader roots. These exact3 archive leaves are outside all original scientific-run/parent/native package namespaces.",
+  "graph": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/scientific-lineage-dependency-review-01/dependency-graph.json",
+    "sha256": "33b2e6a97afa8368a9823c551dee752ec0479d8ec50bf8e152358d7549593482"
+  },
+  "old0462_focused_catalog": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0462-qualification/focused-artifacts.json",
+    "bytes": 1217792,
+    "sha256": "1731f1123c9b771af281b6435b6ab04e26810e082f1ef233170c7ae649ea031c"
+  },
+  "actual_original_and_retained_records": [
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/result.json",
+        "sha256": "94a58b15a8241b34d09a900d763eb5559bc773f3f1dcced673aab5fdcacb096a"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0462-qualification/evidence/focused/qualification__native-entry-final183-persisted-attempt-01__result.json",
+        "sha256": "94a58b15a8241b34d09a900d763eb5559bc773f3f1dcced673aab5fdcacb096a"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/started.json",
+        "sha256": "a4cd7bcc7e24df1a966e145a35d0147a9eda3a04e004815190ab7edc462431b3"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0462-qualification/evidence/focused/qualification__native-entry-final183-persisted-attempt-01__started.json",
+        "sha256": "a4cd7bcc7e24df1a966e145a35d0147a9eda3a04e004815190ab7edc462431b3"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0462-qualification/evidence/focused/qualification__native-entry-final183-persisted-attempt-01__stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/stdout",
+        "sha256": "0d0ba9eb2c12d7a4be74281d7065ffbdf80cefb4801c3c35f57a640932b8d996"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0462-qualification/evidence/focused/qualification__native-entry-final183-persisted-attempt-01__stdout",
+        "sha256": "0d0ba9eb2c12d7a4be74281d7065ffbdf80cefb4801c3c35f57a640932b8d996"
+      }
+    },
+    {
+      "group": "focused",
+      "original": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/summary.json",
+        "sha256": "59550b302239e26a1751f598b6c628445968ecf17fdfc3e75d3e94687612a224"
+      },
+      "retained": {
+        "path": "docs/adr/experiments/0462-qualification/evidence/focused/qualification__native-entry-final183-persisted-attempt-01__summary.json",
+        "sha256": "59550b302239e26a1751f598b6c628445968ecf17fdfc3e75d3e94687612a224"
+      }
+    }
+  ],
+  "historical_source_evidence": [
+    {
+      "frozen_sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80",
+      "relative": "tests/test_e47_native_entry.py",
+      "source": {
+        "bytes": 24802,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_native_entry.py",
+        "sha256": "1ad9ca7323ec244f9766e7b89c3a2911475cd8bdadab3d8a44f2a7380fadca80"
+      }
+    },
+    {
+      "frozen_sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825",
+      "relative": "tests/test_e47_validation_entry.py",
+      "source": {
+        "bytes": 25325,
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/continuous-validation-development/tests/test_e47_validation_entry.py",
+        "sha256": "49de84f8656275fe23d5c82cc9a870ef5d3a5bf394860a5dac9a347070b47825"
+      }
+    }
+  ],
+  "preserved_anchors": [
+    "/Users/agrudin/ariadna/e47-implementation-20261229/qualification/native-entry-final183-persisted-attempt-01/pytest/ignition-qualified-template0/repo/controls.tar.gz"
+  ],
+  "preserve": [
+    "all five original and canonical focused records plus entire unique summary/case/qualification/wrapper/raw/event/claim diagnostics",
+    "actual original ignition-qualified-template0 archive and qualification/fixture metadata",
+    "all original scientific parents/Q/grants/permanent claims; native Full04/06 packages; active Full08/support/canonical checkout"
+  ],
+  "limits": [
+    "Dependency exclusion only; actual anchor/leaf recovery equality and current owner/FD/no-follow guards remain separate root gates.",
+    "Original result records no native birth; current PID absence must remain a separate ESRCH-only fact, never a fabricated original identity.",
+    "Current generic03 generation/historical-raw schema does not admit this older qualification/final183 container; an explicit reviewed operational adapter is required.",
+    "No archive payload reads/project API/native import/cleanup/canonical mutation by reviewer.",
+    "Old tests require restoration of exact bytes before rerun; logical duplicate size is not exclusive APFS reclaim."
+  ],
+  "checks_passed": 44,
+  "large_payload_reads": 0,
+  "cleanup_executed": false,
+  "scientific_execution_authorized": false
+}
