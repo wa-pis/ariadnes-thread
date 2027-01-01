@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "import hashlib,importlib.util,json\nfrom pathlib import Path\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\")\nowner=Path(\"/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py\")\nassert hashlib.sha256(owner.read_bytes()).hexdigest()==\"960573efd7b1d7c08c2bdede10da694b61424e96998826272c8f964b575d19cc\"\nspec=importlib.util.spec_from_file_location(\"qualification_identity_only\",owner);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);m.configure_installation(str(w/\"qualification-owner-installation-01\"))\ni=m.identity(68653)\nassert i[\"ppid\"]==68652\nassert i[\"argv\"]==[\"/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\",\"-IB\",str(w/\"derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py\"),\"produce\",str(w/\"derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json\"),\"de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282\"]\nprint(json.dumps({\"identity\":i,\"identity_only\":True,\"settings_or_claims_or_canonical_writes\":0},sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.064257,
+  "elapsed_s": 0.09402570797828957,
+  "maxrss_bytes_host_recorder": 27508736,
+  "pid": 68713,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b"
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "68653,68725,68723",
+    "-o",
+    "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+  ],
+  "returncode": 0,
+  "stderr": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-0.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-0.stdout",
+    "sha256": "e5b29b97cba4701d21f0e23210c9895972818cc23ecac93a778fcc42e1ea2e9c"
+  },
+  "time_ns_after": 1798788330939507000,
+  "time_ns_before": 1798788330932398000
+}

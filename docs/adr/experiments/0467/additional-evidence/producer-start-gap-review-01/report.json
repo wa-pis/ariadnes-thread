@@ -1,0 +1,126 @@
+{
+  "clock_evidence": {
+    "maximum_absolute_returned_adjustment_seconds": "0.000032187",
+    "minutes_scale_clock_step_observed_in_returned_apply_records": false,
+    "returned_adjustment_seconds": [
+      "0.000003934",
+      "0.000018954",
+      "0.000009537",
+      "0.000007391",
+      "0.000010014",
+      "0.000006795",
+      "0.000032187",
+      "0.000002861",
+      "-0.000006437"
+    ],
+    "returned_timed_apply_count": 9
+  },
+  "direct_OS_evidence": {
+    "enter_local": "2027-01-01 11:03:37.903627+0400",
+    "enter_reason": "Entering Sleep state due to 'Maintenance Sleep'",
+    "same_boot_UUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "sleep_after_producer_birth": true,
+    "sleep_to_wake_wall_seconds": "1031.797128",
+    "system_sleep_UTC": "2027-01-01T07:03:39.660022+00:00",
+    "system_sleep_local": "2027-01-01 11:03:39.660022+0400",
+    "system_wake_UTC": "2027-01-01T07:20:51.457150+00:00",
+    "system_wake_local": "2027-01-01 11:20:51.457150+0400",
+    "wake_before_extra_s_start": true
+  },
+  "evidence_review_completed": true,
+  "extra_s_start_UTC": "2027-01-01T07:22:55.465454+00:00",
+  "input_pins": {
+    "bytes": 1105,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/input-pins.json",
+    "sha256": "e7d192c84f2d482f05969360450df0c351efeb8cd5c13c4e1c5dc6474596a619"
+  },
+  "interpretation": [
+    "This query directly records System Sleep/Wake inside the producer's lifetime and before the extra-s assertion.",
+    "The 1031.797128-second sleep interval supplies direct OS evidence for most of the approximate eighteen-minute wall-minus-CPU delay that motivated the query.",
+    "No exact residual wall-minus-CPU accounting is claimed: the motivating 40:40/22:38 snapshot was approximate and is not independently reconstructed here.",
+    "Maintenance Sleep is the recorded entry reason. The query does not prove which actor, settings, or power policy caused that decision."
+  ],
+  "limits": [
+    "One requested finite log window/predicate only; absence elsewhere is not asserted.",
+    "No per-process scheduling trace or complete CPU/wall accounting; no causal claim for every uncharged second.",
+    "The extra actor's current state or future natural exit is outside this historical-window review.",
+    "No canonical/index/claim/settings/process mutation or project/native/scientific import/dispatch occurred.",
+    "No qualification, publication, CI, preflight or scientific execution authority is issued."
+  ],
+  "methodology_source": {
+    "bytes": 1027,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-observation-gap-independent-review-01/os-power-clock-window-01.process.json",
+    "sha256": "09f18cdd32281f98cc1b1086b7fa1645432fea1aba3a80220949711ab9c60004"
+  },
+  "producer": {
+    "birth": [
+      1798786951,
+      339508
+    ],
+    "birth_UTC": "2027-01-01T07:02:31.339508+00:00",
+    "identity": {
+      "bytes": 686,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-probe-01.stdout",
+      "sha256": "dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b"
+    },
+    "pid": 68653,
+    "ppid": 68652
+  },
+  "query_argv": [
+    "/usr/bin/log",
+    "show",
+    "--start",
+    "2027-01-01 11:02:31+0400",
+    "--end",
+    "2027-01-01 11:23:30+0400",
+    "--timezone",
+    "Europe/Samara",
+    "--style",
+    "json",
+    "--info",
+    "--predicate",
+    "((process == \"powerd\" OR process == \"kernel\") AND (eventMessage CONTAINS[c] \"sleep\" OR eventMessage CONTAINS[c] \"wake\")) OR ((process == \"timed\" OR process == \"timed-helper\") AND (eventMessage CONTAINS[c] \"clock\" OR eventMessage CONTAINS[c] \"adjust\" OR eventMessage CONTAINS[c] \"step\" OR eventMessage CONTAINS[c] \"correction\"))"
+  ],
+  "query_elapsed_s": 1.541993499995442,
+  "query_raw_wait_status": 0,
+  "query_returncode": 0,
+  "range_UTC": [
+    "2027-01-01T07:02:31+00:00",
+    "2027-01-01T07:23:30+00:00"
+  ],
+  "range_local_explicit_offset": [
+    "2027-01-01 11:02:31+0400",
+    "2027-01-01 11:23:30+0400"
+  ],
+  "raw_OS_query": {
+    "process": {
+      "bytes": 1037,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/os-power-clock-window-01.process.json",
+      "sha256": "e7f017e5dfce1383f361f62352c8cd902142a9b4932aae0aed063dd4f30f0439"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/os-power-clock-window-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 640619,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/os-power-clock-window-01.stdout",
+      "sha256": "830c6b9399a650e5cc5b3513242b95c4a635c4b1548bdbce916db8b1950aef56"
+    }
+  },
+  "result": "DIRECT_SYSTEM_SLEEP_INTERVAL_OBSERVED",
+  "returned_event_count": 533,
+  "review_source": {
+    "bytes": 7872,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/review.py",
+    "sha256": "9888fbe90691ae020d43c31b69755ed81cce24fdd7e68d3adb909c489af15f74"
+  },
+  "schema": "ariadna-producer-start-sleep-window-independent-review-v1",
+  "selected_OS_events": {
+    "bytes": 6910,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/producer-start-gap-review-01/selected-os-events.json",
+    "sha256": "dd5b7ff24c349facfff4b92c535841fe40b82eec34036263dc56e5b56e55244e"
+  },
+  "timezone": "Europe/Samara"
+}

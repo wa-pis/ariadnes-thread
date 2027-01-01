@@ -2,7 +2,7 @@
 
 Date: 2026-12-31
 Decision status: accepted
-Implementation: integrated; focused checks and Full06 frozen full pass; base qualification retained; derived Q and hosted CI pending
+Implementation: integrated; focused checks and Full06 frozen full pass; base and derived qualification retained; publication and hosted CI pending
 Scope / milestone: E47.7 CI repair and subsequent authorized campaign continuation
 Base revision: `0b47656641fd924956f07073c8f34a38424b8657`; subsequent reviewed auxiliary changes are not qualified by that revision alone
 Related OpenSpec: [active requirements](../../openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md#requirement-preserve-exact-e47-regression-coverage-across-portable-shards)
@@ -124,8 +124,11 @@ retained from the Full06 same-generation native fixtures. The retainer passed
 raw0/empty stderr in575.620968792s wall/558.717343s CPU, replayed saved receipts
 and consumed zero claims, with no scientific imports, native recollection or
 mission dispatch. Its last frozen gate preceded the first canonical write.
-Derived all-seven qualification, publication, actual remote, all seven exact-head
-hosted jobs and fresh scientific preflight remain required.
+Derived all-seven [Q0467](experiments/0467-qualification.json)
+`a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52` is newly retained after genuine producer and independent
+candidate PASS, preserving the original Q0465/6f accepted parent and distinct
+Q0466 authority. Publication/actual remote, all seven exact-head hosted jobs,
+fresh scientific preflight and new all-seven measurements remain pending.
 Full04/Q0465, Q0466 and its successful zero-arc preflight retain their original
 identities and authority scope. Failed Full05 remains preserved separately.
 E47.7/E47.7h and actual unreset closure remain open; continue the selected

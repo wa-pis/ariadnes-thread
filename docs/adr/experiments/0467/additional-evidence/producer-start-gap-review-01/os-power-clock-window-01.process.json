@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/log",
+    "show",
+    "--start",
+    "2027-01-01 11:02:31+0400",
+    "--end",
+    "2027-01-01 11:23:30+0400",
+    "--timezone",
+    "Europe/Samara",
+    "--style",
+    "json",
+    "--info",
+    "--predicate",
+    "((process == \"powerd\" OR process == \"kernel\") AND (eventMessage CONTAINS[c] \"sleep\" OR eventMessage CONTAINS[c] \"wake\")) OR ((process == \"timed\" OR process == \"timed-helper\") AND (eventMessage CONTAINS[c] \"clock\" OR eventMessage CONTAINS[c] \"adjust\" OR eventMessage CONTAINS[c] \"step\" OR eventMessage CONTAINS[c] \"correction\"))"
+  ],
+  "cpu_s_host_recorder": 0.45150799999999996,
+  "elapsed_s": 1.541993499995442,
+  "maxrss_bytes_host_recorder": 66846720,
+  "pid": 73696,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "830c6b9399a650e5cc5b3513242b95c4a635c4b1548bdbce916db8b1950aef56"
+}

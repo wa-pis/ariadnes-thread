@@ -1,0 +1,55 @@
+"""Check local file links in the current edited maintained documentation."""
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote
+
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+FILES = [
+    'CURRENT_STATE.md', 'openspec/ROADMAP.md',
+    'openspec/changes/refine-physical-trajectory/proposal.md',
+    'openspec/changes/refine-physical-trajectory/design.md',
+    'openspec/changes/refine-physical-trajectory/tasks.md',
+    'openspec/changes/refine-physical-trajectory/specs/research-trajectory-experiment/spec.md',
+    'docs/adr/README.md',
+    'docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md',
+    'docs/adr/0467-partition-portable-ci-with-an-exact-union.md',
+    'docs/adr/0468-preserve-independent-test-archives-with-cow.md',
+]
+
+
+def main():
+    checked, broken, pins = [], [], {}
+    for name in FILES:
+        path = REPO / name
+        raw = path.read_bytes()
+        pins[name] = hashlib.sha256(raw).hexdigest()
+        for match in re.finditer(r'!?\[[^\]\n]*\]\(([^)\n]+)\)', raw.decode()):
+            target = match.group(1).strip().split(' "', 1)[0].strip('<>')
+            if target.startswith('#') or re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', target):
+                continue
+            target = unquote(target.split('#', 1)[0].split('?', 1)[0])
+            if not target:
+                continue
+            destination = (path.parent / target).resolve()
+            record = {'file': name, 'target': target}
+            checked.append(record)
+            if not destination.exists():
+                broken.append(record)
+    report = {'files': pins, 'local_file_links_checked': len(checked),
+              'broken': broken, 'success': not broken,
+              'scope': 'Current maintained documents; preserves historical retained raw documents unchanged.',
+              'fragment_anchor_validation': False}
+    output = WORK / 'full06-current-markdown-links-01.json'
+    with output.open('x') as stream:
+        json.dump(report, stream, sort_keys=True, indent=2)
+        stream.write('\n')
+    print(json.dumps({'report': str(output), 'checked': len(checked), 'broken': broken}))
+    if broken:
+        raise SystemExit(1)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,229 @@
+"""Full06 post-retention document-map construction only; independent review required.
+
+Uses the reviewed producer's stdlib scope/local-checkpoint helpers, never produce().
+The accepted physical parent stays published0465/6f, distinct from local Full06 base.
+"""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path, PurePosixPath
+import re
+import sys
+
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+PYTHON = Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+SOURCE = 'a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de'
+PRODUCER = WORK/'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+PRODUCER_SHA = '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5'
+FULL = WORK/'numerical-ci-qualification-20261231-06'
+BEFORE = FULL/'before.json'
+BEFORE_SHA = '36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f'
+BASE_ROOT = 'docs/adr/experiments/0467-qualification'
+Q = REPO/'docs/adr/experiments/0467-base-qualification.json'
+Q_SHA = '3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7'
+BASE_CONFIGURATION_SHA = '0923c361c310f6594605e43dde71eece4bb9b88e4708497a00612c0d18c5ea0c'
+FOCUSED_SHA = '09ae7aa812242b155e8a6b013d5767fbb0a847ef2b03752118abb1c4062fd9b8'
+BASE_MEMBERS_SHA = '3d71ad45ede4ac8036894900b93c60d2d52f5dae76c817665374cf2775ed67b7'
+PARENT_Q = REPO/'docs/adr/experiments/0465-qualification.json'
+PARENT_Q_SHA = '8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40'
+MAP224 = REPO/'docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json'
+MAP224_SHA = '6e3b95b04b6ca084a16e22ce9ce2b6e43421d34852d0e8686e977fc739c3edd1'
+SUPPLEMENT = REPO/'docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json'
+DOCS = {'CURRENT_STATE.md', 'openspec/ROADMAP.md',
+        'openspec/changes/refine-physical-trajectory/design.md',
+        'openspec/changes/refine-physical-trajectory/proposal.md',
+        'openspec/changes/refine-physical-trajectory/tasks.md',
+        'docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md',
+        'docs/adr/0467-partition-portable-ci-with-an-exact-union.md',
+        'docs/adr/0468-preserve-independent-test-archives-with-cow.md', 'docs/adr/README.md'}
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def hashfile(path):
+    need(path.is_absolute() and not any(p.is_symlink() for p in (path, *path.parents))
+         and path.is_file(), 'regular absolute nonsymlink source required')
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def source_catalog(focused, maps):
+    """Pure translation of genuine retained metadata; never rewrite descriptors."""
+    result = {}
+    def add(target, original):
+        name = PurePosixPath(target)
+        need(type(target) is str and not name.is_absolute() and '..' not in name.parts
+             and str(name) == target, 'relative retained target required')
+        need(type(original) is dict and set(original) == {'path', 'sha256'}
+             and type(original['path']) is str and Path(original['path']).is_absolute()
+             and type(original['sha256']) is str and re.fullmatch('[0-9a-f]{64}', original['sha256']),
+             'exact original source descriptor required')
+        need(target not in result or result[target] == original, 'conflicting source provenance')
+        result[target] = dict(original)
+    for row in focused['artifacts']:
+        add(row['retained']['path'], row['original'])
+    for mapping in maps:
+        for row in mapping['members']:
+            add(row['target'], row['source'])
+    return result
+
+
+def original_source(name, catalog, base_config):
+    """The literal copy routes in af36 retain-e47.py; unknown active copies refuse."""
+    if name in catalog:
+        return catalog[name]
+    need(name.startswith(BASE_ROOT + '/'), 'new active copy lacks exact source map: ' + name)
+    suffix = name[len(BASE_ROOT) + 1:]
+    rel = PurePosixPath(suffix)
+    need(not rel.is_absolute() and '..' not in rel.parts and str(rel) == suffix, 'unsafe retained suffix')
+    if suffix == 'retention-script.py':
+        return {'path': str(FULL/'retain-e47.py')}
+    if suffix.startswith('full/'):
+        child = suffix.removeprefix('full/')
+        need(len(PurePosixPath(child).parts) == 1, 'full copy must be one actual top-level file')
+        return {'path': str(FULL/child)}
+    for label, key in [('cold-saved', 'cold_saved_root'), ('cold-seed', 'cold_seed_root'),
+                       ('cold-proposal', 'cold_proposal_root')]:
+        if suffix.startswith(label + '/'):
+            root = Path(base_config[key])
+            need(root.is_absolute(), 'original cold root must be absolute')
+            return {'path': str(root/suffix[len(label) + 1:])}
+    raise ValueError('new active copy lacks literal source route: ' + name)
+
+
+def required_publication(before, changes, publication_docs, publication_markdown):
+    return {name for name in changes if name in publication_docs
+            or (name in before and publication_markdown(name))}
+
+
+def main():
+    need(sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.optimize
+         and Path(sys.executable) == PYTHON and len(sys.argv) == 3, 'requires pinned Python -IB INPUTS SHA')
+    need(hashfile(PRODUCER) == PRODUCER_SHA, 'pinned stdlib producer source changed')
+    # Import only the source-reviewed stdlib helper module; never call its main/produce.
+    spec = importlib.util.spec_from_file_location('e47_full06_scope_stdlib', PRODUCER)
+    need(spec is not None and spec.loader is not None, 'producer loader missing')
+    p = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = p
+    spec.loader.exec_module(p)
+    config_path = p.pin({'path':sys.argv[1], 'sha256':sys.argv[2]})
+    c = p.read(config_path)
+    need(c['schema'] == 'ariadna-full06-document-map-inputs-v1' and c['repo'] == str(REPO), 'fixed input schema/repo differs')
+    need(type(c['historical']['local_head']) is str and re.fullmatch('[0-9a-f]{40}', c['historical']['local_head']),
+         'actual clean local x remains pending')
+    fixed = {'producer':(PRODUCER,PRODUCER_SHA), 'source_full_before':(BEFORE,BEFORE_SHA),
+             'protected_qualification':(Q,Q_SHA), 'original_parent_qualification':(PARENT_Q,PARENT_Q_SHA),
+             'base_configuration':(REPO/BASE_ROOT/'retention-configuration.json',BASE_CONFIGURATION_SHA),
+             'focused_artifacts':(REPO/BASE_ROOT/'focused-artifacts.json',FOCUSED_SHA),
+             'base_members':(REPO/BASE_ROOT/'members.json',BASE_MEMBERS_SHA)}
+    for key, (path, value) in fixed.items():
+        need(c[key] == {'path':str(path),'sha256':value}, 'fixed operand descriptor differs: '+key)
+        p.pin(c[key])
+    need(c['historical']['qualification'] == c['protected_qualification'], 'local base Q differs')
+    maps = c['retention_maps']
+    need(type(maps) is list and len(maps) == 2
+         and maps[0] == {'path':str(MAP224),'sha256':MAP224_SHA}
+         and maps[1]['path'] == str(SUPPLEMENT), 'exact224 and actual terminal supplement maps required')
+    map_values = [p.read(p.pin(value)) for value in maps]
+    need(map_values[0]['schema'] == 'ariadna-full06-selected-evidence-retention-v1'
+         and len(map_values[0]['members']) == 224
+         and map_values[1]['schema'] == 'ariadna-full06-terminal-supplement-retention-v1', 'actual retention map schemas differ')
+    before, q, parent_q = p.read(BEFORE), p.read(Q), p.read(PARENT_Q)
+    need(q['qualified_worktree_snapshot'] == {'path':BASE_ROOT+'/full/before.json','sha256':BEFORE_SHA}, 'base full snapshot differs')
+    expected_sources = before['sources']
+    need(expected_sources == q['inputs']['sources'] == parent_q['inputs']['sources']
+         and len(expected_sources) == 184 and p.digest(expected_sources) == SOURCE, 'source184/a2db differs')
+    held = p.rehash_sources(REPO, expected_sources)
+    protected = dict(parent_q['retained_inputs_sha256'])
+    for name, value in q['retained_inputs_sha256'].items():
+        need(name not in protected or protected[name] == value, 'conflicting parent/base retained pin')
+        protected[name] = value
+    def protected_hashes():
+        return {name:p.sha(REPO/p.relative(name)) for name in sorted(protected)}
+    need(protected_hashes() == protected, 'qualified parent/base retained input bytes changed')
+    metadata = {}
+    for key, name in [('base_configuration','retention-configuration.json'), ('focused_artifacts','focused-artifacts.json')]:
+        path = p.pin(c[key])
+        need(path == REPO/BASE_ROOT/name, 'genuine base-retainer metadata path differs')
+        metadata[key] = p.read(path)
+    need(metadata['base_configuration']['full'] == str(FULL), 'wrong generation base-retainer configuration')
+    allowed = c['publication_markdown_paths']
+    need(type(allowed) is list and len(allowed) == len(DOCS) and set(allowed) == DOCS, 'exact nine publication whitelist required')
+    checkpoint = p.local_checkpoint(c)
+    def git_state():
+        return {key:p.git(REPO,*args).hex() for key,args in {
+            'head':('rev-parse','HEAD'), 'remote':('rev-parse','origin/dev'), 'branch':('branch','--show-current'),
+            'status':('status','--porcelain=v1','-z','--untracked-files=all'),
+            'names':('ls-files','-z','--cached','--others','--exclude-standard'), 'index':('ls-files','--stage','-z')}.items()}
+    state = git_state()
+    current = p.current_files(REPO)
+    base_members = p.read(p.pin(c['base_members']))
+    need(base_members['schema'] == 'ariadna-e47-qualification-retention-members-v1'
+         and all(current.get(BASE_ROOT+'/'+p.relative(name)) == value
+                 for name, value in base_members['files'].items()), 'actual base retained file fingerprints differ')
+    changed = {name for name in set(before['files']) | set(current) if before['files'].get(name) != current.get(name)}
+    approved = required_publication(before['files'], changed, p.PUBLICATION_DOCS, p.publication_markdown)
+    need(approved <= set(allowed), 'actual changed publication outside exact nine whitelist')
+    catalog = source_catalog(metadata['focused_artifacts'], map_values)
+    declarations, copies = {}, []
+    for name in sorted(changed):
+        need(name in current, 'original full path deleted')
+        item = {'previous':before['files'].get(name), 'current':current[name],
+                'role':'document-or-evidence', 'reason':'Exact append-only Full06 qualification/evidence or explicitly allowed current publication update.'}
+        if p.active(name):
+            need(name not in before['files'], 'preexisting executable/test/config path changed')
+            expected = original_source(name, catalog, metadata['base_configuration'])
+            original = p.desc(p.absolute(expected['path']))
+            need(set(expected) == {'path'} or original == expected, 'original source descriptor changed')
+            need(current[name] == {'bytes':Path(original['path']).stat().st_size, 'sha256':original['sha256']}, 'inert copy differs from original bytes')
+            item['role'], item['source'] = 'inert-evidence-copy', original
+            copies.append({'target':name, 'source':original})
+        declarations[name] = item
+    # New base files were absent at before06: authenticate their pins above, then
+    # protect all preexisting retained inputs in the ordinary append-only scope check.
+    immutable_existing = set(protected) & set(before['files'])
+    scope = p.check_scope(before['files'], current, declarations, immutable_existing, approved)
+    need(p.rehash_sources(REPO, held) == held and protected_hashes() == protected,
+         'source184 or protected parent/base retained input changed during construction')
+    need(git_state() == state, 'Git state/path namespace/index changed during construction')
+    for key in fixed:
+        p.pin(c[key])
+    for key in ('base_configuration','focused_artifacts'):
+        p.pin(c[key])
+    for value in maps:
+        p.pin(value)
+    p.pin({'path':str(config_path),'sha256':sys.argv[2]})
+    output = p.absolute(c['output'])
+    need(output.parent == WORK and not output.exists() and output.parent.is_dir(), 'fresh direct WORK child output required')
+    output.mkdir()
+    p.put(output/'current-files.json', current)
+    p.put(output/'final-document-map.json', declarations)
+    p.put(output/'source-provenance.json', {'copies':copies,'metadata':{k:c[k] for k in ('base_configuration','focused_artifacts','retention_maps')}})
+    report = {'schema':'ariadna-e47-final-document-map-construction-v1', 'check_scope_passed':True,
+              'independent_review_required':True, 'source_full_before':c['source_full_before'],
+              'producer':c['producer'], 'base_qualification':c['protected_qualification'],
+              'original_parent_qualification':c['original_parent_qualification'],
+              'retention_maps':maps, 'actual_inputs':{'path':str(config_path),'sha256':sys.argv[2]},
+              'head':checkpoint['local_head'], 'local_qualification_checkpoint':checkpoint,
+              'source_count':184, 'source_sha256':SOURCE, 'source_before_after_equal':True,
+              'protected_retained_input_count':len(protected), 'protected_retained_inputs_unchanged':True,
+              'historical_file_count':scope['historical_files'], 'current_file_count':scope['current_files'],
+              'document_change_count':len(declarations), 'publication_markdown_paths':sorted(approved),
+              'active_inputs_unchanged':True, 'whole_checkout_frozen_asserted':False,
+              'current_files':p.desc(output/'current-files.json'), 'document_changes':p.desc(output/'final-document-map.json'),
+              'source_provenance':p.desc(output/'source-provenance.json'), 'document_changes_sha256':p.digest(declarations),
+              'canonical_retention_authorized':False, 'physical_execution_authorized':False,
+              'project_api_calls':0, 'native_calls':0, 'claims_written':0, 'canonical_writes':0,
+              'limits':['Construction plus direct pinned stdlib check_scope/local_checkpoint only; independent approval is still required.',
+                        'Clean local x is qualification-only; original parent stays published0465/6f. No publication or physical authority.']}
+    p.put(output/'report.json', report)
+    print(json.dumps({'report':p.desc(output/'report.json'),'document_changes':report['document_changes'],
+                      'document_changes_sha256':report['document_changes_sha256']},sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

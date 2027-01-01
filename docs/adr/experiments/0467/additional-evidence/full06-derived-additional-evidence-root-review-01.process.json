@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path,PurePosixPath\nimport hashlib,json,stat\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\"); r=Path(\"/Users/agrudin/dev/my/ariadna\")\np=w/\"full06-derived-additional-evidence-preparation-01/additional-evidence.json\"\nraw=p.read_bytes(); assert hashlib.sha256(raw).hexdigest()==\"e0b2fdd209eccf86eb6cb7f50c2731d9f5796ac20fbd81c858b06b89d403689e\"\nv=json.loads(raw); print(json.dumps({\"manifest_type\":type(v).__name__,\"top_keys\":list(v) if type(v)is dict else None},sort_keys=True))\nrows=v[\"additional_evidence\"] if type(v)is dict else v\ntargets=set();sources=set();total=0\nfor row in rows:\n    assert set(row)=={\"source\",\"target\"} and set(row[\"source\"])=={\"path\",\"sha256\"}\n    target=PurePosixPath(row[\"target\"]); src=Path(row[\"source\"][\"path\"])\n    assert not target.is_absolute() and \"..\" not in target.parts and target.as_posix()==row[\"target\"] and row[\"target\"].startswith(\"additional-evidence/\")\n    assert row[\"target\"] not in targets and str(src) not in sources\n    assert src.is_absolute() and not src.is_relative_to(r) and not any(p.is_symlink() for p in (src,*src.parents)) and stat.S_ISREG(src.stat().st_mode)\n    content=src.read_bytes(); assert hashlib.sha256(content).hexdigest()==row[\"source\"][\"sha256\"]\n    assert not (r/\"docs/adr/experiments/0467\"/target).exists()\n    if src.suffix==\".py\": assert str(target).endswith(\".py.txt\")\n    total+=len(content); targets.add(row[\"target\"]);sources.add(str(src))\nassert len(rows)==223 and total==9476730\nreport={\"schema\":\"ariadna-full06-additional-evidence-root-review-v1\",\"passed\":True,\"manifest\":{\"path\":str(p),\"sha256\":hashlib.sha256(raw).hexdigest()},\"count\":len(rows),\"bytes\":total,\"all_sources_rehashed\":True,\"all_destinations_unique_absent\":True,\"binder03_included\":str(w/\"full06-derived-q-nine-doc-preparation-01/bind-nine-documents-03.py\") in sources,\"checkpoint08_included\":str(w/\"full06-derived-producer-running-checkpoint-08.json\") in sources,\"canonical_writes\":0,\"pending_actual_terminal_and_binder_not_admitted\":True}\nout=w/\"full06-derived-additional-evidence-root-review-01.json\"\nwith out.open(\"xb\") as f:f.write((json.dumps(report,sort_keys=True,indent=2)+\"\\n\").encode())\nprint(json.dumps(report,sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.039524,
+  "elapsed_s": 0.058691500016720966,
+  "maxrss_bytes_host_recorder": 19267584,
+  "pid": 72946,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "5196283014df79e45c905afcff6dba225ef20be9e2ce71198cf58fdd554485f3"
+}

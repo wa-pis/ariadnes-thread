@@ -1,0 +1,198 @@
+"""Fill nine external prose templates only after genuine producer/auditor PASS.
+
+Reads the explicit-retainer input schema, emits external document descriptors,
+and never invokes the retainer, Git, project APIs, tests or scientific work.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import stat
+from pathlib import Path
+
+HERE = Path(__file__).absolute().parent
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+HEAD = '7b43e41936bdaa89d71f646f47678bb0b39ee206'
+PARENT = '6f523137e440defc64d8fa38eab77f4c5bedfa34'
+SOURCE = 'a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de'
+PYTHON = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+PRODUCER = WORK / 'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+PRODUCER_SHA = '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5'
+AUDITOR = WORK / 'derived-full06-selection-q-auditor-preparation-01/review.py'
+AUDITOR_SHA = 'cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b'
+CANDIDATE = WORK / 'derived-full06-selection-q-actual-01'
+TOKEN = '__DERIVED_Q_SHA256__'
+TEMPLATE_MANIFEST_SHA = 'eaeb1e00f405356602d135c5fd235d07f754052b640ce8ff9ea4c2a3f6269ff9'
+
+
+def need(value: object, message: str) -> None:
+    if not value:
+        raise ValueError(message)
+
+
+def encode(value: object) -> bytes:
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
+
+
+def safe(path: Path) -> Path:
+    need(path.is_absolute() and '..' not in path.parts
+         and not any(p.is_symlink() for p in (path, *path.parents)), 'unlinked absolute path required')
+    return path
+
+
+def data(path: Path) -> bytes:
+    info = safe(path).lstat()
+    need(stat.S_ISREG(info.st_mode) and info.st_size < 2_000_000, 'small exact regular file required')
+    return path.read_bytes()
+
+
+def descriptor(path: Path) -> dict:
+    return {'path': str(path), 'sha256': hashlib.sha256(data(path)).hexdigest()}
+
+
+def pin(value: dict) -> Path:
+    need(type(value) is dict and set(value) == {'path', 'sha256'}
+         and type(value['path']) is str and type(value['sha256']) is str
+         and re.fullmatch('[0-9a-f]{64}', value['sha256']), 'filled exact descriptor required')
+    path = Path(value['path'])
+    need(descriptor(path) == value, 'pinned bytes changed: ' + str(path))
+    return path
+
+
+def read(path: Path) -> dict:
+    result = json.loads(data(path))
+    need(type(result) is dict, 'JSON object required')
+    return result
+
+
+def capture(value: dict) -> tuple[dict, bytes]:
+    need(type(value) is dict and set(value) == {'process', 'stdout', 'stderr'}, 'filled raw capture required')
+    paths = {key: pin(item) for key, item in value.items()}
+    raw = read(paths['process'])
+    need(type(raw['raw_wait_status']) is int and raw['raw_wait_status'] == 0
+         and type(raw['returncode']) is int and raw['returncode'] == 0,
+         'actual completed raw0/return0 required')
+    for key in ('stdout', 'stderr'):
+        need(value[key]['sha256'] == raw[key + '_sha256'], 'raw stream pin differs')
+    need(data(paths['stderr']) == b'', 'empty actual stderr required')
+    return raw, data(paths['stdout'])
+
+
+def admitted_q(inputs: dict) -> str:
+    need(inputs['schema'] == 'ariadna-e47-explicit0467-retention-inputs-v1'
+         and inputs['ready_after_actual_candidate_review'] is True
+         and inputs['expected_head'] == HEAD and inputs['repo'] == str(REPO),
+         'actual completed review and exact clean-x inputs required')
+    qpath, members = pin(inputs['candidate_qualification']), pin(inputs['candidate_members'])
+    need(qpath == CANDIDATE / 'candidate-qualification.json'
+         and members == CANDIDATE / 'members.json', 'actual Full06 candidate namespace required')
+    qsha = inputs['candidate_qualification']['sha256']
+    member_map = read(members)
+    result_path = CANDIDATE / 'result.json'
+    need(member_map['schema'] == 'ariadna-e47-derived-candidate-members-v1'
+         and descriptor(result_path)['sha256'] == member_map['files']['result.json']['sha256']
+         and result_path.stat().st_size == member_map['files']['result.json']['bytes'],
+         'actual completed producer result member differs')
+    q, result = read(qpath), read(result_path)
+    need(q['qualification_only'] is True and q['retained_executed'] is False
+         and q['physical_validation'] is False and q['target_closure'] is False
+         and q['initial_action'] == 'model-validation' and len(q['inputs']['sources']) == 184,
+         'qualification-only all-seven candidate required')
+    need(result['schema'] == 'ariadna-e47-derived-selection-candidate-result-v1'
+         and result['candidate_validated'] is True
+         and result['candidate_qualification'] == inputs['candidate_qualification']
+         and result['canonical_retention_performed'] is False
+         and result['canonical_retention_authorized'] is False
+         and all(result[key] == 0 for key in ('native_collections',
+             'trajectory_arc_dispatches_by_producer', 'claims_consumed', 'canonical_writes')),
+         'genuine producer candidate success required')
+    cold = read(pin(result['cold_admission']))
+    need(cold['passed'] is True and cold['qualification_sha256'] == qsha
+         and cold['actual_readonly_initial_action'] is True
+         and cold['genuine_preparation_used'] is True, 'actual recorded final-Q admission required')
+    producer, _ = capture(inputs['producer_capture'])
+    need(descriptor(PRODUCER)['sha256'] == PRODUCER_SHA, 'held producer718 differs')
+    review_path = pin(inputs['independent_review'])
+    review = read(review_path)
+    need(review['schema'] == 'ariadna-e47-actual-derived-q-independent-custody-review-v1'
+         and review['passed'] is True
+         and review['candidate_qualification'] == inputs['candidate_qualification']
+         and review['candidate_members'] == inputs['candidate_members']
+         and review['raw_capture'] == inputs['producer_capture']
+         and review['source_sha256'] == SOURCE and review['pre_retention_head'] == HEAD
+         and review['qualification_scope'] == 'unchanged184-full06-local-accepted-pareto-all7'
+         and review['original_parent_published_head'] == PARENT
+         and review['producer'] == {'path': str(PRODUCER), 'sha256': PRODUCER_SHA}
+         and review['new_candidate_claim_absent'] is True
+         and review['all64_outer_owner_bytes_rehashed'] is True,
+         'actual independent candidate PASS and original accepted parent required')
+    original_config = pin(review['original_config'])
+    need(producer['argv'] == [PYTHON, '-IB', str(PRODUCER), 'produce',
+                             str(original_config), review['original_config']['sha256']],
+         'actual producer argv differs')
+    need(pin(inputs['independent_review_source']) == AUDITOR
+         and inputs['independent_review_source']['sha256'] == AUDITOR_SHA,
+         'held independent auditor cbb0 required')
+    auditor, stdout = capture(inputs['independent_review_capture'])
+    need(auditor['argv'] == [PYTHON, '-IB', str(AUDITOR), '--process-sha256',
+         inputs['producer_capture']['process']['sha256'], '--qualification-sha256', qsha,
+         '--members-sha256', inputs['candidate_members']['sha256'], '--output', str(review_path.parent)]
+         and json.loads(stdout)['report'] == inputs['independent_review'],
+         'genuine auditor raw0/report binding differs')
+    need(not (REPO / 'docs/adr/experiments/0467-qualification.json').exists(),
+         'derived canonical retention already occurred')
+    return qsha
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--inputs', required=True, type=Path)
+    parser.add_argument('--inputs-sha256', required=True)
+    parser.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    input_path = pin({'path': str(args.inputs), 'sha256': args.inputs_sha256})
+    inputs = read(input_path)
+    qsha = admitted_q(inputs)
+    manifest = read(pin({'path': str(HERE / 'documents.template-02.json'),
+                         'sha256': TEMPLATE_MANIFEST_SHA}))
+    need(manifest['canonical_head'] == HEAD and manifest['token'] == TOKEN
+         and len(manifest['documents']) == 9, 'exact held nine-document template required')
+    rows = []
+    for item in manifest['documents']:
+        source = pin(item['template'])
+        canonical = pin(item['canonical_source'])
+        need(canonical == REPO / item['target'] and item['before'] == item['canonical_source']['sha256'],
+             'original frozen document before hash differs')
+        content = data(source).decode()
+        need(content.count(TOKEN) == 1 and 'UNFILLED' not in content, 'one exact SHA token per document required')
+        filled = content.replace(TOKEN, qsha).encode()
+        need(TOKEN.encode() not in filled and b'UNFILLED' not in filled
+             and filled != data(canonical), 'filled meaningful document required')
+        if item['target'] == 'CURRENT_STATE.md':
+            need(len(filled.splitlines()) < 60, 'CURRENT_STATE must remain below60 lines')
+        rows.append((item, filled))
+    output = safe(args.output)
+    need(output.parent == WORK and not output.exists(), 'fresh direct external output required')
+    # All actual producer/auditor and frozen-source checks precede any output write.
+    output.mkdir()
+    documents = []
+    for item, content in rows:
+        target = output / item['target']
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream:
+            stream.write(content)
+        documents.append({'target': item['target'], 'before': item['before'], 'source': descriptor(target)})
+    result = {'schema': 'ariadna-full06-nine-bound-documents-v1',
+              'qualification_sha256': qsha, 'documents': documents,
+              'actual_retainer_inputs': descriptor(input_path), 'canonical_writes': 0,
+              'retainer_executed': False, 'qualification_or_physical_authority': False}
+    with (output / 'documents.bound.json').open('xb') as stream:
+        stream.write(encode(result))
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

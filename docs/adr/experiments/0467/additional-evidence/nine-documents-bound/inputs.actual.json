@@ -1,0 +1,144 @@
+{
+  "additional_evidence": [],
+  "candidate_members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/members.json",
+    "sha256": "11d025c81a1e431997f341845b6026a07ed4326aeab923e68680d1528986104e"
+  },
+  "candidate_qualification": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/candidate-qualification.json",
+    "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+  },
+  "documents": [
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "CURRENT_STATE.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "openspec/ROADMAP.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "openspec/changes/refine-physical-trajectory/design.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "openspec/changes/refine-physical-trajectory/proposal.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "openspec/changes/refine-physical-trajectory/tasks.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "docs/adr/README.md"
+    },
+    {
+      "before": null,
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "docs/adr/0468-preserve-independent-test-archives-with-cow.md"
+    }
+  ],
+  "expected_head": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "independent_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-candidate-independent-review-01/report.json",
+    "sha256": "e2f091621c25c50fa3c13ad0afc95e4f0e434ea96c45f81dac6ba734174959ea"
+  },
+  "independent_review_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-candidate-independent-audit-01.process.json",
+      "sha256": "a5a89429efa5c89248a9c27c347f5f5ee2d24668d61731e9733f25988c5f7cfd"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-candidate-independent-audit-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-candidate-independent-audit-01.stdout",
+      "sha256": "d3c455501918ee9640e8ac8b5e6b91b40483d2170d5c7ef73405fe2551bc487d"
+    }
+  },
+  "independent_review_files": {
+    "inputs.json": {
+      "bytes": 1496,
+      "sha256": "15a0001248f2fe5514d4c8cffac13db33714daa7e1de7a2ea80afd3cccba36fe"
+    },
+    "operands.json": {
+      "bytes": 22550652,
+      "sha256": "57e3868968852957881873c56dd89d193d86e02d914e49d286dfebd172bfb983"
+    },
+    "report.json": {
+      "bytes": 12242,
+      "sha256": "e2f091621c25c50fa3c13ad0afc95e4f0e434ea96c45f81dac6ba734174959ea"
+    },
+    "review-bindings.json": {
+      "bytes": 1034,
+      "sha256": "c823045f1ae7ef2da97085ca8e0e2997e1867503b2b6b9380abd6c3fa28a0ca3"
+    }
+  },
+  "independent_review_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-preparation-01/review.py",
+    "sha256": "cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b"
+  },
+  "producer_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.process.json",
+      "sha256": "fba5f8a61fa2e81c4fc3289039125f2eb3d39ac206cc8fc138bf4946fbde913d"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "ready_after_actual_candidate_review": true,
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "report_directory": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-canonical-retention-actual-01",
+  "schema": "ariadna-e47-explicit0467-retention-inputs-v1"
+}

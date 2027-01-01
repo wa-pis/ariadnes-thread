@@ -1,0 +1,5 @@
+Revision03 changes only the external binder output interface. Nine revision02 prose templates and held template manifest eaeb are unchanged; binder02, report02 and delivery02 remain intact.
+
+The template manifest before fields are exact original SHA strings. The explicit retainer fp(canonical) expects a dict with bytes and sha256. bind-nine-documents-03.py adds pure document_binding(item, original_bytes, source), rechecks the original SHA against both manifest pins and emits before:{bytes:len(original_bytes),sha256:digest}. The actual candidate admission/raw/producer/auditor/frozen-source gates, token fill, file targets and exclusive external writes are unchanged.
+
+The direct pure-helper control rechecked all nine canonical source sizes/SHA, exact output row shape and unchanged target/source fields, plus wrong-before/changed-original/wrong-canonical-source refusals. Only the stdlib binder module and pure helper were used; main, actual candidate gates, token binding, retainer, project/native APIs and canonical/index writes were not executed. Controls and Ruff pass. Use binder03 after genuine producer/auditor PASS only.

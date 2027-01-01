@@ -1,0 +1,19 @@
+{
+  "before": {
+    "bytes": 97780,
+    "sha256": "a05de908c0957fe1537d01bf71abbd2780f2dc65560293eb63de5c0569dd9a01"
+  },
+  "canonical_target": "docs/adr/README.md",
+  "canonical_writes": 0,
+  "corrected_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-publication-doc-corrections-01/ADR-README.md",
+    "sha256": "ba265e14c190278f649042cb650ff017c586599bda5995926607838c15257e6c"
+  },
+  "original_bound_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-nine-doc-bound-01/docs/adr/README.md",
+    "sha256": "4f8217c7d9602274c780eedd18779d86c7724ee07f1f2a3eca1c18405aa43fa8"
+  },
+  "reason": "Replace stale ADR0466 index status with actual published0b/preflight PASS/CI759 failure; successor gates remain pending.",
+  "schema": "ariadna-full06-derived-publication-doc-accuracy-v1",
+  "scientific_or_criteria_changes": false
+}

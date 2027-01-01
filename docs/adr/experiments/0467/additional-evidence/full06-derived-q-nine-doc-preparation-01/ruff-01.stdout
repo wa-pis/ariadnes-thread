@@ -1,0 +1,12 @@
+E731 Do not assign a `lambda` expression, use a `def`
+  --> e47-implementation-20261229/full06-derived-q-nine-doc-preparation-01/check-source-and-templates.py:22:1
+   |
+22 | sha = lambda value: hashlib.sha256(value).hexdigest()
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+23 | yes('exact-nine-retainer-targets', len(manifest['documents']) == 9
+24 |     and {row['target'] for row in manifest['documents']} == {row['target'] for row in retainer['documents']})
+   |
+help: Rewrite `sha` as a `def`
+
+Found 1 error.
+No fixes available (1 hidden fix can be enabled with the `--unsafe-fixes` option).

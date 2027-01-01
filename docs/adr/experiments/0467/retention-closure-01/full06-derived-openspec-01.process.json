@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "OPENSPEC_TELEMETRY=0",
+    "/opt/homebrew/bin/openspec",
+    "validate",
+    "--all",
+    "--strict",
+    "--no-interactive"
+  ],
+  "cpu_s_host_recorder": 0.259555,
+  "elapsed_s": 0.4603617080138065,
+  "maxrss_bytes_host_recorder": 111296512,
+  "pid": 74053,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "b7ad77cbd92bebc4164808f7ef53fbca732898c4319a0ed4923ad9771cba4138",
+  "stdout_sha256": "cbdadc24376c7fa5b21d765bc8052704712b845302e8bcd8e4b28b9d15efbf86"
+}

@@ -1,0 +1,35 @@
+{
+  "app_coalition_independence_claimed_for_this_extra_actor": false,
+  "argv": [
+    "/usr/bin/caffeinate",
+    "-s",
+    "-w",
+    "68653"
+  ],
+  "batt_returncode": 0,
+  "purpose": "Protect active qualification cold audits on verified AC; no global settings or existing native/scientific process changes.",
+  "recorder_pid": 68723,
+  "settings_changes": false,
+  "time_ns": 1798788175465454000,
+  "watched_identity": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "produce",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json",
+      "de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+    ],
+    "birth": [
+      1798786951,
+      339508
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 68653,
+    "ppid": 68652
+  }
+}

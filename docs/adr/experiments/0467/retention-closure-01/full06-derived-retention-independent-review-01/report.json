@@ -1,0 +1,90 @@
+{
+  "actual_raw_capture": {
+    "process": {
+      "bytes": 650,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/byte-review-01.process.json",
+      "sha256": "0347107202a77c1c2faf91c1e57556cde5f95390cea30e5b617a39ee756a5c07"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/byte-review-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1013,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/byte-review-01.stdout",
+      "sha256": "aeddd341845a8d2a4918fe01ed643ab4566aacbbd9347855be0b20eedff34166"
+    }
+  },
+  "actual_raw_elapsed_s": 7.107703124987893,
+  "all319_source_to_target_copies_exact": true,
+  "all327_original_external_operands_exact": true,
+  "byte_path_custody_review": {
+    "bytes": 8781,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/byte-review.json",
+    "sha256": "dc7e6e926b69b17ca9ffa0a9e05561b113b0c860d6a56639256f5f130c4e8d1b"
+  },
+  "bytes": {
+    "copied_target_logical_bytes": 209761130,
+    "current_canonical_logical_bytes_checked": 15710987767,
+    "external_original_source_logical_bytes": 246420738,
+    "old_canonical_logical_bytes": 15501728060,
+    "unique_regular_file_bytes_actually_hashed": 15961898783
+  },
+  "canonical_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+    "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+  },
+  "canonical_retention_authorized": false,
+  "counts": {
+    "candidate_active_files": 3035,
+    "candidate_members": 26,
+    "checks": 77756,
+    "copied_paths": 319,
+    "current_canonical_files": 17585,
+    "external_original_sources": 327,
+    "held_claims": 5,
+    "new_paths": 310,
+    "old_canonical_files": 17275,
+    "old_markdown_replacements": 9,
+    "protected_derived_Q_operands": 33,
+    "qualified_code_test_script_workflow_config_files": 2919,
+    "scientific_sources": 184,
+    "stored_raw_receipt_stream_pairs_replayed": 46,
+    "unique_regular_files_byte_hashed": 17932
+  },
+  "exact_complete_old_plus_declared_current_tree": true,
+  "five_claims_unchanged_derived_Q_claim_absent": true,
+  "head": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "manual_nine_document_review": {
+    "concrete_blockers": [],
+    "findings": [
+      "All nine canonical documents exactly match actual config-bound source bytes; each clean-x blob matches its declared before fingerprint.",
+      "Original accepted scientific/Pareto/Q0465/Q0466 results remain distinct from actual retained derivedQ0467 a2353412 and its candidate e2f091 review.",
+      "Final publication y, actual remote equality, new exact-head seven-job CI, fresh new-y zero-arc preflight and all-seven scientific measurements remain pending.",
+      "E47.7/f/g/h remain unchecked.",
+      "README0466 correction703a accurately records historical published0b/preflight PASS/CI759 portable failure while successor gates stay open."
+    ],
+    "passed": true,
+    "review_method": "Delegated independent read-only review of all nine actual markdown diffs against clean-x Git blobs, config-bound source/before descriptors, actual candidate/root-retention results and README correction703a. No writes or executable helper/API calls.",
+    "reviewed": true
+  },
+  "only_nine_preexisting_markdown_changed_nonnoop": true,
+  "passed": true,
+  "physical_execution_authorized": false,
+  "review_source": {
+    "bytes": 19591,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-retention-independent-review-01/review.py",
+    "sha256": "e65e01121783388328e9bf693ce13778146f5c5581c0283b2688bea49d50f0ad"
+  },
+  "review_window_closed_after_core_PASS": true,
+  "reviewed": true,
+  "schema": "ariadna-full06-derived-canonical-retention-independent-review-v1",
+  "scope_limits": [
+    "Actual finite closure review at unchanged localx; no publication y/newCI/preflight/native/scientific authority is issued.",
+    "Source byte/path closure authenticated once; actual candidate audit/raw receipts are bound and saved outputs rehashed, not rerun or reconstructed.",
+    "No canonical/index/claim/settings/process mutation or project/native/scientific imports/network calls occurred."
+  ],
+  "source184_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de",
+  "source_workflow_test_configuration_index_unchanged": true
+}

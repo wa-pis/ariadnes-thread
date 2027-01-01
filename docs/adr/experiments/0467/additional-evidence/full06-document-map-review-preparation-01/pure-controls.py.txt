@@ -1,0 +1,134 @@
+"""AST/source and explicitly manufactured in-memory controls only."""
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+HERE = Path(__file__).absolute().parent
+OLD = Path('/Users/agrudin/ariadna/e47-implementation-20261229/derived-document-changes-independent-review-01/review.py')
+source = HERE / 'review.py'
+text = source.read_text()
+tree = ast.parse(text)
+old = ast.parse(OLD.read_text())
+functions = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
+old_functions = {n.name: n for n in old.body if isinstance(n, ast.FunctionDef)}
+checks = []
+
+
+def check(value, label):
+    assert value, label
+    checks.append(label)
+
+
+check(hashlib.sha256(source.read_bytes()).hexdigest() == 'e8edb46c6b2894fecab4314f1693fc86b89303b16a14b78fd3d266a91d4a715d', 'held source exact')
+same = set(old_functions) - {'state'}
+check(len(same) == 12, 'original twelve non-state helpers')
+for name in same:
+    check(ast.dump(old_functions[name], include_attributes=False) == ast.dump(functions[name], include_attributes=False), 'original helper AST: ' + name)
+main = functions['main']
+module_calls = [n.func.attr for n in ast.walk(main) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                and isinstance(n.func.value, ast.Name) and n.func.value.id == 'module']
+check(module_calls == ['local_checkpoint'], 'only pinned producer read-only local_checkpoint called')
+check(not any(isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+              and n.func.attr in {'produce', 'project', 'preproject', 'receipt', 'preflight', 'authorize'}
+              for n in ast.walk(tree)), 'no producer/project/native/science API calls')
+check("OUT.parent == WORK" in text and "OUT.mkdir()  # First write" in text, 'direct-WORK exclusive output')
+check("required <= EXPECTED_PUBLICATION" in text and "item['previous'] != item['current']" in text, 'dynamic subset-nine no-noop publication review')
+check("immutable = (set(protected) & set(before)) | {DESIGN}" in text, 'new base retained names allowed append-only; old protected immutable')
+check("for name, expected in protected.items()" in text and "parent_q['inputs']['sources']" in text, 'original/base retained and source union checked')
+check("current.get(BASE_ROOT + '/' + str(relative(name))) == value" in text, 'all actual base member fingerprints mandatory')
+check("observed_descriptor == expected_source" in text and "item['source'] == observed_descriptor" in text, 'literal original descriptors preserved')
+check("len(changed) == 1771" not in text and "len(copies) == 116" not in text, 'old counts removed')
+check("result['head'] == result['origin_dev']" not in text, 'no origin==localx requirement')
+check("'schema': 'ariadna-e47-derived-document-changes-review-v1'" in text
+      and "'canonical_retention_authorized': False" in text and "'physical_execution_authorized': False" in text, 'unchanged producer approval schema; no authority')
+check("if __name__ == '__main__':" in text, 'actual work guarded by main')
+
+# Compile only selected pure definitions and literal constants. No source import/main.
+constant_names = {'ROOT_PUBLICATION', 'EXPECTED_PUBLICATION', 'CODE_SUFFIXES', 'BASE_ROOT', 'FULL', 'CHECKS', 'WORK'}
+nodes = [n for n in tree.body if isinstance(n, ast.Assign)
+         and any(isinstance(t, ast.Name) and t.id in constant_names for t in n.targets)]
+nodes += [functions[n] for n in ('require', 'relative', 'active', 'publication', 'source_catalog', 'original_source', 'state')]
+namespace = {'Path': Path, 'PurePosixPath': PurePosixPath, 're': re}
+exec(compile(ast.Module(body=nodes, type_ignores=[]), '<manufactured-pure-controls>', 'exec'), namespace)
+check(len(namespace['EXPECTED_PUBLICATION']) == 9, 'exact nine publication whitelist')
+catalog = namespace['source_catalog']
+route = namespace['original_source']
+root = 'docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01'
+supp = 'docs/adr/experiments/0468-ci-storage/full06-terminal-01'
+base = namespace['BASE_ROOT']
+original = {'path': '/manufactured/original.py', 'sha256': 'a' * 64}
+focused = {'artifacts': [{'retained': {'path': base + '/evidence/focused/source.py', 'sha256': 'a' * 64}, 'original': original}]}
+maps = [{'members': [{'target': root + '/source.py', 'source': original, 'bytes': 1}]},
+        {'members': [{'target': supp + '/review.py', 'source': original, 'bytes': 1}]}]
+observed = catalog(focused, maps)
+for name in (base + '/evidence/focused/source.py', root + '/source.py', supp + '/review.py'):
+    check(observed[name] == original and route(name, observed, {}) == original, 'manufactured exact catalog descriptor: ' + name)
+check(focused['artifacts'][0]['original'] == original, 'manufactured descriptors never rebased')
+
+
+def refuse(call, label):
+    try:
+        call()
+    except (ValueError, KeyError, TypeError):
+        checks.append('refused manufactured ' + label)
+    else:
+        raise AssertionError('accepted manufactured ' + label)
+
+
+for bad in ('', '.', '..', '/absolute', 'x/../y', './x', 'x//y'):
+    refuse(lambda value=bad: namespace['relative'](value), 'relative path ' + repr(bad))
+for key, value in (('path', 'relative.py'), ('path', '/x/../original.py'), ('sha256', None), ('sha256', 'z' * 64)):
+    mutated = copy.deepcopy(maps)
+    mutated[0]['members'][0]['source'][key] = value
+    refuse(lambda m=mutated: catalog(focused, m), 'source descriptor ' + key + repr(value))
+mutated = copy.deepcopy(focused)
+mutated['artifacts'][0]['retained']['sha256'] = 'b' * 64
+refuse(lambda: catalog(mutated, maps), 'focused retained/original digest mismatch')
+for target in ('docs/unreviewed/source.py', '../outside.py', '/absolute.py'):
+    mutated_maps = copy.deepcopy(maps)
+    mutated_maps[0]['members'][0]['target'] = target
+    refuse(lambda m=mutated_maps: catalog(focused, m), 'target namespace ' + target)
+for count in (-1, False, '1'):
+    mutated_maps = copy.deepcopy(maps)
+    mutated_maps[0]['members'][0]['bytes'] = count
+    refuse(lambda m=mutated_maps: catalog(focused, m), 'byte count ' + repr(count))
+conflicting = copy.deepcopy(maps)
+conflicting[0]['members'].append({'target': root + '/source.py', 'source': {'path': '/manufactured/other.py', 'sha256': 'b'*64}, 'bytes': 1})
+refuse(lambda: catalog(focused, conflicting), 'conflicting source catalog')
+cold = {'cold_saved_root': '/manufactured/cold', 'cold_seed_root': '/manufactured/seed',
+        'cold_proposal_root': '/manufactured/proposal'}
+for suffix, expected in (('retention-script.py', namespace['FULL'] / 'retain-e47.py'),
+                         ('full/retain-e47.py', namespace['FULL'] / 'retain-e47.py'),
+                         ('cold-saved/guard.py', Path('/manufactured/cold/guard.py')),
+                         ('cold-seed/seed.py', Path('/manufactured/seed/seed.py')),
+                         ('cold-proposal/proposal.py', Path('/manufactured/proposal/proposal.py'))):
+    check(route(base + '/' + suffix, {}, cold) == {'path': str(expected)}, 'manufactured literal af36 route ' + suffix)
+for name in ('docs/new-code.py', base + '/unknown/code.py', base + '/full/nested/code.py', base + '/cold-saved/../bad.py'):
+    refuse(lambda n=name: route(n, {}, cold), 'unknown/unsafe code route ' + name)
+bad_cold = dict(cold, cold_saved_root='relative')
+refuse(lambda: route(base + '/cold-saved/guard.py', {}, bad_cold), 'relative cold source root')
+head = '1' * 40
+values = {('rev-parse', 'HEAD'): (head + '\n').encode(), ('rev-parse', 'origin/dev'): ('2'*40 + '\n').encode(),
+          ('branch', '--show-current'): b'dev\n', ('status', '--porcelain=v1', '--untracked-files=all'): b'',
+          ('ls-files', '-z', '--cached', '--others', '--exclude-standard'): b'',
+          ('ls-files', '--stage', '-z'): b''}
+namespace['git'] = lambda *args: values[args]
+check(namespace['state'](head)['origin_dev'] != (head + '\n').encode(), 'manufactured clean localx accepted with distinct origin')
+for key, value in ((('rev-parse', 'HEAD'), b'wrong\n'), (('branch', '--show-current'), b'other\n'),
+                   (('status', '--porcelain=v1', '--untracked-files=all'), b' M file.py\n')):
+    saved = values[key]
+    values[key] = value
+    refuse(lambda: namespace['state'](head), 'unclean/wrong local checkpoint ' + repr(key))
+    values[key] = saved
+result = {'schema': 'ariadna-full06-document-map-reviewer-pure-source-controls-v1',
+          'source': {'path': str(source), 'sha256': hashlib.sha256(source.read_bytes()).hexdigest()},
+          'passed': True, 'checks': len(checks), 'original_helpers_ast_identical': sorted(same),
+          'reviewer_module_imported_or_main_executed': False, 'project_native_git_api_calls': 0,
+          'manufactured_in_memory_only': True, 'actual_document_map_review': None,
+          'canonical_writes': 0, 'physical_or_qualification_authority': False}
+with (HERE / 'pure-controls-result.json').open('x') as stream:
+    stream.write(json.dumps(result, sort_keys=True, indent=2) + '\n')
+print(json.dumps(result, sort_keys=True))

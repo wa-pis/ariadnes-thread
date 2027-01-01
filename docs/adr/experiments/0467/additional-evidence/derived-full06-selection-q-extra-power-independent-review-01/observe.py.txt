@@ -1,0 +1,144 @@
+"""Two exact-PID read-only observations and existing assertion/source custody."""
+import difflib
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+
+B = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = Path(__file__).absolute().parent
+PACK = B / 'derived-full06-selection-q-extra-system-sleep-assertion-01'
+CANDIDATE = B / 'derived-full06-selection-q-actual-01'
+SOURCE = B / 'derived-full06-selection-q-extra-power-start.py'
+OLD = B / 'full06-extra-power-start.py'
+pins = {}
+
+
+def sha(path):
+    assert path.is_file() and not any(p.is_symlink() for p in (path, *path.parents))
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def desc(path):
+    return {'path': str(path), 'sha256': sha(path)}
+
+
+def read(path):
+    pins[str(path)] = desc(path)
+    return json.loads(path.read_bytes())
+
+
+def raw(label, argv):
+    started = time.time_ns()
+    done = subprocess.run(argv, capture_output=True, check=False)
+    for suffix, value in (('stdout', done.stdout), ('stderr', done.stderr)):
+        with (OUT / (label + '.' + suffix)).open('xb') as stream:
+            stream.write(value)
+    result = {'argv': argv, 'time_ns_before': started, 'time_ns_after': time.time_ns(),
+              'returncode': done.returncode, 'stdout': desc(OUT / (label + '.stdout')),
+              'stderr': desc(OUT / (label + '.stderr'))}
+    with (OUT / (label + '.json')).open('x') as stream:
+        stream.write(json.dumps(result, sort_keys=True, indent=2) + '\n')
+    assert done.returncode == 0 and done.stderr == b'', (label, done.returncode)
+    return done.stdout.decode(), result
+
+
+def milestones():
+    # Names/sizes/mtime only. Do not open before.json, parent, native or archives.
+    return {'time_ns': time.time_ns(), 'root': str(CANDIDATE),
+            'files': {p.name: {'bytes': p.stat().st_size, 'mtime_ns': p.stat().st_mtime_ns}
+                      for p in sorted(CANDIDATE.iterdir()) if p.is_file()}}
+
+
+assert sha(SOURCE) == 'f7107f230c36ff1eb8dcf80fc70638d9f4cdf09c27d0778a73377c44766e27c6'
+assert sha(OLD) == 'e152f82df30d1cf6210ce2ec1493daa952f423f8e90b6e1a6b4526fe675e01ed'
+new = SOURCE.read_text()
+restored = new.replace('"""Start a self-ending extra system-sleep assertion for the active Full06-derived qualification producer."""',
+                       '"""Start a self-ending extra system-sleep assertion for this existing Full06 only."""')
+restored = restored.replace("P = W / 'derived-full06-selection-q-extra-system-sleep-assertion-01'",
+                            "P = W / 'full06-extra-system-sleep-assertion-01'")
+for line in ("probe = W / 'derived-full06-selection-q-extra-power-probe-01.stdout'\n",
+             "assert hashlib.sha256(probe.read_bytes()).hexdigest() == 'dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b'\n",
+             "assert identity == json.loads(probe.read_bytes())['identity']\n"):
+    assert restored.count(line) == 1
+    restored = restored.replace(line, '')
+restored = restored.replace('identity = module.identity(68653)', 'identity = module.identity(46628)')
+restored = restored.replace("assert identity['birth'] == [1798786951, 339508]",
+                            "assert identity['birth'] == [1798771547, 610622]")
+restored = restored.replace("'68653'", "'46628'")
+restored = restored.replace('Protect active qualification cold audits on verified AC; no global settings or existing native/scientific process changes.',
+                            'Extra temporary assertion only; existing qualified owner and idle assertion remain active.')
+assert restored == OLD.read_text(), 'only declared rebinding plus stronger pinned probe guard permitted'
+assert new.index("assert identity == json.loads(probe.read_bytes())['identity']") < new.index('P.mkdir()')
+assert new.index("assert batt.returncode == 0") < new.index('P.mkdir()')
+with (OUT / 'source.diff').open('x') as stream:
+    stream.write(''.join(difflib.unified_diff(OLD.read_text().splitlines(True),new.splitlines(True),fromfile=str(OLD),tofile=str(SOURCE))))
+probe_path = B / 'derived-full06-selection-q-extra-power-probe-01.stdout'
+assert sha(probe_path) == 'dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b'
+probe = read(probe_path)
+start = read(PACK / 'start.json')
+identity = start['watched_identity']
+assert identity == probe['identity'] and identity['pid'] == 68653 and identity['ppid'] == 68652
+assert identity['birth'] == [1798786951, 339508]
+assert identity['argv'] == ['/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12', '-IB',
+    str(B / 'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'), 'produce',
+    str(B / 'derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json'),
+    'de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282']
+assert sha(Path(identity['argv'][2])) == '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5'
+assert sha(Path(identity['argv'][4])) == identity['argv'][5]
+assert start['argv'] == ['/usr/bin/caffeinate', '-s', '-w', '68653']
+assert start['batt_returncode'] == 0 and start['settings_changes'] is False
+assert start['app_coalition_independence_claimed_for_this_extra_actor'] is False
+assert b"Now drawing from 'AC Power'" in (PACK / 'batt.stdout').read_bytes() and (PACK / 'batt.stderr').read_bytes() == b''
+batt, batt_raw = raw('fresh-batt', ['/usr/bin/pmset', '-g', 'batt'])
+assert "Now drawing from 'AC Power'" in batt
+assertions, assertions_raw = raw('fresh-assertions', ['/usr/bin/pmset', '-g', 'assertions'])
+assert re.search(r'PreventSystemSleep\s+1', assertions)
+blocks = re.split(r'(?m)^\s*pid ', assertions)[1:]
+matching = [block for block in blocks if '(caffeinate)' in block and 'PreventSystemSleep' in block
+            and re.search(r'for PID:\s*68653\b', block)]
+assert len(matching) == 1, 'unique actual caffeinate system assertion for this producer'
+actor_pid = int(re.match(r'(\d+)\(caffeinate\)', matching[0]).group(1))
+samples = []
+for index in range(2):
+    if index:
+        time.sleep(30)
+    text, ps_raw = raw('exact-ps-' + str(index), ['/bin/ps', '-p', f'68653,{actor_pid},{start["recorder_pid"]}',
+        '-o', 'pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command='])
+    rows = {int(row[0]): row for line in text.splitlines() if (row := line.split(None, 7))}
+    assert 68653 in rows and actor_pid in rows and start['recorder_pid'] in rows
+    assert int(rows[68653][1]) == 68652 and rows[68653][7] == ' '.join(identity['argv'])
+    assert int(rows[actor_pid][1]) == start['recorder_pid'] and rows[actor_pid][7] == ' '.join(start['argv'])
+    samples.append({'raw': ps_raw, 'rows': rows, 'milestones_stat_only': milestones()})
+def cpu(value):
+    parts = value.split(':')
+    return sum(float(part) * 60 ** (len(parts) - i - 1) for i, part in enumerate(parts))
+delta = cpu(samples[1]['rows'][68653][3]) - cpu(samples[0]['rows'][68653][3])
+added = sorted(set(samples[1]['milestones_stat_only']['files']) - set(samples[0]['milestones_stat_only']['files']))
+pending = not (PACK / 'assertion.process.json').exists()
+historical = read(B / 'full06-extra-system-sleep-assertion-01/assertion.process.json')
+assert historical['pid'] == 53260 and historical['raw_wait_status'] == historical['returncode'] == 0
+for path, value in pins.items():
+    assert desc(Path(path)) == value
+report = {'schema':'ariadna-derived-full06-producer-extra-power-operational-review-v1',
+    'review_completed':True, 'source':desc(SOURCE), 'original':desc(OLD), 'source_derivative_minimal':True,
+    'stronger_pinned_probe_guard':desc(probe_path), 'guarded_start':desc(PACK/'start.json'),
+    'watched_identity_from_maintained_probe_and_start':identity, 'actor_pid':actor_pid,
+    'fresh_ac_power':True, 'fresh_prevent_system_sleep_owned_for_pid68653':True,
+    'fresh_battery_raw':batt_raw, 'fresh_assertions_raw':assertions_raw, 'samples':samples,
+    'producer_cpu_seconds_delta':delta, 'milestone_files_added':added, 'extra_actor_natural_receipt_pending':pending,
+    'historical_full06_actor53260_already_natural_raw0':True,
+    'app_coalition_independence_claimed_for_extra_actor':False,
+    'assessment':'Two current PID/PPID/argv-matching observations and exact existing system-sleep assertion are recorded. CPU and milestone deltas are observations, not candidate qualification or physics outcomes.',
+    'limitations':['Fresh ps rows are PID/PPID/argv samples, not new independent kernel-birth API observations; exact birth comes from the immutable maintained probe/start guard.',
+        'The self-ending -s assertion is valid on AC. Future power changes or forced sleep are not ruled out.',
+        'Natural assertion exit remains root-owned collection of session17600 after producer termination; no future success is inferred.',
+        'Only candidate top-level names/sizes/mtime were inspected. No before.json/parent/archive payload was opened; no candidate success/claim/CI/scientific authority is issued.'],
+    'actions':{'project_imports':0,'native_identity_or_scientific_api_calls':0,'additional_actors':0,'signals':0,
+        'settings_changes':0,'canonical_or_index_or_claim_writes':0}}
+with (OUT/'report.json').open('x') as stream:
+    stream.write(json.dumps(report,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'report':desc(OUT/'report.json'),'actor_pid':actor_pid,'producer_cpu_delta_s':delta,
+    'milestones_added':added,'natural_extra_exit_pending':pending},sort_keys=True))

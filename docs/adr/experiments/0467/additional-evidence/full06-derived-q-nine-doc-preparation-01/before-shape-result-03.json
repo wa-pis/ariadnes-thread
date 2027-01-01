@@ -1,0 +1,201 @@
+{
+  "actual_document_bind_performed": false,
+  "actual_main_or_gates_executed": false,
+  "before_descriptors": [
+    {
+      "before": {
+        "bytes": 6156,
+        "sha256": "c5f291c2f8a3e0d906e29a287a604b7e80c589abf6590e7be5407fb3a5601a76"
+      },
+      "target": "CURRENT_STATE.md"
+    },
+    {
+      "before": {
+        "bytes": 21182,
+        "sha256": "025df4b1633ddc41c025cfcf9c107dd253e0c839fe5e5ce26a774be38f5e8651"
+      },
+      "target": "openspec/ROADMAP.md"
+    },
+    {
+      "before": {
+        "bytes": 151977,
+        "sha256": "b69f4f64ca039fa80cf00c4cdd475a011647d617fc4719472597ebd7b8787cf8"
+      },
+      "target": "openspec/changes/refine-physical-trajectory/design.md"
+    },
+    {
+      "before": {
+        "bytes": 23077,
+        "sha256": "2f825537a809234c277d0763e92050209b64aaf6b4c9041860cf1ed118c0d9b1"
+      },
+      "target": "openspec/changes/refine-physical-trajectory/proposal.md"
+    },
+    {
+      "before": {
+        "bytes": 168478,
+        "sha256": "231557c1fe38aa8613d0097d1abf8ec3f0e01a9d425a789adea06049313a68a6"
+      },
+      "target": "openspec/changes/refine-physical-trajectory/tasks.md"
+    },
+    {
+      "before": {
+        "bytes": 13686,
+        "sha256": "6873daf9ab2fe5d673db2f6ed18c9a2e595a9df6c6d68dd26adde4eca5b35288"
+      },
+      "target": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md"
+    },
+    {
+      "before": {
+        "bytes": 8805,
+        "sha256": "354d9729031220618a0f74285f3d37e3b59f948a720e1b72fc87992111baccd0"
+      },
+      "target": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md"
+    },
+    {
+      "before": {
+        "bytes": 97780,
+        "sha256": "a05de908c0957fe1537d01bf71abbd2780f2dc65560293eb63de5c0569dd9a01"
+      },
+      "target": "docs/adr/README.md"
+    },
+    {
+      "before": {
+        "bytes": 10282,
+        "sha256": "a89c0a5b6c288149baf4e6edd41303ec050be14b3e50cb964a15e43d9c5b3409"
+      },
+      "target": "docs/adr/0468-preserve-independent-test-archives-with-cow.md"
+    }
+  ],
+  "binder_import_scope": "stdlib module and pure document_binding helper only",
+  "canonical_writes": 0,
+  "checks": [
+    {
+      "name": "CURRENT_STATE.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "CURRENT_STATE.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "CURRENT_STATE.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "openspec/ROADMAP.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "openspec/ROADMAP.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "openspec/ROADMAP.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/design.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/design.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/design.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/proposal.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/proposal.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/proposal.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/tasks.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/tasks.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "openspec/changes/refine-physical-trajectory/tasks.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0467-partition-portable-ci-with-an-exact-union.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/README.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/README.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/README.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0468-preserve-independent-test-archives-with-cow.md:original-manifest-before-is-sha-string",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0468-preserve-independent-test-archives-with-cow.md:exact-retainer-before-shape",
+      "passed": true
+    },
+    {
+      "name": "docs/adr/0468-preserve-independent-test-archives-with-cow.md:other-output-fields-preserved",
+      "passed": true
+    },
+    {
+      "name": "wrong-before-sha-refused",
+      "passed": true
+    },
+    {
+      "name": "changed-original-bytes-refused",
+      "passed": true
+    },
+    {
+      "name": "wrong-canonical-source-sha-refused",
+      "passed": true
+    },
+    {
+      "name": "nine-exact-before-descriptors-rechecked",
+      "passed": true
+    }
+  ],
+  "index_writes": 0,
+  "passed": true,
+  "project_or_native_api_calls": 0,
+  "schema": "ariadna-full06-nine-doc-before-shape-source-control-v1"
+}

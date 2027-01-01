@@ -1,0 +1,85 @@
+{
+  "default_retainer_retention": [
+    "Actual candidate namespace/member list, actual producer raw capture, actual candidate independent review namespace/source/raw capture are handled by default retainer fields.",
+    "Nine filled document bodies are handled by the retainer documents field; additional_evidence retains binder provenance, not duplicate document destinations."
+  ],
+  "future_actual_binder": null,
+  "future_actual_candidate_or_auditor_results": null,
+  "future_actual_extra_actor_terminal": null,
+  "not_for_retainer_until_root_fills": true,
+  "pending": [
+    {
+      "kind": "producer_extra_actor_natural_capture",
+      "root_must_verify": "Natural raw0/return0 and bound original streams; never assume success while watched producer is active.",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.process.json",
+        "sha256": null
+      },
+      "target": "additional-evidence/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.process.json"
+    },
+    {
+      "kind": "producer_extra_actor_natural_capture",
+      "root_must_verify": "Natural raw0/return0 and bound original streams; never assume success while watched producer is active.",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.stdout",
+        "sha256": null
+      },
+      "target": "additional-evidence/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.stdout"
+    },
+    {
+      "kind": "producer_extra_actor_natural_capture",
+      "root_must_verify": "Natural raw0/return0 and bound original streams; never assume success while watched producer is active.",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.stderr",
+        "sha256": null
+      },
+      "target": "additional-evidence/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.stderr"
+    },
+    {
+      "kind": "binder_report",
+      "root_must_verify": "Actual completed binder output/raw only; keep previous attempts immutable.",
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "additional-evidence/nine-documents-bound/documents.bound.json"
+    },
+    {
+      "kind": "binder_input_snapshot",
+      "root_must_verify": "Actual completed binder output/raw only; keep previous attempts immutable.",
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "additional-evidence/nine-documents-bound/inputs.actual.json"
+    },
+    {
+      "kind": "binder_process",
+      "root_must_verify": "Actual completed binder output/raw only; keep previous attempts immutable.",
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "additional-evidence/nine-documents-bound/root-binder.process.json"
+    },
+    {
+      "kind": "binder_stdout",
+      "root_must_verify": "Actual completed binder output/raw only; keep previous attempts immutable.",
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "additional-evidence/nine-documents-bound/root-binder.stdout"
+    },
+    {
+      "kind": "binder_stderr",
+      "root_must_verify": "Actual completed binder output/raw only; keep previous attempts immutable.",
+      "source": {
+        "path": null,
+        "sha256": null
+      },
+      "target": "additional-evidence/nine-documents-bound/root-binder.stderr"
+    }
+  ],
+  "schema": "ariadna-full06-derived-additional-evidence-pending-v1"
+}

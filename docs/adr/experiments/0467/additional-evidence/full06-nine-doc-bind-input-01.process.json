@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\")\ndef fp(p): return {\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()}\ndef desc(p): return {\"path\":str(p),\"sha256\":fp(p)[\"sha256\"]}\ndef read(p): return json.loads(p.read_bytes())\ndef capture(prefix):\n    v={k:desc(Path(str(prefix)+s)) for k,s in ((\"process\",\".process.json\"),(\"stdout\",\".stdout\"),(\"stderr\",\".stderr\"))}\n    raw=read(Path(v[\"process\"][\"path\"])); assert raw[\"raw_wait_status\"]==raw[\"returncode\"]==0 and type(raw[\"raw_wait_status\"]) is int\n    assert all(raw[k+\"_sha256\"]==v[k][\"sha256\"] for k in (\"stdout\",\"stderr\")) and not Path(v[\"stderr\"][\"path\"]).read_bytes()\n    return v\nactual=read(w/\"derived-full06-selection-q-actual-audit-binding-01.json\")\nauditor=w/\"derived-full06-selection-q-auditor-preparation-01/review.py\"\nassert fp(auditor)[\"sha256\"]==\"cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b\"\nreview_root=Path(actual[\"audit_output\"]); review=read(review_root/\"report.json\")\nreview_capture=capture(w/\"full06-derived-candidate-independent-audit-01\")\nassert review[\"passed\"] is True and read(Path(review_capture[\"stdout\"][\"path\"]))[\"report\"]==desc(review_root/\"report.json\")\nassert review[\"candidate_qualification\"]==actual[\"qualification\"] and review[\"candidate_members\"]==actual[\"members\"]\nv=read(w/\"adr0467-full06-explicit-retention-preparation-01/inputs.template.json\")\nv.update({\"expected_head\":\"7b43e41936bdaa89d71f646f47678bb0b39ee206\",\"ready_after_actual_candidate_review\":True,\"candidate_qualification\":actual[\"qualification\"],\"candidate_members\":actual[\"members\"],\"independent_review\":desc(review_root/\"report.json\"),\"independent_review_source\":desc(auditor),\"independent_review_files\":{p.name:fp(p) for p in sorted(review_root.iterdir()) if p.is_file()},\"independent_review_capture\":review_capture,\"producer_capture\":actual[\"producer_capture\"],\"report_directory\":str(w/\"full06-derived-q-canonical-retention-actual-01\")})\nout=w/\"full06-derived-retention-document-binding-inputs-01.json\"\nwith out.open(\"xb\") as f:f.write((json.dumps(v,sort_keys=True,indent=2)+\"\\n\").encode())\nreport={\"input\":desc(out),\"audit_report\":v[\"independent_review\"],\"audit_counts\":review[\"counts\"],\"review_capture\":review_capture,\"binder_output\":str(w/\"full06-derived-q-nine-doc-bound-01\"),\"documents_still_unfilled\":True,\"canonical_writes\":0}\nprint(json.dumps(report,sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.02804,
+  "elapsed_s": 0.030346542014740407,
+  "maxrss_bytes_host_recorder": 37289984,
+  "pid": 73945,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "0a0c9f797176fe266b8288591258cad0a928a80f35f578fd2353f04a32ff7125"
+}

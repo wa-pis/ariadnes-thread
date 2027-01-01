@@ -1,0 +1,145 @@
+"""One finite saved-byte review of the producer-start OS sleep/clock window."""
+from datetime import datetime, timezone
+from decimal import Decimal
+import hashlib
+import json
+from pathlib import Path
+import re
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+OUT = Path(__file__).parent
+PROBE = B / "derived-full06-selection-q-extra-power-probe-01.stdout"
+START = B / "derived-full06-selection-q-extra-system-sleep-assertion-01/start.json"
+PRIOR = B / "full06-observation-gap-independent-review-01/os-power-clock-window-01.process.json"
+
+
+def pin(path):
+    assert path.is_file() and not any(p.is_symlink() for p in (path, *path.parents))
+    return {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "bytes": path.stat().st_size}
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def put(name, value):
+    with (OUT / name).open("x") as stream:
+        stream.write(json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n")
+
+
+def timestamp(text):
+    return datetime.strptime(text, "%Y-%m-%d %H:%M:%S.%f%z")
+
+
+def seconds(delta):
+    return Decimal(delta.days * 86400 + delta.seconds) + Decimal(delta.microseconds) / 10**6
+
+
+inputs = {str(p): pin(p) for p in (PROBE, START, PRIOR)}
+assert inputs[str(PROBE)]["sha256"] == "dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b"
+identity = read(PROBE)["identity"]
+start = read(START)
+assert identity == start["watched_identity"]
+assert identity["pid"] == 68653 and identity["ppid"] == 68652
+assert identity["birth"] == [1798786951, 339508]
+assert start["argv"] == ["/usr/bin/caffeinate", "-s", "-w", "68653"]
+assert start["time_ns"] == 1798788175465454000
+birth = datetime.fromtimestamp(identity["birth"][0], timezone.utc).replace(
+    microsecond=identity["birth"][1])
+extra_start = datetime.fromtimestamp(start["time_ns"] // 10**9, timezone.utc).replace(
+    microsecond=start["time_ns"] % 10**9 // 1000)
+capture = {kind: pin(OUT / ("os-power-clock-window-01." + suffix))
+           for kind, suffix in (("process", "process.json"), ("stdout", "stdout"), ("stderr", "stderr"))}
+raw = read(OUT / "os-power-clock-window-01.process.json")
+assert raw["raw_wait_status"] == raw["returncode"] == 0
+assert raw["stdout_sha256"] == capture["stdout"]["sha256"]
+assert raw["stderr_sha256"] == capture["stderr"]["sha256"]
+assert (OUT / "os-power-clock-window-01.stderr").read_bytes() == b""
+old_argv = read(PRIOR)["argv"]
+expected = list(old_argv)
+expected[expected.index("--start") + 1] = "2027-01-01 11:02:31+0400"
+expected[expected.index("--end") + 1] = "2027-01-01 11:23:30+0400"
+assert raw["argv"] == expected
+assert expected[expected.index("--timezone") + 1] == "Europe/Samara"
+events = read(OUT / "os-power-clock-window-01.stdout")
+assert type(events) is list and len(events) == 533
+sleep = [e for e in events if e["eventMessage"] == "PMRD: System Sleep"]
+wake = [e for e in events if e["eventMessage"] == "PMRD: System Wake"]
+enter = [e for e in events if e["eventMessage"] == "Entering Sleep state due to 'Maintenance Sleep'"]
+assert len(sleep) == len(wake) == len(enter) == 1
+sleep, wake, enter = sleep[0], wake[0], enter[0]
+assert sleep["timestamp"] == "2027-01-01 11:03:39.660022+0400"
+assert wake["timestamp"] == "2027-01-01 11:20:51.457150+0400"
+assert enter["timestamp"] == "2027-01-01 11:03:37.903627+0400"
+assert enter["bootUUID"] == sleep["bootUUID"] == wake["bootUUID"]
+sleep_time, wake_time = timestamp(sleep["timestamp"]), timestamp(wake["timestamp"])
+duration = seconds(wake_time - sleep_time)
+assert duration == Decimal("1031.797128")
+assert birth < timestamp(enter["timestamp"]) < sleep_time < wake_time < extra_start
+applies = [e for e in events if Path(e["processImagePath"]).name in {"timed", "timed-helper"}
+           and "cmd,apply," in e["eventMessage"]]
+adjustments = [Decimal(re.search(r",adjust,([^,]+),", e["eventMessage"]).group(1))
+               for e in applies]
+assert len(adjustments) == 9 and max(map(abs, adjustments)) == Decimal("0.000032187")
+selected = [e for e in events if e in (sleep, wake, enter) or e in applies
+            or e["eventMessage"].startswith("DarkWake from")
+            or e["eventMessage"].startswith("PMRD: DarkWake: sleepASAP")
+            or e["eventMessage"] == "PMRD: System sleep prevented by kPMCPUAssertion"]
+keys = ("timestamp", "processImagePath", "processID", "category", "eventMessage",
+        "machTimestamp", "bootUUID")
+put("selected-os-events.json", [{k: e[k] for k in keys} for e in selected])
+put("input-pins.json", inputs)
+assert all(pin(Path(path)) == saved for path, saved in inputs.items())
+report = {
+    "schema": "ariadna-producer-start-sleep-window-independent-review-v1",
+    "evidence_review_completed": True,
+    "result": "DIRECT_SYSTEM_SLEEP_INTERVAL_OBSERVED",
+    "review_source": pin(Path(__file__)),
+    "methodology_source": inputs[str(PRIOR)],
+    "input_pins": pin(OUT / "input-pins.json"),
+    "raw_OS_query": capture,
+    "query_argv": raw["argv"],
+    "query_returncode": raw["returncode"],
+    "query_raw_wait_status": raw["raw_wait_status"],
+    "query_elapsed_s": raw["elapsed_s"],
+    "returned_event_count": len(events),
+    "range_UTC": ["2027-01-01T07:02:31+00:00", "2027-01-01T07:23:30+00:00"],
+    "range_local_explicit_offset": ["2027-01-01 11:02:31+0400", "2027-01-01 11:23:30+0400"],
+    "timezone": "Europe/Samara",
+    "producer": {"pid": 68653, "ppid": 68652, "birth": identity["birth"],
+                 "birth_UTC": birth.isoformat(), "identity": inputs[str(PROBE)]},
+    "direct_OS_evidence": {
+        "enter_reason": enter["eventMessage"], "enter_local": enter["timestamp"],
+        "system_sleep_local": sleep["timestamp"], "system_wake_local": wake["timestamp"],
+        "system_sleep_UTC": sleep_time.astimezone(timezone.utc).isoformat(),
+        "system_wake_UTC": wake_time.astimezone(timezone.utc).isoformat(),
+        "sleep_to_wake_wall_seconds": str(duration),
+        "same_boot_UUID": sleep["bootUUID"],
+        "sleep_after_producer_birth": True, "wake_before_extra_s_start": True,
+    },
+    "extra_s_start_UTC": extra_start.isoformat(),
+    "clock_evidence": {
+        "returned_timed_apply_count": len(adjustments),
+        "returned_adjustment_seconds": [str(v) for v in adjustments],
+        "maximum_absolute_returned_adjustment_seconds": str(max(map(abs, adjustments))),
+        "minutes_scale_clock_step_observed_in_returned_apply_records": False,
+    },
+    "selected_OS_events": pin(OUT / "selected-os-events.json"),
+    "interpretation": [
+        "This query directly records System Sleep/Wake inside the producer's lifetime and before the extra-s assertion.",
+        "The 1031.797128-second sleep interval supplies direct OS evidence for most of the approximate eighteen-minute wall-minus-CPU delay that motivated the query.",
+        "No exact residual wall-minus-CPU accounting is claimed: the motivating 40:40/22:38 snapshot was approximate and is not independently reconstructed here.",
+        "Maintenance Sleep is the recorded entry reason. The query does not prove which actor, settings, or power policy caused that decision.",
+    ],
+    "limits": [
+        "One requested finite log window/predicate only; absence elsewhere is not asserted.",
+        "No per-process scheduling trace or complete CPU/wall accounting; no causal claim for every uncharged second.",
+        "The extra actor's current state or future natural exit is outside this historical-window review.",
+        "No canonical/index/claim/settings/process mutation or project/native/scientific import/dispatch occurred.",
+        "No qualification, publication, CI, preflight or scientific execution authority is issued.",
+    ],
+}
+put("report.json", report)
+print(json.dumps({"report": pin(OUT / "report.json"),
+                  "sleep_seconds": str(duration), "evidence_review_completed": True}, sort_keys=True))

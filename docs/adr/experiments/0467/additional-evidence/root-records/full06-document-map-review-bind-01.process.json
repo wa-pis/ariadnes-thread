@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport json,hashlib\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\");h=w/\"full06-document-map-review-preparation-01\"\ndef d(p):return {\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()}\nassert d(h/\"review.py\")[\"sha256\"]==\"e8edb46c6b2894fecab4314f1693fc86b89303b16a14b78fd3d266a91d4a715d\"\nc={\"schema\":\"ariadna-full06-document-map-review-inputs-v1\",\"construction_inputs\":d(w/\"full06-document-map-constructor-preparation-01/inputs.actual-01.json\"),\"document_changes\":d(w/\"full06-document-map-actual-01/final-document-map.json\"),\"output\":str(w/\"full06-document-map-independent-review-01\")}\nassert c[\"construction_inputs\"][\"sha256\"]==\"9272fb717059ad397cb206ed383092a57accc4b543ab5b86a6aff4e7b28d5fad\"\nassert c[\"document_changes\"][\"sha256\"]==\"25e2a6765c2b79a6f646c44953cd7724e9a683350b4a388f2c1adba8ea504bca\"\nassert not Path(c[\"output\"]).exists()\np=h/\"inputs.actual-01.json\"\nwith p.open(\"x\") as f:json.dump(c,f,indent=2,sort_keys=True);f.write(\"\\n\")\nprint(json.dumps({\"review_inputs\":d(p),\"canonical_writes\":0}))\n"
+  ],
+  "cpu_s_host_recorder": 0.015435,
+  "elapsed_s": 0.01711916600470431,
+  "maxrss_bytes_host_recorder": 14794752,
+  "pid": 68519,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c3712d61671b6345a2bcf7cddc4a451037482a8f1730cb934af5800bcecd73ef"
+}

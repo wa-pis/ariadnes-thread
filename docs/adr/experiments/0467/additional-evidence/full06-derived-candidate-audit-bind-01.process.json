@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,subprocess\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\"); r=Path(\"/Users/agrudin/dev/my/ariadna\")\ndef sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()\ndef desc(p): return {\"path\":str(p),\"sha256\":sha(p)}\ndef read(p): return json.loads(p.read_bytes())\ncandidate=w/\"derived-full06-selection-q-actual-01\"\nprefix=w/\"derived-full06-selection-q-produce-01\"\ncapture={k:desc(Path(str(prefix)+s)) for k,s in ((\"process\",\".process.json\"),(\"stdout\",\".stdout\"),(\"stderr\",\".stderr\"))}\nproc=read(Path(capture[\"process\"][\"path\"]))\nassert type(proc[\"raw_wait_status\"]) is int and proc[\"raw_wait_status\"]==proc[\"returncode\"]==0\nassert all(proc[k+\"_sha256\"]==capture[k][\"sha256\"] for k in (\"stdout\",\"stderr\"))\nassert Path(capture[\"stderr\"][\"path\"]).read_bytes()==b\"\"\nconfig=w/\"derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json\"\nassert sha(config)==\"de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282\"\nsource=w/\"derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py\"\nassert sha(source)==\"718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5\"\nassert proc[\"argv\"]==[\"/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12\",\"-IB\",str(source),\"produce\",str(config),sha(config)]\nresult=read(candidate/\"result.json\");cold=read(candidate/\"final-q-cold-admission.json\")\nqfile=candidate/\"candidate-qualification.json\";members=candidate/\"members.json\"\nassert result[\"candidate_validated\"] is True and result[\"candidate_qualification\"]==desc(qfile)\nassert cold[\"passed\"] is True and cold[\"qualification_sha256\"]==sha(qfile)\nassert subprocess.check_output([\"/usr/bin/git\",\"-C\",str(r),\"rev-parse\",\"HEAD\"]).decode().strip()==\"7b43e41936bdaa89d71f646f47678bb0b39ee206\"\nassert subprocess.check_output([\"/usr/bin/git\",\"-C\",str(r),\"status\",\"--porcelain=v1\",\"--untracked-files=all\"])==b\"\"\nbinding=read(w/\"derived-full06-selection-q-auditor-preparation-01/actual-bindings.template.json\")\nbinding.update({\"after_actual_producer_terminal\":True,\"config\":desc(config),\"capture\":capture})\nout=w/\"derived-full06-selection-q-auditor-preparation-01/actual-bindings.json\"\nwith out.open(\"xb\") as f:f.write((json.dumps(binding,sort_keys=True,indent=2)+\"\\n\").encode())\nvalues={\"bindings\":desc(out),\"producer_capture\":capture,\"qualification\":desc(qfile),\"members\":desc(members),\"process_resources\":proc,\"candidate_file_count\":len(read(members)[\"files\"])+1,\"audit_output\":str(w/\"derived-full06-selection-q-candidate-independent-review-01\")}\nout2=w/\"derived-full06-selection-q-actual-audit-binding-01.json\"\nwith out2.open(\"xb\") as f:f.write((json.dumps(values,sort_keys=True,indent=2)+\"\\n\").encode())\nprint(json.dumps(values,sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.42937299999999995,
+  "elapsed_s": 0.1239024169917684,
+  "maxrss_bytes_host_recorder": 16957440,
+  "pid": 73924,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "fd75a917246d83726d74614546e8a8e93e879e849ffb0f0ee0434a204b7e3b38"
+}

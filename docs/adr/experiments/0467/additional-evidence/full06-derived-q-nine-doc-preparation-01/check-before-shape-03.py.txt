@@ -1,0 +1,63 @@
+"""Direct pure-helper output-shape control; never call binder main or actual gates."""
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+HERE = Path(__file__).absolute().parent
+spec = importlib.util.spec_from_file_location('binder_shape_control', HERE / 'bind-nine-documents-03.py')
+binder = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(binder)
+manifest = json.loads((HERE / 'documents.template-02.json').read_bytes())
+checks = []
+before_shapes = []
+
+
+def yes(label, value):
+    assert value, label
+    checks.append({'name': label, 'passed': True})
+
+
+def refuses(label, operation):
+    try:
+        operation()
+    except ValueError:
+        checks.append({'name': label, 'passed': True})
+    else:
+        raise AssertionError(label)
+
+
+for item in manifest['documents']:
+    original = Path(item['canonical_source']['path']).read_bytes()
+    digest = hashlib.sha256(original).hexdigest()
+    yes(item['target'] + ':original-manifest-before-is-sha-string',
+        type(item['before']) is str and item['before'] == digest == item['canonical_source']['sha256'])
+    # The source remains an unfilled external template: this is not an actual binding.
+    result = binder.document_binding(item, original, item['template'])
+    expected = {'bytes': len(original), 'sha256': digest}
+    yes(item['target'] + ':exact-retainer-before-shape',
+        result['before'] == expected and set(result['before']) == {'bytes', 'sha256'}
+        and type(result['before']['bytes']) is int and result['before']['bytes'] > 0)
+    yes(item['target'] + ':other-output-fields-preserved',
+        set(result) == {'target', 'before', 'source'}
+        and result['target'] == item['target'] and result['source'] == item['template'])
+    before_shapes.append({'target': item['target'], 'before': result['before']})
+sample = manifest['documents'][0]
+original = Path(sample['canonical_source']['path']).read_bytes()
+bad = copy.deepcopy(sample)
+bad['before'] = '0' * 64
+refuses('wrong-before-sha-refused', lambda: binder.document_binding(bad, original, sample['template']))
+refuses('changed-original-bytes-refused', lambda: binder.document_binding(sample, original + b'changed', sample['template']))
+bad = copy.deepcopy(sample)
+bad['canonical_source']['sha256'] = '0' * 64
+refuses('wrong-canonical-source-sha-refused', lambda: binder.document_binding(bad, original, sample['template']))
+yes('nine-exact-before-descriptors-rechecked', len(before_shapes) == 9)
+report = {'schema': 'ariadna-full06-nine-doc-before-shape-source-control-v1',
+          'passed': True, 'checks': checks, 'before_descriptors': before_shapes,
+          'binder_import_scope': 'stdlib module and pure document_binding helper only',
+          'actual_main_or_gates_executed': False, 'actual_document_bind_performed': False,
+          'canonical_writes': 0, 'index_writes': 0, 'project_or_native_api_calls': 0}
+(HERE / 'before-shape-result-03.json').write_text(json.dumps(report, sort_keys=True, indent=2) + '\n')
+print(json.dumps({'passed': True, 'checks': len(checks), 'before_descriptors': len(before_shapes),
+                  'actual_bind_or_main_executed': False}))

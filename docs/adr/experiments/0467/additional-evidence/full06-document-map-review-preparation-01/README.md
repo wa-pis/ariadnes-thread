@@ -1,0 +1,9 @@
+Source-only independent document-map reviewer derivative; actual main NOT executed.
+
+Reviewer e8edb46c derives from original3e52e868. All twelve original non-state helper ASTs remain identical. Changed logic binds actual Full06 before36761/baseQ3fd and original0465/6f separately, validates complete current profile/source/test/config/modes, immutable preexisting data, original+base retained pins and every base member fingerprint, reconstructs exact original source descriptors via pinned metadata/maps/cold/full routes, and retains dynamic counts plus subset-of-nine publication approval with no no-op declarations.
+
+Qualification-only clean local x is checked with exact pinned718 stdlib local_checkpoint, which enforces actual captured+fresh remote ancestry and both local base/original parent Git blobs; origin==x is not required. Future actual main may make those read-only Git/network queries. It never calls producer.main/produce/project or scientific/native APIs. A fresh direct WORK output protects sealed original namespaces.
+
+CLI: PY -IB review.py REVIEW_INPUTS SHA. The current-known wrapper pins actual constructor input9272fb and map25e2a6 but output is NULL. Root must choose actual fresh output and pin the filled wrapper before invocation. Approval report schema remains ariadna-e47-derived-document-changes-review-v1 with canonical_retention_authorized=false and physical_execution_authorized=false.
+
+Pure controls are AST-only and explicit manufactured in-memory metadata/paths/state. No actual reviewer/module main/Git/API/project/native/science action was performed. Initial raw01 control failure is preserved: it assumed the old relative() rejects dot; controls02 corrects only that expectation, keeping original functions unchanged. Source controls and targeted Ruff both pass raw0/empty stderr. Source review is conditional; actual approval remains absent until genuine main completes on the frozen clean local x.

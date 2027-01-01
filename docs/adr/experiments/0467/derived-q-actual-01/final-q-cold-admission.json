@@ -1,0 +1,38 @@
+{
+  "actual_readonly_initial_action": true,
+  "after": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/custody-before-candidate-write.json",
+    "sha256": "f323ffae629e477d317fb5c29b8f3af64185db6dc412f73d20ef392e7f32f694"
+  },
+  "before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/before.json",
+    "sha256": "f323ffae629e477d317fb5c29b8f3af64185db6dc412f73d20ef392e7f32f694"
+  },
+  "canonical_writes": 0,
+  "claims_consumed": 0,
+  "genuine_preparation_used": true,
+  "genuine_prepared_base": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/genuine-prepared-base.json",
+    "sha256": "de1fa006b1c50e0c43ddc2dc172323440b1d39fa8f9649c8d0d46c254b1bc238"
+  },
+  "initial_action": "model-validation",
+  "passed": true,
+  "qualification_sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52",
+  "retained_execution_authorized": false,
+  "schema": "ariadna-e47-derived-final-q-cold-admission-v1",
+  "scientific_imports": [
+    "numpy",
+    "spiceypy",
+    "tudatpy"
+  ],
+  "seed_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/seed-review.json",
+    "sha256": "bec5e973d55cc3894a833f1926c612b6ab4f4ea23a6fd65d944d78283954471c"
+  },
+  "selected_plan": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/pareto-accepted-all7-assembly-actual-01/starting-plan.json",
+    "sha256": "2dd1974c1411a25ae4504123be2f8bb8f5a043c24888c2c3f4ce203ab9415233"
+  },
+  "spice_query_count": null,
+  "trajectory_arc_dispatches_by_producer": 0
+}

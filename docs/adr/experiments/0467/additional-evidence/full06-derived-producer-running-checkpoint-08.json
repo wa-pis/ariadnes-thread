@@ -1,0 +1,80 @@
+{
+  "authority": "operational checkpoint only; no scientific or execution authority",
+  "candidate_top_level_files": [
+    "actual-inputs.json",
+    "before.json",
+    "custody-after-complete-scope.json",
+    "custody-after-historical.json",
+    "custody-after-inherited-receipt.json",
+    "custody-after-original-parent-receipt.json",
+    "custody-after-parent-check.json",
+    "custody-after-parent-owner.json",
+    "historical-verification.json",
+    "historical-worker.process.json",
+    "historical-worker.stderr",
+    "historical-worker.stdout",
+    "local-checkpoint.json",
+    "parent-owner-audit.json",
+    "producer-source.json",
+    "unchanged-scope.json"
+  ],
+  "canonical_retention": false,
+  "checkout_clean": true,
+  "document_map": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-actual-01/final-document-map.json",
+    "sha256": "25e2a6765c2b79a6f646c44953cd7724e9a683350b4a388f2c1adba8ea504bca"
+  },
+  "document_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-independent-review-01/review.json",
+    "sha256": "3cb3bced286eeccd291c64d441e119383211723e8a940ba4dd85d5aa72c37d11"
+  },
+  "extra_power_actor_pid": 68725,
+  "extra_power_delivery": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/delivery.json",
+    "sha256": "ef0040a8f53ea45fba1ee4e8ea9e5cea5cbc1b976c82d77ab19be214db651dfd"
+  },
+  "extra_power_exec_session": 17600,
+  "extra_power_natural_receipt_present": false,
+  "extra_power_review": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/report.json",
+    "sha256": "77098658029d067611a273fa4347de9f757815cdd8863ab49fee6499fdcb642f"
+  },
+  "extra_power_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-start.py",
+    "sha256": "f7107f230c36ff1eb8dcf80fc70638d9f4cdf09c27d0778a73377c44766e27c6"
+  },
+  "hosted_ci_admission": false,
+  "local_head": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "new_scientific_execution": false,
+  "next": [
+    "actual producer natural terminal",
+    "independent candidate custody review",
+    "nine filled publication documents and explicit retention",
+    "final y publication and seven hosted jobs",
+    "fresh y preflight and native all-seven continuation"
+  ],
+  "observed_time_ns": 1798788847513566000,
+  "previous": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-continuation-checkpoint-07.json",
+    "sha256": "2378a084ce5ef294186e75a519b0ec109b7778bbe4c832dfa4d4c3974d73114c"
+  },
+  "producer_capture_prefix": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01",
+  "producer_config": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json",
+    "sha256": "de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+  },
+  "producer_exec_session": 78286,
+  "producer_kernel_birth": [
+    1798786951,
+    339508
+  ],
+  "producer_pid": 68653,
+  "producer_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "producer_terminal_receipt_present": false,
+  "publication": false,
+  "published_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "schema": "ariadna-e47-operational-continuation-checkpoint-v1"
+}

@@ -1,0 +1,406 @@
+"""Independent stdlib byte/path review of the CURRENT pre-retention document map."""
+import hashlib
+import importlib.util
+import re
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import subprocess
+import sys
+import time
+
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+OUT = Path(__file__).parent
+FULL = WORK / 'numerical-ci-qualification-20261231-06'
+BEFORE = FULL / 'before.json'
+PRODUCER = WORK / 'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+Q = REPO / 'docs/adr/experiments/0467-base-qualification.json'
+PARENT_Q = REPO / 'docs/adr/experiments/0465-qualification.json'
+BASE_ROOT = 'docs/adr/experiments/0467-qualification'
+PARENT_HEAD = '6f523137e440defc64d8fa38eab77f4c5bedfa34'
+DESIGN = 'docs/adr/experiments/0452-ignition-rebaseline-design.json'
+ROOT_PUBLICATION = {
+    'CURRENT_STATE.md', 'openspec/ROADMAP.md',
+    'openspec/changes/refine-physical-trajectory/design.md',
+    'openspec/changes/refine-physical-trajectory/proposal.md',
+    'openspec/changes/refine-physical-trajectory/tasks.md',
+}
+EXPECTED_PUBLICATION = ROOT_PUBLICATION | {
+    'docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md',
+    'docs/adr/0467-partition-portable-ci-with-an-exact-union.md',
+    'docs/adr/0468-preserve-independent-test-archives-with-cow.md', 'docs/adr/README.md'}
+CODE_SUFFIXES = {'.py', '.pyi', '.sh', '.bash', '.zsh', '.m', '.c', '.h', '.cpp',
+                 '.yml', '.yaml', '.toml', '.ini', '.cfg', '.lock'}
+CHECKS = 0
+
+
+def require(value, message):
+    global CHECKS
+    if not value:
+        raise ValueError(message)
+    CHECKS += 1
+
+
+def encode(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + '\n').encode('ascii')
+
+
+def digest(value):
+    return hashlib.sha256(encode(value)).hexdigest()
+
+
+def safe_file(path):
+    require(path.is_absolute() and '..' not in path.parts
+            and not any(p.is_symlink() for p in (path, *path.parents)), 'unsafe input: ' + str(path))
+    require(stat.S_ISREG(path.stat().st_mode), 'nonregular input: ' + str(path))
+    return path
+
+
+def fingerprint(path):
+    safe_file(path)
+    with path.open('rb') as stream:
+        first = os.fstat(stream.fileno())
+        result = hashlib.file_digest(stream, 'sha256').hexdigest()
+        last = os.fstat(stream.fileno())
+    require((first.st_dev, first.st_ino, first.st_size, first.st_mtime_ns)
+            == (last.st_dev, last.st_ino, last.st_size, last.st_mtime_ns),
+            'file changed while hashing: ' + str(path))
+    return {'bytes': first.st_size, 'sha256': result}
+
+
+def descriptor(path):
+    return {'path': str(path), 'sha256': fingerprint(path)['sha256']}
+
+
+def read(path):
+    return json.loads(safe_file(path).read_bytes())
+
+
+def git(*args):
+    result = subprocess.run(['/usr/bin/git', '-C', str(REPO), *args],
+                            stdin=subprocess.DEVNULL, capture_output=True, check=False,
+                            env={**os.environ, 'GIT_OPTIONAL_LOCKS': '0'})
+    require(result.returncode == 0 and not result.stderr, 'read-only Git query failed')
+    return result.stdout
+
+
+def state(local_head):
+    result = {name: git(*args) for name, args in {
+        'head': ('rev-parse', 'HEAD'), 'origin_dev': ('rev-parse', 'origin/dev'),
+        'branch': ('branch', '--show-current'),
+        'status': ('status', '--porcelain=v1', '--untracked-files=all'),
+        'names': ('ls-files', '-z', '--cached', '--others', '--exclude-standard'),
+        'index': ('ls-files', '--stage', '-z'),
+    }.items()}
+    require(result['head'] == (local_head + '\n').encode()
+            and result['branch'] == b'dev\n' and result['status'] == b'',
+            'actual qualification-only local x must be clean dev; publication remains separate')
+    return result
+
+
+def relative(name):
+    value = PurePosixPath(name)
+    require(type(name) is str and not value.is_absolute() and '..' not in value.parts
+            and value.as_posix() == name, 'unsafe relative profile name')
+    return value
+
+
+def active(name):
+    path = relative(name)
+    return name not in ROOT_PUBLICATION and (not name.startswith('docs/') or path.suffix in CODE_SUFFIXES)
+
+
+def publication(name):
+    parts = relative(name).parts
+    return name in ROOT_PUBLICATION or (name.startswith('docs/adr/') and (
+        (len(parts) == 3 and parts[-1].endswith('.md'))
+        or name == 'docs/adr/experiments/README.md'
+        or (len(parts) == 5 and parts[2] == 'experiments'
+            and parts[-1] in ('README.md', 'STATUS.md', 'status.md'))))
+
+
+def modes(raw):
+    result = {}
+    for row in raw.split(b'\0'):
+        if row:
+            data, name = row.split(b'\t', 1)
+            mode, _, stage = data.split(b' ')
+            require(stage == b'0', 'unmerged index entry')
+            result[os.fsdecode(name)] = mode.decode('ascii')
+    return result
+
+
+
+
+def pin(value):
+    require(type(value) is dict and set(value) == {'path', 'sha256'}
+            and type(value['path']) is str and type(value['sha256']) is str
+            and re.fullmatch('[0-9a-f]{64}', value['sha256']), 'filled exact descriptor required')
+    path = Path(value['path'])
+    require(descriptor(path) == value, 'pinned bytes changed: ' + str(path))
+    return path
+
+
+def source_catalog(focused, maps):
+    result = {}
+    def add(name, value):
+        relative(name)
+        require(type(value) is dict and set(value) == {'path', 'sha256'}
+                and type(value['path']) is str and Path(value['path']).is_absolute()
+                and '..' not in Path(value['path']).parts
+                and type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}', value['sha256']),
+                'literal original source descriptor required')
+        require(name not in result or result[name] == value, 'conflicting source provenance')
+        result[name] = dict(value)
+    for row in focused['artifacts']:
+        require(row['retained']['path'].startswith(BASE_ROOT + '/evidence/')
+                and row['retained']['sha256'] == row['original']['sha256'], 'focused artifact descriptor mismatch')
+        add(row['retained']['path'], row['original'])
+    for index, value in enumerate(maps):
+        roots = ('docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01',
+                 'docs/adr/experiments/0468-ci-storage/full06-operational-01') if index == 0 else (
+                 'docs/adr/experiments/0468-ci-storage/full06-terminal-01',)
+        for row in value['members']:
+            require(any(PurePosixPath(row['target']).is_relative_to(root) for root in roots),
+                    'retained row outside its actual packet namespace')
+            require(type(row['bytes']) is int and row['bytes'] >= 0, 'exact retained byte count required')
+            add(row['target'], row['source'])
+    return result
+
+
+def original_source(name, catalog, config):
+    if name in catalog:
+        return catalog[name]
+    require(name.startswith(BASE_ROOT + '/'), 'new active copy missing exact source catalog')
+    child = name[len(BASE_ROOT) + 1:]
+    relative(child)
+    if child == 'retention-script.py':
+        return {'path': str(FULL / 'retain-e47.py')}
+    if child.startswith('full/'):
+        leaf = child[len('full/'):]
+        require(len(PurePosixPath(leaf).parts) == 1, 'full copy is one actual top-level file')
+        return {'path': str(FULL / leaf)}
+    for label, key in (('cold-saved', 'cold_saved_root'), ('cold-seed', 'cold_seed_root'),
+                       ('cold-proposal', 'cold_proposal_root')):
+        if child.startswith(label + '/'):
+            root = Path(config[key])
+            require(root.is_absolute() and '..' not in root.parts, 'exact original cold root required')
+            return {'path': str(root / child[len(label) + 1:])}
+    raise ValueError('unknown active copy route: ' + name)
+
+
+def bound_inputs(c):
+    require(set(c) == {'schema', 'repo', 'producer', 'source_full_before', 'protected_qualification',
+        'original_parent_qualification', 'base_configuration', 'focused_artifacts', 'base_members',
+        'retention_maps', 'publication_markdown_paths', 'historical', 'output'}
+        and c['schema'] == 'ariadna-full06-document-map-inputs-v1' and c['repo'] == str(REPO),
+        'exact constructor inputs required')
+    fixed = {
+        'producer': (PRODUCER, '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5'),
+        'source_full_before': (BEFORE, '36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f'),
+        'protected_qualification': (Q, '3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7'),
+        'original_parent_qualification': (PARENT_Q, '8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40'),
+        'base_configuration': (REPO / BASE_ROOT / 'retention-configuration.json',
+            '0923c361c310f6594605e43dde71eece4bb9b88e4708497a00612c0d18c5ea0c'),
+        'focused_artifacts': (REPO / BASE_ROOT / 'focused-artifacts.json',
+            '09ae7aa812242b155e8a6b013d5767fbb0a847ef2b03752118abb1c4062fd9b8'),
+        'base_members': (REPO / BASE_ROOT / 'members.json',
+            '3d71ad45ede4ac8036894900b93c60d2d52f5dae76c817665374cf2775ed67b7')}
+    for key, (path, expected) in fixed.items():
+        require(c[key] == {'path': str(path), 'sha256': expected}, 'fixed actual Full06/base/parent operand differs: ' + key)
+        pin(c[key])
+    require(type(c['historical']) is dict and set(c['historical']) == {'local_head', 'qualification', 'remote_capture'}
+            and type(c['historical']['local_head']) is str and re.fullmatch('[0-9a-f]{40}', c['historical']['local_head'])
+            and c['historical']['qualification'] == c['protected_qualification'], 'actual local x/base required')
+    remote = c['historical']['remote_capture']
+    require(type(remote) is dict and set(remote) == {'process', 'stdout', 'stderr'}, 'actual root remote capture required')
+    for value in remote.values():
+        pin(value)
+    allowed = c['publication_markdown_paths']
+    require(type(allowed) is list and len(allowed) == len(EXPECTED_PUBLICATION)
+            and set(allowed) == EXPECTED_PUBLICATION, 'exact nine publication whitelist required')
+    maps = c['retention_maps']
+    require(type(maps) is list and len(maps) == 2 and maps[0] == {
+        'path': str(REPO / 'docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json'),
+        'sha256': '6e3b95b04b6ca084a16e22ce9ce2b6e43421d34852d0e8686e977fc739c3edd1'}
+        and type(maps[1]) is dict and maps[1].get('path') ==
+        str(REPO / 'docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json'), 'exact two actual retention maps required')
+    for value in maps:
+        pin(value)
+    return fixed
+
+
+def main():
+    require(sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.optimize
+            and Path(sys.executable) == Path('/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12')
+            and len(sys.argv) == 3, 'pinned Python -IB INPUTS SHA required')
+    started = time.monotonic()
+    wrapper_path = pin({'path': sys.argv[1], 'sha256': sys.argv[2]})
+    wrapper = read(wrapper_path)
+    require(set(wrapper) == {'schema', 'construction_inputs', 'document_changes', 'output'}
+            and wrapper['schema'] == 'ariadna-full06-document-map-review-inputs-v1', 'exact reviewer wrapper required')
+    cpath = pin(wrapper['construction_inputs'])
+    c = read(cpath)
+    fixed = bound_inputs(c)
+    MAP = pin(wrapper['document_changes'])
+    require(type(c['output']) is str and Path(c['output']).is_absolute() and Path(c['output']).parent == WORK
+            and not Path(c['output']).is_symlink() and MAP == Path(c['output']) / 'final-document-map.json',
+            'exact completed constructor output/map required')
+    require(type(wrapper['output']) is str, 'actual review output remains pending')
+    OUT = Path(wrapper['output'])
+    require(OUT.is_absolute() and OUT.parent == WORK and not OUT.exists()
+            and not any(p.is_symlink() for p in (OUT, *OUT.parents)), 'fresh direct WORK output required')
+    input_descriptors = {'review_inputs': descriptor(wrapper_path), 'construction_inputs': descriptor(cpath),
+        'document_map': descriptor(MAP), **{key: c[key] for key in fixed}}
+    declarations, full, q, parent_q = read(MAP), read(BEFORE), read(Q), read(PARENT_Q)
+    before = full['files']
+    require(q['qualification_only'] is True and q['initial_action'] == 'frozen-proposal'
+            and q['retained_executed'] is q['physical_validation'] is q['target_closure'] is False
+            and q['qualified_worktree_snapshot'] == {'path': BASE_ROOT + '/full/before.json',
+                'sha256': c['source_full_before']['sha256']}, 'actual base-only Full06 qualification/snapshot')
+    protected = dict(parent_q['retained_inputs_sha256'])
+    for name, value in q['retained_inputs_sha256'].items():
+        require(name not in protected or protected[name] == value, 'conflicting original/base retained pin')
+        protected[name] = value
+    base_config = read(pin(c['base_configuration']))
+    require(base_config['full'] == str(FULL) and base_config['repo'] == str(REPO), 'actual Full06 base metadata')
+    focused = read(pin(c['focused_artifacts']))
+    maps = [read(pin(value)) for value in c['retention_maps']]
+    require(maps[0]['schema'] == 'ariadna-full06-selected-evidence-retention-v1' and len(maps[0]['members']) == 224
+            and maps[1]['schema'] == 'ariadna-full06-terminal-supplement-retention-v1', 'actual map schemas required')
+    catalog = source_catalog(focused, maps)
+    # This exact source imports only stdlib; do not call its main/produce/project.
+    spec = importlib.util.spec_from_file_location('e47_full06_review_local_stdlib', PRODUCER)
+    require(spec is not None and spec.loader is not None, 'pinned stdlib loader required')
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    require(module.PARENT_HEAD == PARENT_HEAD and module.FRESH['qualification'] == c['original_parent_qualification'],
+            'original accepted parent0465/6f remains separate')
+    checkpoint = module.local_checkpoint(c)
+    HEAD = c['historical']['local_head']
+    git_before = state(HEAD)
+    names = {os.fsdecode(name) for name in git_before['names'].split(b'\0') if name}
+    current = {name: fingerprint(REPO / str(relative(name))) for name in sorted(names)}
+    base_members = read(pin(c['base_members']))
+    require(base_members['schema'] == 'ariadna-e47-qualification-retention-members-v1'
+            and all(current.get(BASE_ROOT + '/' + str(relative(name))) == value for name, value in base_members['files'].items()),
+            'every actual base retained fingerprint matches genuine members')
+    changed = {name for name in set(before) | set(current) if before.get(name) != current.get(name)}
+    require(set(declarations) == changed, 'actual complete file-set/byte diff equals declared map exactly')
+    required = {name for name, item in declarations.items()
+                if name in ROOT_PUBLICATION or (isinstance(item, dict)
+                    and item.get('previous') is not None and publication(name))}
+    require(required <= EXPECTED_PUBLICATION, 'changed publication subset exact nine; no no-op padding')
+    immutable = (set(protected) & set(before)) | {DESIGN}
+    copies = []
+    for name in sorted(changed):
+        item = declarations[name]
+        require(name not in immutable, 'qualified design/retained operand unchanged: ' + name)
+        require((name.startswith('docs/') or name in ROOT_PUBLICATION) and type(item) is dict
+                and {'reason', 'previous', 'current', 'role'} <= set(item)
+                and set(item) <= {'reason', 'previous', 'current', 'role', 'source'}
+                and type(item['reason']) is str and bool(item['reason'].strip())
+                and item['previous'] == before.get(name) and item['current'] == current.get(name)
+                and item['previous'] != item['current'], 'exact bound non-noop declaration: ' + name)
+        if name in before:
+            require(name in current and name in required and publication(name),
+                    'no preexisting data/evidence/deletion or unreviewed markdown change: ' + name)
+        if active(name):
+            require(name not in before and item['role'] == 'inert-evidence-copy'
+                    and set(item['source']) == {'path', 'sha256'}, 'new exact inert source-copy declaration: ' + name)
+            expected_source = original_source(name, catalog, base_config)
+            source = Path(expected_source['path'])
+            observed_source = fingerprint(source)
+            observed_descriptor = {'path': str(source), 'sha256': observed_source['sha256']}
+            require((set(expected_source) == {'path'} or observed_descriptor == expected_source)
+                    and item['source'] == observed_descriptor, 'literal original source provenance differs: ' + name)
+            require(observed_source['sha256'] == item['source']['sha256']
+                    and current[name] == observed_source, 'inert copy actual bytes equal original pinned source: ' + name)
+            copies.append({'path': name, 'source': item['source'], 'fingerprint': observed_source})
+        else:
+            require(item['role'] == 'document-or-evidence' and 'source' not in item,
+                    'exact passive document/evidence role: ' + name)
+    protected_existing = set(before) - required
+    require(all(current.get(name) == before[name] for name in protected_existing),
+            'every preexisting nonpublication file unchanged, including all retained data')
+    require(all(current[name] == before[name] for name in before if active(name)),
+            'every preexisting active source/test/config input unchanged')
+    require(all(name in current and current[name]['sha256'] == expected
+                for name, expected in protected.items()),
+            'all current qualification retained-input byte pins rechecked')
+    source_map = {name: value['sha256'] for name, value in current.items()
+                  if name.startswith('src/space_nav/') and name.endswith('.py')}
+    require(source_map == q['inputs']['sources'] == parent_q['inputs']['sources'] == full['sources'] and len(source_map) == 184
+            and digest(source_map) == 'a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de',
+            'actual source184/a2db unchanged from genuine full and original Q')
+    old_modes, now_modes = modes(bytes.fromhex(full['semantic_index_hex'])), modes(git_before['index'])
+    mode_scope = {name for name in protected_existing if active(name) and name in old_modes}
+    require(all(name in now_modes and old_modes[name] == now_modes[name] for name in mode_scope),
+            'preexisting active tracked Git modes unchanged where original snapshot records them')
+    require(not (set(before) - set(current)), 'no original full-profile path deleted')
+    require(len(changed) == len(declarations), 'dynamic exact changes; no obsolete Full04 counts')
+    require(state(HEAD) == git_before, 'clean local HEAD/branch/origin/status/file-list/index unchanged throughout review')
+    require({key: descriptor(Path(value['path'])) for key, value in input_descriptors.items()} == input_descriptors,
+            'all initial bound input descriptors unchanged throughout review')
+    for copy in copies:
+        require(descriptor(Path(copy['source']['path'])) == copy['source'], 'inert original source changed')
+    for value in c['retention_maps']:
+        pin(value)
+    for value in c['historical']['remote_capture'].values():
+        pin(value)
+    OUT.mkdir()  # First write; actual guards and complete closure all passed.
+    with (OUT / 'current-files.json').open('xb') as stream:
+        stream.write(encode(current))
+    with (OUT / 'inert-copies.json').open('xb') as stream:
+        stream.write(encode(copies))
+    report = {
+        'schema': 'ariadna-e47-derived-document-changes-review-v1',
+        'reviewed': True, 'passed': True,
+        'no_preexisting_data_or_retained_evidence_changed': True,
+        'source_full_before': input_descriptors['source_full_before'],
+        'document_changes_sha256': digest(declarations),
+        'publication_markdown_paths': sorted(required),
+        'canonical_retention_authorized': False, 'physical_execution_authorized': False,
+        'independent_review': True, 'reviewer_authored_document_map': False,
+        'reviewed_current_head': HEAD, 'reviewed_before_head': full['head'],
+        'scope': 'Actual qualification-only clean local Full06 x document/evidence map; final publication remains required',
+        'base_qualification': c['protected_qualification'], 'original_parent_qualification': c['original_parent_qualification'],
+        'original_parent_head': PARENT_HEAD, 'local_qualification_checkpoint': checkpoint,
+        'retention_maps': c['retention_maps'],
+        'input_descriptors': input_descriptors,
+        'current_files': descriptor(OUT / 'current-files.json'),
+        'inert_copies': descriptor(OUT / 'inert-copies.json'),
+        'counts': {'historical_files': len(before), 'current_files': len(current),
+                   'changes': len(changed), 'added': len(set(current) - set(before)),
+                   'deleted': len(set(before) - set(current)),
+                   'modified_preexisting_publication': len(required),
+                   'unchanged_preexisting_protected': len(protected_existing),
+                   'unchanged_preexisting_active': sum(active(n) for n in before),
+                   'unchanged_preexisting_active_modes_available': len(mode_scope),
+                   'inert_source_copies': len(copies), 'source_count': len(source_map),
+                   'retained_inputs_rehashed': len(protected), 'base_member_fingerprints_verified': len(base_members['files']),
+                   'current_profile_bytes_hashed': sum(x['bytes'] for x in current.values()),
+                   'checks': CHECKS},
+        'elapsed_s': time.monotonic() - started,
+        'limitations': [
+            'This review covers only actual bound qualification-only local x and map. Later derived Q/retention/publication/HEAD/CI/preflight/science remain separate gates.',
+            'Pinned718 local_checkpoint enforces actual remote ancestry, local base blob and original0465/6f blob. origin==localx is not required for qualification-only x.',
+            'The qualified source/test/config and every preexisting nonpublication data/evidence file were compared by complete saved file set, exact size and streaming SHA256; new active-suffix files are only byte-identical pinned inert copies under docs.',
+            'Profile scope follows the maintained producer cached/other/exclude-standard Git file list. Ignored build/cache/git internals are not included. Original snapshot has no permission metadata for originally untracked files; recorded active tracked modes were separately compared.',
+            'Allowed publication markdown changes are not new physical measurements and this report grants neither native/scientific dispatch nor publication/retention authority.',
+            'Only pinned stdlib producer local_checkpoint is reused for read-only Git/actual remote. No producer main/produce/project APIs, tests, native work, scientific workload, claims or canonical writes occur.',
+        ],
+    }
+    path = OUT / 'review.json'
+    with path.open('xb') as stream:
+        stream.write(encode(report))
+    print(json.dumps({'review': descriptor(path), 'counts': report['counts'],
+                      'document_changes_sha256': report['document_changes_sha256'],
+                      'elapsed_s': report['elapsed_s']}, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

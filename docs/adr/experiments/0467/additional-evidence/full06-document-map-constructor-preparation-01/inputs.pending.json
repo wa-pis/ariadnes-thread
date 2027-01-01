@@ -1,0 +1,75 @@
+{
+  "base_configuration": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/retention-configuration.json",
+    "sha256": "0923c361c310f6594605e43dde71eece4bb9b88e4708497a00612c0d18c5ea0c"
+  },
+  "base_members": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/members.json",
+    "sha256": "3d71ad45ede4ac8036894900b93c60d2d52f5dae76c817665374cf2775ed67b7"
+  },
+  "focused_artifacts": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/focused-artifacts.json",
+    "sha256": "09ae7aa812242b155e8a6b013d5767fbb0a847ef2b03752118abb1c4062fd9b8"
+  },
+  "historical": {
+    "local_head": null,
+    "qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+    },
+    "remote_capture": {
+      "process": {
+        "path": null,
+        "sha256": null
+      },
+      "stderr": {
+        "path": null,
+        "sha256": null
+      },
+      "stdout": {
+        "path": null,
+        "sha256": null
+      }
+    }
+  },
+  "original_parent_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "output": null,
+  "producer": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+    "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+  },
+  "protected_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+    "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+  },
+  "publication_markdown_paths": [
+    "CURRENT_STATE.md",
+    "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/proposal.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md",
+    "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+    "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+    "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+    "docs/adr/README.md"
+  ],
+  "repo": "/Users/agrudin/dev/my/ariadna",
+  "retention_maps": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json",
+      "sha256": "6e3b95b04b6ca084a16e22ce9ce2b6e43421d34852d0e8686e977fc739c3edd1"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json",
+      "sha256": null
+    }
+  ],
+  "schema": "ariadna-full06-document-map-inputs-v1",
+  "source_full_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  }
+}

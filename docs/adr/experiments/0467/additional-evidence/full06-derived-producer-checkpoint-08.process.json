@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json,subprocess,time\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\"); r=Path(\"/Users/agrudin/dev/my/ariadna\")\ndef desc(p):\n    return {\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()}\nhead=subprocess.check_output([\"/usr/bin/git\",\"-C\",str(r),\"rev-parse\",\"HEAD\"]).decode().strip()\nstatus=subprocess.check_output([\"/usr/bin/git\",\"-C\",str(r),\"status\",\"--porcelain=v1\",\"--untracked-files=all\"])\nassert head==\"7b43e41936bdaa89d71f646f47678bb0b39ee206\" and not status\np=w/\"derived-full06-selection-q-actual-01\"\nout=w/\"full06-derived-producer-running-checkpoint-08.json\"\nv={\"schema\":\"ariadna-e47-operational-continuation-checkpoint-v1\",\"observed_time_ns\":time.time_ns(),\"previous\":desc(w/\"full06-local-x-continuation-checkpoint-07.json\"),\"local_head\":head,\"checkout_clean\":True,\"published_head\":\"0b47656641fd924956f07073c8f34a38424b8657\",\"producer_source\":desc(w/\"derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py\"),\"producer_config\":desc(w/\"derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json\"),\"producer_pid\":68653,\"producer_kernel_birth\":[1798786951,339508],\"producer_exec_session\":78286,\"producer_capture_prefix\":str(w/\"derived-full06-selection-q-produce-01\"),\"producer_terminal_receipt_present\":(w/\"derived-full06-selection-q-produce-01.process.json\").exists(),\"candidate_top_level_files\":[f.name for f in sorted(p.iterdir()) if f.is_file()],\"document_map\":desc(w/\"full06-document-map-actual-01/final-document-map.json\"),\"document_review\":desc(w/\"full06-document-map-independent-review-01/review.json\"),\"extra_power_source\":desc(w/\"derived-full06-selection-q-extra-power-start.py\"),\"extra_power_review\":desc(w/\"derived-full06-selection-q-extra-power-independent-review-01/report.json\"),\"extra_power_delivery\":desc(w/\"derived-full06-selection-q-extra-power-independent-review-01/delivery.json\"),\"extra_power_actor_pid\":68725,\"extra_power_exec_session\":17600,\"extra_power_natural_receipt_present\":(w/\"derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.process.json\").exists(),\"canonical_retention\":False,\"publication\":False,\"hosted_ci_admission\":False,\"new_scientific_execution\":False,\"next\":[\"actual producer natural terminal\",\"independent candidate custody review\",\"nine filled publication documents and explicit retention\",\"final y publication and seven hosted jobs\",\"fresh y preflight and native all-seven continuation\"],\"authority\":\"operational checkpoint only; no scientific or execution authority\"}\nraw=(json.dumps(v,sort_keys=True,indent=2)+\"\\n\").encode()\nwith out.open(\"xb\") as f:f.write(raw)\nprint(json.dumps({\"checkpoint\":str(out),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"producer_terminal\":v[\"producer_terminal_receipt_present\"]},sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.377197,
+  "elapsed_s": 0.11802958301268518,
+  "maxrss_bytes_host_recorder": 16285696,
+  "pid": 70117,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "75c5c3160a4267f476bd3e1fd5773fff427aa45131dc3014c71b4091d9ffd590"
+}

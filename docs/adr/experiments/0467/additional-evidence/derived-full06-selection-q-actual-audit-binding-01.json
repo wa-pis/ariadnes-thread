@@ -1,0 +1,49 @@
+{
+  "audit_output": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-candidate-independent-review-01",
+  "bindings": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-auditor-preparation-01/actual-bindings.json",
+    "sha256": "c823045f1ae7ef2da97085ca8e0e2997e1867503b2b6b9380abd6c3fa28a0ca3"
+  },
+  "candidate_file_count": 27,
+  "members": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/members.json",
+    "sha256": "11d025c81a1e431997f341845b6026a07ed4326aeab923e68680d1528986104e"
+  },
+  "process_resources": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "produce",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json",
+      "de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+    ],
+    "cpu_s_host_recorder": 1754.7150880000002,
+    "elapsed_s": 1812.5029561250121,
+    "maxrss_bytes_host_recorder": 2357592064,
+    "pid": 68653,
+    "raw_wait_status": 0,
+    "resource_scope": "direct host child; excludes virtual-machine process resources",
+    "returncode": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "producer_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.process.json",
+      "sha256": "fba5f8a61fa2e81c4fc3289039125f2eb3d39ac206cc8fc138bf4946fbde913d"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-produce-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "qualification": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01/candidate-qualification.json",
+    "sha256": "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+  }
+}

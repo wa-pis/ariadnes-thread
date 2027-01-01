@@ -1,0 +1,261 @@
+{
+  "actual_local_qualification_checkpoint": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "ci": {
+    "admission_outputs": [
+      "root-review.json",
+      "root-verdict.json",
+      "binding.json",
+      "actual-remote.stdout"
+    ],
+    "admit_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/admit-actual-ci.py",
+      "--head",
+      "<ACTUAL_PUBLISHED_Y>",
+      "--run-id",
+      "<ACTUAL_RUN_ID>",
+      "--run-attempt",
+      "<ACTUAL_ATTEMPT>",
+      "--root-reviewed-job-ids",
+      "<ACTUAL_EXTERNAL_SEVEN_ID_MAP>",
+      "--raw-terminal-dir",
+      "<ACTUAL_OBSERVATION_WITH_ORIGINAL_RUN_AND_JOBS>",
+      "--root-reviewed-run-sha256",
+      "<ACTUAL_ROOT_REVIEWED_RUN_SHA>",
+      "--root-reviewed-jobs-sha256",
+      "<ACTUAL_ROOT_REVIEWED_JOBS_SHA>",
+      "--output",
+      "<FRESH_EXTERNAL_ADMISSION_OUTPUT>"
+    ],
+    "current_head_binding_exists": false,
+    "discovery_read_only_argv": [
+      "/opt/homebrew/bin/gh",
+      "api",
+      "--method",
+      "GET",
+      "--hostname",
+      "github.com",
+      "-H",
+      "Accept: application/vnd.github+json",
+      "-H",
+      "X-GitHub-Api-Version: 2022-11-28",
+      "repos/wa-pis/ariadnes-thread/actions/workflows/ci.yml/runs?branch=dev&event=push&head_sha=<ACTUAL_PUBLISHED_Y>&per_page=100&page=1"
+    ],
+    "discovery_rule": "Root records this actual GET before selecting real run_id/run_attempt; no future ID is guessed. Observer requires these explicit positive IDs and asserts latest matching exact-head run.",
+    "future_binding_template": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/future-binding.pending.json",
+    "job_id_template": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/job-ids.pending.json",
+    "mandatory_conditions": "All seven exact-y jobs and mandatory steps completed/success; exact run/attempt/IDs/workflow425/source184; authenticated original raw API captures; clean published dev and fresh actual remote==y. Admitter lines65-118; gate9d59 REQUIRED lines23-40. No successful verdict exists from this source note.",
+    "observer_output": "Existing helper writes beneath its own CI preparation directory: actual-head.json and exclusive observation-NNNN/{runs,run,jobs}.{process.json,stdout,stderr}. Require actual-head absent or bound to same y/run/attempt; use a never-used sequence. Current existence is recorded below, not future permission.",
+    "readiness": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/readiness.json",
+    "required_job_names": [
+      "Python quality",
+      "Python quality and scientific tests",
+      "live regression",
+      "portable complete union",
+      "portable shard 1 regression",
+      "portable shard 2 regression",
+      "portable shard 3 regression"
+    ],
+    "watch_argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+      "--head",
+      "<ACTUAL_PUBLISHED_Y>",
+      "--run-id",
+      "<ACTUAL_RUN_ID>",
+      "--run-attempt",
+      "<ACTUAL_ATTEMPT>",
+      "--start-sequence",
+      "<FRESH_SEQUENCE>"
+    ]
+  },
+  "future_actuals": {
+    "ci_root_verdict": null,
+    "ci_root_verdict_sha256": null,
+    "derived_qualification_sha256": null,
+    "final_published_y": null,
+    "fresh_materialization_output": null,
+    "fresh_owner_output": null,
+    "preflight_json": null,
+    "preflight_sha256": null,
+    "requester_pid": null,
+    "run_attempt": null,
+    "run_id": null,
+    "seven_job_id_map": null,
+    "terminal_jobs_sha256": null,
+    "terminal_run_sha256": null
+  },
+  "limits": [
+    "Offline finite source/metadata review only; future pass/publication/CI/preflight/native/scientific authority remains unissued.",
+    "No claim that final-y scope review is already prepared as an executable unchanged helper; concrete limitation explicitly reported to root."
+  ],
+  "materializer": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py",
+      "--qualification-sha256",
+      "<ACTUAL_FINAL_DERIVED_Q_SHA256>",
+      "--head",
+      "<ACTUAL_PUBLISHED_Y>",
+      "--ci-verdict",
+      "<ACTUAL_SEVEN_JOB_ROOT_VERDICT_PATH>",
+      "--ci-verdict-sha256",
+      "<ACTUAL_SEVEN_JOB_ROOT_VERDICT_SHA256>",
+      "--preflight",
+      "<ACTUAL_NEW_Y_ZERO_ARC_PREFLIGHT_JSON>",
+      "--preflight-sha256",
+      "<ACTUAL_NEW_Y_ZERO_ARC_PREFLIGHT_SHA256>",
+      "--requester-pid",
+      "<ACTUAL_REQUESTER_PID_TO_REOBSERVE_AT_FREEZE>",
+      "--owner-output",
+      "<FRESH_ABSENT_EXTERNAL_OWNER_OUTPUT>",
+      "--label",
+      "<FRESH_org.ariadna.e47_LABEL>",
+      "--output",
+      "<FRESH_ABSENT_EXTERNAL_MATERIALIZATION_OUTPUT>"
+    ],
+    "follow_generated_freeze_argv": "a2c354-357 places freeze --mode science --installation ... before --output/...; launch uses only exact newly frozen intent/digest. Do not copy stale prior intent, manual plan, Q0466, baseQ0467 or old0b/four-job CI bindings.",
+    "outputs": [
+      "science-inputs.json",
+      "confirmation-template.json",
+      "commands.json",
+      "materialization.json"
+    ]
+  },
+  "ordering": [
+    "Wait for genuine producer terminal, fresh candidate auditor and their raw0 evidence. Wait for extra68725 natural receipt; root collects tool17600.",
+    "Root executes reviewed retainer2b with actual candidate/review descriptors and exact nine filled publication documents. Preserve its actual checkout-before.json, source/claims before/after, additions-map.json, result.json and raw capture.",
+    "Perform one independent current post-retention document/evidence scope review using actual local-x map plus exact retainer additions and any later explicitly declared small evidence/doc layers. Resolve the specific helper limitation below; do not claim the pre-retention review covers these new bytes.",
+    "Finish all canonical docs/evidence and exact staging before final commit y. Root publishes y, verifies actual remote==y and clean HEAD==origin/dev==y; preserve actual publication receipts.",
+    "Discover actual exact-y CI run/attempt, observe original API bodies with existing seven-job helper, and obtain root-reviewed seven-job IDs plus terminal run/jobs hashes. Never substitute prior0466/0b/four-job evidence.",
+    "After publication, zero-arc preflight may run while CI is pending, with actual final Q and unchanged y. CI root admission still waits for all seven actual terminal successes.",
+    "Only after actual seven-job admission and matching zero-arc preflight, execute unchanged a2c materializer. Its generated commands.json supplies exact science freeze syntax; root owns freeze/launch and actual native ownership."
+  ],
+  "post_retention_scope_review": {
+    "command_shape": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01/retain-0467.py",
+      "<ACTUAL_FILLED_RETENTION_CONFIG>",
+      "<ACTUAL_CONFIG_SHA256>"
+    ],
+    "existing_retainer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01/retain-0467.py",
+      "sha256": "2b3a9aa8313611a6fe1546e3e22f26a7079c42dd0e3e1cbc19562ed3db7d1d17"
+    },
+    "existing_retainer_input_template": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01/inputs.template.json",
+    "required_actual_operands": [
+      "original Full06 before36761 + frozen local-x current map25e2",
+      "actual retainer config/report_directory/checkout-before.json/additions-map.json/result.json + raw capture",
+      "actual candidate Q/members/auditor evidence",
+      "all current filled nine publication documents; exact no-op-free before/current declarations",
+      "exact source184/workflow/test/config/index modes + protected old operands + held claims + complete changed path namespace"
+    ],
+    "source_evidence": [
+      "Full06 constructor127-134 and original_source75-95; reviewer173-191,224-231,311-321,369,389",
+      "old0466 constructor11-27,54-66,87",
+      "retainer2b648-656,690-692,732-780: before map + exact expected after map, sources/index/claims preservation and additions/result"
+    ],
+    "specific_existing_helper_gap": "No inspected existing map helper is directly executable unchanged for final post-derived-retention review. Full06 constructor27367 and reviewer e8ed accept exactly224+terminal maps and only their base source routes; newly retained candidate/reviewer source copies under0467/derived-q-actual-01 or0467/reviews/... refuse. Older ab700 fixes Full04/6f/0466/eight docs. Changing input config alone does not remove these source restrictions. No adapter or replacement wrapper was built in this check."
+  },
+  "readiness": "CI observation/admission and materializer/preflight commands are available unchanged; final post-derived-retention scope review has the explicit existing-helper limitation below.",
+  "recording_prefix": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "/Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py",
+    "<FRESH_EXTERNAL_PREFIX>",
+    "<EXACT_ARGV...>"
+  ],
+  "schema": "ariadna-full06-final-y-offline-continuation-note-v1",
+  "scope": "Readiness/source inspection only. No helper main, project/native/API/network/Git commands, canonical/index/claim/process/settings mutations, scientific work or future authority executed or issued.",
+  "source_pins": [
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/readiness.json",
+      "sha256": "f3ff46442d3848d4d3cbe1a1286828036b818ed131680faa7ada05059051379f"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/commands.pending.json",
+      "sha256": "14ba8dd5c9ea4cb0576be352ffcaffb894c5785dee3d775bb3eb7c6093849d9b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/future-binding.pending.json",
+      "sha256": "20d7a40af859cd60569ab7ef154f7acd49f8deb99cbb69481978fcefe8dae08b"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/watch.py",
+      "sha256": "7be2fe5d6f622dac9d41ffcdacf1a2a112d2c63fdb1437aba94ebe87e5ae36b8"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/observe.py",
+      "sha256": "0956ec8641a45309494a8177e9c8077c20a016c0caaa45821db321f2df1041d4"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-seven-job-admission-preparation-01/admit-actual-ci.py",
+      "sha256": "8751372dcba47748a08d1940d4627861b7591656b115529dc0698319b70e446d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci-portable-sharding-preparation-02/prospective-hosted-ci-gate.py",
+      "sha256": "9d59aae4790137354bcd7348ab37ff8689634f54c6ac8b239bee71daa3d8877e"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-launch-materialization-0467-full06-01/materialize-science-inputs-0467.py",
+      "sha256": "a2c54e3162aae1bf3a0e9254d11710502bda3a59aa7314a2b31b4661af5387b8"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/native_entry.py",
+      "sha256": "188eb67fe1939b1479c34e26b622bd4f432fc60917a801e99bb2a76a5e2a7a8e"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "sha256": "8283483d4cdaf055ea51d9de265a088cbe1f44de3a658ef4018821dcadcdc334"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0467-full06-explicit-retention-preparation-01/retain-0467.py",
+      "sha256": "2b3a9aa8313611a6fe1546e3e22f26a7079c42dd0e3e1cbc19562ed3db7d1d17"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-constructor-preparation-01/build-document-map.py",
+      "sha256": "27367f622ac1fa017da376b7980da45ac8be3f91e67ab389bd3e58f40ce51c45"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-review-preparation-01/review.py",
+      "sha256": "e8edb46c6b2894fecab4314f1693fc86b89303b16a14b78fd3d266a91d4a715d"
+    },
+    {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/adr0466-final-document-map-preparation-01/build-final-document-map.py",
+      "sha256": "ab700161361da8cb39a6ed384ded00ba4e8fe1e55c3222244541e5ec013dd4f2"
+    }
+  ],
+  "zero_arc_preflight": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "-m",
+      "space_nav.research_e47.native_entry",
+      "preflight",
+      "<FRESH_EXTERNAL_PREFLIGHT_JSON>",
+      "/Users/agrudin/dev/my/ariadna",
+      "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification.json",
+      "<ACTUAL_FINAL_DERIVED_Q_SHA256>"
+    ],
+    "ci_pending_allowed_by_source": true,
+    "conditions_and_evidence": "native_entry.authorize257-271 requires clean pushed dev, HEAD==origin/dev and exact committed Q; main674 authorizes then696-710 performs zero-arc readonly_initial_action and writes receipt. Neither path consults hosted CI. Root must already have verified actual publication/remote y and hold y/Q stable. The preflight does not authorize science; main result retained_execution_authorized=false. a2c306-331 and science_owner194-218 separately require matching successful CI and exact preflight before scientific freeze.",
+    "cwd": "/Users/agrudin/dev/my/ariadna",
+    "expected_receipt_fields": {
+      "attempted_arcs": 0,
+      "head": "<ACTUAL_PUBLISHED_Y>",
+      "initial_action": "model-validation",
+      "initial_action_admitted": true,
+      "lifecycle_qualified": true,
+      "proposal_admitted": null,
+      "proposal_sha256": "<ACTUAL_ADMITTED_ALL7_STARTING_PLAN_SHA256>",
+      "qualification_sha256": "<ACTUAL_FINAL_DERIVED_Q_SHA256>",
+      "retained_execution_authorized": false,
+      "runtime_owner_required_before_run": true
+    },
+    "freshness": "Use a fresh external JSON path with absent sibling <name>-readonly preparation directory; both parent/resource context must be valid. This is genuine preparation with saved/native/SPICE environment checks and zero attempted trajectory arcs, not a pure import-free calculation."
+  }
+}

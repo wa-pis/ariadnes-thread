@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "/usr/bin/env",
+    "GIT_OPTIONAL_LOCKS=0",
+    "/usr/bin/git",
+    "-C",
+    "/Users/agrudin/dev/my/ariadna",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".github/workflows/ci.yml",
+    "CURRENT_STATE.md",
+    "docs/adr/README.md",
+    "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+    "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+    "openspec",
+    "src",
+    "scripts",
+    "tests"
+  ],
+  "cpu_s_host_recorder": 0.017301,
+  "elapsed_s": 0.022382875002222136,
+  "maxrss_bytes_host_recorder": 14548992,
+  "pid": 68334,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,123 @@
+"""Manufactured pure fragments/AST only; no constructor imports/main/Git/data hashing."""
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import re
+
+HERE = Path(__file__).parent
+SOURCE = HERE / 'build-document-map.py'
+WORK = HERE.parent
+FULL = WORK / 'numerical-ci-qualification-20261231-06'
+BASE_ROOT = 'docs/adr/experiments/0467-qualification'
+tree = ast.parse(SOURCE.read_bytes())
+functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+namespace = {'Path':Path, 'PurePosixPath':PurePosixPath, 're':re, 'FULL':FULL, 'BASE_ROOT':BASE_ROOT}
+selected = [functions[name] for name in ['need','source_catalog','original_source','required_publication']]
+exec(compile(ast.Module(body=selected, type_ignores=[]), str(SOURCE), 'exec'), namespace)
+checks = 0
+need = namespace['need']
+catalog_fn = namespace['source_catalog']
+original = namespace['original_source']
+pub = namespace['required_publication']
+
+def refused(function, *args, **kwargs):
+    global checks
+    try:
+        function(*args, **kwargs)
+    except (ValueError, KeyError, TypeError):
+        checks += 1
+    else:
+        raise AssertionError('manufactured invalid operand accepted')
+
+one = {'path':'/external/original.py','sha256':'a'*64}
+two = {'path':'/external/other.py','sha256':'b'*64}
+focused = {'artifacts':[{'retained':{'path':BASE_ROOT+'/evidence/g/copy.py'},'original':one}]}
+maps = [{'members':[{'target':'docs/adr/experiments/new/copy.py','source':two}]}]
+first = copy.deepcopy([focused,maps])
+catalog = catalog_fn(focused,maps)
+assert catalog == {BASE_ROOT+'/evidence/g/copy.py':one,'docs/adr/experiments/new/copy.py':two}
+assert [focused,maps] == first and catalog[BASE_ROOT+'/evidence/g/copy.py'] is not one
+checks += 3
+same = copy.deepcopy(maps)
+same[0]['members'].append(same[0]['members'][0])
+assert catalog_fn(focused,same) == catalog
+checks += 1
+for target in ['/absolute.py','../escape.py','docs//copy.py']:
+    altered = copy.deepcopy(maps)
+    altered[0]['members'][0]['target']=target
+    refused(catalog_fn,focused,altered)
+for descriptor in [{'path':'relative.py','sha256':'a'*64}, {'path':'/x.py','sha256':'bad'},
+                   {'path':'/x.py','sha256':'A'*64}, {'path':'/x.py','sha256':'a'*64,'extra':True}]:
+    altered=copy.deepcopy(maps)
+    altered[0]['members'][0]['source']=descriptor
+    refused(catalog_fn,focused,altered)
+conflict=copy.deepcopy(maps)
+conflict[0]['members'].append({'target':maps[0]['members'][0]['target'],'source':one})
+refused(catalog_fn,focused,conflict)
+base={'cold_saved_root':'/historical/cold','cold_seed_root':'/historical/seed','cold_proposal_root':'/historical/proposal'}
+assert original(BASE_ROOT+'/evidence/g/copy.py',catalog,base)==one
+assert original('docs/adr/experiments/new/copy.py',catalog,base)==two
+assert original(BASE_ROOT+'/retention-script.py',catalog,base)=={'path':str(FULL/'retain-e47.py')}
+assert original(BASE_ROOT+'/full/prepare-retention-config.py',catalog,base)=={'path':str(FULL/'prepare-retention-config.py')}
+checks += 4
+for label,key in [('cold-saved','cold_saved_root'),('cold-seed','cold_seed_root'),('cold-proposal','cold_proposal_root')]:
+    assert original(BASE_ROOT+'/'+label+'/nested/run.py',catalog,base)=={'path':base[key]+'/nested/run.py'}
+    checks += 1
+for name in ['docs/elsewhere/new.py',BASE_ROOT+'/unknown.py',BASE_ROOT+'/full/nested/run.py',BASE_ROOT+'/../escape.py']:
+    refused(original,name,catalog,base)
+for key,label in [('cold_saved_root','cold-saved'),('cold_seed_root','cold-seed'),('cold_proposal_root','cold-proposal')]:
+    altered=dict(base)
+    altered[key]='relative'
+    refused(original,BASE_ROOT+'/'+label+'/run.py',catalog,altered)
+required=pub({'CURRENT_STATE.md':{},'docs/adr/0468.md':{}},
+             {'CURRENT_STATE.md','docs/adr/0468.md','docs/new/README.md'},
+             {'CURRENT_STATE.md'},lambda name:name.startswith('docs/adr/') and name.endswith('.md'))
+assert required=={'CURRENT_STATE.md','docs/adr/0468.md'}
+assert pub({'CURRENT_STATE.md':{}},set(),{'CURRENT_STATE.md'},lambda name:True)==set()
+checks += 2
+# Qualified pure local-head contract, not its Git/native/candidate functions.
+producer = WORK/'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+ptree = ast.parse(producer.read_bytes())
+local = next(n for n in ptree.body if isinstance(n,ast.FunctionDef) and n.name=='local_head_contract')
+exec(compile(ast.Module(body=[local],type_ignores=[]),str(producer),'exec'),namespace)
+contract = namespace['local_head_contract']
+head='a'*40
+remote='b'*40
+kwargs={'branch':b'dev\n','status':b'','remote_ancestor':True,'full_ancestor':True,'parent_in_remote':True}
+assert contract(head,head,(remote+'\trefs/heads/dev\n').encode(),**kwargs)==remote
+checks += 1
+for key,value in [('branch',b'main\n'),('status',b'M file\n'),('remote_ancestor',False),('full_ancestor',False),('parent_in_remote',False)]:
+    altered=dict(kwargs)
+    altered[key]=value
+    refused(contract,head,head,(remote+'\trefs/heads/dev\n').encode(),**altered)
+for raw in [b'',b'bad refs/heads/dev\n',(remote+' refs/heads/main\n').encode(),((remote+' refs/heads/dev\n')*2).encode()]:
+    refused(contract,head,head,raw,**kwargs)
+refused(contract,head,'c'*40,(remote+' refs/heads/dev\n').encode(),**kwargs)
+# Preserved helpers and declared narrow guard; no constructor module import.
+old = ast.parse((WORK/'adr0466-final-document-map-preparation-01/build-final-document-map.py').read_bytes())
+oldfunctions = {n.name:n for n in old.body if isinstance(n,ast.FunctionDef)}
+for name in ['need','hashfile']:
+    assert ast.dump(functions[name],include_attributes=False)==ast.dump(oldfunctions[name],include_attributes=False)
+    checks += 1
+main = functions['main']
+called = [n for n in ast.walk(main) if isinstance(n,ast.Call)]
+assert not any(isinstance(n.func,ast.Attribute) and n.func.attr in {'produce','main','authorize','receipt','prepare_initial_action'} for n in called)
+assert any(isinstance(n.func,ast.Attribute) and n.func.attr=='local_checkpoint' for n in called)
+assert 'output.parent == WORK' in SOURCE.read_text()
+assert 'immutable_existing = set(protected) & set(before[\'files\'])' in SOURCE.read_text()
+assert 'base_members[\'files\'].items()' in SOURCE.read_text()
+checks += 5
+c=json.loads((HERE/'inputs.current-known-02.json').read_bytes())
+assert c['historical']['local_head'] is None and c['output'] is None
+assert all(v=={'path':None,'sha256':None} for v in c['historical']['remote_capture'].values())
+assert c['retention_maps'][1]['sha256']=='f08ab71ef50996cdd62d0bff27861489a6fe83c6d9a4835c6ad6564ace380fc1'
+checks += 3
+result={'schema':'ariadna-full06-document-map-constructor-pure-controls-v1',
+        'source':{'path':str(SOURCE),'sha256':hashlib.sha256(SOURCE.read_bytes()).hexdigest()},
+        'passed':True,'checks':checks,'manufactured_fragments_only':True,
+        'constructor_or_producer_module_imported':False,'constructor_main_executed':False,
+        'project_api_calls':0,'Git_or_network_calls':0,'native_or_science_calls':0,'canonical_writes':0,'claims':0,
+        'actual_document_map_or_approval_issued':False}
+print(json.dumps(result,sort_keys=True))

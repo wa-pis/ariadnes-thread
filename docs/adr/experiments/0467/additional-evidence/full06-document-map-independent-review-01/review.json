@@ -1,0 +1,164 @@
+{
+  "base_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+    "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+  },
+  "canonical_retention_authorized": false,
+  "counts": {
+    "added": 618,
+    "base_member_fingerprints_verified": 241,
+    "changes": 623,
+    "checks": 158049,
+    "current_files": 17275,
+    "current_profile_bytes_hashed": 15501728060,
+    "deleted": 0,
+    "historical_files": 16657,
+    "inert_source_copies": 53,
+    "modified_preexisting_publication": 5,
+    "retained_inputs_rehashed": 33,
+    "source_count": 184,
+    "unchanged_preexisting_active": 2982,
+    "unchanged_preexisting_active_modes_available": 2894,
+    "unchanged_preexisting_protected": 16652
+  },
+  "current_files": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-independent-review-01/current-files.json",
+    "sha256": "34c8f8ee049c21e65aef629be20442d49a5b2ec61680592ab2dcff6a47bb9d19"
+  },
+  "document_changes_sha256": "25e2a6765c2b79a6f646c44953cd7724e9a683350b4a388f2c1adba8ea504bca",
+  "elapsed_s": 7.473144791001687,
+  "independent_review": true,
+  "inert_copies": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-independent-review-01/inert-copies.json",
+    "sha256": "abe0233ef06ae14bd3d431f0ecc8e1ca53fca31345b0555a5eff69803a3065d6"
+  },
+  "input_descriptors": {
+    "base_configuration": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/retention-configuration.json",
+      "sha256": "0923c361c310f6594605e43dde71eece4bb9b88e4708497a00612c0d18c5ea0c"
+    },
+    "base_members": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/members.json",
+      "sha256": "3d71ad45ede4ac8036894900b93c60d2d52f5dae76c817665374cf2775ed67b7"
+    },
+    "construction_inputs": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-constructor-preparation-01/inputs.actual-01.json",
+      "sha256": "9272fb717059ad397cb206ed383092a57accc4b543ab5b86a6aff4e7b28d5fad"
+    },
+    "document_map": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-actual-01/final-document-map.json",
+      "sha256": "25e2a6765c2b79a6f646c44953cd7724e9a683350b4a388f2c1adba8ea504bca"
+    },
+    "focused_artifacts": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-qualification/focused-artifacts.json",
+      "sha256": "09ae7aa812242b155e8a6b013d5767fbb0a847ef2b03752118abb1c4062fd9b8"
+    },
+    "original_parent_qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "producer": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "sha256": "718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5"
+    },
+    "protected_qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+    },
+    "review_inputs": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-review-preparation-01/inputs.actual-01.json",
+      "sha256": "c50d01e9c8f8346ceaf192c5e6ef49e1c61a9e1244c1341f50dc21851b04d7b5"
+    },
+    "source_full_before": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+      "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+    }
+  },
+  "limitations": [
+    "This review covers only actual bound qualification-only local x and map. Later derived Q/retention/publication/HEAD/CI/preflight/science remain separate gates.",
+    "Pinned718 local_checkpoint enforces actual remote ancestry, local base blob and original0465/6f blob. origin==localx is not required for qualification-only x.",
+    "The qualified source/test/config and every preexisting nonpublication data/evidence file were compared by complete saved file set, exact size and streaming SHA256; new active-suffix files are only byte-identical pinned inert copies under docs.",
+    "Profile scope follows the maintained producer cached/other/exclude-standard Git file list. Ignored build/cache/git internals are not included. Original snapshot has no permission metadata for originally untracked files; recorded active tracked modes were separately compared.",
+    "Allowed publication markdown changes are not new physical measurements and this report grants neither native/scientific dispatch nor publication/retention authority.",
+    "Only pinned stdlib producer local_checkpoint is reused for read-only Git/actual remote. No producer main/produce/project APIs, tests, native work, scientific workload, claims or canonical writes occur."
+  ],
+  "local_qualification_checkpoint": {
+    "actual_remote_head": "0b47656641fd924956f07073c8f34a38424b8657",
+    "base_qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+      "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+    },
+    "fresh_remote_query": {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/agrudin/dev/my/ariadna",
+        "ls-remote",
+        "--exit-code",
+        "origin",
+        "refs/heads/dev"
+      ],
+      "git_helper_requires_returncode_zero": true,
+      "observed_time_ns": 1798786859239451000,
+      "stdout": "0b47656641fd924956f07073c8f34a38424b8657\trefs/heads/dev\n"
+    },
+    "fresh_remote_stdout_sha256": "b2231737a25ba80995a6fd8b91ad8fd99313a34a69f70365d0ef01af02eead53",
+    "full_before_head": "0b47656641fd924956f07073c8f34a38424b8657",
+    "local_head": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+    "original_parent_qualification": {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+      "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+    },
+    "published_or_physical_authority": false,
+    "root_remote_capture": {
+      "process": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.process.json",
+        "sha256": "38eee23ae06b09718eac1aa58c5704db725559cc72204d388690a87e7abf6d72"
+      },
+      "stderr": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.stdout",
+        "sha256": "b2231737a25ba80995a6fd8b91ad8fd99313a34a69f70365d0ef01af02eead53"
+      }
+    },
+    "scope": "qualification-only local checkpoint; final publication remains required"
+  },
+  "no_preexisting_data_or_retained_evidence_changed": true,
+  "original_parent_head": "6f523137e440defc64d8fa38eab77f4c5bedfa34",
+  "original_parent_qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0465-qualification.json",
+    "sha256": "8f545f127e81b882c4f39c2f3931509939c9d0d390282630b743acd6ff776e40"
+  },
+  "passed": true,
+  "physical_execution_authorized": false,
+  "publication_markdown_paths": [
+    "CURRENT_STATE.md",
+    "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+    "docs/adr/0468-preserve-independent-test-archives-with-cow.md",
+    "docs/adr/README.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md"
+  ],
+  "retention_maps": [
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json",
+      "sha256": "6e3b95b04b6ca084a16e22ce9ce2b6e43421d34852d0e8686e977fc739c3edd1"
+    },
+    {
+      "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json",
+      "sha256": "f08ab71ef50996cdd62d0bff27861489a6fe83c6d9a4835c6ad6564ace380fc1"
+    }
+  ],
+  "reviewed": true,
+  "reviewed_before_head": "0b47656641fd924956f07073c8f34a38424b8657",
+  "reviewed_current_head": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "reviewer_authored_document_map": false,
+  "schema": "ariadna-e47-derived-document-changes-review-v1",
+  "scope": "Actual qualification-only clean local Full06 x document/evidence map; final publication remains required",
+  "source_full_before": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06/before.json",
+    "sha256": "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f"
+  }
+}

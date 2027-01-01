@@ -1,0 +1,11 @@
+--- preserved170454
++++ held02
+@@ -198,7 +198,7 @@
+         p.pin(value)
+     p.pin({'path':str(config_path),'sha256':sys.argv[2]})
+     output = p.absolute(c['output'])
+-    need(not output.is_relative_to(REPO) and not output.exists() and output.parent.is_dir(), 'fresh external output required')
++    need(output.parent == WORK and not output.exists() and output.parent.is_dir(), 'fresh direct WORK child output required')
+     output.mkdir()
+     p.put(output/'current-files.json', current)
+     p.put(output/'final-document-map.json', declarations)

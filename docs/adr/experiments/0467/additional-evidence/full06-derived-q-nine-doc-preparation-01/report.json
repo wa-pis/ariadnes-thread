@@ -1,0 +1,31 @@
+{
+  "actual_producer_or_auditor_pass_claimed": false,
+  "all_nine_meaningful_non_noop": true,
+  "binder_imported_or_executed": false,
+  "canonical_writes": 0,
+  "current_state_lines": 23,
+  "documents": 9,
+  "index_writes": 0,
+  "patch": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-nine-doc-preparation-01/nine-documents.patch",
+    "sha256": "954ca46a017025ab452b320f1476d546f3122b7d24aa0739c6bf4e624e57af38"
+  },
+  "project_runtime_tests_or_native_calls": 0,
+  "retainer_requires_filled_actual_sources": true,
+  "schema": "ariadna-full06-nine-prospective-doc-preparation-report-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-nine-doc-preparation-01/bind-nine-documents.py",
+    "sha256": "5a0c08117491742653275c5617d13faf920afdcaf3be74116c4e80b6c57e8893"
+  },
+  "static_controls": {
+    "binder_executed": false,
+    "checks": 60,
+    "passed": true
+  },
+  "template_bytes": 504526,
+  "template_manifest": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-derived-q-nine-doc-preparation-01/documents.template.json",
+    "sha256": "b2122b3ac463a03ac6ce83b4a38eceadac19362ad64a99d597bcf44b3ee4c8c6"
+  },
+  "tokens": 9
+}

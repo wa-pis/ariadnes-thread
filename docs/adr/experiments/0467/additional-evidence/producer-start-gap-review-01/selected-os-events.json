@@ -1,0 +1,164 @@
+[
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42370292.476723246,rtc_unc_s,0.000500003,t_s,820479797.887486935,unc_s,0.053892484,mach,5149974687843,adjust,0.000003934,success,1,after_m,5149974687846",
+    "machTimestamp": 8043677812900,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:03:17.885928+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42370292.518836953,rtc_unc_s,0.000500002,t_s,820479797.929600954,unc_s,0.053892866,mach,5149975698227,adjust,0.000018954,success,1,after_m,5149975698229",
+    "machTimestamp": 8043678824316,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:03:17.928071+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42370292.615619041,rtc_unc_s,0.000500001,t_s,820479798.026383519,unc_s,0.053893826,mach,5149978021205,adjust,0.000009537,success,1,after_m,5149978021209",
+    "machTimestamp": 8043681146280,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:03:18.024819+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42370292.706029333,rtc_unc_s,0.000500002,t_s,820479798.116794348,unc_s,0.053894718,mach,5149980191110,adjust,0.000007391,success,1,after_m,5149980191112",
+    "machTimestamp": 8043683316985,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:03:18.115265+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 8044157807592,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:03:37.885707+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "Entering Sleep state due to 'Maintenance Sleep'",
+    "machTimestamp": 8044158237679,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 11:03:37.903627+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Sleep",
+    "machTimestamp": 8044200391140,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:03:39.660022+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System Wake",
+    "machTimestamp": 8068963522217,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:20:51.457150+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "sleepWake",
+    "eventMessage": "DarkWake from Deep Idle [CDNPB] : due to NUB.SPMI0Sw3IRQ nub-spmi0.0x02 rtc/Maintenance",
+    "machTimestamp": 8068968492740,
+    "processID": 346,
+    "processImagePath": "/System/Library/CoreServices/powerd.bundle/powerd",
+    "timestamp": "2027-01-01 11:20:51.664255+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 8068968662404,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:20:51.671324+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System sleep prevented by kPMCPUAssertion",
+    "machTimestamp": 8068968663366,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:20:51.671364+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42371351.498389080,rtc_unc_s,0.000500003,t_s,820480856.916283965,unc_s,0.065744237,mach,5150629041250,adjust,0.000010014,success,1,after_m,5150629041255",
+    "machTimestamp": 8069094335075,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:20:56.907685+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42371351.544417709,rtc_unc_s,0.000500003,t_s,820480856.962312818,unc_s,0.065744664,mach,5150630146000,adjust,0.000006795,success,1,after_m,5150630146008",
+    "machTimestamp": 8069095441337,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:20:56.953780+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42371351.591036879,rtc_unc_s,0.000500001,t_s,820480857.008932233,unc_s,0.065745097,mach,5150631264260,adjust,0.000032187,success,1,after_m,5150631264264",
+    "machTimestamp": 8069096555046,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:20:57.000184+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42371351.661996327,rtc_unc_s,0.000500004,t_s,820480857.079891920,unc_s,0.065745819,mach,5150632967984,adjust,0.000002861,success,1,after_m,5150632967995",
+    "machTimestamp": 8069098261545,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:20:57.071288+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "data",
+    "eventMessage": "cmd,apply,src,adjtime,rtc_s,42371351.743026331,rtc_unc_s,0.000500004,t_s,820480857.160922527,unc_s,0.065746770,mach,5150634912924,adjust,-0.000006437,success,1,after_m,5150634912929",
+    "machTimestamp": 8069100206118,
+    "processID": 376,
+    "processImagePath": "/usr/libexec/timed",
+    "timestamp": "2027-01-01 11:20:57.152312+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: DarkWake: sleepASAP 1, clamshell closed 1, disabled 0/2, desktopMode 0, ac 1",
+    "machTimestamp": 8069727636932,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:21:23.295263+0400"
+  },
+  {
+    "bootUUID": "EECBF8F8-8EBE-4B4B-8ED6-882D7AAD38F3",
+    "category": "",
+    "eventMessage": "PMRD: System sleep prevented by kPMCPUAssertion",
+    "machTimestamp": 8069727637168,
+    "processID": 0,
+    "processImagePath": "/kernel",
+    "timestamp": "2027-01-01 11:21:23.295273+0400"
+  }
+]

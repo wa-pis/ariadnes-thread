@@ -1,0 +1,127 @@
+{
+  "actual_remote": "0b47656641fd924956f07073c8f34a38424b8657",
+  "actual_remote_capture": {
+    "process.json": {
+      "bytes": 599,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.process.json",
+      "sha256": "38eee23ae06b09718eac1aa58c5704db725559cc72204d388690a87e7abf6d72"
+    },
+    "stderr": {
+      "bytes": 0,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 56,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-actual-remote-01.stdout",
+      "sha256": "b2231737a25ba80995a6fd8b91ad8fd99313a34a69f70365d0ef01af02eead53"
+    }
+  },
+  "base_Q": {
+    "bytes": 892496,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0467-base-qualification.json",
+    "sha256": "3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7"
+  },
+  "clean_capture": {
+    "bytes": 629,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-clean-01.process.json",
+    "sha256": "fb62389dc9cbee87dc2fe4a0f032fc60aef6bae960135d587a0821d29469aebd"
+  },
+  "clean_stdout": {
+    "bytes": 0,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-clean-01.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "document_changes": {
+    "bytes": 265269,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-actual-01/final-document-map.json",
+    "sha256": "25e2a6765c2b79a6f646c44953cd7724e9a683350b4a388f2c1adba8ea504bca"
+  },
+  "freeze": "Canonical/index/HEAD frozen again at clean local x. Constructor succeeded raw0/emptyerr8.595932875s with only external outputs; no scientific APIs/native/arcs. Reviewer derivative is being finalized by refined.",
+  "local_commit_capture": {
+    "bytes": 612,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-commit-01.process.json",
+    "sha256": "cba2479e4c2623b6dd18f84d8669ed74775d5c8a722e59cfe7b9ddacff62ded1"
+  },
+  "local_x": "7b43e41936bdaa89d71f646f47678bb0b39ee206",
+  "local_x_exact_pathspec": {
+    "bytes": 141344,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-supplement-retention-actual-01/local-x-pathspec.nul",
+    "sha256": "124660d34ff5f2bf8ae9865b0bc5646020e1d3f397db3f63e2caf4b8fa4eef06"
+  },
+  "maintained_staged_diff_check": {
+    "bytes": 890,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-maintained-staged-diff-check-01.process.json",
+    "sha256": "98a0a906ce57ef5a4ad678e4c1a5f4e8f6be583b49ca31b27ed6565681f2c519"
+  },
+  "map_actual_inputs": {
+    "bytes": 3729,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-constructor-preparation-01/inputs.actual-01.json",
+    "sha256": "9272fb717059ad397cb206ed383092a57accc4b543ab5b86a6aff4e7b28d5fad"
+  },
+  "map_actual_process": {
+    "bytes": 859,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-construction-01.process.json",
+    "sha256": "af90d4c74369b80d78390e2eb18199fe0cb1a058136e56cdeabc67f83828e8e9"
+  },
+  "map_actual_report": {
+    "bytes": 5735,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-actual-01/report.json",
+    "sha256": "a3c1fdd5688cf4ff2c20ce2a16f493375e4e2140f692c5d2f9586405c3007f76"
+  },
+  "map_constructor_preparation_delivery": {
+    "bytes": 948,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-constructor-preparation-01/delivery.json",
+    "sha256": "d299eb9b156720944986dbd1c9616a73e6bdc4e2449bada9db0e2f8373c707c1"
+  },
+  "map_constructor_source": {
+    "bytes": 14729,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-constructor-preparation-01/build-document-map.py",
+    "sha256": "27367f622ac1fa017da376b7980da45ac8be3f91e67ab389bd3e58f40ce51c45"
+  },
+  "markdown_links": {
+    "bytes": 1479,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-current-markdown-links-03.json",
+    "sha256": "15861306bad2ee6c3e52cd45f60d96e547d09650b567ecfd22d1248f8b5111db"
+  },
+  "next": "Run independently authored actual document-map reviewer, bind producer718 with review and actual10-checkpoint custody, actualauditorcbb, retainer2b, finaly publish/actualremote/sevenrealjobs/gate9d59, fresh-y preflight/materializera2c/nativeall7; continue campaign automatically until genuine goal or real unremovable blocker.",
+  "original_parent": "Original Pareto0465/6f, Q8f545, seed09af, plan2dd,counter482 and all5 claims unchanged. Do not substitute failedFull05 or rerunconsumedpareto/scoped/first.",
+  "pending_authority": {
+    "derived_Q": null,
+    "document_review": null,
+    "fresh_preflight": null,
+    "native_all7": null,
+    "new_CI": null,
+    "publication_y": null
+  },
+  "prestage_check": {
+    "bytes": 474,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-prestage-check-01.json",
+    "sha256": "5b803e99238dc71b9470282a7e2ab2c22e067a87bf9061580d315ae154ae1fbd"
+  },
+  "previous": {
+    "bytes": 6697,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-postfull-continuation-checkpoint-06.json",
+    "sha256": "a59ad9b9a83f9a739badff5a00e8cc6ad66935e0368e447e56843c3e256efc9e"
+  },
+  "published_y": null,
+  "schema": "ariadna-full06-local-x-continuation-checkpoint-v1",
+  "staged_review": {
+    "bytes": 378,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-local-x-staged-review-01.json",
+    "sha256": "314ae8488202f248bbf2acdfda91d16655e75eaee62f2f64ce3fcf790535fc22"
+  },
+  "status": "CLEAN_LOCAL_X_DOCUMENT_MAP_CONSTRUCTED_REVIEW_PENDING",
+  "terminal_supplement": {
+    "bytes": 1036,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-terminal-supplement-retention-actual-01/result.json",
+    "sha256": "8bf64a859234bbf085e0d6cb79d74066d1d9ceca53ceb1f5095f265733b7cdfb"
+  },
+  "terminal_supplement_map": {
+    "bytes": 67029,
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json",
+    "sha256": "f08ab71ef50996cdd62d0bff27861489a6fe83c6d9a4835c6ad6564ace380fc1"
+  },
+  "utc": "2027-01-01T06:56:22.431893+00:00",
+  "verified_scope": "Full06 portable12896/live532 PASS; exact1393stage, all748 non-doc files preserved; 1300 local links/no broken; strict6of6 pass. BaseQ3fd genuine. No derivedQ/CI/preflight/nativeall7 yet."
+}

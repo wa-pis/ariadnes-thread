@@ -1,0 +1,78 @@
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:43:27
+   |
+41 | assert [focused,maps] == first and catalog[BASE_ROOT+'/evidence/g/copy.py'] is not one
+42 | checks += 3
+43 | same = copy.deepcopy(maps);same[0]['members'].append(same[0]['members'][0])
+   |                           ^
+44 | assert catalog_fn(focused,same) == catalog
+45 | checks += 1
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:47:34
+   |
+45 | checks += 1
+46 | for target in ['/absolute.py','../escape.py','docs//copy.py']:
+47 |     altered = copy.deepcopy(maps);altered[0]['members'][0]['target']=target
+   |                                  ^
+48 |     refused(catalog_fn,focused,altered)
+49 | for descriptor in [{'path':'relative.py','sha256':'a'*64}, {'path':'/x.py','sha256':'bad'},
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:51:32
+   |
+49 | for descriptor in [{'path':'relative.py','sha256':'a'*64}, {'path':'/x.py','sha256':'bad'},
+50 |                    {'path':'/x.py','sha256':'A'*64}, {'path':'/x.py','sha256':'a'*64,'extra':True}]:
+51 |     altered=copy.deepcopy(maps);altered[0]['members'][0]['source']=descriptor
+   |                                ^
+52 |     refused(catalog_fn,focused,altered)
+53 | conflict=copy.deepcopy(maps);conflict[0]['members'].append({'target':maps[0]['members'][0]['target'],'source':one})
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:53:29
+   |
+51 |     altered=copy.deepcopy(maps);altered[0]['members'][0]['source']=descriptor
+52 |     refused(catalog_fn,focused,altered)
+53 | conflict=copy.deepcopy(maps);conflict[0]['members'].append({'target':maps[0]['members'][0]['target'],'source':one})
+   |                             ^
+54 | refused(catalog_fn,focused,conflict)
+55 | base={'cold_saved_root':'/historical/cold','cold_seed_root':'/historical/seed','cold_proposal_root':'/historical/proposal'}
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:67:23
+   |
+65 |     refused(original,name,catalog,base)
+66 | for key,label in [('cold_saved_root','cold-saved'),('cold_seed_root','cold-seed'),('cold_proposal_root','cold-proposal')]:
+67 |     altered=dict(base);altered[key]='relative'
+   |                       ^
+68 |     refused(original,BASE_ROOT+'/'+label+'/run.py',catalog,altered)
+69 | required=pub({'CURRENT_STATE.md':{},'docs/adr/0468.md':{}},
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:81:12
+   |
+79 | exec(compile(ast.Module(body=[local],type_ignores=[]),str(producer),'exec'),namespace)
+80 | contract = namespace['local_head_contract']
+81 | head='a'*40;remote='b'*40
+   |            ^
+82 | kwargs={'branch':b'dev\n','status':b'','remote_ancestor':True,'full_ancestor':True,'parent_in_remote':True}
+83 | assert contract(head,head,(remote+'\trefs/heads/dev\n').encode(),**kwargs)==remote
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> e47-implementation-20261229/full06-document-map-constructor-preparation-01/pure-controls.py:86:25
+   |
+84 | checks += 1
+85 | for key,value in [('branch',b'main\n'),('status',b'M file\n'),('remote_ancestor',False),('full_ancestor',False),('parent_in_remote',Fa…
+86 |     altered=dict(kwargs);altered[key]=value
+   |                         ^
+87 |     refused(contract,head,head,(remote+'\trefs/heads/dev\n').encode(),**altered)
+88 | for raw in [b'',b'bad refs/heads/dev\n',(remote+' refs/heads/main\n').encode(),((remote+' refs/heads/dev\n')*2).encode()]:
+   |
+
+Found 7 errors.

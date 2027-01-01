@@ -1,0 +1,161 @@
+"""Finite named small-evidence selection only; no project/Git/native/canonical actions."""
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+HERE=Path(__file__).parent
+WORK=HERE.parent
+REPO=Path('/Users/agrudin/dev/my/ariadna')
+ROOTS=['full06-document-map-constructor-preparation-01','full06-document-map-review-preparation-01',
+       'full06-document-map-reviewer-source-compatibility-01','full06-document-map-actual-01',
+       'full06-document-map-independent-review-01','full06-derived-q-nine-doc-preparation-01',
+       'full06-postfull-doc-accuracy-proposal-01','derived-full06-selection-q-extra-power-independent-review-01',
+       'derived-full06-selection-q-extra-system-sleep-assertion-01']
+CHILDREN=['full06-derived-q-nine-doc-preparation-01/templates',
+          'full06-derived-q-nine-doc-preparation-01/templates-02']
+PREFIXES=['full06-document-map-bind-01','full06-document-map-construction-01',
+          'full06-document-map-review-bind-01','full06-document-map-independent-review-01',
+          'full06-local-x-actual-remote-01','full06-local-x-clean-01','full06-local-x-commit-01',
+          'full06-local-x-head-01','full06-local-x-maintained-staged-diff-check-01',
+          'full06-local-x-prestage-check-01','full06-local-x-stage-01','full06-local-x-staged-review-01',
+          'full06-final-diff-check-01','full06-openspec-after-01',
+          'full06-current-markdown-links-01','full06-current-markdown-links-02','full06-current-markdown-links-03',
+          'derived-full06-selection-q-extra-power-probe-01']
+SINGLES=['full06-local-x-continuation-checkpoint-07.json','full06-local-x-prestage-check.py',
+         'full06-local-x-prestage-check-01.json','full06-local-x-staged-review-01.json',
+         'full06-current-markdown-links-01.json','full06-current-markdown-links-01.py',
+         'full06-current-markdown-links-02.json','full06-current-markdown-links-02.py',
+         'full06-current-markdown-links-03.json','full06-current-markdown-links-03.py',
+         'derived-full06-selection-q-extra-power-start.py']
+CODE={'.py','.pyi','.sh','.bash','.zsh','.m','.c','.h','.cpp','.yml','.yaml','.toml','.ini','.cfg','.lock'}
+old={}
+old_descriptors=[]
+
+def sha(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream,'sha256').hexdigest()
+
+def desc(path):
+    return {'path':str(path),'sha256':sha(path)}
+
+def put(path,value):
+    with path.open('x') as stream:
+        json.dump(value,stream,sort_keys=True,indent=2,allow_nan=False)
+        stream.write('\n')
+
+# Only small authoritative maps; never visit their payloads.
+for name in ['docs/adr/experiments/0467-ci-repair/full06-continuation-preparation-01/retention-map.json',
+             'docs/adr/experiments/0468-ci-storage/full06-terminal-01/retention-map.json']:
+    path=REPO/name
+    old_descriptors.append(desc(path))
+    for row in json.loads(path.read_bytes())['members']:
+        original=row['source']
+        old[(original['path'],original['sha256'])]=row['target']
+focused=REPO/'docs/adr/experiments/0467-qualification/focused-artifacts.json'
+old_descriptors.append(desc(focused))
+for row in json.loads(focused.read_bytes())['artifacts']:
+    original=row['original']
+    old[(original['path'],original['sha256'])]=row['retained']['path']
+selected=[]
+skipped=[]
+seen={}
+
+def add(path,relative):
+    assert path.is_absolute() and path.is_relative_to(WORK)
+    assert not any(p.is_symlink() for p in (path,*path.parents))
+    first=path.lstat()
+    assert stat.S_ISREG(first.st_mode) and first.st_size<=8_000_000
+    digest=sha(path)
+    last=path.lstat()
+    assert (first.st_dev,first.st_ino,first.st_size,first.st_mtime_ns)==(last.st_dev,last.st_ino,last.st_size,last.st_mtime_ns)
+    key=(str(path),digest)
+    if key in seen:
+        skipped.append({'source':{'path':str(path),'sha256':digest},'reason':'same source path plus hash already selected','target':seen[key]})
+        return
+    if key in old:
+        skipped.append({'source':{'path':str(path),'sha256':digest},'reason':'exact source already retained','canonical_target':old[key]})
+        return
+    target='additional-evidence/'+relative
+    if path.suffix in CODE:
+        target+='.txt'
+    assert not (REPO/'docs/adr/experiments/0467'/target).exists()
+    seen[key]=target
+    selected.append({'source':{'path':str(path),'sha256':digest},'target':target,'bytes':first.st_size,
+                     'role':'inert-source-text-copy' if path.suffix in CODE else 'saved-evidence'})
+
+for name in ROOTS:
+    root=WORK/name
+    assert root.is_dir() and not root.is_symlink()
+    for path in sorted(root.iterdir()):
+        if path.is_dir():
+            assert str(path.relative_to(WORK)) in CHILDREN
+            continue
+        if root.name=='derived-full06-selection-q-extra-system-sleep-assertion-01' and path.name.startswith('assertion.'):
+            # Original actor remains active: terminal/streams must be bound by root later.
+            continue
+        add(path,name+'/'+path.name)
+DOCS=['CURRENT_STATE.md','openspec/ROADMAP.md',
+      'openspec/changes/refine-physical-trajectory/design.md',
+      'openspec/changes/refine-physical-trajectory/proposal.md',
+      'openspec/changes/refine-physical-trajectory/tasks.md',
+      'docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md',
+      'docs/adr/0467-partition-portable-ci-with-an-exact-union.md',
+      'docs/adr/0468-preserve-independent-test-archives-with-cow.md','docs/adr/README.md']
+for child in CHILDREN:
+    for document in DOCS:
+        add(WORK/child/document,child+'/'+document)
+for prefix in PREFIXES:
+    for suffix in ['process.json','stdout','stderr']:
+        path=WORK/(prefix+'.'+suffix)
+        assert path.is_file(),path
+        add(path,'root-records/'+path.name)
+for name in SINGLES:
+    path=WORK/name
+    assert path.is_file(),path
+    add(path,'root-records/'+name)
+assert len({row['target'] for row in selected})==len(selected)
+extra=WORK/'derived-full06-selection-q-extra-system-sleep-assertion-01'
+pending=[{'kind':'producer_extra_actor_natural_capture','source':{'path':str(extra/('assertion.'+suffix)),'sha256':None},
+          'target':'additional-evidence/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion.'+suffix,
+          'root_must_verify':'Natural raw0/return0 and bound original streams; never assume success while watched producer is active.'}
+         for suffix in ['process.json','stdout','stderr']]
+pending += [{'kind':kind,'source':{'path':None,'sha256':None},'target':target,
+             'root_must_verify':'Actual completed binder output/raw only; keep previous attempts immutable.'}
+            for kind,target in [('binder_report','additional-evidence/nine-documents-bound/documents.bound.json'),
+                                ('binder_input_snapshot','additional-evidence/nine-documents-bound/inputs.actual.json'),
+                                ('binder_process','additional-evidence/nine-documents-bound/root-binder.process.json'),
+                                ('binder_stdout','additional-evidence/nine-documents-bound/root-binder.stdout'),
+                                ('binder_stderr','additional-evidence/nine-documents-bound/root-binder.stderr')]]
+manifest={'schema':'ariadna-full06-derived-additional-evidence-selection-v1',
+          'additional_evidence':[{'source':row['source'],'target':row['target']} for row in selected],
+          'file_count':len(selected),'total_bytes':sum(row['bytes'] for row in selected),
+          'source_descriptor_paths_rebased':False,'canonical_copy_executed':False,
+          'pending_terminal_and_binder_additions':True}
+put(HERE/'additional-evidence.json',manifest)
+put(HERE/'selection-details.json',{'schema':'ariadna-full06-derived-additional-evidence-details-v1',
+    'selected':selected,'skipped':skipped,'already_retained_maps':old_descriptors,
+    'deduplication':'Only identical absolute source-path plus SHA256; equal content at distinct original paths is preserved.',
+    'selected_named_roots':ROOTS+CHILDREN,'root_prefixes':PREFIXES,'single_files':SINGLES})
+put(HERE/'pending-additions.json',{'schema':'ariadna-full06-derived-additional-evidence-pending-v1','pending':pending,
+    'not_for_retainer_until_root_fills':True,
+    'default_retainer_retention':['Actual candidate namespace/member list, actual producer raw capture, actual candidate independent review namespace/source/raw capture are handled by default retainer fields.','Nine filled document bodies are handled by the retainer documents field; additional_evidence retains binder provenance, not duplicate document destinations.'],
+    'future_actual_candidate_or_auditor_results':None,'future_actual_extra_actor_terminal':None,'future_actual_binder':None})
+report={'schema':'ariadna-full06-derived-additional-evidence-preparation-v1','retainer_source':{
+    'path':str(WORK/'adr0467-full06-explicit-retention-preparation-01/retain-0467.py'),
+    'sha256':'2b3a9aa8313611a6fe1546e3e22f26a7079c42dd0e3e1cbc19562ed3db7d1d17'},
+    'manifest':desc(HERE/'additional-evidence.json'),'details':desc(HERE/'selection-details.json'),
+    'pending':desc(HERE/'pending-additions.json'),'file_count':manifest['file_count'],'total_bytes':manifest['total_bytes'],
+    'already_retained_or_duplicate_entries_skipped':len(skipped),'pending_entry_count':len(pending),
+    'all_sources_regular_unlinked_stat_stable':True,'all_targets_unique_absent_relative_under0467_additional_evidence':True,
+    'source_code_target_suffix':'.py.txt (and analogous code suffix plus .txt)',
+    'selection_only':True,'retainer_or_binder_executed':False,'project_native_science_calls':0,
+    'canonical_index_or_claim_writes':0,'Git_or_network_queries':0,
+    'actual_candidate_or_auditor_or_terminal_or_binder_verdict_issued':False,
+    'limits':['Current selected small files only; pending rows are deliberately invalid descriptors until root binds actual files.',
+              'Historical failed attempts and original descriptors are preserved verbatim. No protected parent/fixture/archive payloads were visited.',
+              'No broad WORK walk: explicit named roots, their two named template children, exact root capture prefixes and listed singleton files only.',
+              'Root must merge only additional_evidence into final2b config after adding genuine terminal/binder rows; this selection is not retention approval.']}
+put(HERE/'report.json',report)
+print(json.dumps({'report':desc(HERE/'report.json'),'manifest':desc(HERE/'additional-evidence.json'),
+                  'file_count':manifest['file_count'],'total_bytes':manifest['total_bytes'],'skipped':len(skipped),'pending':len(pending)},sort_keys=True))

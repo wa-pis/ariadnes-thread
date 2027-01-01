@@ -1,0 +1,72 @@
+"""Static source/prose controls; do not import or execute the token binder."""
+import ast
+import hashlib
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).absolute().parent
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+TOKEN = '__DERIVED_Q_SHA256__'
+manifest = json.loads((HERE / 'documents.template-02.json').read_bytes())
+retainer = json.loads((WORK / 'adr0467-full06-explicit-retention-preparation-01/inputs.template.json').read_bytes())
+checks = []
+
+
+def yes(name, value):
+    assert value, name
+    checks.append({'name': name, 'passed': True})
+
+
+def sha(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+yes('exact-nine-retainer-targets', len(manifest['documents']) == 9
+    and {row['target'] for row in manifest['documents']} == {row['target'] for row in retainer['documents']})
+yes('genuine-full184-source-recorded', manifest['scientific_source_count'] == 184
+    and manifest['scientific_source_sha256'] == 'a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de')
+yes('actual-base-q-recorded', manifest['base_qualification_sha256'] == '3fd4bc47b1758ee54f10754901e14ba878acb44d8a2b42d6b38e9476a9efd6b7')
+yes('actual-workflow-recorded', manifest['workflow_sha256'] == '4255118e55f37b6579e7afcc9595a1e6a0de06f24259a2bff12490521d076aae')
+for row in manifest['documents']:
+    old = (REPO / row['target']).read_bytes()
+    new = Path(row['template']['path']).read_bytes()
+    yes(row['target'] + ':exact-frozen-source', sha(old) == row['before'] == row['canonical_source']['sha256'])
+    yes(row['target'] + ':exact-template', sha(new) == row['template']['sha256'])
+    yes(row['target'] + ':meaningful-non-noop', old != new and len(new) < 200_000)
+    yes(row['target'] + ':one-future-sha-only', new.count(TOKEN.encode()) == 1 and b'UNFILLED' not in new)
+    yes(row['target'] + ':future-gates-open', b'pending' in new and b'preflight' in new and b'measurements' in new)
+    if row['target'] == 'CURRENT_STATE.md':
+        yes('current-state-below60-lines', len(new.splitlines()) < 60)
+    if row['target'].endswith('/tasks.md'):
+        pattern = rb'^- \[( |x)\] (E47\.7[a-z]?):'
+        yes('all-e47-checkbox-statuses-preserved', re.findall(pattern, old, re.M) == re.findall(pattern, new, re.M))
+        yes('e47-7-f-g-h-remain-unchecked', all(state == b' ' for state, name in re.findall(pattern, new, re.M)
+            if name in (b'E47.7', b'E47.7f', b'E47.7g', b'E47.7h')))
+source = (HERE / 'bind-nine-documents-02.py').read_text()
+tree = ast.parse(source)
+imports = set()
+for node in ast.walk(tree):
+    if isinstance(node, ast.Import):
+        imports.update(alias.name for alias in node.names)
+    elif isinstance(node, ast.ImportFrom):
+        imports.add(node.module)
+yes('binder-stdlib-source-only', imports <= {'__future__', 'argparse', 'hashlib', 'json', 're', 'stat', 'pathlib'})
+yes('binder-gates-producer-and-auditor-raw0', "capture(inputs['producer_capture'])" in source
+    and "capture(inputs['independent_review_capture'])" in source
+    and "review['passed'] is True" in source and "result['candidate_validated'] is True" in source)
+yes('binder-binds-q-candidate-and-review', "review['candidate_qualification'] == inputs['candidate_qualification']" in source)
+yes('binder-checks-current-x-and-original-parent', "review['pre_retention_head'] == HEAD" in source
+    and "review['original_parent_published_head'] == PARENT" in source)
+yes('binder-preserves-producer-auditor-sources', '718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5' in source
+    and 'cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b' in source)
+yes('binder-gates-before-any-write', source.index('qsha = admitted_q(inputs)') < source.index('output.mkdir()'))
+yes('binder-external-exclusive-writes', 'output.parent == WORK and not output.exists()' in source
+    and "target.open('xb')" in source)
+yes('binder-no-token-or-unfilled-survives', 'TOKEN.encode() not in filled' in source and "b'UNFILLED' not in filled" in source)
+report = {'schema': 'ariadna-full06-nine-doc-static-source-controls-v1', 'passed': True,
+          'checks': checks, 'binder_imported_or_executed': False, 'runtime_tests': 0,
+          'canonical_writes': 0, 'producer_or_auditor_actual_pass_asserted': False}
+(HERE / 'source-controls-result-03.json').write_text(json.dumps(report, sort_keys=True, indent=2) + '\n')
+print(json.dumps({'passed': True, 'checks': len(checks), 'binder_executed': False}))

@@ -1,0 +1,47 @@
+--- /Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-power-start.py
++++ /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-start.py
+@@ -1,4 +1,4 @@
+-"""Start a self-ending extra system-sleep assertion for this existing Full06 only."""
++"""Start a self-ending extra system-sleep assertion for the active Full06-derived qualification producer."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -9,7 +9,7 @@
+ import time
+ 
+ W = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+-P = W / 'full06-extra-system-sleep-assertion-01'
++P = W / 'derived-full06-selection-q-extra-system-sleep-assertion-01'
+ OWNER = Path('/Users/agrudin/dev/my/ariadna/scripts/e47_qualification_owner.py')
+ PY = '/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12'
+ assert sys.flags.isolated and sys.flags.dont_write_bytecode
+@@ -19,8 +19,11 @@
+ module = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(module)
+ module.configure_installation(str(W / 'qualification-owner-installation-01'))
+-identity = module.identity(46628)
+-assert identity['birth'] == [1798771547, 610622]
++identity = module.identity(68653)
++assert identity['birth'] == [1798786951, 339508]
++probe = W / 'derived-full06-selection-q-extra-power-probe-01.stdout'
++assert hashlib.sha256(probe.read_bytes()).hexdigest() == 'dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b'
++assert identity == json.loads(probe.read_bytes())['identity']
+ batt = subprocess.run(['/usr/bin/pmset', '-g', 'batt'], capture_output=True, check=False)
+ assert batt.returncode == 0 and b"Now drawing from 'AC Power'" in batt.stdout
+ assert not P.exists()
+@@ -29,12 +32,12 @@
+     with (P / name).open('xb') as stream:
+         stream.write(raw)
+ record = {'time_ns': time.time_ns(), 'watched_identity': identity,
+-          'recorder_pid': os.getpid(), 'argv': ['/usr/bin/caffeinate', '-s', '-w', '46628'],
++          'recorder_pid': os.getpid(), 'argv': ['/usr/bin/caffeinate', '-s', '-w', '68653'],
+           'batt_returncode': batt.returncode, 'settings_changes': False,
+-          'purpose': 'Extra temporary assertion only; existing qualified owner and idle assertion remain active.',
++          'purpose': 'Protect active qualification cold audits on verified AC; no global settings or existing native/scientific process changes.',
+           'app_coalition_independence_claimed_for_this_extra_actor': False}
+ with (P / 'start.json').open('x') as stream:
+     json.dump(record, stream, sort_keys=True, indent=2)
+     stream.write('\n')
+ os.execv(PY, [PY, '-IB', str(W / 'hosted-ci-status-20261230-01/record-command.py'),
+-             str(P / 'assertion'), '/usr/bin/caffeinate', '-s', '-w', '46628'])
++             str(P / 'assertion'), '/usr/bin/caffeinate', '-s', '-w', '68653'])

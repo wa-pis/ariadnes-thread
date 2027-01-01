@@ -1,0 +1,77 @@
+"""Check the exact stage set and preserved qualified active tree before local x."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+
+WORK = Path('/Users/agrudin/ariadna/e47-implementation-20261229')
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+PUBLICATION = {'CURRENT_STATE.md', 'openspec/ROADMAP.md',
+               'openspec/changes/refine-physical-trajectory/proposal.md',
+               'openspec/changes/refine-physical-trajectory/design.md',
+               'openspec/changes/refine-physical-trajectory/tasks.md'}
+
+
+def sha(path: Path) -> str:
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def git(*args: str) -> bytes:
+    environment = dict(os.environ, GIT_OPTIONAL_LOCKS='0')
+    result = subprocess.run(['/usr/bin/git', '-C', str(REPO), *args],
+                            capture_output=True, check=True, env=environment)
+    assert result.stderr == b''
+    return result.stdout
+
+
+def active(name: str) -> bool:
+    return not name.startswith('docs/') and name not in PUBLICATION
+
+
+def main() -> None:
+    pathspec = WORK / 'full06-terminal-supplement-retention-actual-01/local-x-pathspec.nul'
+    assert sha(pathspec) == '124660d34ff5f2bf8ae9865b0bc5646020e1d3f397db3f63e2caf4b8fa4eef06'
+    raw = pathspec.read_bytes().split(b'\0')
+    assert raw[-1] == b'' and len(raw) == 1394
+    expected = {p.decode() for p in raw[:-1]}
+    assert len(expected) == 1393
+    assert all(stat.S_ISREG((REPO / n).lstat().st_mode) for n in expected)
+    status = git('status', '--porcelain=v1', '-z', '--untracked-files=all')
+    rows = status.split(b'\0')
+    assert rows[-1] == b'' and all(r[:2] in (b' M', b'??') for r in rows[:-1])
+    actual = {r[3:].decode() for r in rows[:-1]}
+    assert actual == expected, {'missing': sorted(expected - actual),
+                                'unexpected': sorted(actual - expected)}
+    assert git('diff', '--cached', '--name-only', '-z') == b''
+    before_path = WORK / 'numerical-ci-qualification-20261231-06/before.json'
+    assert sha(before_path) == '36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f'
+    before = json.loads(before_path.read_bytes())
+    current = {n.decode() for n in git('ls-files', '-z', '--cached', '--others',
+                                      '--exclude-standard').split(b'\0') if n}
+    previous_active = {n for n in before['files'] if active(n)}
+    assert {n for n in current if active(n)} == previous_active
+    for name in previous_active:
+        assert sha(REPO / name) == before['files'][name]['sha256'], name
+    assert git('rev-parse', 'HEAD').strip().decode() == '0b47656641fd924956f07073c8f34a38424b8657'
+    assert git('branch', '--show-current').strip() == b'dev'
+    result = {'schema': 'ariadna-full06-local-x-prestage-review-v1',
+              'passed': True, 'exact_regular_stage_paths': len(expected),
+              'qualified_non_document_files_rehashed': len(previous_active),
+              'qualified_active_tree_preserved': True, 'index_unstaged': True,
+              'status_sha256': hashlib.sha256(status).hexdigest(),
+              'pathspec_sha256': sha(pathspec), 'canonical_writes': 0,
+              'scientific_imports_or_dispatches': 0}
+    report = WORK / 'full06-local-x-prestage-check-01.json'
+    with report.open('x') as stream:
+        json.dump(result, stream, indent=2, sort_keys=True)
+        stream.write('\n')
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

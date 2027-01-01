@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "import runpy,json,hashlib\nfrom pathlib import Path\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\")\ns=runpy.run_path(str(w/\"full06-local-x-prestage-check.py\"),run_name=\"source_only_staged_check\")\ngit=s[\"git\"]\np=w/\"full06-terminal-supplement-retention-actual-01/local-x-pathspec.nul\"\nexpected=set(p.read_bytes().split(b\"\\0\")[:-1])\nraw=git(\"diff\",\"--cached\",\"--name-only\",\"-z\")\nactual=set(raw.split(b\"\\0\")[:-1])\nassert actual==expected and len(actual)==1393\nassert git(\"diff\",\"--name-only\",\"-z\")==b\"\"\nassert git(\"ls-files\",\"--others\",\"--exclude-standard\",\"-z\")==b\"\"\nassert git(\"diff\",\"--cached\",\"--name-only\",\"--diff-filter=DRTCU\",\"-z\")==b\"\"\nassert git(\"rev-parse\",\"HEAD\").strip()==b\"0b47656641fd924956f07073c8f34a38424b8657\"\nreport={\"schema\":\"ariadna-full06-local-x-staged-review-v1\",\"passed\":True,\"exact_staged_files\":1393,\"staged_names_sha256\":hashlib.sha256(raw).hexdigest(),\"unstaged_files\":0,\"untracked_files\":0,\"deletions_renames_type_changes_or_unmerged\":0,\"staging_commands_completed\":True,\"scientific_execution_authority\":False}\nout=w/\"full06-local-x-staged-review-01.json\"\nwith out.open(\"x\") as f:json.dump(report,f,indent=2,sort_keys=True);f.write(\"\\n\")\nprint(json.dumps(report,sort_keys=True))\n"
+  ],
+  "cpu_s_host_recorder": 0.422786,
+  "elapsed_s": 0.15606695800670423,
+  "maxrss_bytes_host_recorder": 17989632,
+  "pid": 68335,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f3ed3e1183f029afe9096686039ecb24d1bf54e2585bb329c01dba34e9a34289"
+}

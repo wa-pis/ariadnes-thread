@@ -1,0 +1,107 @@
+"""Finite AST and saved small-metadata compatibility checks; never import reviewer."""
+import ast
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).parent
+WORK = HERE.parent
+REPO = Path('/Users/agrudin/dev/my/ariadna')
+reviewer = WORK/'full06-document-map-review-preparation-01/review.py'
+original = WORK/'derived-document-changes-independent-review-01/review.py'
+constructor = WORK/'full06-document-map-constructor-preparation-01/build-document-map.py'
+inputs = WORK/'full06-document-map-constructor-preparation-01/inputs.actual-01.json'
+producer = WORK/'derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py'
+checks = 0
+
+def require(value, message):
+    global checks
+    if not value:
+        raise ValueError(message)
+    checks += 1
+
+def descriptor(path):
+    return {'path':str(path),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
+
+require(descriptor(reviewer)['sha256']=='e8edb46c6b2894fecab4314f1693fc86b89303b16a14b78fd3d266a91d4a715d','held reviewer')
+require(descriptor(constructor)['sha256']=='27367f622ac1fa017da376b7980da45ac8be3f91e67ab389bd3e58f40ce51c45','held constructor')
+require(descriptor(producer)['sha256']=='718de4c3e999ea93ffe9ac90a255f78f3b9b13fbc10d5f6416b4b28a09895fe5','qualified producer')
+tree=ast.parse(reviewer.read_bytes())
+old=ast.parse(original.read_bytes())
+functions={n.name:n for n in tree.body if isinstance(n,ast.FunctionDef)}
+oldfunctions={n.name:n for n in old.body if isinstance(n,ast.FunctionDef)}
+preserved=['active','descriptor','digest','encode','fingerprint','git','modes','publication','read','relative','require','safe_file']
+for name in preserved:
+    require(ast.dump(functions[name],include_attributes=False)==ast.dump(oldfunctions[name],include_attributes=False),'preserved helper '+name)
+c=json.loads(inputs.read_bytes())
+first=functions['bound_inputs'].body[0].value.args[0]
+require(eval(compile(ast.Expression(first),str(reviewer),'eval'),{'c':c,'REPO':REPO}) is True,'exact construction input schema')
+fixed_node=next(n.value for n in functions['bound_inputs'].body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='fixed' for t in n.targets))
+base='docs/adr/experiments/0467-qualification'
+namespace={'PRODUCER':producer,'BEFORE':WORK/'numerical-ci-qualification-20261231-06/before.json',
+           'Q':REPO/'docs/adr/experiments/0467-base-qualification.json',
+           'PARENT_Q':REPO/'docs/adr/experiments/0465-qualification.json','REPO':REPO,'BASE_ROOT':base}
+fixed=eval(compile(ast.Expression(fixed_node),str(reviewer),'eval'),namespace)
+for key,(path,sha) in fixed.items():
+    require(c[key]=={'path':str(path),'sha256':sha},'fixed actual input '+key)
+require(c['historical']['local_head']=='7b43e41936bdaa89d71f646f47678bb0b39ee206','actual local x input')
+require(c['historical']['qualification']==c['protected_qualification'],'local base distinct from original parent')
+require(c['protected_qualification']!=c['original_parent_qualification'],'distinct base/parent Q')
+construction_report=Path(c['output'])/'report.json'
+report=json.loads(construction_report.read_bytes())
+require(report['actual_inputs']==descriptor(inputs),'actual construction input descriptor')
+require(report['head']==c['historical']['local_head'],'actual report head')
+require(report['source_full_before']==c['source_full_before'],'actual report Full06 before')
+require(Path(report['document_changes']['path'])==Path(c['output'])/'final-document-map.json','wrapper map path schema')
+require(len(report['publication_markdown_paths'])==5 and set(report['publication_markdown_paths'])<=set(c['publication_markdown_paths']),'actual changed subset5 inside9')
+require(report['check_scope_passed'] is True and report['independent_review_required'] is True,'construction remains independently reviewed')
+main=functions['main']
+source=reviewer.read_text()
+require('module.local_checkpoint(c)' in source,'qualified local contract call')
+require("module.PARENT_HEAD == PARENT_HEAD and module.FRESH['qualification'] == c['original_parent_qualification']" in source,'actual original parent guard')
+require("result['head'] == (local_head + '\\n').encode()" in source,'clean local head without published equality')
+require("result['head'] == result['origin_dev']" not in source,'no origin equals localx requirement')
+require("immutable = (set(protected) & set(before)) | {DESIGN}" in source,'new-base versus preexisting protected scope')
+for text in ["set(declarations) == changed", "required <= EXPECTED_PUBLICATION", "item['previous'] != item['current']",
+             "item['role'] == 'inert-evidence-copy'", "item['role'] == 'document-or-evidence' and 'source' not in item",
+             "all(current.get(name) == before[name] for name in protected_existing)",
+             "all(current[name] == before[name] for name in before if active(name))",
+             "source_map == q['inputs']['sources'] == parent_q['inputs']['sources'] == full['sources']",
+             "old_modes[name] == now_modes[name]", "every actual base retained fingerprint matches genuine members"]:
+    require(text in source,'whole current/source/inert/mode invariant '+text)
+require("OUT.parent == WORK and not OUT.exists()" in source,'fresh direct output')
+mkdirs=[n for n in ast.walk(main) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='mkdir']
+require(len(mkdirs)==1,'one output mkdir')
+last_guard=max(n.lineno for n in ast.walk(main) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='require')
+require(last_guard<mkdirs[0].lineno,'all explicit guards before mkdir')
+writes=[n for n in ast.walk(main) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr=='open' and any(isinstance(a,ast.Constant) and a.value=='xb' for a in n.args)]
+require(writes and min(n.lineno for n in writes)>mkdirs[0].lineno,'exclusive writes after guard/mkdir')
+require(not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr in {'produce','authorize','receipt','prepare_initial_action','unlink','rename','replace'} for n in ast.walk(main)),'no scientific call or destructive operation')
+report_node=next(n.value for n in main.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='report' for t in n.targets))
+fields={k.value:v for k,v in zip(report_node.keys,report_node.values)}
+require(ast.literal_eval(fields['schema'])=='ariadna-e47-derived-document-changes-review-v1','producer approval schema')
+for key in ['reviewed','passed','no_preexisting_data_or_retained_evidence_changed']:
+    require(ast.literal_eval(fields[key]) is True,'future successful review flag '+key)
+for key in ['canonical_retention_authorized','physical_execution_authorized']:
+    require(ast.literal_eval(fields[key]) is False,'no authority '+key)
+require(isinstance(fields['publication_markdown_paths'],ast.Call) and fields['publication_markdown_paths'].func.id=='sorted' and fields['publication_markdown_paths'].args[0].id=='required','actual publication subset output')
+for prefix in ['pure-controls-02','ruff-01']:
+    root=reviewer.parent
+    raw=json.loads((root/(prefix+'.process.json')).read_bytes())
+    require(raw['raw_wait_status']==0 and raw['returncode']==0 and (root/(prefix+'.stderr')).read_bytes()==b'','author raw0 '+prefix)
+    for stream in ['stdout','stderr']:
+        require(descriptor(root/(prefix+'.'+stream))['sha256']==raw[stream+'_sha256'],'author stream binding '+prefix+stream)
+author=json.loads((reviewer.parent/'pure-controls-result.json').read_bytes())
+require(author['source']==descriptor(reviewer) and author['checks']==63 and author['passed'] is True,'author pure source controls match held source')
+result={'schema':'ariadna-full06-document-reviewer-source-compatibility-v1','reviewer':descriptor(reviewer),
+        'constructor':descriptor(constructor),'original_reviewer':descriptor(original),'producer':descriptor(producer),
+        'actual_construction_inputs':descriptor(inputs),'actual_construction_report':descriptor(construction_report),
+        'source_compatibility_passed':True,'checks':checks,'preserved_helpers':preserved,
+        'actual_current_map_or_approval_issued':False,'reviewer_imported_or_main_executed':False,
+        'project_or_native_or_science_calls':0,'Git_or_network_queries':0,'canonical_or_claim_writes':0,
+        'canonical_retention_authorized':False,'physical_execution_authorized':False,
+        'limitations':['Source/API/metadata compatibility only; root owns actual reviewer execution and real approval.','Actual current-profile bytes, modes, remote state and source/catalog copies were not independently replayed here.']}
+with (HERE/'report.json').open('x') as stream:
+    json.dump(result,stream,sort_keys=True,indent=2)
+    stream.write('\n')
+print(json.dumps(result,sort_keys=True))

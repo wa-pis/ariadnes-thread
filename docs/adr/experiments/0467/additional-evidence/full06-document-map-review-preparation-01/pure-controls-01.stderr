@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-review-preparation-01/pure-controls.py", line 82, in <module>
+    refuse(lambda value=bad: namespace['relative'](value), 'relative path ' + repr(bad))
+  File "/Users/agrudin/ariadna/e47-implementation-20261229/full06-document-map-review-preparation-01/pure-controls.py", line 78, in refuse
+    raise AssertionError('accepted manufactured ' + label)
+AssertionError: accepted manufactured relative path '.'

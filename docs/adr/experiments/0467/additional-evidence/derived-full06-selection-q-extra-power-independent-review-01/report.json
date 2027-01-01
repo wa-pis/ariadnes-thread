@@ -1,0 +1,303 @@
+{
+  "actions": {
+    "additional_actors": 0,
+    "canonical_or_index_or_claim_writes": 0,
+    "native_identity_or_scientific_api_calls": 0,
+    "project_imports": 0,
+    "settings_changes": 0,
+    "signals": 0
+  },
+  "actor_pid": 68725,
+  "app_coalition_independence_claimed_for_extra_actor": false,
+  "assessment": "Two current PID/PPID/argv-matching observations and exact existing system-sleep assertion are recorded. CPU and milestone deltas are observations, not candidate qualification or physics outcomes.",
+  "extra_actor_natural_receipt_pending": true,
+  "fresh_ac_power": true,
+  "fresh_assertions_raw": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "assertions"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/fresh-assertions.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/fresh-assertions.stdout",
+      "sha256": "0dad0bdaa540242a5d39ac02b9debfa541cd536c74237f705032b73b253f5be5"
+    },
+    "time_ns_after": 1798788330931994000,
+    "time_ns_before": 1798788330921501000
+  },
+  "fresh_battery_raw": {
+    "argv": [
+      "/usr/bin/pmset",
+      "-g",
+      "batt"
+    ],
+    "returncode": 0,
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/fresh-batt.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/fresh-batt.stdout",
+      "sha256": "9fe1cfd68a61102470c6c8f276f436e3ebcef73192ad10a3ec511000d2b6f81c"
+    },
+    "time_ns_after": 1798788330921227000,
+    "time_ns_before": 1798788330913868000
+  },
+  "fresh_prevent_system_sleep_owned_for_pid68653": true,
+  "guarded_start": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/start.json",
+    "sha256": "d2ed1795344264c6de57719bc61d6bd9169874b72be20695a49f30517b1020fc"
+  },
+  "historical_full06_actor53260_already_natural_raw0": true,
+  "limitations": [
+    "Fresh ps rows are PID/PPID/argv samples, not new independent kernel-birth API observations; exact birth comes from the immutable maintained probe/start guard.",
+    "The self-ending -s assertion is valid on AC. Future power changes or forced sleep are not ruled out.",
+    "Natural assertion exit remains root-owned collection of session17600 after producer termination; no future success is inferred.",
+    "Only candidate top-level names/sizes/mtime were inspected. No before.json/parent/archive payload was opened; no candidate success/claim/CI/scientific authority is issued."
+  ],
+  "milestone_files_added": [],
+  "original": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full06-extra-power-start.py",
+    "sha256": "e152f82df30d1cf6210ce2ec1493daa952f423f8e90b6e1a6b4526fe675e01ed"
+  },
+  "producer_cpu_seconds_delta": 30.00999999999999,
+  "review_completed": true,
+  "samples": [
+    {
+      "milestones_stat_only": {
+        "files": {
+          "actual-inputs.json": {
+            "bytes": 283723,
+            "mtime_ns": 1798786952750007120
+          },
+          "before.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798786963924377663
+          },
+          "custody-after-historical.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798786970758556311
+          },
+          "custody-after-inherited-receipt.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798788191062622278
+          },
+          "historical-verification.json": {
+            "bytes": 8616,
+            "mtime_ns": 1798786966468257961
+          },
+          "historical-worker.process.json": {
+            "bytes": 773,
+            "mtime_ns": 1798786966477409356
+          },
+          "historical-worker.stderr": {
+            "bytes": 0,
+            "mtime_ns": 1798786965119131834
+          },
+          "historical-worker.stdout": {
+            "bytes": 0,
+            "mtime_ns": 1798786965119089292
+          },
+          "local-checkpoint.json": {
+            "bytes": 1897,
+            "mtime_ns": 1798786965119016041
+          },
+          "producer-source.json": {
+            "bytes": 227,
+            "mtime_ns": 1798786952750216455
+          }
+        },
+        "root": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01",
+        "time_ns": 1798788330939742000
+      },
+      "raw": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "68653,68725,68723",
+          "-o",
+          "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-0.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-0.stdout",
+          "sha256": "e5b29b97cba4701d21f0e23210c9895972818cc23ecac93a778fcc42e1ea2e9c"
+        },
+        "time_ns_after": 1798788330939507000,
+        "time_ns_before": 1798788330932398000
+      },
+      "rows": {
+        "68653": [
+          "68653",
+          "68652",
+          "22:59",
+          "5:32.76",
+          "100.0",
+          "1044128",
+          "R",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py produce /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+        ],
+        "68723": [
+          "68723",
+          "83206",
+          "02:35",
+          "0:00.19",
+          "0.0",
+          "15152",
+          "Ss",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion /usr/bin/caffeinate -s -w 68653"
+        ],
+        "68725": [
+          "68725",
+          "68723",
+          "02:35",
+          "0:00.00",
+          "0.0",
+          "1904",
+          "S",
+          "/usr/bin/caffeinate -s -w 68653"
+        ]
+      }
+    },
+    {
+      "milestones_stat_only": {
+        "files": {
+          "actual-inputs.json": {
+            "bytes": 283723,
+            "mtime_ns": 1798786952750007120
+          },
+          "before.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798786963924377663
+          },
+          "custody-after-historical.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798786970758556311
+          },
+          "custody-after-inherited-receipt.json": {
+            "bytes": 14029646,
+            "mtime_ns": 1798788191062622278
+          },
+          "historical-verification.json": {
+            "bytes": 8616,
+            "mtime_ns": 1798786966468257961
+          },
+          "historical-worker.process.json": {
+            "bytes": 773,
+            "mtime_ns": 1798786966477409356
+          },
+          "historical-worker.stderr": {
+            "bytes": 0,
+            "mtime_ns": 1798786965119131834
+          },
+          "historical-worker.stdout": {
+            "bytes": 0,
+            "mtime_ns": 1798786965119089292
+          },
+          "local-checkpoint.json": {
+            "bytes": 1897,
+            "mtime_ns": 1798786965119016041
+          },
+          "producer-source.json": {
+            "bytes": 227,
+            "mtime_ns": 1798786952750216455
+          }
+        },
+        "root": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-actual-01",
+        "time_ns": 1798788360946540000
+      },
+      "raw": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "68653,68725,68723",
+          "-o",
+          "pid=,ppid=,etime=,time=,%cpu=,rss=,stat=,command="
+        ],
+        "returncode": 0,
+        "stderr": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-1.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-independent-review-01/exact-ps-1.stdout",
+          "sha256": "997b72a40c2f3304749f81f07b9136eed24a6e4c1b7e0d21795103399b630aaf"
+        },
+        "time_ns_after": 1798788360946113000,
+        "time_ns_before": 1798788360940143000
+      },
+      "rows": {
+        "68653": [
+          "68653",
+          "68652",
+          "23:29",
+          "6:02.77",
+          "100.0",
+          "1086624",
+          "R",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py produce /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+        ],
+        "68723": [
+          "68723",
+          "83206",
+          "03:05",
+          "0:00.19",
+          "0.0",
+          "15152",
+          "Ss",
+          "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12 -IB /Users/agrudin/ariadna/e47-implementation-20261229/hosted-ci-status-20261230-01/record-command.py /Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-system-sleep-assertion-01/assertion /usr/bin/caffeinate -s -w 68653"
+        ],
+        "68725": [
+          "68725",
+          "68723",
+          "03:05",
+          "0:00.00",
+          "0.0",
+          "1904",
+          "S",
+          "/usr/bin/caffeinate -s -w 68653"
+        ]
+      }
+    }
+  ],
+  "schema": "ariadna-derived-full06-producer-extra-power-operational-review-v1",
+  "source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-start.py",
+    "sha256": "f7107f230c36ff1eb8dcf80fc70638d9f4cdf09c27d0778a73377c44766e27c6"
+  },
+  "source_derivative_minimal": true,
+  "stronger_pinned_probe_guard": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-extra-power-probe-01.stdout",
+    "sha256": "dc32f9f60a3faaaf9167a1961ccdf834b8f4602f4d80ade3adfdd9d24fd5cf8b"
+  },
+  "watched_identity_from_maintained_probe_and_start": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/produce-derived-selection.py",
+      "produce",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/derived-full06-selection-q-producer-preparation-01/inputs.actual-01.json",
+      "de6af2e4ed342e2014b5e74f4d8d6c2ae93fe311ac283b2c87cd93a7ebfc4282"
+    ],
+    "birth": [
+      1798786951,
+      339508
+    ],
+    "coalitions": [
+      18427,
+      69648
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 68653,
+    "ppid": 68652
+  }
+}

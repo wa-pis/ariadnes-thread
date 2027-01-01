@@ -1,0 +1,341 @@
+"""One actual post-retention stdlib byte/path closure review; no project API."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import stat
+import subprocess
+import time
+
+B = Path("/Users/agrudin/ariadna/e47-implementation-20261229")
+REPO = Path("/Users/agrudin/dev/my/ariadna")
+OUT = Path(__file__).parent
+ACTUAL = B / "full06-derived-q-canonical-retention-actual-01"
+CONFIG = B / "full06-derived-retention-inputs.final-01.json"
+RETAINER = B / "adr0467-full06-explicit-retention-preparation-01/retain-0467.py"
+FULL_BEFORE = B / "numerical-ci-qualification-20261231-06/before.json"
+CANDIDATE = B / "derived-full06-selection-q-actual-01"
+Q = REPO / "docs/adr/experiments/0467-qualification.json"
+HEAD = "7b43e41936bdaa89d71f646f47678bb0b39ee206"
+QSHA = "a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52"
+SOURCE = "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+DOCS = {
+    "CURRENT_STATE.md", "openspec/ROADMAP.md",
+    "openspec/changes/refine-physical-trajectory/design.md",
+    "openspec/changes/refine-physical-trajectory/proposal.md",
+    "openspec/changes/refine-physical-trajectory/tasks.md",
+    "docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md",
+    "docs/adr/0467-partition-portable-ci-with-an-exact-union.md",
+    "docs/adr/0468-preserve-independent-test-archives-with-cow.md", "docs/adr/README.md",
+}
+CHECKS = 0
+READ_BYTES = 0
+CACHE = {}
+IDENTITIES = {}
+STARTED = time.monotonic()
+
+
+def need(condition, message):
+    global CHECKS
+    if not condition:
+        raise ValueError(message)
+    CHECKS += 1
+
+
+def encode(value):
+    return (json.dumps(value, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
+def digest(value):
+    return hashlib.sha256(encode(value)).hexdigest()
+
+
+def identity(p):
+    s = p.stat()
+    return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_mode)
+
+
+def fp(p):
+    global READ_BYTES
+    p = Path(p)
+    need(p.is_absolute() and ".." not in p.parts
+         and not any(x.is_symlink() for x in (p, *p.parents)), "unsafe path: " + str(p))
+    if p in CACHE:
+        need(identity(p) == IDENTITIES[p], "held file identity changed: " + str(p))
+        return CACHE[p]
+    with p.open("rb") as stream:
+        before = os.fstat(stream.fileno())
+        need(stat.S_ISREG(before.st_mode), "nonregular file: " + str(p))
+        value = hashlib.file_digest(stream, "sha256").hexdigest()
+        after = os.fstat(stream.fileno())
+    first = (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns, before.st_mode)
+    last = (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns, after.st_mode)
+    need(first == last == identity(p), "file changed while reading: " + str(p))
+    CACHE[p] = {"bytes": before.st_size, "sha256": value}
+    IDENTITIES[p] = first
+    READ_BYTES += before.st_size
+    return CACHE[p]
+
+
+def desc(p):
+    return {"path": str(p), "sha256": fp(p)["sha256"]}
+
+
+def pin(value):
+    need(type(value) is dict and set(value) == {"path", "sha256"}, "exact descriptor required")
+    p = Path(value["path"])
+    need(desc(p) == value, "descriptor bytes changed: " + str(p))
+    return p
+
+
+def read(p):
+    fp(p)
+    return json.loads(p.read_bytes())
+
+
+def rel(name):
+    p = PurePosixPath(name)
+    need(type(name) is str and not p.is_absolute() and ".." not in p.parts
+         and str(p) == name and name != ".", "unsafe relative name")
+    return name
+
+
+def git(*args):
+    result = subprocess.run(["/usr/bin/git", "-C", str(REPO), *args],
+                            stdin=subprocess.DEVNULL, capture_output=True, check=False,
+                            env={**os.environ, "GIT_OPTIONAL_LOCKS": "0"})
+    need(result.returncode == 0 and result.stderr == b"", "read-only Git query failed")
+    return result.stdout
+
+
+def state():
+    return {name: git(*args) for name, args in {
+        "head": ("rev-parse", "HEAD"), "branch": ("branch", "--show-current"),
+        "index": ("ls-files", "-s", "-z"),
+        "status": ("status", "--porcelain=v1", "-z", "--untracked-files=all"),
+        "names": ("ls-files", "-z", "--cached", "--others", "--exclude-standard"),
+    }.items()}
+
+
+def raw_capture(capture, argv=None, zero=True):
+    paths = {kind: pin(item) for kind, item in capture.items()}
+    need(set(paths) == {"process", "stdout", "stderr"}, "exact raw triple required")
+    record = read(paths["process"])
+    need(record["stdout_sha256"] == fp(paths["stdout"])["sha256"]
+         and record["stderr_sha256"] == fp(paths["stderr"])["sha256"], "raw stream binding differs")
+    if zero:
+        need(record["raw_wait_status"] == record["returncode"] == 0
+             and paths["stderr"].read_bytes() == b"", "required raw0/empty stderr missing")
+    if argv is not None:
+        need(record["argv"] == argv, "recorded argv differs")
+    return record
+
+
+def put(name, value):
+    with (OUT / name).open("xb") as stream:
+        stream.write(encode(value))
+
+
+config_pin = {"path": str(CONFIG), "sha256": "779dcd41a4e3bd326cc139ad7f90d9d6982072bd5c687184f9d70c4fac452296"}
+pin(config_pin)
+need(fp(RETAINER)["sha256"] == "2b3a9aa8313611a6fe1546e3e22f26a7079c42dd0e3e1cbc19562ed3db7d1d17",
+     "reviewed retainer source changed")
+config = read(CONFIG)
+need(config == read(ACTUAL / "actual-inputs.json"), "actual config copy differs")
+need(config["expected_head"] == HEAD and config["report_directory"] == str(ACTUAL)
+     and config["ready_after_actual_candidate_review"] is True, "actual config bindings differ")
+held = state()
+need(held["head"] == (HEAD + "\n").encode() and held["branch"] == b"dev\n", "current local x differs")
+before = read(ACTUAL / "checkout-before.json")
+plans = read(ACTUAL / "copy-plan.json")
+additions = read(ACTUAL / "additions-map.json")
+source_before = read(ACTUAL / "source-before.json")
+source_after = read(ACTUAL / "source-after.json")
+claims = read(ACTUAL / "claims-before.json")
+result = read(ACTUAL / "result.json")
+candidate_before = read(CANDIDATE / "before.json")
+qualified = read(FULL_BEFORE)
+need(fp(FULL_BEFORE)["sha256"] == "36761fcfb62ed1c14701faa709d1ebabb27a96ce93bbafebf649e97abaf9de6f",
+     "qualified before snapshot changed")
+need(candidate_before["head"] == HEAD and candidate_before["status_hex"] == ""
+     and bytes.fromhex(candidate_before["semantic_index_hex"]) == held["index"],
+     "original candidate/clean-x semantic index differs")
+need(set(os.fsdecode(n) for n in git("ls-tree", "-r", "--name-only", "-z", HEAD).split(b"\0") if n)
+     == set(before), "old map path set differs from actual committed x")
+need(len(before) == 17275 and len(plans) == len(additions) == result["copy_count"] == 319,
+     "actual copy/path counts differ")
+need(result["schema"] == "ariadna-e47-explicit0467-retention-result-v1"
+     and result["retention_completed"] is True and result["document_count"] == 9
+     and result["pre_retention_head"] == HEAD
+     and result["candidate_qualification"] == config["candidate_qualification"]
+     and result["canonical_qualification"] == {"path": str(Q), "sha256": QSHA}
+     and result["independent_review"] == config["independent_review"], "actual result binding differs")
+for key in ("source184_unchanged", "source_before_after_equal", "old_canonical_bytes_preserved",
+            "semantic_index_unchanged", "claims_before_after_equal"):
+    need(result[key] is True, "required completed preservation flag missing: " + key)
+need(result["publication_performed"] is False and result["hosted_ci"] is None
+     and result["preflight"] is None, "retention does not issue future publication/CI/preflight")
+retainer_capture = {kind: desc(B / ("full06-derived-canonical-retention-01." + suffix))
+                    for kind, suffix in (("process", "process.json"), ("stdout", "stdout"), ("stderr", "stderr"))}
+retainer_raw = raw_capture(retainer_capture, [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12", "-IB",
+    str(RETAINER), str(CONFIG), config_pin["sha256"]])
+printed = read(Path(retainer_capture["stdout"]["path"]))
+need(printed["result"] == desc(ACTUAL / "result.json")
+     and printed["additions_map"] == desc(ACTUAL / "additions-map.json")
+     and result["additions_map"] == printed["additions_map"], "retainer stdout result/map differs")
+review = read(pin(config["independent_review"]))
+need(config["independent_review"]["sha256"] == "e2f091621c25c50fa3c13ad0afc95e4f0e434ea96c45f81dac6ba734174959ea"
+     and review["passed"] is True and review["all64_outer_owner_bytes_rehashed"] is True
+     and review["pre_retention_head"] == HEAD and review["candidate_qualification"] == config["candidate_qualification"],
+     "actual independent candidate review differs")
+need(fp(pin(config["independent_review_source"]))["sha256"]
+     == "cbb0b0a932b474cfa623b2edb2b3640891c13c287f467e0d0d9c144c0a2ae25b", "actual auditor source changed")
+audit_raw = raw_capture(config["independent_review_capture"])
+audit_stdout = read(pin(config["independent_review_capture"]["stdout"]))
+need(audit_stdout["report"] == config["independent_review"], "actual auditor stdout/report differs")
+producer_raw = raw_capture(config["producer_capture"])
+need(source_before == source_after and len(source_before) == 327, "external source before/after map differs")
+for name, expected in source_before.items():
+    need(fp(Path(name)) == expected, "external original source changed: " + name)
+
+documents = config["documents"]
+need(len(documents) == 9 and {row["target"] for row in documents} == DOCS, "exact nine actual docs required")
+doc_sources = {}
+for item in documents:
+    name = rel(item["target"])
+    p = pin(item["source"])
+    need(item["before"] == before[name] == additions[name]["previous"]
+         and fp(p) == additions[name]["current"] and item["before"] != fp(p), "document before/current/no-op mismatch")
+    doc_sources[name] = item["source"]
+expected = dict(before)
+replaced = set()
+new_paths = set()
+for name, row in plans.items():
+    rel(name)
+    declaration = row["declaration"]
+    need(declaration == additions[name], "copy plan/addition declaration differs")
+    need(declaration["previous"] == before.get(name)
+         and declaration["current"] != declaration["previous"], "copy declaration previous/no-op differs")
+    src = Path(row["source"])
+    need(fp(src) == declaration["current"] and str(src) in source_before, "copy source/hash custody differs")
+    if name in before:
+        replaced.add(name)
+        need(name in DOCS and doc_sources[name]["path"] == str(src), "preexisting non-publication operand replaced")
+    else:
+        new_paths.add(name)
+        need(name == "docs/adr/experiments/0467-qualification.json"
+             or name.startswith("docs/adr/experiments/0467/"), "new copy outside exact0467 packet")
+    expected[name] = declaration["current"]
+need(replaced == DOCS and len(new_paths) == 310, "only exact nine old markdown files may change")
+names = [os.fsdecode(n) for n in held["names"].split(b"\0") if n]
+need(len(names) == len(set(names)) and set(names) == set(expected), "complete current path namespace differs")
+current = {name: fp(REPO / rel(name)) for name in sorted(names)}
+need(current == expected, "actual complete old+declared tree byte map differs")
+need(set(os.fsdecode(n) for n in git("diff", "--name-only", "-z", "HEAD").split(b"\0") if n)
+     == DOCS and git("diff", "--cached", "--name-only", "-z") == b"", "actual tracked diff/index differs")
+visible = [os.fsdecode(n[3:]) for n in held["status"].split(b"\0") if n]
+need(set(visible) == set(plans), "visible changes differ from exact319 declared paths")
+for name, original in candidate_before["active_files"].items():
+    need(name in current and current[name] == original, "local-x active file changed: " + name)
+code_suffixes = {".py", ".pyi", ".sh", ".bash", ".zsh", ".m", ".c", ".h", ".cpp",
+                 ".yml", ".yaml", ".toml", ".ini", ".cfg", ".lock"}
+qualified_code = {name: value for name, value in qualified["files"].items()
+                  if name.startswith(("src/", "tests/", "scripts/", ".github/"))
+                  or PurePosixPath(name).suffix in code_suffixes
+                  or name in {"Makefile", "pyproject.toml", "requirements.txt"}}
+need(all(current.get(name) == value for name, value in qualified_code.items()),
+     "qualified source/test/scripts/workflow/config closure differs")
+q = read(Q)
+need(desc(Q) == config["candidate_qualification"] | {"path": str(Q)}, "canonical Q differs from actual candidate")
+need(Q.read_bytes() == pin(config["candidate_qualification"]).read_bytes(), "canonical Q bytes differ from candidate")
+sources = {name: current[name]["sha256"] for name in sorted(qualified["sources"])}
+need(len(sources) == 184 and digest(sources) == SOURCE
+     and sources == q["inputs"]["sources"] == qualified["sources"], "current184/a2db/source maps differ")
+for name, value in q["retained_inputs_sha256"].items():
+    need(current[rel(name)]["sha256"] == value, "qualified protected operand changed: " + name)
+inherited = {}
+for filename in ("0465-qualification.json", "0466-qualification.json", "0467-base-qualification.json"):
+    name = "docs/adr/experiments/" + filename
+    need(current[name] == before[name], "inherited qualification changed")
+    inherited[name] = current[name]
+need(len(claims) == 5 and claims == candidate_before["permanent_claims"], "held five claim map differs")
+claim_root = Path(next(iter(claims))).parent
+claim_names = {str(p) for p in claim_root.iterdir() if p.is_file()}
+need(claim_names == set(claims), "permanent claim namespace changed")
+for name, expected_claim in claims.items():
+    need(fp(Path(name)) == expected_claim, "held claim bytes changed")
+need(not (claim_root / (QSHA + "-run.claim")).exists(), "future derived-Q claim exists")
+members = read(pin(config["candidate_members"]))
+need(members["schema"] == "ariadna-e47-derived-candidate-members-v1", "actual candidate members schema differs")
+for name, expected_member in members["files"].items():
+    need(fp(CANDIDATE / rel(name)) == expected_member, "actual candidate saved output changed")
+raw_stream_replays = 0
+for name in source_before:
+    if name.endswith(".process.json"):
+        record = read(Path(name))
+        if {"stdout_sha256", "stderr_sha256"} <= set(record):
+            prefix = name[:-len(".process.json")]
+            if prefix + ".stdout" in source_before and prefix + ".stderr" in source_before:
+                need(record["stdout_sha256"] == fp(Path(prefix + ".stdout"))["sha256"]
+                     and record["stderr_sha256"] == fp(Path(prefix + ".stderr"))["sha256"],
+                     "stored raw receipt stream differs")
+                raw_stream_replays += 1
+correction = B / "full06-derived-publication-doc-corrections-01/report.json"
+need(fp(correction)["sha256"] == "703a1c6fff8f4b8cab224fafd80aa70a2a3aea3e94e030fc7a85b555a06633f3",
+     "README accuracy correction receipt differs")
+need(read(correction)["corrected_source"] == doc_sources["docs/adr/README.md"], "corrected README source not used")
+need(state() == held, "HEAD/index/status/path namespace changed during independent review")
+need(all(identity(p) == value for p, value in IDENTITIES.items()), "a byte-checked operand changed during review")
+need({str(p) for p in claim_root.iterdir() if p.is_file()} == claim_names, "claim namespace changed during review")
+inputs = {name: desc(ACTUAL / (name + ".json")) for name in
+          ("actual-inputs", "copy-plan", "checkout-before", "source-before", "source-after",
+           "claims-before", "additions-map", "result")}
+inputs.update(config=config_pin, retainer=desc(RETAINER), qualified_before=desc(FULL_BEFORE),
+              candidate_review=config["independent_review"], candidate_members=config["candidate_members"],
+              candidate_qualification=config["candidate_qualification"])
+put("input-pins.json", inputs)
+report = {
+    "schema": "ariadna-full06-derived-retention-independent-byte-review-v1",
+    "byte_path_custody_review_passed": True, "publication_document_semantic_review": "separate manual review",
+    "source": desc(Path(__file__)), "input_pins": desc(OUT / "input-pins.json"),
+    "head": HEAD, "head_index_status_namespace_stable": True, "semantic_index_unchanged": True,
+    "complete_old_plus_declared_tree_equal": True, "old_preexisting_changes_exact_nine_markdown": True,
+    "canonical_qualification": desc(Q), "actual_candidate_review": config["independent_review"],
+    "counts": {"checks": CHECKS, "old_canonical_files": len(before), "current_canonical_files": len(current),
+               "copied_paths": len(plans), "new_paths": len(new_paths), "old_markdown_replacements": len(replaced),
+               "external_original_sources": len(source_before), "candidate_members": len(members["files"]),
+               "held_claims": len(claims), "scientific_sources": len(sources),
+               "qualified_code_test_script_workflow_config_files": len(qualified_code),
+               "candidate_active_files": len(candidate_before["active_files"]),
+               "protected_derived_Q_operands": len(q["retained_inputs_sha256"]),
+               "stored_raw_receipt_stream_pairs_replayed": raw_stream_replays,
+               "unique_regular_files_byte_hashed": len(CACHE)},
+    "bytes": {"current_canonical_logical_bytes_checked": sum(x["bytes"] for x in current.values()),
+              "old_canonical_logical_bytes": sum(x["bytes"] for x in before.values()),
+              "copied_target_logical_bytes": sum(x["current"]["bytes"] for x in additions.values()),
+              "external_original_source_logical_bytes": sum(x["bytes"] for x in source_before.values()),
+              "unique_regular_file_bytes_actually_hashed": READ_BYTES},
+    "current_file_map_sha256": digest(current), "checkout_before_map_sha256": digest(before),
+    "nine_publication_markdown": sorted(DOCS), "document_sources": doc_sources,
+    "inherited_qualifications_unchanged": inherited,
+    "workflow": current[".github/workflows/ci.yml"],
+    "source184_sha256": SOURCE, "five_claims_unchanged": True, "derived_Q_claim_absent": True,
+    "raw_retainer": retainer_capture, "raw_retainer_elapsed_s": retainer_raw["elapsed_s"],
+    "raw_auditor_elapsed_s": audit_raw["elapsed_s"], "raw_producer_elapsed_s": producer_raw["elapsed_s"],
+    "Git_read_only_capture_digests": {k: {"bytes": len(v), "sha256": hashlib.sha256(v).hexdigest()}
+                                      for k, v in held.items()},
+    "elapsed_monotonic_s": time.monotonic() - STARTED,
+    "limits": [
+        "Independent actual byte/path/custody review only; manual nine-document claims review is reported separately.",
+        "The complete visible canonical tree was byte-hashed once, with cached fingerprints reused within this one review; all held file identities and Git state were rechecked at the end.",
+        "Actual candidate audit is authenticated, not rerun: no repeated52807-parent reconstruction, scientific/native receipt/preflight or project API call.",
+        "Stored prior failures remain failures; stream-hash replay does not relabel them successful.",
+        "No final publication y, new same-head hosted CI, preflight, all7 scientific run, qualification or execution authority is claimed.",
+        "No canonical/index/claim/settings/process mutation or project/native/scientific imports/network calls occurred.",
+    ],
+}
+put("byte-review.json", report)
+print(json.dumps({"byte_review": desc(OUT / "byte-review.json"), "counts": report["counts"],
+                  "bytes": report["bytes"], "elapsed_monotonic_s": report["elapsed_monotonic_s"]},
+                 sort_keys=True))

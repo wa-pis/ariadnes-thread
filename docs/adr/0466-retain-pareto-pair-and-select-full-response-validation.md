@@ -185,3 +185,5 @@ with the selected all-seven measurement. Revisit scope if the maintained plan,
 new measurements or model audit supply contrary evidence. E47.7/E47.7f/E47.7g,
 model validation, actual unreset arrival, closure, physical validation and
 M3/task3.9 remain open. Runtime tests were not rerun for this evidence/documentation stage.
+
+The successor [ADR0467](0467-partition-portable-ci-with-an-exact-union.md) now retains all-seven derived [Q0467](experiments/0467-qualification.json) `a2353412c29161eed1aa8c62fb23fd95deeadf0b7453faf1b3c1a705e777fa52` after genuine producer and independent candidate PASS on Full06/base Q `3fd4bc47…`, unchanged184-source `a2dbd04c…` and workflow `4255118e…`. Original Q0465/6f accepted-parent, Q0466 and published `0b476566…` history retain their separate authority. Publication/actual remote for the successor, all seven exact-head hosted jobs, fresh scientific preflight and new all-seven measurements remain pending; E47.7/f/g/h and physical closure remain open.

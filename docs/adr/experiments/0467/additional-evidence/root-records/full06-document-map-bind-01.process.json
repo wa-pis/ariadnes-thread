@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "-IB",
+    "-c",
+    "from pathlib import Path\nimport hashlib,json\nw=Path(\"/Users/agrudin/ariadna/e47-implementation-20261229\");h=w/\"full06-document-map-constructor-preparation-01\"\ndef d(p):return {\"path\":str(p),\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()}\nassert d(h/\"build-document-map.py\")[\"sha256\"]==\"27367f622ac1fa017da376b7980da45ac8be3f91e67ab389bd3e58f40ce51c45\"\nc=json.loads((h/\"inputs.current-known-02.json\").read_bytes())\nhead=(w/\"full06-local-x-head-01.stdout\").read_text().strip();assert head==\"7b43e41936bdaa89d71f646f47678bb0b39ee206\"\nassert (w/\"full06-local-x-clean-01.stdout\").read_bytes()==b\"\"\nc[\"historical\"][\"local_head\"]=head\nc[\"historical\"][\"remote_capture\"]={k:d(w/(\"full06-local-x-actual-remote-01.\"+s)) for k,s in ((\"process\",\"process.json\"),(\"stdout\",\"stdout\"),(\"stderr\",\"stderr\"))}\nc[\"output\"]=str(w/\"full06-document-map-actual-01\");assert not Path(c[\"output\"]).exists()\np=h/\"inputs.actual-01.json\"\nwith p.open(\"x\") as f:json.dump(c,f,indent=2,sort_keys=True);f.write(\"\\n\")\nprint(json.dumps({\"inputs\":d(p),\"local_x\":head,\"output\":c[\"output\"],\"canonical_writes\":0}))\n"
+  ],
+  "cpu_s_host_recorder": 0.016059,
+  "elapsed_s": 0.017836749990237877,
+  "maxrss_bytes_host_recorder": 14548992,
+  "pid": 68385,
+  "raw_wait_status": 0,
+  "resource_scope": "direct host child; excludes virtual-machine process resources",
+  "returncode": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "f894132beeeed4dfecffcb0574fd74c61ba8a8fa811b72460ce4be9754423d7a"
+}
