@@ -1,0 +1,56 @@
+{
+  "actual_result": {
+    "bytes": 814,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-expanded-native-cleanup-execute-actual-01/result.json",
+    "sha256": "e19142ade89ba1160c653d5a33dbe2c5e192d96e34cc5b7849717de847ecebcc"
+  },
+  "all_20_loader_operands_preserved": true,
+  "canonical_writes": 0,
+  "eleven_short_window_df_delta_sum_bytes": 86889754624,
+  "ended_time_ns": 1798836923926580000,
+  "exclusive_reclaim_bytes": null,
+  "free_after_bytes": 129433600000,
+  "free_before_bytes": 129843200000,
+  "free_delta_attribution": "not measured; overlapping APFS references, journal and other writes are not separable from these df endpoints",
+  "generations": [
+    {
+      "allocation_reference_bytes": 1020203008,
+      "directories": 188,
+      "exclusive_apfs_bytes": null,
+      "logical_bytes": 1019540961,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261230-04",
+      "regular_files": 255,
+      "symlinks": 24
+    },
+    {
+      "allocation_reference_bytes": 1022406656,
+      "directories": 188,
+      "exclusive_apfs_bytes": null,
+      "logical_bytes": 1021742441,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/numerical-ci-qualification-20261231-06",
+      "regular_files": 255,
+      "symlinks": 24
+    }
+  ],
+  "historical_ten_cleanup_logical_bytes": 133317718392,
+  "historical_ten_df_delta_sum_bytes": 87299354624,
+  "journal": {
+    "bytes": 177943464,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-expanded-native-cleanup-execute-actual-01/unlink-journal.jsonl",
+    "sha256": "b1bd1d87bed1c1dab2ef35a7541ab642e6084c9d424d8ae90816207a63de5512"
+  },
+  "observed_free_delta_bytes": -409600000,
+  "raw_process": {
+    "bytes": 914,
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-expanded-native-cleanup-execute-command-01.process.json",
+    "sha256": "7288d875b5484304d819c2756cf493b9a093543999d2f35c2596e902173ff631"
+  },
+  "removed_files": 423192,
+  "removed_logical_bytes": 8521733374,
+  "schema": "ariadna-expanded-native-cleanup-closeout-v1",
+  "scientific_dispatches": 0,
+  "scope": "metadata-only measurement of two changed generations; no global rescan or payload reads",
+  "started_time_ns": 1798836923893353000,
+  "sum_is_exclusive_reclaim": false,
+  "total_selected_logical_bytes_removed": 141839451766
+}

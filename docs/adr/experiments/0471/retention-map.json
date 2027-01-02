@@ -1,0 +1,234 @@
+{
+  "cold": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/receipt.json",
+    "sha256": "2a43bb53ca5644bd56ce898f7fb3530161ab6e27941c510360b9aad760198299"
+  },
+  "counter_report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/report.json",
+    "sha256": "d6ebbb05361b0406b5e7c12f734f734f6323f9cf2337f2110a5e563a6603ae46"
+  },
+  "countersign": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/countersign.json",
+    "sha256": "27a5b8404831ce42f1f2698ea86775245ea8bd0dbe5f04700192f228109622bc"
+  },
+  "measured_head": "66e605defd8887e36d1c6c7fdfee049734ef621a",
+  "native_dispatch_authorized": false,
+  "original_bytes": 238510,
+  "original_count": 26,
+  "original_files": [
+    {
+      "bytes": 12347,
+      "destination": "docs/adr/experiments/0471/compact/all7-actual-refresh-extraction-01.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-actual-refresh-extraction-01.json",
+        "sha256": "df7a6d17d4002f2e301fa3d752195ef58094612cc6368612954934cf88a0c42b"
+      }
+    },
+    {
+      "bytes": 24284,
+      "destination": "docs/adr/experiments/0471/compact/all7-actual-attempt-extraction-01.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-actual-attempt-extraction-01.json",
+        "sha256": "e1cc972c13d7090228649b1e33ef14b5fd782f01cab6a86b4ff1836c1a5848fe"
+      }
+    },
+    {
+      "bytes": 1433,
+      "destination": "docs/adr/experiments/0471/compact/all7-actual-t2-extraction-01.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-actual-t2-extraction-01.json",
+        "sha256": "3779f7e9dd29f56c8e8c0ca88b3b6f94c617818eb24e2cbde78029fc5a8cf785"
+      }
+    },
+    {
+      "bytes": 4464,
+      "destination": "docs/adr/experiments/0471/compact/all7-affine-pareto-anchor-extraction-01.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-affine-pareto-anchor-extraction-01.json",
+        "sha256": "2aea106ec63d0bde3d9b931f7dd8f0fc87b53ed3532750e9bd60970d39a87e6b"
+      }
+    },
+    {
+      "bytes": 5119,
+      "destination": "docs/adr/experiments/0471/compact/all7-affine-pareto-anchor-extraction-02.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-affine-pareto-anchor-extraction-02.json",
+        "sha256": "d99cbba90dd090158a2da4c25f837d1a31deb1b4b40bcd392c4e1d3a698fad77"
+      }
+    },
+    {
+      "bytes": 48499,
+      "destination": "docs/adr/experiments/0471/plan/refresh-00000000.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/validation-plans/refresh-00000000.json",
+        "sha256": "ae5ae294558a3655189b5ae1773ed52e40b376c67f87624ea46cbe95412605bf"
+      }
+    },
+    {
+      "bytes": 9516,
+      "destination": "docs/adr/experiments/0471/reviews/signed-response/note.md",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-signed-response-independent-analysis-01/note.md",
+        "sha256": "fde0fb219ea8b342dbd17624633a4eb1e6892683a39637435ce98cb1c5119b00"
+      }
+    },
+    {
+      "bytes": 57849,
+      "destination": "docs/adr/experiments/0471/reviews/signed-response/analysis.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-signed-response-independent-analysis-01/analysis.json",
+        "sha256": "736c7f04620e9825c1f9d71497726f79305a5905a8fd6b0f4ec3e38973415076"
+      }
+    },
+    {
+      "bytes": 16130,
+      "destination": "docs/adr/experiments/0471/reviews/signed-response/input-digests.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-signed-response-independent-analysis-01/input-digests.json",
+        "sha256": "c253e8df14f160c8624374bf4843ebf6b52e97cd6b5c45968ed443574221be7f"
+      }
+    },
+    {
+      "bytes": 6658,
+      "destination": "docs/adr/experiments/0471/reviews/physical-refusal/note.md",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-physical-refusal-independent-analysis-01/note.md",
+        "sha256": "2f7c6c138a604dd2cfaafe43c60ab18b81b153caa3a42a22d66ad588af9abc5e"
+      }
+    },
+    {
+      "bytes": 20875,
+      "destination": "docs/adr/experiments/0471/reviews/physical-refusal/analysis.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-physical-refusal-independent-analysis-01/analysis.json",
+        "sha256": "13cb3ed17472d0cc59d82e6edc44cebe2ac3d97ddea65746aa44f2cd47d1db86"
+      }
+    },
+    {
+      "bytes": 1856,
+      "destination": "docs/adr/experiments/0471/reviews/physical-refusal/input-digests.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-physical-refusal-independent-analysis-01/input-digests.json",
+        "sha256": "9b9176b0f1e8f634d3fe9ce1c3877b594f4ddd66f41f02644db3ababfdd3d2b7"
+      }
+    },
+    {
+      "bytes": 998,
+      "destination": "docs/adr/experiments/0471/admission/ci761-root-verdict.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/ci7-final-y-admission-01/root-verdict.json",
+        "sha256": "677832698f3977a731fd4d4c756015ddc02c4bf5b17d1278626baeb30889d3f9"
+      }
+    },
+    {
+      "bytes": 4802,
+      "destination": "docs/adr/experiments/0471/owner/intent.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/intent.json",
+        "sha256": "a17af2832e5cb6fee4f28ad42780aeac4cbbea8bf8be3cd0b7aad3f37b3c7d21"
+      }
+    },
+    {
+      "bytes": 5269,
+      "destination": "docs/adr/experiments/0471/owner/completion.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/owner-completion.json",
+        "sha256": "a158e8fc7984e205e59c6f34ecdb87660e7b86f7d1060cbcc8592636f08c253d"
+      }
+    },
+    {
+      "bytes": 116,
+      "destination": "docs/adr/experiments/0471/owner/terminal.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/native-owner-terminal.json",
+        "sha256": "0d8005fbb677143e423f421ba1429f4b5f211eca0c5b753f6a6c565e5895a82e"
+      }
+    },
+    {
+      "bytes": 797,
+      "destination": "docs/adr/experiments/0471/owner/process-audit.process.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-audit-command-01.process.json",
+        "sha256": "20649fb515b21626a0ef0eb8ce34009b2b386039b3c7ce1e186e2f425dbd9030"
+      }
+    },
+    {
+      "bytes": 144,
+      "destination": "docs/adr/experiments/0471/owner/process-audit.stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-audit-command-01.stdout",
+        "sha256": "484d22c1fb437b43f2482c13be4cc90e07a31b2702c142d731aff452ac64cb66"
+      }
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0471/owner/process-audit.stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-audit-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 2398,
+      "destination": "docs/adr/experiments/0471/cleanup/full04-full06-closeout.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/full04-full06-expanded-native-cleanup-closeout-actual-01/report.json",
+        "sha256": "8e594b8b9fef1b4023425ae5fc6137ac72b1c96b1607453e1df9535aadb6ca69"
+      }
+    },
+    {
+      "bytes": 1281,
+      "destination": "docs/adr/experiments/0471/parent-cold/receipt.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/receipt.json",
+        "sha256": "2a43bb53ca5644bd56ce898f7fb3530161ab6e27941c510360b9aad760198299"
+      }
+    },
+    {
+      "bytes": 805,
+      "destination": "docs/adr/experiments/0471/parent-cold/capture.process.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.process.json",
+        "sha256": "5b6914426ed51d3143ab8ce9d68a829e3627de543da43dd0e6c0738d6d0e5fe1"
+      }
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0471/parent-cold/capture.stdout",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 0,
+      "destination": "docs/adr/experiments/0471/parent-cold/capture.stderr",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "bytes": 8713,
+      "destination": "docs/adr/experiments/0471/parent-cold/counter-report.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/report.json",
+        "sha256": "d6ebbb05361b0406b5e7c12f734f734f6323f9cf2337f2110a5e563a6603ae46"
+      }
+    },
+    {
+      "bytes": 4157,
+      "destination": "docs/adr/experiments/0471/parent-cold/countersign.json",
+      "source": {
+        "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/countersign.json",
+        "sha256": "27a5b8404831ce42f1f2698ea86775245ea8bd0dbe5f04700192f228109622bc"
+      }
+    }
+  ],
+  "physical_validation": false,
+  "raw_custody_is_external": true,
+  "resumption_authorized": false,
+  "schema": "ariadna-e47-compact-result-retention-map-v1",
+  "scope": "26 exact small originals; full scientific/cold/counter payload remains external",
+  "target_closure": false
+}

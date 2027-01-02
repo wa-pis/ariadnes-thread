@@ -1,0 +1,963 @@
+{
+  "event": {
+    "candidate": "case-00000028",
+    "deferred_update_reason": null,
+    "kind": "attempt",
+    "outcome": "directional-validation-required",
+    "profile": null,
+    "result": {
+      "action": "contract",
+      "actual_block_closed": [
+        false,
+        false
+      ],
+      "actual_norms": [
+        855312292.209143,
+        159965.55822545048
+      ],
+      "block_pass": [
+        true,
+        false
+      ],
+      "confirmed": false,
+      "current_observed_model": true,
+      "cutoff_reserve_kg": 155.77731671209085,
+      "empirical_directional_uncertainty": [
+        2693.0907294257445,
+        42.00805608510927
+      ],
+      "fraction_of_prediction": [
+        0.7796785423156534,
+        -0.0984332389580529
+      ],
+      "initial_block_closed": [
+        false,
+        false
+      ],
+      "initial_norms": [
+        884712424.3405794,
+        147576.33746443616
+      ],
+      "local_capture_eligible": true,
+      "mass_gate_pass": true,
+      "predicted_movement_norms": [
+        59782875.73568787,
+        169227.59560616084
+      ],
+      "prediction_error_norms": [
+        14144437.286321476,
+        181087.15349245572
+      ],
+      "refusal": "physical-step-not-admitted",
+      "relative_prediction_errors": [
+        0.2365968032193179,
+        1.0700805199282943
+      ],
+      "scaled_actual_reductions": [
+        29400132.131436348,
+        -12389.220761014323
+      ],
+      "seam_closed": false,
+      "signed_prediction_error_hex": [
+        "0x1.63729ee24a4e0p+23",
+        "0x1.caf1807ef6280p+22",
+        "0x1.56571a19c4900p+21",
+        "0x1.8df77d7b22ac4p+15",
+        "0x1.3503e49fd081ep+17",
+        "0x1.18bf2a9561f8ep+16"
+      ],
+      "uncertainty_is_rigorous_bound": false
+    },
+    "t3": null,
+    "transition": {
+      "action": "stop",
+      "changed": true,
+      "classification": "observed-model-nonlinearity-evidence",
+      "nonlinearity_attribution_is_conditional": true,
+      "radius": 0.7250250874058349,
+      "radius_hex": "0x1.73367cfe600d7p-1",
+      "reason": "directional-validation-required"
+    }
+  },
+  "event_keys": [
+    "cancelled_before_t2",
+    "cancelled_before_t3",
+    "candidate",
+    "deferred_update_reason",
+    "evidence",
+    "kind",
+    "next_model",
+    "outcome",
+    "profile",
+    "proposal",
+    "result",
+    "solver_directory",
+    "state_sha256",
+    "t3",
+    "transition"
+  ],
+  "next_model": null,
+  "proposal": {
+    "action": "dispatch",
+    "admitted": true,
+    "block_predictions_pass": [
+      true,
+      true
+    ],
+    "classification": "certified-affine-proposal",
+    "coarse_norms": [
+      847006570.145447,
+      21674.08833638074
+    ],
+    "coarse_reductions": [
+      37705854.195132375,
+      125902.24912805542
+    ],
+    "domain_margins": {
+      "analytic_reserve_kg": 155.77731671578232,
+      "controls_and_phase_hex": [
+        "0x1.ba20206678d20p-3",
+        "0x1.657184b237bf3p-3",
+        "0x1.595b77e2b0af9p+11",
+        "-0x1.8b244eff40e85p+1",
+        "-0x1.bae151afad4f3p-4",
+        "0x1.8c25f5a3868cep+11",
+        "0x1.8189636fa3f21p+1"
+      ],
+      "elevation_margins_rad": [
+        1.3962634014859305,
+        1.4626712895187544
+      ],
+      "epochs_tdb_s_hex": [
+        "0x1.d3de1f6af5aacp+29",
+        "0x1.d3de75c1d3a37p+29",
+        "0x1.d3e8ab6af5aacp+29",
+        "0x1.db69bb4a32707p+29",
+        "0x1.db6a1e53afd95p+29"
+      ],
+      "feasible": true,
+      "represented_reserve_kg": 155.77731671208323,
+      "time_margins_s": [
+        2762.858384490013,
+        83637.14161550999,
+        15737339.904673934,
+        3169.186235189438
+      ]
+    },
+    "fine_norms": [
+      847004406.8233631,
+      21712.138621056012
+    ],
+    "fine_reductions": [
+      37708017.517216325,
+      125864.19884338015
+    ],
+    "initial_norms": [
+      884712424.3405794,
+      147576.33746443616
+    ],
+    "numerical_refusal": null,
+    "offset_hex": [
+      "0x1.8000000000000p+0",
+      "0x1.8000000000000p+0",
+      "0x1.563c5d830e780p-2",
+      "0x1.8000000000000p+0",
+      "-0x1.7b416ac21c9f9p-3",
+      "0x1.8000000000000p+0",
+      "-0x1.cbd25d0bdd300p-1"
+    ],
+    "radius": 1.5,
+    "reason": null,
+    "response_scope": null,
+    "uncertainty_screen": {
+      "column_envelope_gate_units": [
+        2884.4741147580867,
+        105.11697841095045
+      ],
+      "formal_physical_bound": false,
+      "method": "fixed-measured-box-column-empirical-envelope-v1",
+      "open_block_margins_gate_units": [
+        [
+          37705131.27997495,
+          125759.02754106547
+        ],
+        [
+          37702967.957891,
+          125797.07782574075
+        ]
+      ],
+      "passed": true
+    }
+  },
+  "proposal_certificate": {
+    "cone_checks": [
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      },
+      {
+        "cap_nonnegative": true,
+        "dual_ball_feasible": true,
+        "squared_feasible": true
+      }
+    ],
+    "feasible": true,
+    "full_seven_control_optimality_claim": true,
+    "gap_fraction": [
+      "625747445658377417642048125341785889768936687782797094429",
+      "173544684192075262474808819324107867530847384325811817305671204864"
+    ],
+    "lower_bound_fraction": [
+      "-2601721929990223851011990044540881323386715050704663230047956509",
+      "173544684192075262474808819324107867530847384325811817305671204864"
+    ],
+    "objective_fraction": [
+      "-18123793735216978358595",
+      "1208925819614629174706176"
+    ],
+    "passed": true,
+    "physical_accuracy_claim": false
+  },
+  "proposal_keys": [
+    "action",
+    "admitted",
+    "block_predictions_pass",
+    "certificate",
+    "classification",
+    "coarse_norms",
+    "coarse_reductions",
+    "domain_margins",
+    "fine_norms",
+    "fine_reductions",
+    "initial_norms",
+    "numerical_refusal",
+    "objective_kind",
+    "offset_hex",
+    "original_offset_hex",
+    "physical_validation",
+    "radius",
+    "reason",
+    "response_scope",
+    "selection",
+    "solver_calls",
+    "solver_iterations",
+    "solver_returns",
+    "solver_status",
+    "solver_success",
+    "uncertainty_screen"
+  ],
+  "selection": {
+    "baseline_norm_enclosures": [
+      [
+        [
+          "7421505720522779",
+          "8388608"
+        ],
+        [
+          "1855376430130695",
+          "2097152"
+        ]
+      ],
+      [
+        [
+          "2535342172292851",
+          "17179869184"
+        ],
+        [
+          "5070684344585703",
+          "34359738368"
+        ]
+      ]
+    ],
+    "compromise": {
+      "derived_velocity_gain_floor": [
+        "18123793735216821596483",
+        "144115188075855872"
+      ],
+      "final_regret_upper": [
+        "25633168922367733111925233",
+        "174103287201265219825535473"
+      ],
+      "selection_regret_loss_upper": [
+        "694801390214087731016373128575392689754668631221740220058115604896372979644820268011461167",
+        "810642763575265948592570402333413270582684454002209444726510071400475082067406637129720112191897600"
+      ],
+      "tau_feasible_upper": [
+        "3661881274624145329592391",
+        "24871898171609317117933639"
+      ],
+      "tau_optimum_lower": [
+        "119350663089040113735683723383517373576268352971529939259271568933335359534155819126242121697748433",
+        "810642763575265948592570402333413270582684454002209444726510071400475082067406637129720112191897600"
+      ]
+    },
+    "empirical_box_envelope": [
+      [
+        "12990516548384360169",
+        "4503599627370496"
+      ],
+      [
+        "15148953113659805373",
+        "144115188075855872"
+      ]
+    ],
+    "endpoint_regret_uncertainty_upper": [
+      "2313860923919045974307729227599433250942463835289262683777",
+      "104156934661228544534153853151018190717382165234477750193173299200"
+    ],
+    "endpoints": [
+      {
+        "gain": [
+          "199114666316061264541975",
+          "4503599627370496"
+        ],
+        "lower": [
+          "1980078811681217844083909864022009534606535765158639293602952186239",
+          "2355834157308000855045353151844401589436541280202241605632"
+        ],
+        "upper": [
+          "3785275878274220213962473",
+          "4503599627370496"
+        ]
+      },
+      {
+        "gain": [
+          "174103287201265219825535473",
+          "1180591620717411303424"
+        ],
+        "lower": [
+          "15148953113659805373",
+          "144115188075855872"
+        ],
+        "upper": [
+          "124100225413058248078863",
+          "1180591620717411303424"
+        ]
+      }
+    ],
+    "movement_bounds": [
+      [
+        "603887997243574823433",
+        "4398046511104"
+      ],
+      [
+        "994301117534553273",
+        "137438953472"
+      ]
+    ],
+    "pareto_claim": "certified-epsilon-affine-Pareto",
+    "tie_rule": "ordered-position-velocity-polish-first-certified-return-then-seed-v1"
+  },
+  "selection_keys": [
+    "baseline_norm_enclosures",
+    "compromise",
+    "empirical_box_envelope",
+    "endpoint_regret_uncertainty_upper",
+    "endpoints",
+    "movement_bounds",
+    "pareto_claim",
+    "stages",
+    "tie_rule"
+  ],
+  "source": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/events/event-00000001.json",
+  "source_bytes": 4756326,
+  "source_sha256": "0536357dec6215f09987c7e0eebd0bc685bfc19790710fd305fd56982a7ca7b0",
+  "stages": [
+    {
+      "attempt_count": 1,
+      "certificate": {
+        "cone_checks": [
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          }
+        ],
+        "feasible": true,
+        "full_seven_control_optimality_claim": true,
+        "gap_fraction": [
+          "2313860923919045974307729227599433250942463835289262683777",
+          "632389416277348941972489273996389181707522741613912497629998088192"
+        ],
+        "lower_bound_fraction": [
+          "-104156936975089468453199827458747418316815416176941585482435982977",
+          "632389416277348941972489273996389181707522741613912497629998088192"
+        ],
+        "objective_fraction": [
+          "-199114666316061264541975",
+          "1208925819614629174706176"
+        ],
+        "passed": true,
+        "physical_accuracy_claim": false
+      },
+      "keys": [
+        "attempts",
+        "candidate_proofs",
+        "certificate",
+        "dual_multipliers",
+        "dual_returns",
+        "numerical_refusal",
+        "point",
+        "problem",
+        "refinement",
+        "solver_returns"
+      ],
+      "numerical_refusal": null,
+      "point": [
+        [
+          "3",
+          "2"
+        ],
+        [
+          "6755399441055743",
+          "4503599627370496"
+        ],
+        [
+          "5444612960451617",
+          "9007199254740992"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-5667779970557875",
+          "36028797018963968"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-2012633865869993",
+          "2251799813685248"
+        ],
+        [
+          "199114666316061264541975",
+          "1208925819614629174706176"
+        ]
+      ],
+      "problem_kind": "endpoint-0"
+    },
+    {
+      "attempt_count": 1,
+      "certificate": {
+        "cone_checks": [
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          }
+        ],
+        "feasible": true,
+        "full_seven_control_optimality_claim": true,
+        "gap_fraction": [
+          "1505957122463247",
+          "9903520314283042199192993792"
+        ],
+        "lower_bound_fraction": [
+          "-21252842676119528436035",
+          "1208925819614629174706176"
+        ],
+        "objective_fraction": [
+          "-174103287201265219825535473",
+          "9903520314283042199192993792"
+        ],
+        "passed": true,
+        "physical_accuracy_claim": false
+      },
+      "keys": [
+        "attempts",
+        "candidate_proofs",
+        "certificate",
+        "dual_multipliers",
+        "dual_returns",
+        "numerical_refusal",
+        "point",
+        "problem",
+        "refinement",
+        "solver_returns"
+      ],
+      "numerical_refusal": null,
+      "point": [
+        [
+          "641419465046355",
+          "9007199254740992"
+        ],
+        [
+          "-882744966034317",
+          "4503599627370496"
+        ],
+        [
+          "8019270928196613",
+          "36028797018963968"
+        ],
+        [
+          "2434065560960887",
+          "36028797018963968"
+        ],
+        [
+          "-6368232710191301",
+          "4611686018427387904"
+        ],
+        [
+          "-2810555264642633",
+          "18014398509481984"
+        ],
+        [
+          "-3932412268987969",
+          "144115188075855872"
+        ],
+        [
+          "174103287201265219825535473",
+          "9903520314283042199192993792"
+        ]
+      ],
+      "problem_kind": "endpoint-1"
+    },
+    {
+      "attempt_count": 1,
+      "certificate": {
+        "cone_checks": [
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          }
+        ],
+        "feasible": true,
+        "full_seven_control_optimality_claim": true,
+        "gap_fraction": [
+          "694807369558763324184452043941083463439657483579354439579255711350763381250604295593105967",
+          "810642763575265948592570402333413270582684454002209444726510071400475082067406637129720112191897600"
+        ],
+        "lower_bound_fraction": [
+          "119350663089040113735683723383517373576268352971529939259271568933335359534155819126242121697748433",
+          "810642763575265948592570402333413270582684454002209444726510071400475082067406637129720112191897600"
+        ],
+        "objective_fraction": [
+          "3661881274624145329592391",
+          "24871898171609317117933639"
+        ],
+        "passed": true,
+        "physical_accuracy_claim": false
+      },
+      "keys": [
+        "attempts",
+        "candidate_proofs",
+        "certificate",
+        "dual_multipliers",
+        "dual_returns",
+        "numerical_refusal",
+        "point",
+        "problem",
+        "refinement",
+        "solver_returns"
+      ],
+      "numerical_refusal": null,
+      "point": [
+        [
+          "3",
+          "2"
+        ],
+        [
+          "422212465065983",
+          "281474976710656"
+        ],
+        [
+          "3010337948855263",
+          "9007199254740992"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-833991741328453",
+          "4503599627370496"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-1011158682954351",
+          "1125899906842624"
+        ],
+        [
+          "3661881274624145329592391",
+          "24871898171609317117933639"
+        ]
+      ],
+      "problem_kind": "regret"
+    },
+    {
+      "attempt_count": 1,
+      "certificate": {
+        "cone_checks": [
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          }
+        ],
+        "feasible": true,
+        "full_seven_control_optimality_claim": true,
+        "gap_fraction": [
+          "3715895498774691715777513788297788194754135994940619528865",
+          "632389416277348941972489273996389181707522741613912497629998088192"
+        ],
+        "lower_bound_fraction": [
+          "-88821947616617827015324279949484003051828904419845084380266011297",
+          "632389416277348941972489273996389181707522741613912497629998088192"
+        ],
+        "objective_fraction": [
+          "-169799080386335495125271",
+          "1208925819614629174706176"
+        ],
+        "passed": true,
+        "physical_accuracy_claim": false
+      },
+      "keys": [
+        "attempts",
+        "candidate_proofs",
+        "certificate",
+        "dual_multipliers",
+        "dual_returns",
+        "numerical_refusal",
+        "point",
+        "problem",
+        "refinement",
+        "solver_returns"
+      ],
+      "numerical_refusal": null,
+      "point": [
+        [
+          "3",
+          "2"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "47036530450895",
+          "140737488355328"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-6671933934520825",
+          "36028797018963968"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-31598708833747",
+          "35184372088832"
+        ],
+        [
+          "169799080386335495125271",
+          "1208925819614629174706176"
+        ]
+      ],
+      "problem_kind": "position-polish"
+    },
+    {
+      "attempt_count": 1,
+      "certificate": {
+        "cone_checks": [
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          },
+          {
+            "cap_nonnegative": true,
+            "dual_ball_feasible": true,
+            "squared_feasible": true
+          }
+        ],
+        "feasible": true,
+        "full_seven_control_optimality_claim": true,
+        "gap_fraction": [
+          "625747445658377417642048125341785889768936687782797094429",
+          "173544684192075262474808819324107867530847384325811817305671204864"
+        ],
+        "lower_bound_fraction": [
+          "-2601721929990223851011990044540881323386715050704663230047956509",
+          "173544684192075262474808819324107867530847384325811817305671204864"
+        ],
+        "objective_fraction": [
+          "-18123793735216978358595",
+          "1208925819614629174706176"
+        ],
+        "passed": true,
+        "physical_accuracy_claim": false
+      },
+      "keys": [
+        "attempts",
+        "candidate_proofs",
+        "certificate",
+        "dual_multipliers",
+        "dual_returns",
+        "numerical_refusal",
+        "point",
+        "problem",
+        "refinement",
+        "solver_returns"
+      ],
+      "numerical_refusal": null,
+      "point": [
+        [
+          "3",
+          "2"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "47036530450895",
+          "140737488355328"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-6671933934520825",
+          "36028797018963968"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "-31598708833747",
+          "35184372088832"
+        ],
+        [
+          "18123793735216978358595",
+          "1208925819614629174706176"
+        ]
+      ],
+      "problem_kind": "velocity-polish"
+    }
+  ]
+}

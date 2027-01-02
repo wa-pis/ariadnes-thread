@@ -1,0 +1,633 @@
+{
+  "accepted_state_advanced": false,
+  "actual_gains_SI": [
+    294001321.3143635,
+    -1.2389220761014323
+  ],
+  "actual_norms_SI": [
+    8553122922.09143,
+    15.99655582254505
+  ],
+  "actual_residual_signed_SI": [
+    1863009278.8630524,
+    3898388807.9841003,
+    7381576582.889343,
+    4.258717493976292,
+    13.867804541939334,
+    6.74070624466509
+  ],
+  "affine_certificates": [
+    {
+      "exact_objective_minus_lower_equals_gap": true,
+      "gap_decimal": 3.6589178508709403e-09,
+      "gap_nonnegative": true,
+      "independent_scope": "Exact identity of the saved rational objective/lower/gap was checked; selected cone-check booleans are reported, not an independent reconstruction of full proof witnesses.",
+      "kind": "endpoint-0",
+      "lower_bound_decimal": -0.16470379531052912,
+      "objective_decimal": -0.16470379165161125,
+      "saved_cone_checks_all_true": true,
+      "saved_cone_checks_count": 6,
+      "saved_feasible": true,
+      "saved_full_seven_control_optimality_claim": true,
+      "saved_passed": true,
+      "saved_physical_accuracy_claim": false
+    },
+    {
+      "exact_objective_minus_lower_equals_gap": true,
+      "gap_decimal": 1.5206280945284956e-13,
+      "gap_nonnegative": true,
+      "independent_scope": "Exact identity of the saved rational objective/lower/gap was checked; selected cone-check booleans are reported, not an independent reconstruction of full proof witnesses.",
+      "kind": "endpoint-1",
+      "lower_bound_decimal": -0.01757993942332568,
+      "objective_decimal": -0.017579939423173617,
+      "saved_cone_checks_all_true": true,
+      "saved_cone_checks_count": 6,
+      "saved_feasible": true,
+      "saved_full_seven_control_optimality_claim": true,
+      "saved_passed": true,
+      "saved_physical_accuracy_claim": false
+    },
+    {
+      "exact_objective_minus_lower_equals_gap": true,
+      "gap_decimal": 8.571067315698704e-10,
+      "gap_nonnegative": true,
+      "independent_scope": "Exact identity of the saved rational objective/lower/gap was checked; selected cone-check booleans are reported, not an independent reconstruction of full proof witnesses.",
+      "kind": "regret",
+      "lower_bound_decimal": 0.14722966570706794,
+      "objective_decimal": 0.14722966656417466,
+      "saved_cone_checks_all_true": true,
+      "saved_cone_checks_count": 8,
+      "saved_feasible": true,
+      "saved_full_seven_control_optimality_claim": true,
+      "saved_passed": true,
+      "saved_physical_accuracy_claim": false
+    },
+    {
+      "exact_objective_minus_lower_equals_gap": true,
+      "gap_decimal": 5.875960923964926e-09,
+      "gap_nonnegative": true,
+      "independent_scope": "Exact identity of the saved rational objective/lower/gap was checked; selected cone-check booleans are reported, not an independent reconstruction of full proof witnesses.",
+      "kind": "position-polish",
+      "lower_bound_decimal": -0.1404545132008707,
+      "objective_decimal": -0.14045450732490977,
+      "saved_cone_checks_all_true": true,
+      "saved_cone_checks_count": 10,
+      "saved_feasible": true,
+      "saved_full_seven_control_optimality_claim": true,
+      "saved_passed": true,
+      "saved_physical_accuracy_claim": false
+    },
+    {
+      "exact_objective_minus_lower_equals_gap": true,
+      "gap_decimal": 3.6056848907328936e-09,
+      "gap_nonnegative": true,
+      "independent_scope": "Exact identity of the saved rational objective/lower/gap was checked; selected cone-check booleans are reported, not an independent reconstruction of full proof witnesses.",
+      "kind": "velocity-polish",
+      "lower_bound_decimal": -0.014991654409366397,
+      "objective_decimal": -0.014991650803681505,
+      "saved_cone_checks_all_true": true,
+      "saved_cone_checks_count": 10,
+      "saved_feasible": true,
+      "saved_full_seven_control_optimality_claim": true,
+      "saved_passed": true,
+      "saved_physical_accuracy_claim": false
+    }
+  ],
+  "baseline_reconstruction_is_not_independent_baseline_payload": true,
+  "baseline_reconstruction_norm_max_abs_difference_gateunits": 8.731149137020111e-11,
+  "baseline_signed_SI_reconstructed_from_actual_saved_fine_defect_and_Jd": [
+    1367743114.7740312,
+    4117945357.3111877,
+    7709955394.452423,
+    6.3371380952740015,
+    12.755041056236623,
+    3.8648883825172518
+  ],
+  "candidate_observation_selected": {
+    "attempted_arcs": 4399,
+    "cutoff_reserve_kg": 155.77731671209085,
+    "eligible": true,
+    "forward_source": null,
+    "mass_pass": true,
+    "reused_native_arcs": 0,
+    "role": "T2",
+    "seam_pass": false,
+    "status": "complete"
+  },
+  "certification_scope": "All five saved stages passed with physical_accuracy_claim=false. Exact objective\u2212lower=gap identities are reproduced; affine-box optimality/epsilon-Pareto is not nonlinear physical accuracy, accepted T2/T3 progress or orbit closure.",
+  "created_utc": "2027-01-02T03:30:14.544131+00:00",
+  "direction_diagnostics": {
+    "actual_movement_norms_SI": [
+      633503192.9891527,
+      3.7186560942443374
+    ],
+    "actual_movement_signed_SI": [
+      495266164.0890214,
+      -219556549.3270874,
+      -328378811.56307936,
+      -2.07842060129771,
+      1.1127634857027122,
+      2.8758178621478385
+    ],
+    "attribution": "The observed signed prediction defect on this large mixed direction is far beyond both empirical screens and cannot be accounted for by choosing coarse instead of fine. Good axial central-derivative agreement and finite condition do not validate finite mixed displacement. Strong velocity cancellation makes the selected affine target sensitive to unmodeled terms. This supports the saved conditional nonlinearity classification but does not identify a unique cause or rule out numerical effects. Even/second-order curvature can cancel in central differences; mixed cross terms are not measured by an axis-only stencil.",
+    "cosine_predicted_vs_actual_movement_per_block": [
+      0.9752673117864022,
+      -0.22022414773067178
+    ],
+    "fine_coarse_relative_spectral_spread": 3.083545781565182e-05,
+    "fine_condition": 332.61178197943036,
+    "saved_physical_rank": null
+  },
+  "envelope_and_disagreement": {
+    "actual_minus_fine_predicted_scalar_norms_SI": [
+      83078853.85779977,
+      13.825341960439447
+    ],
+    "fine_coarse_directional_signed_spread_SI": [
+      -17556.485385897762,
+      -16316.95049359453,
+      -12264.620015997236,
+      -7.348946536504432e-05,
+      -0.0037812226542316475,
+      -0.0018235873127200998
+    ],
+    "fine_coarse_directional_spread_norms_SI": [
+      26923.854788132707,
+      0.004198632652365288
+    ],
+    "fine_vector_defect_div_box_envelope": [
+      4903.6450748346315,
+      1722.7203086498837
+    ],
+    "fine_vector_defect_div_directional_uncertainty": [
+      5252.120595780127,
+      4310.772036810488
+    ],
+    "formal_physical_bound_saved": false,
+    "rational_box_envelope_matches_screen_max_abs_difference_gateunits": 0.0,
+    "saved_box_envelope_SI": [
+      28844.741147580866,
+      0.010511697841095046
+    ],
+    "saved_directional_uncertainty_SI": [
+      26930.907294257446,
+      0.004200805608510927
+    ],
+    "scalar_norm_miss_div_box_envelope": [
+      2880.2079877484834,
+      1315.2339583420908
+    ],
+    "spread_plus_twice_saved_noise_max_abs_difference_gateunits": 2.578508428996429e-08,
+    "uncertainty_is_rigorous_bound_saved": false
+  },
+  "event": {
+    "candidate": "case-00000028",
+    "deferred_update_reason": null,
+    "kind": "attempt",
+    "outcome": "directional-validation-required",
+    "profile": null,
+    "result": {
+      "action": "contract",
+      "actual_block_closed": [
+        false,
+        false
+      ],
+      "actual_norms": [
+        855312292.209143,
+        159965.55822545048
+      ],
+      "block_pass": [
+        true,
+        false
+      ],
+      "confirmed": false,
+      "current_observed_model": true,
+      "cutoff_reserve_kg": 155.77731671209085,
+      "empirical_directional_uncertainty": [
+        2693.0907294257445,
+        42.00805608510927
+      ],
+      "fraction_of_prediction": [
+        0.7796785423156534,
+        -0.0984332389580529
+      ],
+      "initial_block_closed": [
+        false,
+        false
+      ],
+      "initial_norms": [
+        884712424.3405794,
+        147576.33746443616
+      ],
+      "local_capture_eligible": true,
+      "mass_gate_pass": true,
+      "predicted_movement_norms": [
+        59782875.73568787,
+        169227.59560616084
+      ],
+      "prediction_error_norms": [
+        14144437.286321476,
+        181087.15349245572
+      ],
+      "refusal": "physical-step-not-admitted",
+      "relative_prediction_errors": [
+        0.2365968032193179,
+        1.0700805199282943
+      ],
+      "scaled_actual_reductions": [
+        29400132.131436348,
+        -12389.220761014323
+      ],
+      "seam_closed": false,
+      "signed_prediction_error_hex": [
+        "0x1.63729ee24a4e0p+23",
+        "0x1.caf1807ef6280p+22",
+        "0x1.56571a19c4900p+21",
+        "0x1.8df77d7b22ac4p+15",
+        "0x1.3503e49fd081ep+17",
+        "0x1.18bf2a9561f8ep+16"
+      ],
+      "uncertainty_is_rigorous_bound": false
+    },
+    "t3": null,
+    "transition": {
+      "action": "stop",
+      "changed": true,
+      "classification": "observed-model-nonlinearity-evidence",
+      "nonlinearity_attribution_is_conditional": true,
+      "radius": 0.7250250874058349,
+      "radius_hex": "0x1.73367cfe600d7p-1",
+      "reason": "directional-validation-required"
+    }
+  },
+  "initial_norms_SI": [
+    8847124243.405794,
+    14.757633746443616
+  ],
+  "next_directional_measurement_subject": {
+    "anchor": "Still-accepted baseline-T2 at refresh-plan center/context, not refused case-00000028. No new accepted T3 exists.",
+    "central_directional_formula": "D_h = (R(c+h*D*u)-R(c-h*D*u))/(2*h); compare with Jfine*u and Jcoarse*u, retaining signed six-vectors.",
+    "concrete_widths_in_existing_chart": [
+      0.25,
+      0.125
+    ],
+    "contracted_radius_saved": 0.7250250874058349,
+    "direction_definition": "u = refused normalized offset / its infinity norm; all seven controls move in the same proportions as the refused step.",
+    "even_part_formula": "E_h = (R(c+h*D*u)+R(c-h*D*u))/2-R(c). Compare both widths and positive/negative one-sided defects; E_h detects curvature that cancels from central derivatives.",
+    "interpretation_limit": "A single rejected mixed point cannot distinguish diagonal curvature, cross-control terms, signed-direction asymmetry, or external numerical error. Directional samples can resolve finite-width behavior only on this anchored ray, not prove global accuracy. No future success is predicted.",
+    "measurements_to_distinguish": "At the same accepted center and T2 context, signed full residual at plus/minus h along u, retaining the actual represented offsets. The accepted baseline residual is required to evaluate the even part.",
+    "minimum_subject_size": "Four signed T2 directional observations (two signs at two existing widths), plus the existing accepted baseline; no new all7 coordinate refresh is inferred. This is a proposed measurement subject, not a created mandatory gate or dispatched batch.",
+    "nominal_target_offsets": [
+      {
+        "affine_fine_movement_norms_SI": [
+          99638126.22614643,
+          2.8204599267693466
+        ],
+        "h": 0.25,
+        "minus_native_control_change": [
+          -0.004363323129985824,
+          -0.004363323129985824,
+          -0.5570244171207032,
+          -0.004363323129985824,
+          0.0005386765784956011,
+          -2.5,
+          0.0026124359376349213
+        ],
+        "minus_normalized_offset": [
+          -0.25,
+          -0.25,
+          -0.05570244171207032,
+          -0.25,
+          0.030863894470345547,
+          -0.25,
+          0.14968155347478293
+        ],
+        "plus_native_control_change": [
+          0.004363323129985824,
+          0.004363323129985824,
+          0.5570244171207032,
+          0.004363323129985824,
+          -0.0005386765784956011,
+          2.5,
+          -0.0026124359376349213
+        ],
+        "plus_normalized_offset": [
+          0.25,
+          0.25,
+          0.05570244171207032,
+          0.25,
+          -0.030863894470345547,
+          0.25,
+          -0.14968155347478293
+        ]
+      },
+      {
+        "affine_fine_movement_norms_SI": [
+          49819063.113073215,
+          1.4102299633846733
+        ],
+        "h": 0.125,
+        "minus_native_control_change": [
+          -0.002181661564992912,
+          -0.002181661564992912,
+          -0.2785122085603516,
+          -0.002181661564992912,
+          0.00026933828924780056,
+          -1.25,
+          0.0013062179688174606
+        ],
+        "minus_normalized_offset": [
+          -0.125,
+          -0.125,
+          -0.02785122085603516,
+          -0.125,
+          0.015431947235172773,
+          -0.125,
+          0.07484077673739147
+        ],
+        "plus_native_control_change": [
+          0.002181661564992912,
+          0.002181661564992912,
+          0.2785122085603516,
+          0.002181661564992912,
+          -0.00026933828924780056,
+          1.25,
+          -0.0013062179688174606
+        ],
+        "plus_normalized_offset": [
+          0.125,
+          0.125,
+          0.02785122085603516,
+          0.125,
+          -0.015431947235172773,
+          0.125,
+          -0.07484077673739147
+        ]
+      }
+    ],
+    "rejected_step_is_h_times_u": 1.5,
+    "status": "Unexecuted measurement subject derived from the recorded directional-validation-required outcome; no plan or canonical state changed.",
+    "unit_infinity_direction": [
+      1.0,
+      1.0,
+      0.22280976684828127,
+      1.0,
+      -0.12345557788138219,
+      1.0,
+      -0.5987262138991317
+    ],
+    "unit_infinity_direction_hex": [
+      "0x1.0000000000000p+0",
+      "0x1.0000000000000p+0",
+      "0x1.c8507caebdf55p-3",
+      "0x1.0000000000000p+0",
+      "-0x1.f9ac8e58262a1p-4",
+      "0x1.0000000000000p+0",
+      "-0x1.328c3e07e8cabp-1"
+    ],
+    "width_basis": "Previously retained nominal coarse/fine widths .25/.125, each below the saved contracted radius .7250250874058349; this arithmetic inclusion does not replace existing domain/dispatch admission."
+  },
+  "prediction": {
+    "coarse": {
+      "actual_gains_div_predicted_gains": [
+        0.7797232753112313,
+        -0.09840349038096391
+      ],
+      "column_contribution_cancellation_factor": [
+        1.4893214350853297,
+        25.33369425187178
+      ],
+      "column_movement_norms_SI": [
+        [
+          318181144.51080835,
+          37.566294953392685
+        ],
+        [
+          433222772.2642422,
+          10.590637721863002
+        ],
+        [
+          138254132.9664156,
+          15.943193317980576
+        ],
+        [
+          246402.85455151516,
+          159.3286985779916
+        ],
+        [
+          29181.086185663335,
+          17.99780647216779
+        ],
+        [
+          23026.05885799799,
+          20.943488357533287
+        ],
+        [
+          396219.85520172236,
+          166.25008084508156
+        ]
+      ],
+      "predicted_gains_SI": [
+        377058541.95132375,
+        12.590224912805542
+      ],
+      "predicted_movement_norms_SI": [
+        597824525.0631547,
+        16.91897738974022
+      ],
+      "predicted_movement_signed_SI": [
+        378810606.15467596,
+        -294733513.61645275,
+        -356411059.5688827,
+        -7.172321619839693,
+        -14.705033904358155,
+        -4.309475184729355
+      ],
+      "predicted_norms_SI": [
+        8470065701.45447,
+        2.167408833638074
+      ],
+      "predicted_residual_signed_SI": [
+        1746553720.9287071,
+        3823211843.694735,
+        7353544334.883539,
+        -0.8351835245656912,
+        -1.949992848121532,
+        -0.44458680221210306
+      ],
+      "prediction_defect_norms_SI": [
+        141418810.14144856,
+        18.10466729960043
+      ],
+      "reconstructed_prediction_norm_max_abs_difference_gateunits": 1.8189894035458565e-10,
+      "relative_vector_defect_vs_predicted_movement": [
+        0.23655571863082892,
+        1.0700804713279668
+      ],
+      "signed_prediction_defect_SI": [
+        116455557.9343453,
+        75176964.28936541,
+        28032248.005803823,
+        5.093901018541983,
+        15.817797390060866,
+        7.185293046877193
+      ]
+    },
+    "fine": {
+      "actual_gains_div_predicted_gains": [
+        0.7796785423156534,
+        -0.0984332389580529
+      ],
+      "column_contribution_cancellation_factor": [
+        1.4893239128391236,
+        25.328319265889714
+      ],
+      "column_movement_norms_SI": [
+        [
+          318188894.65686345,
+          37.567926265315705
+        ],
+        [
+          433222840.75598323,
+          10.589941347803865
+        ],
+        [
+          138254092.28159142,
+          15.943189664461928
+        ],
+        [
+          246404.5494209546,
+          159.32996611976594
+        ],
+        [
+          29181.294802206423,
+          17.997962837745572
+        ],
+        [
+          23026.03398758027,
+          20.943483144634076
+        ],
+        [
+          396224.5418488057,
+          166.2525876314449
+        ]
+      ],
+      "predicted_gains_SI": [
+        377080175.17216325,
+        12.586419884338016
+      ],
+      "predicted_movement_norms_SI": [
+        597828757.3568786,
+        16.922759560616093
+      ],
+      "predicted_movement_signed_SI": [
+        378793049.66929007,
+        -294749830.5669463,
+        -356423324.18889874,
+        -7.172395109305096,
+        -14.708815127012382,
+        -4.311298772042078
+      ],
+      "predicted_norms_SI": [
+        8470044068.233631,
+        2.1712138621056014
+      ],
+      "predicted_residual_signed_SI": [
+        1746536164.4433212,
+        3823195526.7442417,
+        7353532070.263524,
+        -0.8352570140310942,
+        -1.9537740707757594,
+        -0.4464103895248263
+      ],
+      "prediction_defect_norms_SI": [
+        141444372.8632145,
+        18.10871534924557
+      ],
+      "reconstructed_prediction_norm_max_abs_difference_gateunits": 1.8189894035458565e-11,
+      "relative_vector_defect_vs_predicted_movement": [
+        0.23659680321931748,
+        1.0700805199282937
+      ],
+      "signed_prediction_defect_SI": [
+        116473114.4197312,
+        75193281.23985887,
+        28044512.625819445,
+        5.093974508007386,
+        15.821578612715093,
+        7.187116634189917
+      ]
+    }
+  },
+  "raw_events_or_observations_reread": false,
+  "schema": "e47-physical-refusal-saved-arithmetic-analysis-v1",
+  "scope": "Finite arithmetic on saved result/extractions and previously independently reconstructed response. No new optimizer, physics, API/test, source import, state update or certification.",
+  "source_pins_indirect": [
+    {
+      "bytes": 4756326,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/events/event-00000001.json",
+      "sha256": "0536357dec6215f09987c7e0eebd0bc685bfc19790710fd305fd56982a7ca7b0"
+    },
+    {
+      "bytes": 1706904,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/observations/case-00000028/observation.json",
+      "sha256": "ea6e8e0314f0c7e4f171c3c17352335bfff3274477465f910cc932a292819a99"
+    }
+  ],
+  "step": {
+    "angular_native_units": "radians; one normalized unit = one degree",
+    "axes_at_original_box_cap": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "contracted_over_original_radius": 0.4833500582705566,
+    "contracted_radius": 0.7250250874058349,
+    "desired_offset_hex": [
+      "0x1.8000000000000p+0",
+      "0x1.8000000000000p+0",
+      "0x1.563c5d830e780p-2",
+      "0x1.8000000000000p+0",
+      "-0x1.7b416ac21c9f9p-3",
+      "0x1.8000000000000p+0",
+      "-0x1.cbd25d0bdd300p-1"
+    ],
+    "desired_offset_normalized": [
+      1.5,
+      1.5,
+      0.3342146502724219,
+      1.5,
+      -0.1851833668220733,
+      1.5,
+      -0.8980893208486975
+    ],
+    "duration_native_units": "seconds; one normalized unit = 10 seconds",
+    "euclidean_norm": 3.1547673036258557,
+    "final_affine_stage_point_matches_offset_binary64": true,
+    "infinity_norm": 1.5,
+    "max_abs_represented_minus_desired_offset": 1.5654144647214707e-14,
+    "native_control_changes": [
+      0.026179938779914945,
+      0.026179938779914945,
+      3.342146502724219,
+      0.026179938779914945,
+      -0.003232059470973607,
+      15.0,
+      -0.015674615625809525
+    ],
+    "nonzero_controls": 7,
+    "original_box_radius": 1.5,
+    "represented_offset_from_raw_controls": [
+      1.5000000000000004,
+      1.5000000000000004,
+      0.33421465027240627,
+      1.5000000000000084,
+      -0.18518336682207304,
+      1.5,
+      -0.8980893208487034
+    ],
+    "step_infinity_norm_over_previous_coarse_width": 6.0,
+    "step_infinity_norm_over_previous_fine_width": 12.0
+  }
+}

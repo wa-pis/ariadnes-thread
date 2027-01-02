@@ -1,0 +1,172 @@
+{
+  "baseline_reconstruction_caveat": true,
+  "created_utc": "2027-01-02T03:54:02.878352+00:00",
+  "endpoint_screened_gain_floors_SI": [
+    442123374.16929257,
+    14.74712204847496
+  ],
+  "endpoint_screened_norm_lower_upper_SI": [
+    [
+      8405000859.414668,
+      8405000869.236502
+    ],
+    [
+      0.010511697841095046,
+      0.010511697968654575
+    ]
+  ],
+  "matrix_units": "position rows per 10 m gate; velocity rows per 1e-4 m/s gate; per normalized control",
+  "normalized_box_radius": 1.5,
+  "optimizer_calls": 0,
+  "physical_accuracy": false,
+  "physical_integrations": 0,
+  "position_unit": "m",
+  "regret_tau_feasible_upper": 0.14722966656417466,
+  "schema": "ariadna-e47-saved-affine-pareto-anchor-extraction-v1",
+  "scope": "Arithmetic extraction of the two saved endpoint anchors and selected compromise; not a new optimizer/frontier sweep, cone proof or physical forecast validation.",
+  "selected_fine_saved_reconstruction_absolute_differences_SI": [
+    7623039661.410268,
+    21709.967407193908
+  ],
+  "source_inputs": [
+    {
+      "bytes": 12347,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-actual-refresh-extraction-01.json",
+      "sha256": "df7a6d17d4002f2e301fa3d752195ef58094612cc6368612954934cf88a0c42b"
+    },
+    {
+      "bytes": 24284,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-actual-attempt-extraction-01.json",
+      "sha256": "e1cc972c13d7090228649b1e33ef14b5fd782f01cab6a86b4ff1836c1a5848fe"
+    },
+    {
+      "bytes": 20875,
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-physical-refusal-independent-analysis-01/analysis.json",
+      "sha256": "13cb3ed17472d0cc59d82e6edc44cebe2ac3d97ddea65746aa44f2cd47d1db86"
+    }
+  ],
+  "stages": [
+    {
+      "affine_norms_SI": {
+        "coarse": [
+          8404972024.495354,
+          14.743315646539854
+        ],
+        "fine": [
+          8404950585.478157,
+          14.747116616212029
+        ]
+      },
+      "normalized_offset": [
+        1.5,
+        1.4999999999999998,
+        0.6044734668865922,
+        1.5,
+        -0.15731249554556612,
+        1.5,
+        -0.8937889832116821
+      ],
+      "physical_accuracy_claim": false,
+      "saved_certificate_passed": true,
+      "stage": "endpoint-0"
+    },
+    {
+      "affine_norms_SI": {
+        "coarse": [
+          8786957272.537762,
+          1.1873317650300836e-10
+        ],
+        "fine": [
+          8786957341.953905,
+          1.2757191277574673e-10
+        ]
+      },
+      "normalized_offset": [
+        0.07121186585372141,
+        -0.1960087572326501,
+        0.22257948062977576,
+        0.06755889073064811,
+        -0.001380890347856532,
+        -0.15601715833938506,
+        -0.02728659152093061
+      ],
+      "physical_accuracy_claim": false,
+      "saved_certificate_passed": true,
+      "stage": "endpoint-1"
+    },
+    {
+      "affine_norms_SI": {
+        "coarse": [
+          8470065701.454471,
+          2.1674088336096267
+        ],
+        "fine": [
+          8470044068.23363,
+          2.1712138621057058
+        ]
+      },
+      "normalized_offset": [
+        1.5,
+        1.4999999999999964,
+        0.334214650272198,
+        1.5,
+        -0.18518336671401525,
+        1.5,
+        -0.8980893210924554
+      ],
+      "physical_accuracy_claim": false,
+      "saved_certificate_passed": true,
+      "stage": "regret"
+    },
+    {
+      "affine_norms_SI": {
+        "coarse": [
+          8470065701.454471,
+          2.1674088336380657
+        ],
+        "fine": [
+          8470044068.233631,
+          2.171213862105594
+        ]
+      },
+      "normalized_offset": [
+        1.5,
+        1.5,
+        0.3342146502724219,
+        1.5,
+        -0.1851833668220733,
+        1.5,
+        -0.8980893208486975
+      ],
+      "physical_accuracy_claim": false,
+      "saved_certificate_passed": true,
+      "stage": "position-polish"
+    },
+    {
+      "affine_norms_SI": {
+        "coarse": [
+          8470065701.454471,
+          2.1674088336380657
+        ],
+        "fine": [
+          8470044068.233631,
+          2.171213862105594
+        ]
+      },
+      "normalized_offset": [
+        1.5,
+        1.5,
+        0.3342146502724219,
+        1.5,
+        -0.1851833668220733,
+        1.5,
+        -0.8980893208486975
+      ],
+      "physical_accuracy_claim": false,
+      "saved_certificate_passed": true,
+      "stage": "velocity-polish"
+    }
+  ],
+  "target_closure": false,
+  "velocity_unit": "m/s"
+}

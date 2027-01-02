@@ -1,0 +1,167 @@
+{
+  "cancelled": false,
+  "cleanup": {
+    "bootout_returncode": null,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.full09.all7.finaly.20270101.work"
+  },
+  "controller": {
+    "argv": [
+      "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "-IB",
+      "/Users/agrudin/dev/my/ariadna/scripts/e47_science_owner.py",
+      "supervise",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/intent.json",
+      "a17af2832e5cb6fee4f28ad42780aeac4cbbea8bf8be3cd0b7aad3f37b3c7d21"
+    ],
+    "birth": [
+      1798845867,
+      350028
+    ],
+    "coalitions": [
+      125371,
+      125372
+    ],
+    "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+    "pid": 61986,
+    "ppid": 61985
+  },
+  "final_same_identities": {
+    "observer": false,
+    "power": false,
+    "worker": false
+  },
+  "intent_sha256": "a17af2832e5cb6fee4f28ad42780aeac4cbbea8bf8be3cd0b7aad3f37b3c7d21",
+  "known": {
+    "observer": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/supervisor/plan.json"
+      ],
+      "birth": [
+        1798846064,
+        971205
+      ],
+      "coalitions": [
+        125391,
+        125392
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 62031,
+      "ppid": 1
+    },
+    "power": {
+      "argv": [
+        "/usr/bin/caffeinate",
+        "-i",
+        "-w",
+        "61985"
+      ],
+      "birth": [
+        1798846064,
+        861022
+      ],
+      "coalitions": [
+        125383,
+        125384
+      ],
+      "executable": "/usr/bin/caffeinate",
+      "pid": 62020,
+      "ppid": 1
+    },
+    "worker": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.native_entry",
+        "run",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification.json",
+        "d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760",
+        "--confirmation",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/supervisor/confirmation.json",
+        "--confirmation-sha256",
+        "3b34a2ae09d5f50976dd267b1847d37aed4bcee13b54c5d69988441eedf0080f",
+        "--launch-plan",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/supervisor/plan.json",
+        "--launch-plan-sha256",
+        "e99e5724d484e4cdf7602bd7e4507185536a0b4e6be9513e3c984870cf682829"
+      ],
+      "birth": [
+        1798846065,
+        118345
+      ],
+      "coalitions": [
+        125391,
+        125392
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 62033,
+      "ppid": 62031
+    }
+  },
+  "mode": "science",
+  "native_owner": {
+    "argv": [
+      "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+      "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/intent.json",
+      "a17af2832e5cb6fee4f28ad42780aeac4cbbea8bf8be3cd0b7aad3f37b3c7d21"
+    ],
+    "birth": [
+      1798845867,
+      123566
+    ],
+    "coalitions": [
+      125371,
+      125372
+    ],
+    "executable": "/Users/agrudin/ariadna/e47-implementation-20261229/qualification-owner-installation-01/ProductionOwner.app/Contents/MacOS/ProductionOwner",
+    "pid": 61985,
+    "ppid": 1
+  },
+  "power_assertion_released": true,
+  "power_cleanup": {
+    "bootout_returncode": 0,
+    "print_after": 113,
+    "target": "gui/501/org.ariadna.e47.full09.all7.finaly.20270101.power"
+  },
+  "receipt": {
+    "max_rss_bytes": 4127162368,
+    "monotonic_ns": 276375893892000,
+    "observer_identity": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-I",
+        "/Users/agrudin/dev/my/ariadna/src/space_nav/research_e47/one_shot.py",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/supervisor/plan.json"
+      ],
+      "birth": [
+        1798846064,
+        971205
+      ],
+      "coalitions": [
+        125391,
+        125392
+      ],
+      "executable": "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+      "pid": 62031,
+      "ppid": 1
+    },
+    "raw_wait_status": 0,
+    "returncode": 0,
+    "system_cpu_s": 882.26841,
+    "time_ns": 1798860411285587000,
+    "user_cpu_s": 11093.359074,
+    "worker_pid": 62033,
+    "worker_stderr_sha256": "1397844b0149dcafb73bfb3273ae8071dfffc7c14990efbae4732665ba63c1a6",
+    "worker_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "scientific_authority": "maintained-native-admission-required",
+  "success": true,
+  "success_scope": "owned-process-completion-only",
+  "worker_started": true
+}

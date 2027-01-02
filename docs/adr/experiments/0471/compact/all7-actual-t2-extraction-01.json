@@ -1,0 +1,50 @@
+{
+  "native_audit_keys": [
+    "accepted_endpoints",
+    "artifact_valid",
+    "attempted_arcs",
+    "attempted_arcs_status",
+    "capture_complete",
+    "complete",
+    "direct_internal_observation",
+    "first_error",
+    "original_epoch_checks",
+    "physical_validation",
+    "target_closure",
+    "terminal_capsules"
+  ],
+  "native_audit_selected": {
+    "artifact_valid": true,
+    "first_error": null,
+    "native_complete": null,
+    "physical_validation": false
+  },
+  "observation": {
+    "attempted_arcs": 4399,
+    "cutoff_reserve_kg": 155.77731671209085,
+    "eligible": true,
+    "forward_source": null,
+    "mass_pass": true,
+    "residual": {
+      "mass_kg": 1.6575540939811617e-10,
+      "position_m": 8553122922.09143,
+      "signed_rL_minus_rR_vL_minus_vR_mass_kg_hex": [
+        "0x1.bc2d0ffb73c40p+30",
+        "0x1.d0b9628ff7dc0p+31",
+        "0x1.b7f9eb86e3ac0p+32",
+        "0x1.108ed3d1e2000p+2",
+        "0x1.bbc50e07de640p+3",
+        "0x1.af67bb2a31e40p+2",
+        "-0x1.6c80000000000p-33"
+      ],
+      "speed_m_s": 15.99655582254505
+    },
+    "reused_native_arcs": 0,
+    "role": "T2",
+    "seam_pass": false,
+    "status": "complete"
+  },
+  "source": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/observations/case-00000028/observation.json",
+  "source_bytes": 1706904,
+  "source_sha256": "ea6e8e0314f0c7e4f171c3c17352335bfff3274477465f910cc932a292819a99"
+}

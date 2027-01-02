@@ -1,0 +1,187 @@
+{
+  "accepted_state_sha256": "89634c60d6902b4139026429861b760e5e48cfd9aa78beb1c8e177c9d06c7809",
+  "actions": {
+    "existing_artifact_or_claim_writes": 0,
+    "project_auditor_reruns": 0,
+    "project_imports": 0,
+    "signals": 0,
+    "tests_native_solver_science": 0
+  },
+  "actual_result": {
+    "accepted_steps": 0,
+    "current_physical_rank": null,
+    "last_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8e7e2c3db065dp+1",
+      "-0x1.ada442540d533p-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.838b03a462b1bp+1"
+    ],
+    "last_t2": "baseline-T2",
+    "last_t3": "baseline-T3",
+    "orbit_closure": false,
+    "outcome": "directional-validation-required",
+    "physical_validation": false,
+    "schema": "ariadna-e47-continuation-v1"
+  },
+  "checked_prefix_sha256": "c3efab12988e4e77dc27985bdca748bcbc66f037b024856b360d96089731e3a7",
+  "checks_count": 6183535,
+  "completed_observed_utc": "2027-01-02T04:37:52.778436+00:00",
+  "current_context_case": {
+    "accepted_center_hex": [
+      "0x1.84824c7f80fa5p-3",
+      "0x1.2fd3b0cb3fe78p-3",
+      "0x1.58f0850577bb1p+11",
+      "-0x1.8e7e2c3db065dp+1",
+      "-0x1.ada442540d533p-4",
+      "0x1.8a45f5a3868cep+11",
+      "0x1.838b03a462b1bp+1"
+    ],
+    "accepted_model": "fresh refresh observed/admitted model",
+    "accepted_pair": [
+      "baseline-T2",
+      "baseline-T3"
+    ],
+    "accepted_radius_hex": "0x1.8000000000000p+0",
+    "attempted_new_arcs": 79193,
+    "events": 2,
+    "local_measurements": 29,
+    "new_accepted_steps": 0,
+    "new_t2": 29,
+    "new_t3": 0,
+    "physical_rank": null,
+    "physical_validation": false,
+    "reused_arcs": 48378,
+    "terminal_outcome": "directional-validation-required",
+    "transition_applied_to_accepted_state": false,
+    "unapplied_transition_radius_hex": "0x1.73367cfe600d7p-1"
+  },
+  "driver_sha256": "dd4c43c788851edda13e6665e439da4083357750f108a707214ebbf81bc69922",
+  "elapsed_monotonic_s": 296.84230100002605,
+  "executing_checker_source": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-preparation-01/review-source.py",
+    "sha256": "87b1ba0eb6e1ad48914e32931731e10a90bf573d321839b2d715dcee7f457e68"
+  },
+  "explicit_actual_cold_artifacts": {
+    "after": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/after.json",
+      "sha256": "dd28725e6bcaa504f9d3ef9e5a520fcbc3f4650610d1563a24d21fd857ef47c7"
+    },
+    "before": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/before.json",
+      "sha256": "dd28725e6bcaa504f9d3ef9e5a520fcbc3f4650610d1563a24d21fd857ef47c7"
+    },
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/process.json",
+      "sha256": "82166a7794646a96e8dd26d054144c672281e30f44cd3a7c61e493fc195c3204"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/stdout",
+      "sha256": "5242fad88941da6bc838eb0a15371eb18248268f40c40f859cf46895b714c603"
+    }
+  },
+  "head": "66e605defd8887e36d1c6c7fdfee049734ef621a",
+  "limits": [
+    "Numerical/native/policy acceptance semantics are evidenced by the genuine pinned maintained cold check; they were not independently rerun.",
+    "Q suite/snapshot/native qualification are inherited only under exact current Qd8ca00; earlier cold/countersign ancestry is not current-parent authority and is not substituted for this fresh current-context receipt.",
+    "The saved driver guards TudatPy and SPICE only; no claim that NumPy/SciPy were absent from the saved child.",
+    "Cleanup is replayed from exact raw job/power terminal receipts and recorded birth checks; no new OS process probes were performed.",
+    "The external support process 66531 and its natural cleanup are not part of this sealed owner namespace and are not replay authority.",
+    "The attempt terminal transition radius is an unapplied recommendation; the accepted state retains radius 1.5 and the earlier baseline pair.",
+    "No new qualification, scope-selection rationale, resumption, admission, launch, physical validation or closure authority is issued."
+  ],
+  "outer_native_terminal": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/native-owner-terminal.json",
+    "sha256": "0d8005fbb677143e423f421ba1429f4b5f211eca0c5b753f6a6c565e5895a82e"
+  },
+  "outer_owner": {
+    "files": 64,
+    "fresh_live_absence_probes": 0,
+    "namespace_sha256": "ea9d158d8ff59499064cf27816b9e2fe77527eb165ca01c31a0c5daa5635e779",
+    "recorded_services_absent": true,
+    "saved_birth_cleanup_and_power_released": true
+  },
+  "outer_owner_completion": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/owner-completion.json",
+    "sha256": "a158e8fc7984e205e59c6f34ecdb87660e7b86f7d1060cbcc8592636f08c253d"
+  },
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/receipt.json",
+    "sha256": "2a43bb53ca5644bd56ce898f7fb3530161ab6e27941c510360b9aad760198299"
+  },
+  "parent_check_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.process.json",
+      "sha256": "5b6914426ed51d3143ab8ce9d68a829e3627de543da43dd0e6c0738d6d0e5fe1"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "passed": true,
+  "prior_authorship": "The preparation adapted the prior review algorithm and earlier saved-response analyses within the same collaborating agent team. Independence means saved-byte custody/state cross-verification, not unaffiliated authorship.",
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification.json",
+    "sha256": "d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760"
+  },
+  "raw_parent": {
+    "bytes": 13782517854,
+    "custody_sha256": "20ed005a3abb797acba23917187f396ed2ee70297fc844f99f363b2df2287a68",
+    "files": 475217
+  },
+  "recorded_event_state_chain": [
+    {
+      "kind": "refresh",
+      "outcome": "not-started",
+      "path": "events/event-00000000.json",
+      "resulting_state_sha256": "89634c60d6902b4139026429861b760e5e48cfd9aa78beb1c8e177c9d06c7809"
+    },
+    {
+      "kind": "attempt",
+      "outcome": "directional-validation-required",
+      "path": "events/event-00000001.json",
+      "resulting_state_sha256": "89634c60d6902b4139026429861b760e5e48cfd9aa78beb1c8e177c9d06c7809"
+    }
+  ],
+  "resources": {
+    "inner_child_cpu_s": 2934.465266,
+    "inner_elapsed_s": 3273.7953003339935,
+    "outer_cwd_evidence": "not recorded by host recorder; inner pinned producer child has exact recorded logical cwd",
+    "outer_parent_check": {
+      "argv": [
+        "/opt/homebrew/Caskroom/miniforge/base/envs/space-nav/bin/python3.12",
+        "-IB",
+        "-m",
+        "space_nav.research_e47.parent_check",
+        "/Users/agrudin/dev/my/ariadna",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run",
+        "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01"
+      ],
+      "cpu_s_host_recorder": 3047.220449,
+      "elapsed_s": 3519.948488916969,
+      "maxrss_bytes_host_recorder": 3313500160,
+      "pid": 67996,
+      "raw_wait_status": 0,
+      "resource_scope": "direct host child; excludes virtual-machine process resources",
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "scope": "Distinct parent-check process scopes; not additional physical integration or awake UTC duration."
+  },
+  "review_mode": "stdlib-only saved-byte/raw-process custody and recorded state-chain replay",
+  "schema": "ariadna-e47-all7-parent-independent-cold-custody-review-v1",
+  "source_count": 184,
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}

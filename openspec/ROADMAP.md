@@ -1,6 +1,6 @@
 # Ariadna — current roadmap
 
-Updated: 2027-01-01 (Europe/Samara). Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
+Updated: 2027-01-02 (Europe/Samara). Decision: [ADR0361](../docs/adr/0361-consolidate-research-and-test-sensitivities.md).
 
 ## Current objective and evidence
 
@@ -9,46 +9,46 @@ open. The ideal R1/R2 reference and interchange demonstration are delivered;
 independent agreement for an ideal coast does not validate finite burns.
 
 
-## Immediate priority — retain the checked pair and admit all-seven validation
+## Immediate priority — retain the measured refusal and continue the campaign
 
-[ADR0466](../docs/adr/0466-retain-pareto-pair-and-select-full-response-validation.md) retains the controller-accepted Pareto T2/T3 pair on published `6f523137`, unchanged 184-source `a2dbd04c…` and Q0465. T2 gains 12625.041199307208 m /0.3327600908377952 m/s; T3 gains 12625.041077225222 m /0.3327600973999426 m/s. Profiles pass; reserve 159.93371319719733 kg/radius 1.5 stay unchanged. Genuine parent cold 0c32 and independent 691,564-check countersign 482 pass. Campaign accounting: 22006 new arcs/two accepted corrections/zero physically rejected T2s/one scoped refresh/zero full refreshes.
+[ADR0471](../docs/adr/0471-retain-full-e47-response-and-physical-refusal.md)
+records the completed all-seven episode on frozen `66e605de…`, unchanged
+source 184 `a2dbd04c…`. All 28 signed probes completed 74,794 new arcs with 48,378
+within-episode reused dependencies. The observed model is admitted, surrogate
+rank 6/condition 332.61178197943036; `physical_rank=null`. Independent arithmetic
+reproduces both signed 6×7 matrices exactly. This is measured response admission,
+not physical validation or closure.
 
-The accepted-center response is invalidated. Root selected all seven coordinates: repeating 3/4/6 misses the undefined complement; complement-only probes cannot establish a coherent current matrix. Seed input review passed for 09af9f; starting plan 2dd197 is admitted through the maintained boundary: 28 signed observations, widths 0.25/0.125, local cap null and global radius 1.5. Complete-row conditional cost is 17×4398+28=74,794 new arcs; no old native-cache authority is transferred. Assembly and independent 275-check saved-output review pass; no validation episode has executed.
+One candidate T2 used 4,399 new arcs. Predicted position/speed were 8470044068.233631 m
+/2.1712138621056012 m/s; actual 8553122922.09143 m /15.99655582254505 m/s,
+reserve 155.77731671209085 kg. Position gained about 294001321.314 m while speed
+lost 1.238922076101435 m/s. The physical rejection produced no T3 or accepted
+pair. The terminal radius 0.7250250874058349 is a recommendation not applied by
+drive/cold; accepted pair/center, observed admitted model and radius 1.5 remain.
 
-Full06/Q0467 and published `1b5dfd01…` retain their original scope; CI760 ended FAILURE after the portable inventory refused platform-dependent errno IDs. [ADR0469](../docs/adr/0469-stabilize-portable-errno-test-identities.md) retains the symbolic repair. [ADR0470](../docs/adr/0470-bound-artificial-test-consumer-lifetimes.md) records the actual-target ID regression and bounded successful artificial-clone lifetime. Focused 34/Ruff and the adopted 12957-node baseline's 190-check review remain valid for unchanged source/test/baseline bytes: 13489 all/12957 portable/532 live/53 archive nodes, all 359 weights/historical metadata unchanged and exact 4340/4304/4313 partition union.
+Episode/campaign new arcs are 79,193/101,199; global accepted corrections remain
+two, with one physical rejection, one scoped refresh and one full refresh.
+Full09 retains12904 portable passes/53 historical skips and 532 live passes;
+[CI761](https://github.com/wa-pis/ariadnes-thread/actions/runs/53197126839)
+passed all seven actual required exact-head jobs. Historical failures and
+source/Q/raw custody remain in ADR0466/0470 with their original scopes.
 
-[Full08 failed-freeze evidence](../docs/adr/experiments/0470-test-lifecycle/full08-failed-freeze-01/formal-release.json) records raw0/exit0: 12904 portable passes/53 historical skips/532 deselections in 10988.68 s, then 532 live passes/12957 deselections in 1298.81 s. Its final result nevertheless has `success=false` and `frozen_checkout=false`; the saved before/after comparison differs only in the Git index, with subtype and actor unknown. Passing suites do not admit this failed qualification. Natural failed-owner closeout and the maintained audit (`success=false`, `cleanup_complete=true`, raw0) are complete; all six recorded PIDs and both exact jobs are absent. Full07 never launched. Full09 completed 12904 portable passes/53 historical skips/532 deselections in 10872.46 s and 532 live passes/12957 deselections in 1279.29 s. Make returned raw0/exit0 in 12190.170201083994 s wall/11575.235544 s CPU with peak RSS 1,595,998,208 bytes, `success=true`, `frozen_checkout=true` and `diagnostic_lifecycle_frozen=true`; natural native cleanup and the maintained completion/root audits pass. Base [Q0470-base](../docs/adr/experiments/0470-base-qualification.json) `166cf5577f81f246b9c0b99e1c5b089cffbbbf718cf5d160719febf83f264273` is retained from the genuine `postfull-retention-readiness-09/retainer-process-03` raw0/empty-stderr completion (889.1799820830056 s); owned Git marker release then returned raw0 with unchanged index bytes. Distinct [derived Q0470](../docs/adr/experiments/0470-qualification.json) `d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760` retains the qualification-only selected all-seven route with `initial_action=model-validation`, `retained_executed=false`, `physical_validation=false` and `target_closure=false`. Current publication/hosted/preflight admission remains pending; no new all-seven physical episode is executed or consumed. Scientific source184 `a2dbd04c…`, workflow `4255118e…`, tests and baseline are unchanged.
+The finite science owner and process cleanup audit completed. Genuine
+original-context cold `2a43bb53ca5644bd56ce898f7fb3530161ab6e27941c510360b9aad760198299` passed raw0 with empty stderr and
+identical before/after snapshots. The independent countersign
+`27a5b8404831ce42f1f2698ea86775245ea8bd0dbe5f04700192f228109622bc` passed 6,183,535 recorded-byte/state checks. Their numerical,
+physical-quality and resumption limits remain explicit in ADR0471. The
+containing result commit identifies publication; actual remote verification is
+reported externally.
 
-The [added-metadata incident](../docs/adr/experiments/0470-test-lifecycle/full09-added-metadata-01/retention-map.json) preserves both failed base attempts01/02, quarantine01 refusal, quarantine02 success followed by seven recreated caches, and the unknown writer/mechanism. Combined source04/quarantine03 returned raw0: 61 added caches backed up (381,172 bytes), original scientific names restored, no scientific-member mutations or payload reads. Six scoped native open-file samples found no matching handles; that does not identify or exclude a writer. Three process/log samples at 18:45:57–18:46:01 UTC showed no active qualification or science in the diagnostic scope; the final same diagnostic found all 61 cache paths absent and four observation inventories canonical. No inventory guard was relaxed; actual base03 success and marker release are distinct from the preserved failures.
-
-Ten authenticated cleanup stages emptied 26 closed artificial-copy roots and removed 221 additional synthetic archive leaves: 133,317,718,392 logical bytes. The sum of ten short observed `df` deltas is 87,299,354,624 bytes, neither exclusive physical reclamation nor a continuous free-space change. Thirteen completed current Full08 cold-preflight clone roots were observed empty, providing direct lifecycle evidence. Four original Full04/06 native-expanded recovery proofs and independent review `903cad35…` pass; no expanded-native deletion is admitted or executed. The [903 compact cleanup-evidence copies](../docs/adr/experiments/0470-test-lifecycle/cleanup-leaf-operations-01/retention-map.json), [45 Full09 index-freeze/prelaunch records](../docs/adr/experiments/0470-test-lifecycle/full09-index-freeze-01/retention-map.json) and [142 added-metadata incident files](../docs/adr/experiments/0470-test-lifecycle/full09-added-metadata-01/retention-map.json) are now retained through explicit maps after actual base03 success and owned-marker release.
-
-Fixed receipts bound four disjoint Make UTC intervals to53,192.303 s (about14h46m) of the inspected24h, including24,495.684 s (about6h48m) of the last10h. Nested pytest/CPU/sleep figures use distinct or overlapping scopes and are not added again. Review, documentation and waiting totals are unknown; unallocated time is not classified as idle or waiting.
-
-Original Q0465/6f, Q0466/Q0467, scientific custody and consumed rights stay immutable. Require publication/actual remote, all seven real successful exact-head hosted jobs and fresh zero-arc preflight before new all-seven measurements. No all-seven validation has executed. Continue automatically after actual gates without another confirmation or arbitrary quota; E47.7/f/g/h, physical validation, actual unreset closure and M3/task3.9 remain open. Schedules stay PAUSED.
-
-The immutable [first Q](../docs/adr/experiments/0460-qualification.json)
-SHA256 `1cac46b48886640bb054ced68cbd1f08ad17d6b63e3fbeb18279688c2d541473`
-retains12,606 portable /53 historical skips and532 live /no skips, same-generation
-native qualification and exact first181 sources/runtime. At ADR0461 result-only
-publication, no runtime suite was repeated. Preserve that Q, genuine old
-cold proof, raw evidence and consumed rights through any successor source change.
-
-The [latest plan correction](../docs/adr/experiments/0465/baseline-evidence/qualification-interruption-01/user-plan-correction.txt)
-and [standing full-campaign grant](../docs/adr/experiments/0460/authorization-update/user-request.txt)
-authorize correctly qualified continuation without another confirmation or
-arbitrary quota. Preserve failures and consumed rights, satisfy actual
-publication/remote/final-head CI/preflight, then execute the selected full-response validation and continue full
-T2/conditional T3 and actual unreset confirmation. Compare efficacy/model
-adequacy/cost at each actual result; no automatic arrival-only micro loop. Mission, vehicle,
-seven controls, physics and original gates remain; M3/task3.9/closure stay open
-and periodic automation remains paused.
-
-Completed CI-performance HEAD141a29f has two exact-HEAD normal successes,
-[CI745](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477183163) and
-[CI746](https://github.com/wa-pis/ariadnes-thread/actions/runs/52477303733), and
-was integrated/published by preserving merge `d0609e0`. Their Linux evidence
-qualifies141a29, independently of the new first181 E47 qualification.
+Continue automatically through the refusal-bound smaller-radius action contract
+in active external ADR0472 preparation. Current helpers bind an older parent; qualify the actual successor
+and exact state/refusal lineage before dispatch. This is implementation work
+under the standing grant, without new all-seven permission or arbitrary quotas.
+E47.7/f/g/h, physical validation, target closure, actual unreset arrival and
+M3/task3.9 remain open. Schedules remain PAUSED; the one active OpenSpec change
+remains `refine-physical-trajectory`. All original mission, profile and unreset
+orbit gates stay fixed.
 
 ## Prior — checked interrupted E46.5
 

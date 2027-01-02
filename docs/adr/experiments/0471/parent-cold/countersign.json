@@ -1,0 +1,77 @@
+{
+  "accepted_state_sha256": "89634c60d6902b4139026429861b760e5e48cfd9aa78beb1c8e177c9d06c7809",
+  "checked_prefix_sha256": "c3efab12988e4e77dc27985bdca748bcbc66f037b024856b360d96089731e3a7",
+  "independent_review": true,
+  "independent_review_report": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/report.json",
+    "sha256": "d6ebbb05361b0406b5e7c12f734f734f6323f9cf2337f2110a5e563a6603ae46"
+  },
+  "native_dispatch_authorized": false,
+  "outer_scientific_owner": {
+    "intent": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/intent.json",
+      "sha256": "a17af2832e5cb6fee4f28ad42780aeac4cbbea8bf8be3cd0b7aad3f37b3c7d21"
+    },
+    "live_admission": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/live-admission.json",
+      "sha256": "e26f14246f6a4512dadf2245d9782fbc08abc8f09b51c979d3589bf4cffc5d11"
+    },
+    "native_terminal": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/native-owner-terminal.json",
+      "sha256": "0d8005fbb677143e423f421ba1429f4b5f211eca0c5b753f6a6c565e5895a82e"
+    },
+    "owner_completion": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/owner-completion.json",
+      "sha256": "a158e8fc7984e205e59c6f34ecdb87660e7b86f7d1060cbcc8592636f08c253d"
+    },
+    "owner_files": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/outer-owner-files.json",
+      "sha256": "ea9d158d8ff59499064cf27816b9e2fe77527eb165ca01c31a0c5daa5635e779"
+    },
+    "raw_worker_exit": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/supervisor/observer-exit.json",
+      "sha256": "112b67025fe31c173b634817b47c50135c6695ecf2a46dc71947d9b1b461a47a"
+    },
+    "scientific_worker_admission_request": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run/request.json",
+      "sha256": "5b8b0574e7504416a3959d81d02323b6b52b0376e1588c99e5820ea3b13cdd44"
+    },
+    "work_release": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/work-release.json",
+      "sha256": "b91bbfe2c68b7ca8c71b6b2888d44b9c2992987073ad94d27861df371d5a1972"
+    }
+  },
+  "parent_check": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-01/receipt.json",
+    "sha256": "2a43bb53ca5644bd56ce898f7fb3530161ab6e27941c510360b9aad760198299"
+  },
+  "parent_check_capture": {
+    "process": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.process.json",
+      "sha256": "5b6914426ed51d3143ab8ce9d68a829e3627de543da43dd0e6c0738d6d0e5fe1"
+    },
+    "stderr": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-cold-check-command-01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "parent_custody_sha256": "20ed005a3abb797acba23917187f396ed2ee70297fc844f99f363b2df2287a68",
+  "parent_run": "/Users/agrudin/ariadna/e47-implementation-20261229/science-owner-0470-final-y-01/run",
+  "passed": true,
+  "qualification": {
+    "path": "/Users/agrudin/dev/my/ariadna/docs/adr/experiments/0470-qualification.json",
+    "sha256": "d8ca00b5011896dce249fcd5d975d61967388fc663fc08f3c20a2aa06b22e760"
+  },
+  "resumption_authorized": false,
+  "review_operands": {
+    "path": "/Users/agrudin/ariadna/e47-implementation-20261229/all7-parent-countersign-execution-01/operands.json",
+    "sha256": "d0fa8899e751f3109fd716acf8e0dc2202af18a0b7f4caf1f5576743389f61d2"
+  },
+  "reviewed": true,
+  "schema": "ariadna-e47-derived-selection-parent-countersign-v1",
+  "source_sha256": "a2dbd04c513ac2e8624a7011015a4409db0223723071dc9c67c44a91973661de"
+}
